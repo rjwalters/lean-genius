@@ -818,6 +818,86 @@ theorem normal_imp_irrational_of_criterion (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
   obtain ⟨k, N₀, s, _, hmiss⟩ := rational_has_missing_ktuple_intCast b hb q
   exact not_normal_of_eventually_missing_ktuple b hb (q : ℝ) k N₀ s hmiss hn
 
+/-! ### The frequency-mismatch criterion
+
+The obstruction `not_normal_of_eventually_missing_ktuple` is the *frequency-`0`*
+special case: a tuple that never occurs has matching frequency `0 ≠ b^(-k)`.
+But normality is a statement about *exact* frequencies, so **any** convergent
+frequency different from the normal value `b^(-k)` already rules normality out —
+the tuple need not be absent, merely under- or over-represented in the limit.
+
+`not_normal_of_ktuple_freq_ne` states this directly (it is a one-line
+consequence of the uniqueness of limits against the definition of normality),
+`not_normal_of_digit_freq_ne` is the single-digit form (frequency `≠ 1/b`), and
+`not_normal_of_eventually_missing_digit_of_freq` shows the new criterion
+subsumes the eventually-missing-digit obstruction (an absent digit has
+frequency `0 ≠ 1/b`). Together these sharpen the qualitative "missing ⇒ not
+normal" obstruction to the quantitative "wrong frequency ⇒ not normal". -/
+
+/-- **Frequency-mismatch criterion (tuples).**
+    If the matching frequency of a `k`-tuple `s` in the base-`b` expansion of
+    `x` converges to some limit `L ≠ b^(-k)`, then `x` is **not** normal in
+    base `b`. Normality pins that frequency to `b^(-k)`, so a different limit is
+    impossible by uniqueness of limits. This generalises
+    `not_normal_of_eventually_missing_ktuple` (the `L = 0` case). -/
+theorem not_normal_of_ktuple_freq_ne (b k : ℕ) (x : ℝ) (s : Fin k → Fin b) (L : ℝ)
+    (hL : L ≠ (b : ℝ) ^ (-(k : ℤ)))
+    (hfreq : Tendsto
+      (fun N : ℕ =>
+        (((Finset.range N).filter
+          (fun n => ∀ i : Fin k, nthDigit b (n + i.val) x = (s i : ℤ))).card : ℝ)
+          / (N : ℝ))
+      atTop (nhds L)) :
+    ¬ IsNormalInBase b x :=
+  fun hn => hL (tendsto_nhds_unique hfreq (hn k s))
+
+/-- **Frequency-mismatch criterion (single digit).**
+    If the frequency of a single digit `d` in the base-`b` expansion of `x`
+    converges to a limit `L ≠ 1/b`, then `x` is not normal in base `b`. The
+    `k = 1` form of `not_normal_of_ktuple_freq_ne`, expressed in the usable
+    single-digit language (`b^(-1) = b⁻¹`). -/
+theorem not_normal_of_digit_freq_ne (b : ℕ) (x : ℝ) (d : Fin b) (L : ℝ)
+    (hL : L ≠ (b : ℝ)⁻¹)
+    (hfreq : Tendsto
+      (fun N : ℕ =>
+        (((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card : ℝ)
+          / (N : ℝ))
+      atTop (nhds L)) :
+    ¬ IsNormalInBase b x := by
+  refine not_normal_of_ktuple_freq_ne b 1 x (fun _ => d) L ?_ ?_
+  · simpa [zpow_neg_one] using hL
+  · refine hfreq.congr (fun N => ?_)
+    congr 1
+    rw [Nat.cast_inj]
+    congr 1
+    apply Finset.filter_congr
+    intro n _
+    simp [Fin.forall_fin_one]
+
+/-- **Subsumption: an absent digit is the frequency-`0` case.**
+    If a digit `d` is eventually missing from the base-`b` expansion of `x`, its
+    frequency tends to `0 ≠ 1/b`, so the frequency-mismatch criterion
+    `not_normal_of_digit_freq_ne` rules out normality. This recovers
+    `not_normal_of_eventually_missing_digit` through the quantitative criterion,
+    exhibiting the latter as a strict special case. -/
+theorem not_normal_of_eventually_missing_digit_of_freq (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
+    (d : Fin b) (N₀ : ℕ) (hmiss : ∀ n ≥ N₀, nthDigit b n x ≠ (d : ℤ)) :
+    ¬ IsNormalInBase b x := by
+  refine not_normal_of_digit_freq_ne b x d 0 ?_ ?_
+  · have hbR : (0 : ℝ) < (b : ℝ) := by exact_mod_cast (by omega : 0 < b)
+    exact ne_of_lt (inv_pos.mpr hbR)
+  · have hcount : ∀ N,
+        ((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card ≤ N₀ := by
+      intro N
+      refine (Finset.card_le_card ?_).trans (Finset.card_range N₀).le
+      intro n hn
+      rw [Finset.mem_filter, Finset.mem_range] at hn
+      rw [Finset.mem_range]
+      by_contra hN
+      push_neg at hN
+      exact hmiss n hN hn.2
+    exact tendsto_bounded_count_div_atTop_zero N₀ _ hcount
+
 -- ============================================================
 -- PART V: OPEN QUESTION
 -- ============================================================
