@@ -2,6 +2,7 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Data.Complex.ExponentialBounds
 import Mathlib.Data.Real.Irrational
+import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Order.Filter.Basic
 import Mathlib.Tactic
@@ -850,5 +851,210 @@ theorem e_normal_implies_uniform_decimal_digits
 /-- e is irrational — a necessary condition for normality (not sufficient). -/
 theorem e_irrational_necessary_for_normality : Irrational (Real.exp 1) :=
   e_irrational
+
+-- ============================================================
+-- PART VI: SHARPNESS — AN IRRATIONAL NON-NORMAL NUMBER
+-- ============================================================
+
+/-!
+`normal_imp_irrational` shows that normality is *strictly stronger* than
+irrationality.  Here we prove the converse fails: **irrationality does not imply
+normality**.  The witness is the base-`b` Liouville constant
+
+  `L_b = ∑_{i} b^{-i!}`  (Mathlib's `liouvilleNumber b`).
+
+`L_b` is irrational — indeed transcendental (`liouville_liouvilleNumber`).  Yet
+every one of its base-`b` digits lies in `{0, 1, 2}`: the digit `2` occurs only
+once (at position `1`, because `0! = 1! = 1`), and every other digit is `0` or
+`1`.  Hence for `b ≥ 4` the digit `3` is *never* present, so by
+`not_normal_of_eventually_missing_digit` the number `L_b` is not normal in base
+`b`.  This exhibits the sharp boundary of `normal_imp_irrational`.
+
+The classical case `b = 10` is Liouville's constant
+`0.1100010000000000000000010…`, the first number ever proven transcendental
+(Liouville, 1844).
+-/
+
+/-- The base-`b` Liouville constant lies strictly between `0` and `1` for `b ≥ 3`.
+    Proof: split off the `i = 0` term (`= 1/b`); the remainder is `< 2/b`
+    (`remainder_lt'` with `(1 - 1/b)⁻¹ ≤ 2`), so the total is `< 3/b ≤ 1`. -/
+private lemma liouvilleNumber_pos_lt_one (b : ℕ) (hb : 3 ≤ b) :
+    0 < liouvilleNumber (b : ℝ) ∧ liouvilleNumber (b : ℝ) < 1 := by
+  have hb1 : (1 : ℝ) < b := by exact_mod_cast (by omega : 1 < b)
+  have hb2 : (2 : ℝ) ≤ b := by exact_mod_cast (by omega : 2 ≤ b)
+  have hbpos : (0 : ℝ) < b := by linarith
+  have hsplit := LiouvilleNumber.partialSum_add_remainder hb1 0
+  have hps : LiouvilleNumber.partialSum (b : ℝ) 0 = 1 / b := by
+    simp [LiouvilleNumber.partialSum, Finset.sum_range_one, Nat.factorial_zero, pow_one]
+  have hrpos : 0 < LiouvilleNumber.remainder (b : ℝ) 0 := LiouvilleNumber.remainder_pos hb1 0
+  have hrlt : LiouvilleNumber.remainder (b : ℝ) 0 < 2 / b := by
+    have h := LiouvilleNumber.remainder_lt' 0 hb1
+    have h2 : (1 - 1 / (b : ℝ))⁻¹ ≤ 2 := sub_one_div_inv_le_two hb2
+    have hfac : ((0 : ℕ) + 1)! = 1 := by decide
+    rw [hfac] at h
+    calc LiouvilleNumber.remainder (b : ℝ) 0
+          < (1 - 1 / (b : ℝ))⁻¹ * (1 / (b : ℝ) ^ 1) := h
+      _ ≤ 2 * (1 / (b : ℝ) ^ 1) := mul_le_mul_of_nonneg_right h2 (by positivity)
+      _ = 2 / b := by rw [pow_one]; ring
+  refine ⟨?_, ?_⟩
+  · rw [← hsplit, hps]; linarith
+  · rw [← hsplit, hps]
+    have h3b : (3 : ℝ) / b ≤ 1 := by rw [div_le_one hbpos]; exact_mod_cast hb
+    have : (1 : ℝ) / b + 2 / b = 3 / b := by ring
+    linarith
+
+/-- There is an index `K` capturing exactly the factorials `≤ n` (for `n ≥ 1`):
+    every `i ≤ K` has `i! ≤ n`, while `(K+1)! > n`. -/
+private lemma exists_factorial_window (n : ℕ) (hn : 1 ≤ n) :
+    ∃ K, (∀ i, i ≤ K → i ! ≤ n) ∧ n < (K + 1)! := by
+  refine ⟨Nat.findGreatest (fun k => k ! ≤ n) n, ?_, ?_⟩
+  · intro i hi
+    exact (Nat.factorial_le hi).trans (Nat.findGreatest_spec hn (by simpa using hn))
+  · by_contra hcon
+    push_neg at hcon
+    exact Nat.findGreatest_is_greatest (Nat.lt_succ_self _)
+      (le_trans (Nat.self_le_factorial _) hcon) hcon
+
+/-- **Digit bound for the Liouville constant.**  Every base-`b` digit of
+    `liouvilleNumber b` is `≤ 2` (for `b ≥ 3`).  The proof computes
+    `⌊bⁿ · L_b⌋` exactly: splitting `L_b = partialSum b K + remainder b K` at the
+    largest factorial index `K` with `K! ≤ n`, the `bⁿ·partialSum` part is the
+    integer `Pₙ = ∑_{i≤K} b^(n − i!)`, and `0 ≤ bⁿ·remainder < 1`.  Then
+    `Pₙ mod b` counts the indices `i ≤ K` with `i! = n`, which is at most `2`
+    (only `0! = 1! = 1` collide). -/
+theorem nthDigit_liouvilleNumber_le_two (b : ℕ) (hb : 3 ≤ b) (n : ℕ) :
+    nthDigit b n (liouvilleNumber (b : ℝ)) ≤ 2 := by
+  have hb1 : (1 : ℝ) < b := by exact_mod_cast (by omega : 1 < b)
+  have hb2 : (2 : ℝ) ≤ b := by exact_mod_cast (by omega : 2 ≤ b)
+  have hbN : (0 : ℝ) < b := by linarith
+  rcases Nat.eq_zero_or_pos n with hn0 | hn
+  · -- n = 0: the digit is ⌊L⌋ % b = 0
+    subst hn0
+    obtain ⟨hpos, hlt⟩ := liouvilleNumber_pos_lt_one b hb
+    unfold nthDigit
+    rw [pow_zero, one_mul, Int.floor_eq_zero_iff.mpr (Set.mem_Ico.mpr ⟨hpos.le, hlt⟩)]
+    simp
+  · -- n ≥ 1
+    obtain ⟨K, hKle, hKub⟩ := exists_factorial_window n hn
+    set Pn : ℕ := ∑ i ∈ Finset.range (K + 1), b ^ (n - i !) with hPn
+    -- (Pn : ℝ) = bⁿ · partialSum b K
+    have hPnReal : (b : ℝ) ^ n * LiouvilleNumber.partialSum (b : ℝ) K = (Pn : ℝ) := by
+      rw [LiouvilleNumber.partialSum, Finset.mul_sum, hPn]
+      push_cast
+      apply Finset.sum_congr rfl
+      intro i hi
+      have hile : i ! ≤ n := hKle i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
+      rw [mul_one_div, ← pow_sub₀ (b : ℝ) (ne_of_gt hbN) hile]
+    -- ⌊bⁿ · L⌋ = Pn
+    have hfloor : ⌊(b : ℝ) ^ n * liouvilleNumber (b : ℝ)⌋ = (Pn : ℤ) := by
+      have hval : (b : ℝ) ^ n * liouvilleNumber (b : ℝ)
+          = (Pn : ℝ) + (b : ℝ) ^ n * LiouvilleNumber.remainder (b : ℝ) K := by
+        rw [← LiouvilleNumber.partialSum_add_remainder hb1 K, mul_add, hPnReal]
+      have hRnn : 0 ≤ (b : ℝ) ^ n * LiouvilleNumber.remainder (b : ℝ) K :=
+        mul_nonneg (by positivity) (LiouvilleNumber.remainder_pos hb1 K).le
+      have hRlt : (b : ℝ) ^ n * LiouvilleNumber.remainder (b : ℝ) K < 1 := by
+        have hrl := LiouvilleNumber.remainder_lt' K hb1
+        have h2 : (1 - 1 / (b : ℝ))⁻¹ ≤ 2 := sub_one_div_inv_le_two hb2
+        have hrem2 : LiouvilleNumber.remainder (b : ℝ) K < 2 * (1 / (b : ℝ) ^ (K + 1)!) :=
+          lt_of_lt_of_le hrl (mul_le_mul_of_nonneg_right h2 (by positivity))
+        have hb0n : (0 : ℝ) < (b : ℝ) ^ n := by positivity
+        have hpow : (b : ℝ) ^ (n + 1) ≤ (b : ℝ) ^ (K + 1)! := pow_le_pow_right₀ hb1.le hKub
+        have hbn0 : (b : ℝ) ^ n ≠ 0 := by positivity
+        have hb0' : (b : ℝ) ≠ 0 := ne_of_gt hbN
+        calc (b : ℝ) ^ n * LiouvilleNumber.remainder (b : ℝ) K
+              < (b : ℝ) ^ n * (2 * (1 / (b : ℝ) ^ (K + 1)!)) :=
+                mul_lt_mul_of_pos_left hrem2 hb0n
+          _ = 2 * ((b : ℝ) ^ n / (b : ℝ) ^ (K + 1)!) := by ring
+          _ ≤ 2 * ((b : ℝ) ^ n / (b : ℝ) ^ (n + 1)) := by gcongr
+          _ = 2 / b := by rw [pow_succ]; field_simp
+          _ < 1 := by rw [div_lt_one hbN]; linarith
+      rw [Int.floor_eq_iff]
+      refine ⟨?_, ?_⟩
+      · rw [hval]; push_cast; linarith
+      · rw [hval]; push_cast; linarith
+    -- reduce to a modular count of factorial hits
+    have hcard : ((Finset.range (K + 1)).filter (fun i => i ! = n)).card ≤ 2 := by
+      rcases eq_or_ne n 1 with hn1 | hn1
+      · have hsub : (Finset.range (K + 1)).filter (fun i => i ! = n) ⊆ ({0, 1} : Finset ℕ) := by
+          intro i hi
+          simp only [Finset.mem_filter, Finset.mem_range] at hi
+          have hi1 : i ! = 1 := by rw [hi.2, hn1]
+          have : i ≤ 1 := Nat.factorial_eq_one.mp hi1
+          simp only [Finset.mem_insert, Finset.mem_singleton]; omega
+        calc _ ≤ ({0, 1} : Finset ℕ).card := Finset.card_le_card hsub
+          _ ≤ 2 := by decide
+      · have hle1 : ((Finset.range (K + 1)).filter (fun i => i ! = n)).card ≤ 1 := by
+          rw [Finset.card_le_one]
+          intro a ha c hc
+          simp only [Finset.mem_filter, Finset.mem_range] at ha hc
+          have ha2 : 2 ≤ a := by
+            by_contra h; push_neg at h
+            exact hn1 (by rw [← ha.2]; exact Nat.factorial_eq_one.mpr (by omega))
+          have hc2 : 2 ≤ c := by
+            by_contra h; push_neg at h
+            exact hn1 (by rw [← hc.2]; exact Nat.factorial_eq_one.mpr (by omega))
+          have hac : a ! = c ! := by rw [ha.2, hc.2]
+          by_contra hne
+          rcases Nat.lt_or_gt_of_ne hne with h | h
+          · have := (Nat.factorial_lt (by omega : 0 < a)).mpr h; omega
+          · have := (Nat.factorial_lt (by omega : 0 < c)).mpr h; omega
+        omega
+    -- Pn mod b equals that count
+    have hmod : Pn % b = ((Finset.range (K + 1)).filter (fun i => i ! = n)).card := by
+      rw [hPn, Finset.sum_nat_mod]
+      have hinner : ∀ i ∈ Finset.range (K + 1),
+          b ^ (n - i !) % b = (if i ! = n then 1 else 0) := by
+        intro i hi
+        have hile : i ! ≤ n := hKle i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
+        rcases eq_or_lt_of_le hile with heq | hlt
+        · rw [if_pos heq, show n - i ! = 0 by omega, pow_zero,
+            Nat.mod_eq_of_lt (by omega)]
+        · rw [if_neg (by omega : ¬ i ! = n)]
+          exact (Nat.mod_eq_zero_iff_dvd (by omega)).mpr
+            (dvd_pow_self b (by omega : n - i ! ≠ 0))
+      rw [Finset.sum_congr rfl hinner, Finset.sum_boole, Nat.mod_eq_of_lt]
+      calc ((Finset.range (K + 1)).filter (fun i => i ! = n)).card ≤ 2 := hcard
+        _ < b := by omega
+    -- assemble
+    unfold nthDigit
+    rw [hfloor]
+    have hPb : Pn % b ≤ 2 := by rw [hmod]; exact hcard
+    calc (Pn : ℤ) % (b : ℤ) = ((Pn % b : ℕ) : ℤ) := (Int.natCast_mod Pn b).symm
+      _ ≤ 2 := by exact_mod_cast hPb
+
+/-- The base-`b` Liouville constant is irrational (indeed transcendental) for
+    every integer base `b ≥ 2`. -/
+theorem liouvilleNumber_irrational (b : ℕ) (hb : 2 ≤ b) :
+    Irrational (liouvilleNumber (b : ℝ)) :=
+  (liouville_liouvilleNumber hb).irrational
+
+/-- **The Liouville constant is not normal in base `b` (for `b ≥ 4`).**
+    The digit `3` never occurs in its base-`b` expansion. -/
+theorem liouvilleNumber_not_normal (b : ℕ) (hb : 4 ≤ b) :
+    ¬ IsNormalInBase b (liouvilleNumber (b : ℝ)) := by
+  refine not_normal_of_eventually_missing_digit b (by omega) (liouvilleNumber (b : ℝ))
+    ⟨3, by omega⟩ 0 (fun n _ => ?_)
+  have hle := nthDigit_liouvilleNumber_le_two b (by omega) n
+  have h3 : ((⟨3, by omega⟩ : Fin b) : ℤ) = 3 := by simp
+  omega
+
+/-- **Sharpness of `normal_imp_irrational`.**  The converse *fails*: there is an
+    irrational number that is not normal.  Hence normality is *strictly* stronger
+    than irrationality.  Witnessed (for every base `b ≥ 4`) by the Liouville
+    constant `L_b = ∑ b^{-i!}`. -/
+theorem exists_irrational_not_normal (b : ℕ) (hb : 4 ≤ b) :
+    ∃ x : ℝ, Irrational x ∧ ¬ IsNormalInBase b x :=
+  ⟨liouvilleNumber (b : ℝ), liouvilleNumber_irrational b (by omega),
+    liouvilleNumber_not_normal b hb⟩
+
+/-- **Liouville's constant** `L = 0.110001000000000000000001…` (base 10) is
+    irrational (Liouville, 1844: the first explicit transcendental number) yet
+    *not normal* in base 10 — its decimal expansion uses only the digits `0` and
+    `1`, so digit `3` (indeed every digit `≥ 2`) is absent.  The sharp witness
+    that irrationality does not imply normality. -/
+theorem liouville_constant_irrational_and_not_normal :
+    Irrational (liouvilleNumber (10 : ℝ)) ∧
+      ¬ IsNormalInBase 10 (liouvilleNumber (10 : ℝ)) :=
+  ⟨liouvilleNumber_irrational 10 (by norm_num), liouvilleNumber_not_normal 10 (by norm_num)⟩
 
 end ETranscendentalOQ02
