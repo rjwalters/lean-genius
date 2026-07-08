@@ -23,6 +23,11 @@ factorials.  The genuine asymptotic (PNT for arithmetic progressions) is
 and the truth is therefore enormous; this file makes the certified side precise
 and honest (it is an upper bound on `pₖ`, in no way tight).
 
+Dually (Step 5) the tower certifies a lower bound on the counting function
+`π(x; 4, 3) := #{p ≤ x : p prime, p ≡ 3 (mod 4)}`, namely `π(B k; 4, 3) ≥ k+1`.
+This is `log*`-type in `x = B k` and isolates exactly where the analytic input of
+Dirichlet/PNT (`π(x;4,3) ∼ x/(2 ln x)`) becomes unavoidable.
+
 Everything here is `native_decide`/`ofReduceBool`-free.
 
 Status: Fully proved (0 sorry, 0 axiom)
@@ -268,5 +273,85 @@ theorem B_one : B 1 = 95 := by decide
 /-- The certified bound is (very) loose already at `k = 1`: `p3 1 = 7 ≤ 95 = B 1`. -/
 theorem tower_loose_at_one : p3 1 < B 1 := by
   rw [p3_one, B_one]; norm_num
+
+/-! ## Step 5: the counting-function side — a certified lower bound on `π(x; 4, 3)`
+
+The tower bound `p₃(k) ≤ B(k)` is an upper bound on the *k*-th prime `≡ 3 (mod 4)`.
+Dually it certifies a **lower bound on the counting function**
+
+    `π(x; 4, 3) := #{ p ≤ x : p prime, p ≡ 3 (mod 4) }`.
+
+Because `p₃ 0 < p₃ 1 < ⋯` are `k+1` distinct primes `≡ 3 (mod 4)` all `≤ B k`
+(strict monotonicity + `p3_le_tower` + monotonicity of `B`), we get
+
+    `π(B k; 4, 3) ≥ k + 1`.
+
+This isolates *exactly where analytic input becomes unavoidable*.  The elementary
+Euclid construction certifies `≥ k+1` primes only out to `x = B k`, an
+**iterated-factorial tower** in `k` — so as a function of the cutoff `x` its
+certified count grows like the *inverse tower* (`log*` of `x`).  The true count is
+`π(x; 4, 3) ∼ x / (2 ln x)` (PNT for arithmetic progressions).  Passing from the
+`log*`-type certified bound to the `x/ln x` truth is precisely the step the
+elementary method cannot take: it is the analytic content of Dirichlet/PNT.
+Everything below stays `native_decide`/`ofReduceBool`-free. -/
+
+/-- The counting function `π(x; 4, 3)`: the number of primes `≤ x` that are
+`≡ 3 (mod 4)`. -/
+def pi3 (x : ℕ) : ℕ :=
+  ((Finset.range (x + 1)).filter (fun p => Nat.Prime p ∧ p % 4 = 3)).card
+
+/-- The tower is strictly increasing: `B k < B (k+1)`.  (`B (k+1) = 4·(B k+1)! − 1`
+already exceeds `B k` because `(B k + 1)! ≥ B k + 1`.) -/
+theorem B_lt_succ (k : ℕ) : B k < B (k + 1) := by
+  have hf : B k + 1 ≤ (B k + 1)! := Nat.self_le_factorial _
+  simp only [B_succ]
+  omega
+
+theorem B_strictMono : StrictMono B := strictMono_nat_of_lt_succ B_lt_succ
+
+theorem B_mono : Monotone B := B_strictMono.monotone
+
+/-- **Certified counting lower bound at the tower points.**  The number of primes
+`≡ 3 (mod 4)` not exceeding `B k` is at least `k + 1`:
+
+    `π(B k; 4, 3) ≥ k + 1`.
+
+The `k + 1` distinct primes `p₃ 0, …, p₃ k` are all `≡ 3 (mod 4)` and, by the
+tower bound and monotonicity of `B`, all `≤ B k`.  This is the counting-function
+dual of `p3_le_tower`; its rate in `x = B k` is `log*`-type, astronomically weaker
+than the true `π(x;4,3) ∼ x/(2 ln x)`. -/
+theorem pi3_tower_ge (k : ℕ) : k + 1 ≤ pi3 (B k) := by
+  have hsub :
+      (Finset.range (k + 1)).image p3 ⊆
+        (Finset.range (B k + 1)).filter (fun p => Nat.Prime p ∧ p % 4 = 3) := by
+    intro p hp
+    rw [Finset.mem_image] at hp
+    obtain ⟨j, hj, rfl⟩ := hp
+    rw [Finset.mem_range] at hj
+    rw [Finset.mem_filter, Finset.mem_range]
+    refine ⟨?_, p3_prime j, p3_mod j⟩
+    have h1 : p3 j ≤ B j := p3_le_tower j
+    have h2 : B j ≤ B k := B_mono (by omega)
+    omega
+  have hcard : ((Finset.range (k + 1)).image p3).card = k + 1 := by
+    rw [Finset.card_image_of_injective _ p3_strictMono.injective, Finset.card_range]
+  calc k + 1 = ((Finset.range (k + 1)).image p3).card := hcard.symm
+    _ ≤ ((Finset.range (B k + 1)).filter (fun p => Nat.Prime p ∧ p % 4 = 3)).card :=
+        Finset.card_le_card hsub
+    _ = pi3 (B k) := rfl
+
+/-- **Certified infinitude, quantified via the counting function.**  `π(x; 4, 3)`
+is unbounded: for every target `m` there is an `x` (namely `x = B m`) with
+`π(x; 4, 3) ≥ m`.  This is the counting-function form of "infinitely many primes
+`≡ 3 (mod 4)`", with the *explicit* (tower) witness `x = B m`. -/
+theorem pi3_unbounded (m : ℕ) : ∃ x, m ≤ pi3 x :=
+  ⟨B m, le_trans (Nat.le_succ m) (pi3_tower_ge m)⟩
+
+/-- Concrete instance: already `π(95; 4, 3) ≥ 2` (from `B 1 = 95`).  The true
+value is `π(95; 4, 3) = 13`, so — mirroring `tower_loose_at_one` on the prime
+side — the certified *count* is loose by the same wide margin. -/
+theorem pi3_ninetyfive_ge_two : 2 ≤ pi3 95 := by
+  have h := pi3_tower_ge 1
+  rwa [show B 1 = 95 from B_one] at h
 
 end DirichletsTheoremOQ02OQ03
