@@ -164,6 +164,109 @@ theorem witness_injective : Function.Injective (fun k : ℕ => 15 * 2 ^ (k + 1))
 theorem glw_infinitely_many : A_less.Infinite :=
   Set.infinite_of_injective_forall_mem witness_injective mem_A_less_pow
 
+/-- **A₊ is infinite (0 axioms).** The explicit family `n = 21 · 2^(k+1)` satisfies
+`φ(n) > φ(n − φ(n))`, giving a *constructive* proof of the infinitude of `A₊` that does
+**not** depend on the density-one axiom `lucaPomerance_density_one`.  For each such `n`:
+* `φ(n) = φ(21)·φ(2^(k+1)) = 12·2^k`  (since `gcd(21, 2^(k+1)) = 1`);
+* `n − φ(n) = 21·2^(k+1) − 12·2^k = 15·2^(k+1)`;
+* `φ(n − φ(n)) = φ(15)·φ(2^(k+1)) = 8·2^k < 12·2^k = φ(n)`.
+This is the exact "reversal" of the `A₋` family `15·2^(k+1)`: the cototient step lands
+back on `15·2^(k+1)`, whose totient `8·2^k` is smaller than `φ(21·2^(k+1)) = 12·2^k`. -/
+theorem mem_A_greater_pow (k : ℕ) : 21 * 2 ^ (k + 1) ∈ A_greater := by
+  -- φ(21) = φ(3) · φ(7) = 12
+  have h21 : Nat.totient 21 = 12 := by
+    have h37 : (21 : ℕ) = 3 * 7 := by norm_num
+    rw [h37, Nat.totient_mul (by norm_num), Nat.totient_prime (by norm_num),
+        Nat.totient_prime (by norm_num)]
+  -- φ(15) = φ(3) · φ(5) = 8
+  have h15 : Nat.totient 15 = 8 := by
+    have h35 : (15 : ℕ) = 3 * 5 := by norm_num
+    rw [h35, Nat.totient_mul (by norm_num), Nat.totient_prime (by norm_num),
+        Nat.totient_prime (by norm_num)]
+  have hp2 : Nat.totient (2 ^ (k + 1)) = 2 ^ k := by
+    rw [Nat.totient_prime_pow Nat.prime_two (Nat.succ_pos k)]
+    simp
+  have cop21 : Nat.Coprime 21 (2 ^ (k + 1)) :=
+    (show Nat.Coprime 21 2 by norm_num).pow_right (k + 1)
+  have cop15 : Nat.Coprime 15 (2 ^ (k + 1)) :=
+    (show Nat.Coprime 15 2 by norm_num).pow_right (k + 1)
+  -- φ(n) = 12 · 2^k
+  have hφn : Nat.totient (21 * 2 ^ (k + 1)) = 12 * 2 ^ k := by
+    rw [Nat.totient_mul cop21, h21, hp2]
+  -- n − φ(n) = 15 · 2^(k+1)
+  have hsub : 21 * 2 ^ (k + 1) - 12 * 2 ^ k = 15 * 2 ^ (k + 1) := by
+    have h2 : (2 : ℕ) ^ (k + 1) = 2 * 2 ^ k := by rw [pow_succ]; ring
+    rw [h2]; omega
+  -- φ(n − φ(n)) = 8 · 2^k
+  have hφsub : Nat.totient (15 * 2 ^ (k + 1)) = 8 * 2 ^ k := by
+    rw [Nat.totient_mul cop15, h15, hp2]
+  have hpos : 0 < 2 ^ k := pow_pos (by norm_num) k
+  show Nat.totient (21 * 2 ^ (k + 1))
+      > Nat.totient (21 * 2 ^ (k + 1) - Nat.totient (21 * 2 ^ (k + 1)))
+  rw [hφn, hsub, hφsub]
+  omega
+
+/-- The map `k ↦ 21·2^(k+1)` is injective. -/
+theorem witness_injective_greater : Function.Injective (fun k : ℕ => 21 * 2 ^ (k + 1)) := by
+  intro a b hab
+  simp only at hab
+  have h2 : (2 : ℕ) ^ (a + 1) = 2 ^ (b + 1) := Nat.eq_of_mul_eq_mul_left (by norm_num) hab
+  have := Nat.pow_right_injective (le_refl 2) h2
+  omega
+
+/-- **`A₊` is infinite** — a *constructive* companion to `lucaPomerance_density_one`
+(which gives the far stronger density-one statement, but only as an axiom). -/
+theorem greater_infinitely_many : A_greater.Infinite :=
+  Set.infinite_of_injective_forall_mem witness_injective_greater mem_A_greater_pow
+
+/-- **A₌ is infinite (0 axioms).** The explicit family `n = 3 · 2^(k+1)` satisfies
+`φ(n) = φ(n − φ(n))`, so the *equality* case also occurs infinitely often.  For each `n`:
+* `φ(n) = φ(3)·φ(2^(k+1)) = 2·2^k = 2^(k+1)`;
+* `n − φ(n) = 3·2^(k+1) − 2^(k+1) = 2^(k+2)`;
+* `φ(2^(k+2)) = 2^(k+1) = φ(n)`.
+The cototient step lands on a pure power of two, whose totient exactly matches `φ(n)`. -/
+theorem mem_A_equal_pow (k : ℕ) : 3 * 2 ^ (k + 1) ∈ A_equal := by
+  have h3 : Nat.totient 3 = 2 := Nat.totient_prime (by norm_num)
+  have hp2 : Nat.totient (2 ^ (k + 1)) = 2 ^ k := by
+    rw [Nat.totient_prime_pow Nat.prime_two (Nat.succ_pos k)]
+    simp
+  have cop3 : Nat.Coprime 3 (2 ^ (k + 1)) :=
+    (show Nat.Coprime 3 2 by norm_num).pow_right (k + 1)
+  -- φ(n) = 2 · 2^k = 2^(k+1)
+  have hφn : Nat.totient (3 * 2 ^ (k + 1)) = 2 ^ (k + 1) := by
+    rw [Nat.totient_mul cop3, h3, hp2]; ring
+  -- n − φ(n) = 3·2^(k+1) − 2^(k+1) = 2^(k+2)
+  have hsub : 3 * 2 ^ (k + 1) - 2 ^ (k + 1) = 2 ^ (k + 2) := by
+    have h3e : (2 : ℕ) ^ (k + 2) = 2 * 2 ^ (k + 1) := by rw [pow_succ]; ring
+    rw [h3e]; omega
+  -- φ(2^(k+2)) = 2^(k+1)
+  have hφsub : Nat.totient (2 ^ (k + 2)) = 2 ^ (k + 1) := by
+    rw [Nat.totient_prime_pow Nat.prime_two (Nat.succ_pos (k + 1))]
+    simp
+  show Nat.totient (3 * 2 ^ (k + 1))
+      = Nat.totient (3 * 2 ^ (k + 1) - Nat.totient (3 * 2 ^ (k + 1)))
+  rw [hφn, hsub, hφsub]
+
+/-- The map `k ↦ 3·2^(k+1)` is injective. -/
+theorem witness_injective_equal : Function.Injective (fun k : ℕ => 3 * 2 ^ (k + 1)) := by
+  intro a b hab
+  simp only at hab
+  have h2 : (2 : ℕ) ^ (a + 1) = 2 ^ (b + 1) := Nat.eq_of_mul_eq_mul_left (by norm_num) hab
+  have := Nat.pow_right_injective (le_refl 2) h2
+  omega
+
+/-- **`A₌` is infinite** — the equality case `φ(n) = φ(n − φ(n))` occurs infinitely often. -/
+theorem equal_infinitely_many : A_equal.Infinite :=
+  Set.infinite_of_injective_forall_mem witness_injective_equal mem_A_equal_pow
+
+/-- **Full trichotomy, all three cases infinitely often (0 axioms).** Each of the three
+sign patterns `φ(n) ⋛ φ(n − φ(n))` is realized by an explicit two-power family:
+`15·2^(k+1) ∈ A₋`, `3·2^(k+1) ∈ A₌`, `21·2^(k+1) ∈ A₊`.  None of these depends on the
+density-one axiom. -/
+theorem erdos_1064_trichotomy_infinite :
+    A_less.Infinite ∧ A_equal.Infinite ∧ A_greater.Infinite :=
+  ⟨glw_infinitely_many, equal_infinitely_many, greater_infinitely_many⟩
+
 /-- **Erdős Problem 1064** (Solved)
 
     Part 1: φ(n) > φ(n - φ(n)) for almost all n (density 1).
