@@ -29,14 +29,16 @@ Classification (axiomatized):
 
 ## Sorries
 
-0 sorries (fully axiomatized; two axioms for the hard parts).
+0 sorries. One remaining axiom: `three_clique_index_ge_four` (coset theory for
+potentially-infinite groups). The finite fact `S3_omega_three` (S₃ has clique
+number exactly 3) is now a proved theorem, discharged by kernel `decide`.
 
 ## Tags
 
 Erdős, non-commuting-graph, clique-number, group-theory, classification, dihedral
 -/
 
-import Mathlib.GroupTheory.Subgroup.Basic
+import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.Finset.Card
@@ -130,21 +132,29 @@ axiom three_clique_index_ge_four {g₁ g₂ g₃ : G}
     (h12 : nonCommuting g₁ g₂) (h13 : nonCommuting g₁ g₃) (h23 : nonCommuting g₂ g₃) :
     4 ≤ (Subgroup.center G).index
 
-/-- **Axiom (S₃ achieves ω = 3)**:
+/-- **Theorem (S₃ achieves ω = 3)**:
     The symmetric group S₃ (= Sym (Fin 3)) has clique number exactly 3.
 
     The 3 transpositions {(01), (02), (12)} pairwise non-commute:
     (01) ∘ (02) = (012) while (02) ∘ (01) = (021), so they don't commute.
     No 4 elements of S₃ pairwise non-commute (S₃ has order 6, Z(S₃) = {e},
-    and any 4 elements must include at least 2 from {e, (012), (021)} which commute). -/
-axiom S3_omega_three :
+    and any 4 elements must include at least 2 from {e, (012), (021)} which commute).
+
+    Formerly an axiom; now discharged by kernel `decide` (no `native_decide`, so
+    `ofReduceBool`-free). `Equiv.Perm (Fin 3)` is a `Fintype` with `DecidableEq`, so
+    the existential over `Finset (Equiv.Perm (Fin 3))`, the bounded quantifiers, and
+    `nonCommuting g h = (g * h ≠ h * g)` are all decidable; `unfold nonCommuting`
+    exposes the decidable equality to instance synthesis. -/
+theorem S3_omega_three :
     ∃ (S : Finset (Equiv.Perm (Fin 3))),
     (∀ g ∈ S, ∀ h ∈ S, g ≠ h →
       @nonCommuting (Equiv.Perm (Fin 3)) _ g h) ∧
     S.card = 3 ∧
     ¬∃ T : Finset (Equiv.Perm (Fin 3)),
       (∀ g ∈ T, ∀ h ∈ T, g ≠ h → @nonCommuting (Equiv.Perm (Fin 3)) _ g h) ∧
-      T.card = 4
+      T.card = 4 := by
+  unfold nonCommuting
+  decide
 
 -- ============================================================
 -- SECTION V: Main theorems
