@@ -126,4 +126,106 @@ theorem K4_is_minimal_of_edgeDeleted
     isMinimallyNonLinear (completeGraphN 4) :=
   ⟨hsuper, K4_subgraphs_linear_of_edgeDeleted hdiamond⟩
 
+/- ## The six diamonds are pairwise isomorphic
+
+  The finite-check reduction above still quantifies over the six edges of K₄.
+  The docstring asserts these six edge-deleted graphs are "all pairwise
+  isomorphic"; the results below make that rigorous, exhibiting explicit graph
+  isomorphisms `K₄ − e ≃g K₄ − e'` realised by permutations of the vertex set
+  `{0,1,2,3}`.  Because `ramseyNumber` is opaque, size-linearity cannot be
+  transported across an isomorphism *inside this file*; but the natural
+  invariance principle (Ramsey numbers depend only on isomorphism type) collapses
+  the six-edge hypothesis to a SINGLE diamond, which is recorded below as
+  `K4_subgraphs_linear_of_single_diamond` taking that invariance as an explicit
+  hypothesis (no new global axiom). -/
+
+/-- Adjacency of `completeGraphN` as a rewrite lemma. -/
+theorem completeGraphN_adj (n u v : ℕ) :
+    (completeGraphN n).Adj u v ↔ u ≠ v ∧ u < n ∧ v < n := Iff.rfl
+
+/-- A transposition of two vertices below `4` keeps the vertex set `{0,1,2,3}`
+    invariant: `swap a b x < 4 ↔ x < 4`. -/
+theorem swap_lt_four {a b : ℕ} (ha : a < 4) (hb : b < 4) (x : ℕ) :
+    Equiv.swap a b x < 4 ↔ x < 4 := by
+  rcases eq_or_ne x a with rfl | hxa
+  · rw [Equiv.swap_apply_left]; exact iff_of_true hb ha
+  · rcases eq_or_ne x b with rfl | hxb
+    · rw [Equiv.swap_apply_right]; exact iff_of_true ha hb
+    · rw [Equiv.swap_apply_of_ne_of_ne hxa hxb]
+
+/-- **Adjacency transport.** If a permutation `σ` of `ℕ` keeps the vertex set
+    `{0,1,2,3}` invariant and carries the deleted edge `{p,q}` to `{p',q'}`
+    (`σ p = p'`, `σ q = q'`), then it preserves the edge-deleted adjacency. -/
+theorem K4MinusEdge_adj_perm (σ : ℕ ≃ ℕ) (p q p' q' a b : ℕ)
+    (hpres : ∀ x, σ x < 4 ↔ x < 4) (hp : σ p = p') (hq : σ q = q') :
+    (K4MinusEdge p' q').Adj (σ a) (σ b) ↔ (K4MinusEdge p q).Adj a b := by
+  rw [K4MinusEdge_adj, K4MinusEdge_adj]
+  have hadj : (completeGraphN 4).Adj (σ a) (σ b) ↔ (completeGraphN 4).Adj a b := by
+    rw [completeGraphN_adj, completeGraphN_adj, hpres, hpres, σ.apply_eq_iff_eq]
+  rw [hadj, ← hp, ← hq]
+  simp only [σ.apply_eq_iff_eq]
+
+/-- **Canonical isomorphism.** Every edge-deleted graph `K₄ − {p,q}` (for an
+    actual edge `{p,q}`) is graph-isomorphic to the canonical diamond
+    `K₄ − {0,1}`, via a permutation of `{0,1,2,3}` built from two transpositions
+    carrying `p ↦ 0` and `q ↦ 1`. -/
+def K4MinusEdge_isoCanonical {p q : ℕ} (hpq : (completeGraphN 4).Adj p q) :
+    K4MinusEdge p q ≃g K4MinusEdge 0 1 := by
+  obtain ⟨hne, hp4, hq4⟩ := hpq
+  set s1 := Equiv.swap p 0 with hs1
+  set q1 := s1 q with hq1
+  set σ := s1.trans (Equiv.swap q1 1) with hσ
+  have hq1_ne0 : q1 ≠ 0 := by
+    rw [hq1, hs1]
+    intro h
+    have h2 := congrArg (Equiv.swap p 0) h
+    rw [Equiv.swap_apply_self, Equiv.swap_apply_right] at h2
+    exact hne h2.symm
+  have hq1_lt : q1 < 4 := by
+    rw [hq1, hs1]; exact (swap_lt_four hp4 (by norm_num) q).mpr hq4
+  have hpres : ∀ x, σ x < 4 ↔ x < 4 := by
+    intro x
+    rw [hσ, Equiv.trans_apply, hs1, swap_lt_four hq1_lt (by norm_num)]
+    exact swap_lt_four hp4 (by norm_num) x
+  have hpσ : σ p = 0 := by
+    rw [hσ, Equiv.trans_apply, hs1, Equiv.swap_apply_left]
+    exact Equiv.swap_apply_of_ne_of_ne (fun h => hq1_ne0 h.symm) (by norm_num)
+  have hqσ : σ q = 1 := by
+    rw [hσ, Equiv.trans_apply, ← hq1, Equiv.swap_apply_left]
+  exact ⟨σ, fun {a b} => K4MinusEdge_adj_perm σ p q 0 1 a b hpres hpσ hqσ⟩
+
+/-- **All six diamonds are pairwise isomorphic.** For any two edges `{p,q}`,
+    `{p',q'}` of K₄, the edge-deleted graphs are graph-isomorphic. -/
+theorem K4MinusEdge_iso {p q p' q' : ℕ}
+    (h : (completeGraphN 4).Adj p q) (h' : (completeGraphN 4).Adj p' q') :
+    Nonempty (K4MinusEdge p q ≃g K4MinusEdge p' q') :=
+  ⟨(K4MinusEdge_isoCanonical h).trans (K4MinusEdge_isoCanonical h').symm⟩
+
+/-- **Single-diamond finite check.**  Given the natural invariance principle that
+    Ramsey size-linearity depends only on isomorphism type (`hinv`, supplied as an
+    explicit hypothesis — no new global axiom), the parent's sweeping subgraph
+    axiom follows from size-linearity of just the *one* canonical diamond
+    `K₄ − {0,1}`.  This is the sharpest form of the finite check: a single concrete
+    graph. -/
+theorem K4_subgraphs_linear_of_single_diamond
+    (hinv : ∀ G H : SimpleGraph ℕ, Nonempty (G ≃g H) →
+      (isRamseySizeLinear G ↔ isRamseySizeLinear H))
+    (h1 : isRamseySizeLinear (K4MinusEdge 0 1)) :
+    ∀ H : SimpleGraph ℕ, isProperSubgraph H (completeGraphN 4) → isRamseySizeLinear H := by
+  apply K4_subgraphs_linear_of_edgeDeleted
+  intro p q hpq
+  exact (hinv _ _ ⟨K4MinusEdge_isoCanonical hpq⟩).mpr h1
+
+/-- Minimality of K₄ from the single-diamond hypothesis: K₄ is minimally
+    non-Ramsey-size-linear provided it is superlinear, Ramsey size-linearity is an
+    isomorphism invariant, and the one canonical diamond `K₄ − {0,1}` is
+    size-linear. -/
+theorem K4_is_minimal_of_single_diamond
+    (hsuper : isRamseySizeSuperlinear (completeGraphN 4))
+    (hinv : ∀ G H : SimpleGraph ℕ, Nonempty (G ≃g H) →
+      (isRamseySizeLinear G ↔ isRamseySizeLinear H))
+    (h1 : isRamseySizeLinear (K4MinusEdge 0 1)) :
+    isMinimallyNonLinear (completeGraphN 4) :=
+  ⟨hsuper, K4_subgraphs_linear_of_single_diamond hinv h1⟩
+
 end Erdos79Incomplete01
