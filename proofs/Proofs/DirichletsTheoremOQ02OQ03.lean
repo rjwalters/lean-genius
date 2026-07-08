@@ -1060,4 +1060,52 @@ theorem B_div_C_pow_diverges (p m : ℕ) : ∃ K, ∀ k, K ≤ k → m * (C k) ^
     _ = (C k) ^ (p + 1) := by rw [pow_succ]; ring
     _ ≤ B k := hK0 k hkK0
 
+/-! ## Step 14: the counting bound as an explicit function of `x` — `log₂ log₂ x ≤ π(x; 4, 3)`
+
+Step 12 recorded the certified counting-function lower bound in the form
+`k + 1 ≤ π(x; 4, 3)` *whenever* `4^(2^k) ≤ x` (`primesCount3_ge`), and remarked in
+prose that this makes the count grow "only like an iterated logarithm of `x`".
+Here we discharge that remark into an actual theorem, stated directly as a lower
+bound in terms of `x` with **no auxiliary index `k`**:
+
+    Nat.log 2 (Nat.log 2 x) ≤ π(x; 4, 3).
+
+So the certified count is at least a *double logarithm* of `x`.  Contrast this with
+the genuine asymptotic `π(x; 4, 3) ∼ x/(2 ln x)` (PNT for arithmetic progressions):
+the elementary Euclid certificate produces a count that is doubly-logarithmically
+small compared with the truth, quantifying the gap on the counting side in a single
+self-contained inequality.  Certified, `native_decide`/`ofReduceBool`-free. -/
+
+/-- **Certified double-logarithm counting bound.**  For every `x`,
+`log₂ log₂ x ≤ π(x; 4, 3)`: the number of primes `≡ 3 (mod 4)` up to `x` is at
+least the double base-2 logarithm of `x`.  This is the `x`-explicit form of
+`primesCount3_ge`, obtained by choosing the largest tower index `k` with
+`4^(2^k) ≤ x`.  Concretely, writing `L = log₂ log₂ x` (and `L = m + 1` when
+`L ≥ 1`), the two `Nat.log` sandwiches `2^L ≤ log₂ x` and `2^(log₂ x) ≤ x` give
+`4^(2^m) = 2^(2^(m+1)) = 2^(2^L) ≤ 2^(log₂ x) ≤ x`, so `primesCount3_ge m x`
+yields `m + 1 = L ≤ π(x; 4, 3)`.  Vastly weaker than the true
+`π(x; 4, 3) ∼ x/(2 ln x)` — the certified count is only a double logarithm. -/
+theorem primesCount3_ge_loglog (x : ℕ) :
+    Nat.log 2 (Nat.log 2 x) ≤ primesCount3 x := by
+  rcases Nat.eq_zero_or_pos (Nat.log 2 (Nat.log 2 x)) with hL | hL
+  · rw [hL]; exact Nat.zero_le _
+  -- `L ≥ 1`: write `L = m + 1`; both inner logs are then nonzero.
+  obtain ⟨m, hm⟩ : ∃ m, Nat.log 2 (Nat.log 2 x) = m + 1 :=
+    ⟨_, (Nat.succ_pred_eq_of_pos hL).symm⟩
+  have hlogx_ne : Nat.log 2 x ≠ 0 := by
+    intro h; rw [h] at hL; simp at hL
+  have hx_ne : x ≠ 0 := by
+    intro h; rw [h] at hlogx_ne; simp at hlogx_ne
+  have h1 : 2 ^ (Nat.log 2 (Nat.log 2 x)) ≤ Nat.log 2 x := Nat.pow_log_le_self 2 hlogx_ne
+  have h2 : 2 ^ (Nat.log 2 x) ≤ x := Nat.pow_log_le_self 2 hx_ne
+  rw [hm] at h1 ⊢
+  have hbound : 4 ^ (2 ^ m) ≤ x := by
+    calc 4 ^ (2 ^ m) = 2 ^ (2 ^ (m + 1)) := by
+          rw [show (4 : ℕ) = 2 ^ 2 by norm_num, ← pow_mul]
+          congr 1
+          rw [pow_succ]; ring
+      _ ≤ 2 ^ (Nat.log 2 x) := Nat.pow_le_pow_right (by norm_num) h1
+      _ ≤ x := h2
+  exact primesCount3_ge m x hbound
+
 end DirichletsTheoremOQ02OQ03
