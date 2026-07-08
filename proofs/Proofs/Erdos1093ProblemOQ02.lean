@@ -506,3 +506,72 @@ theorem deficiency_add_factorial_le_sq {n k : ℕ} (hn : 2 * k ≤ n)
         (Nat.factorial_mul_ascFactorial k (deficiency n k)).symm
     _ ≤ Nat.factorial k * Nat.factorial k := Nat.mul_le_mul (le_refl _) hasc
     _ = (Nat.factorial k) ^ 2 := by rw [pow_two]
+
+/-
+## Section XI: The elementary bound resolves OQ-02 for all `k ≤ 15`
+
+The sharp closed-form bound `(k + deficiency n k)! ≤ (k!)²`
+(`deficiency_add_factorial_le_sq`) is *quantitatively* strong for small `k`.
+For a fixed `k` it caps the deficiency at the largest `d` with `(k+d)! ≤ (k!)²`:
+
+| `k` | ceiling `d` |    | `k` | ceiling `d` |
+|-----|-------------|----|-----|-------------|
+| 10  | 5           |    | 14  | 8           |
+| 11  | 6           |    | 15  | 9           |
+| 12  | 7           |    | 16  | 10          |
+| 13  | 7           |    | …   | …           |
+
+The ceiling first reaches `10` at `k = 16` (`(16+10)! = 26! ≤ (16!)²`), so the
+elementary bound alone forces `deficiency n k ≤ 9` for every admissible pair with
+`k ≤ 15`.  Concretely: if `deficiency n k ≥ 10` then
+`(k+10)! ≤ (k + deficiency n k)! ≤ (k!)²`, but `(k!)² < (k+10)!` throughout
+`k ≤ 15` (a finite kernel computation, `ofReduceBool`-free).
+
+This strictly extends `deficiency_le_nine_of_k_le_nine` (which only reached the
+trivial range `k ≤ 9`) and pins down the *exact threshold* of the elementary
+method: `k = 16` is the first `k` for which `(k!)²` is large enough to admit a
+deficiency of `10`.  The genuinely open content of OQ-02 is therefore confined to
+`k ≥ 16` — where the axiomatized Erdős–Lacampagne–Selfridge density bound, not the
+elementary factorial estimate, is needed.
+-/
+
+/-- For `k ≤ 15` the squared factorial is strictly below `(k+10)!`, so a
+deficiency of `10` is impossible.  A finite kernel computation over `k ∈ [0,15]`
+(no `native_decide`, hence `ofReduceBool`-free). -/
+theorem factorial_mul_self_lt_of_k_le_fifteen {k : ℕ} (hk : k ≤ 15) :
+    Nat.factorial k * Nat.factorial k < Nat.factorial (k + 10) := by
+  interval_cases k <;> decide
+
+/-- **The elementary bound resolves OQ-02 for `k ≤ 15`.**  For every admissible
+pair with `k ≤ 15` the deficiency is at most `9`, purely from the closed-form
+estimate `(k + deficiency n k)! ≤ (k!)²` — no ELS input required.  This strictly
+extends `deficiency_le_nine_of_k_le_nine` (`k ≤ 9`). -/
+theorem deficiency_le_nine_of_k_le_fifteen {n k : ℕ} (hn : 2 * k ≤ n)
+    (h : NoSmallPrimeFactors n k) (hk : k ≤ 15) :
+    deficiency n k ≤ 9 := by
+  by_contra hcon
+  have hge : 10 ≤ deficiency n k := by omega
+  have hsq := deficiency_add_factorial_le_sq hn h
+  have hmono : Nat.factorial (k + 10) ≤ Nat.factorial (k + deficiency n k) :=
+    Nat.factorial_le (by omega)
+  have hchain : Nat.factorial (k + 10) ≤ Nat.factorial k * Nat.factorial k := by
+    have h1 := hmono.trans hsq
+    rwa [pow_two] at h1
+  have hlt := factorial_mul_self_lt_of_k_le_fifteen hk
+  omega
+
+/-- **Sharpened reduction.**  `MaximalDeficiencyIs 9` is equivalent to the open
+statement restricted to `k ≥ 16`; the cases `k ≤ 15` are discharged by the
+elementary factorial bound.  This is strictly sharper than
+`maximalDeficiencyIs_nine_iff_kGe10`: it shrinks the open range from `k ≥ 10` to
+`k ≥ 16`, exactly the threshold where the elementary method runs out. -/
+theorem maximalDeficiencyIs_nine_iff_kGe16 :
+    MaximalDeficiencyIs 9 ↔
+      ∀ n k, 16 ≤ k → ValidDeficiencyExample n k → deficiency n k ≤ 9 := by
+  rw [maximalDeficiencyIs_nine_iff_upperBound]
+  constructor
+  · intro h n k _ hv; exact h n k hv
+  · intro h n k hv
+    by_cases hk : k ≤ 15
+    · exact deficiency_le_nine_of_k_le_fifteen hv.1 hv.2 hk
+    · exact h n k (by omega) hv
