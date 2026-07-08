@@ -806,6 +806,59 @@ theorem not_normal_of_eventually_missing_digit (b : ℕ) (hb : 2 ≤ b) (x : ℝ
   not_normal_of_eventually_missing_ktuple b hb x 1 N₀ (fun _ => d)
     (fun n hn => ⟨0, by simpa using hmiss n hn⟩)
 
+/-- **Frequency-mismatch criterion (general k-tuple form).**
+    If the matching frequency of the `k`-tuple `s` *converges* to some limit
+    `L ≠ b^(-k)`, then `x` is **not** normal in base `b`. This sharpens the
+    "eventually missing" obstruction (`not_normal_of_eventually_missing_ktuple`,
+    which is the special case `L = 0`): normality is ruled out by *any* frequency
+    that deviates from the equidistribution value `b^(-k)`, not merely by a
+    frequency of `0`. Immediate from uniqueness of limits — normality forces the
+    same frequency to converge to `b^(-k)`, so `L = b^(-k)`, contradiction. -/
+theorem not_normal_of_ktuple_freq_ne (b : ℕ) (x : ℝ)
+    (k : ℕ) (s : Fin k → Fin b) (L : ℝ)
+    (hL : Tendsto
+      (fun N : ℕ =>
+        (((Finset.range N).filter
+          (fun n => ∀ i : Fin k, nthDigit b (n + i.val) x = (s i : ℤ))).card : ℝ)
+          / (N : ℝ))
+      atTop (nhds L))
+    (hne : L ≠ (b : ℝ) ^ (-(k : ℤ))) :
+    ¬ IsNormalInBase b x :=
+  fun hn => hne (tendsto_nhds_unique hL (hn k s))
+
+/-- **Frequency-mismatch criterion (single digit).**
+    If a digit `d` occurs with limiting frequency `L ≠ 1/b`, then `x` is not
+    normal in base `b`. The `k = 1` case of `not_normal_of_ktuple_freq_ne`; the
+    missing-digit obstruction is the sub-case `L = 0`. -/
+theorem not_normal_of_digit_freq_ne (b : ℕ) (x : ℝ) (d : Fin b) (L : ℝ)
+    (hL : Tendsto
+      (fun N : ℕ =>
+        (((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card : ℝ)
+          / (N : ℝ))
+      atTop (nhds L))
+    (hne : L ≠ (b : ℝ)⁻¹) :
+    ¬ IsNormalInBase b x := by
+  refine not_normal_of_ktuple_freq_ne b x 1 (fun _ => d) L ?_ ?_
+  · have hfun :
+        (fun N : ℕ =>
+          (((Finset.range N).filter
+            (fun n => ∀ i : Fin 1, nthDigit b (n + i.val) x = ((fun _ => d) i : ℤ))).card : ℝ)
+            / (N : ℝ))
+        = (fun N : ℕ =>
+          (((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card : ℝ)
+            / (N : ℝ)) := by
+      funext N
+      have hset :
+          (Finset.range N).filter
+            (fun n => ∀ i : Fin 1, nthDigit b (n + i.val) x = ((fun _ => d) i : ℤ))
+          = (Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ)) :=
+        Finset.filter_congr (fun n _ => by simp [Fin.forall_fin_one])
+      rw [hset]
+    rw [hfun]; exact hL
+  · have h1 : (b : ℝ) ^ (-((1 : ℕ) : ℤ)) = (b : ℝ)⁻¹ := by
+      rw [Nat.cast_one, zpow_neg, zpow_one]
+    rw [h1]; exact hne
+
 /-- **The criterion subsumes `normal_imp_irrational`.**
     Every rational has an eventually-missing tuple
     (`rational_has_missing_ktuple_intCast`), so the non-normality criterion
