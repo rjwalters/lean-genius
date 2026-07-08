@@ -78,8 +78,11 @@ Mathlib for a general finite exponent), and `eLpNorm_rpow_restrict_iUnion` — t
 consumes since the maximizing set `T = ⋃ₙ Sₙ` is a countable union. Step 1 is now also
 packaged: `riesz_representer_on_sigmaFinite_set` performs the `extByZeroCLM` pullback +
 σ-finite Riesz application on a single σ-finite-supporting set. The headline reduction
-`riesz_lp_surjective_general` still carries a single `sorry`; it does **not** yet
-eliminate the axiom.
+`riesz_lp_surjective_general` is now **fully discharged** (2026-07-08): it is wired
+through the verified `RieszLpDualityMaximal.riesz_general_of_sigmaFinite` (the Folland
+6.16 maximality assembly), supplying `riesz_representer_on_sigmaFinite_set`'s pullback
+(restated for `RieszLpDualityExtension.extByZeroCLM`) as the single σ-finite hypothesis.
+The theorem is now 0-sorry / 0-axiom (foundational axioms only).
 
 NORM BOUND — NOW EXPOSED (2026-06-23, researcher-2): the maximality step 2 needs a
 *norm bound* `eLpNorm g_S q (μ.restrict S) ≤ ‖φ‖` on each representer, so that
@@ -100,18 +103,16 @@ work is therefore the maximizing-sequence/gluing bookkeeping (extract `g_T` on
 `T = ⋃ₙ Sₙ`, glue via the additivity identities, identify `g_U = g_T` a.e.) — no new
 analytic ingredient, and in particular no standalone converse-Hölder lemma, is needed.
 
-BUILD STATUS (2026-06-23, researcher-2): `extByZeroCLM` was de-`private`-d in
-Incomplete01.lean so this file can reference it. The step-1 lemma
-`riesz_representer_on_sigmaFinite_set` was logic-verified via host `lake env lean` on a
-self-contained scratch file that mimics the chain's `extByZeroCLM` /
-`riesz_lp_surjective_sigma_finite` interface as axioms (EXIT 0, no errors): its proof is
-the pullback `φ ↦ φ.comp extByZeroCLM` + the σ-finite theorem + `ContinuousLinearMap.comp_apply`,
-which is type-correct against the on-disk signatures. A full in-graph kernel check of the
-chain (Incomplete01 → this file) could not be run: Docker is down and the dependency-chain
-oleans are not prebuilt in the worktree (a `lake build` to produce them is prohibited by
-project policy). The four analytic ingredient lemmas remain kernel-checked from prior
-sessions. The axiom is **not** yet eliminated — do not present the headline as verified
-until the `sorry` is discharged.
+BUILD STATUS (2026-07-08, researcher-5): the maximality `sorry` is DISCHARGED and the
+whole file kernel-checks in Docker (full chain Incomplete01 → Maximal → this file). The
+headline `riesz_lp_surjective_general` reduces to `RieszLpDualityMaximal.riesz_general_of_sigmaFinite`
+by supplying, as its σ-finite hypothesis, the pullback `φ ↦ φ.comp extZ` (with
+`extZ = RieszLpDualityExtension.extByZeroCLM`, `‖extZ‖ ≤ 1`) fed to
+`RieszSigmaFiniteComplete.riesz_lp_surjective_sigma_finite` (with its norm bound) — the
+same construction as `riesz_representer_on_sigmaFinite_set`, restated for the extension
+map the maximality assembly is built on. The theorem now depends on the foundational
+axioms only (see the `#print axioms` block at the end). This is the general-measure Riesz
+representation, previously the parent file's `riesz_lp_surjective` axiom.
 
 ## References
 
@@ -123,6 +124,7 @@ until the `sorry` is discharged.
 
 import Mathlib
 import Proofs.CauchySchwarzIntegralOQ01OQ01OQ02OQ01OQ01Incomplete01
+import Proofs.CauchySchwarzIntegralLpDualityMaximal
 
 noncomputable section
 
@@ -372,18 +374,43 @@ theorem riesz_lp_surjective_general
     ∀ φ : Lp ℝ p μ →L[ℝ] ℝ,
     ∃ g : α → ℝ, MemLp g q μ ∧
       ∀ f : Lp ℝ p μ, φ f = ∫ a, (f : α → ℝ) a * g a ∂μ := by
-  sorry
+  intro φ
+  have hp0 : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp1.le).ne'
+  -- Discharge the maximality assembly abstractly via the verified
+  -- `riesz_general_of_sigmaFinite`, supplying the σ-finite Riesz theorem WITH the
+  -- operator-norm bound (`Hσ`) stated for `RieszLpDualityExtension.extByZeroCLM` — the
+  -- extension map the concrete reduction is built on.  The `Hσ` proof mirrors
+  -- `riesz_representer_on_sigmaFinite_set`, pulling `φ` back along the extension and
+  -- threading `‖φ ∘ extZ‖ ≤ ‖φ‖` (since `extZ = mkContinuous _ 1 _`).
+  refine RieszLpDualityMaximal.riesz_general_of_sigmaFinite hp1 hptop hpq φ ?_
+  intro S hS hSσ
+  haveI : SigmaFinite (μ.restrict S) := hSσ
+  set extZ := RieszLpDualityExtension.extByZeroCLM hS hp0 hptop with hextZ_def
+  obtain ⟨g, hg, hg_norm, hrep⟩ :=
+    RieszSigmaFiniteComplete.riesz_lp_surjective_sigma_finite (μ := μ.restrict S)
+      p q hp1 hptop hpq (φ.comp extZ)
+  have hextZ_norm : ‖extZ‖ ≤ 1 := by
+    rw [hextZ_def]; exact LinearMap.mkContinuous_norm_le _ zero_le_one _
+  have hcomp_le : ‖φ.comp extZ‖ ≤ ‖φ‖ :=
+    (ContinuousLinearMap.opNorm_comp_le _ _).trans
+      (mul_le_of_le_one_right (norm_nonneg _) hextZ_norm)
+  refine ⟨g, hg, hg_norm.trans (ENNReal.ofReal_le_ofReal hcomp_le), fun f => ?_⟩
+  have := hrep f
+  rwa [ContinuousLinearMap.comp_apply] at this
 
--- Axiom audit (2026-07-07, #35123). The five completed ingredient lemmas are
--- machine-checked with foundational axioms only (propext / Classical.choice /
--- Quot.sound); the headline `riesz_lp_surjective_general` still carries its one
--- HARD (not OPEN) maximality `sorry` and therefore reports `sorryAx`.
+-- Axiom audit (2026-07-08). The maximality `sorry` is now DISCHARGED: the headline
+-- `riesz_lp_surjective_general` is wired through the verified
+-- `RieszLpDualityMaximal.riesz_general_of_sigmaFinite` (the Folland 6.16 assembly),
+-- supplying the σ-finite Riesz theorem WITH norm bound as its sole hypothesis. All
+-- theorems below — including the headline — depend on the foundational axioms only
+-- (propext / Classical.choice / Quot.sound); no `sorry`, no extra axioms.
 #print axioms RieszLpDualitySynthesis.memLp_exists_sigmaFinite_support
 #print axioms RieszLpDualitySynthesis.sigmaFinite_restrict_iUnion
 #print axioms RieszLpDualitySynthesis.eLpNorm_rpow_restrict_union
 #print axioms RieszLpDualitySynthesis.eLpNorm_rpow_restrict_iUnion
 #print axioms RieszLpDualitySynthesis.eLpNorm_rpow_restrict_mono
 #print axioms RieszLpDualitySynthesis.riesz_representer_on_sigmaFinite_set
+#print axioms RieszLpDualitySynthesis.riesz_lp_surjective_general
 
 end RieszLpDualitySynthesis
 
