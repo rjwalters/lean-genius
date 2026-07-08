@@ -627,4 +627,59 @@ theorem C_doubly_exp_bracket (k : ℕ) :
     4 * 3 ^ (2 ^ k - 1) - 1 ≤ C k ∧ C k ≤ 4 ^ (2 ^ k) :=
   ⟨C_ge_doubly_exp k, C_le_doubly_exp k⟩
 
+/-! ## Step 9: the factorial tower `B` is **tower-exponential** — the gap to the
+primorial tower diverges
+
+Step 8 pinned the primorial tower `C` between two doubly-exponentials
+(`C_doubly_exp_bracket`): each `C` step only squares-and-triples the previous
+value (`C (k+1) ≈ C k²`), so `C` stays in the doubly-exponential growth class.
+The factorial tower `B` is fundamentally larger: one step applies a whole
+*factorial*, so `B` climbs an iterated exponential.
+
+We make the separation precise with the lower bound `2^(B k) ≤ B (k+1)`: each
+`B` step at least exponentiates the previous value base `2` (so `B k ≥ 2 ↑↑ k`,
+a tower of exponentials — a strictly larger growth class than `C`'s
+doubly-exponential one).  As a consequence, a *single* factorial step already
+exceeds `2` raised to the *entire* primorial-tower value, `2^(C k) ≤ B (k+1)`.
+This quantifies exactly how the gap between the two certified bounds diverges:
+where the primorial step merely squares `C k`, the factorial in `B` turns the
+whole of `C k` into the exponent `2^(C k)`, an exponential blow-up recurring at
+every level. -/
+
+/-- Elementary bound `2^n ≤ (n+1)!`: the factorial dominates the base-2
+exponential.  Supplies the exponential lower bound feeding the tower-growth
+estimate for `B`.  (Proved by a direct induction: `2·2^n ≤ 2·(n+1)! ≤
+(n+2)·(n+1)! = (n+2)!`.) -/
+theorem two_pow_le_succ_factorial (n : ℕ) : 2 ^ n ≤ (n + 1)! := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.factorial_succ]
+    calc 2 ^ (n + 1) = 2 * 2 ^ n := by rw [pow_succ]; ring
+      _ ≤ 2 * (n + 1)! := Nat.mul_le_mul (le_refl 2) ih
+      _ ≤ (n + 1 + 1) * (n + 1)! := Nat.mul_le_mul (by omega) (le_refl _)
+
+/-- **Each factorial step exponentiates the previous value: `2^(B k) ≤ B (k+1)`.**
+The iterated-factorial tower `B` therefore grows at least like an iterated base-2
+exponential (`B k ≥ 2 ↑↑ k`), a strictly larger growth class than the
+doubly-exponential primorial tower `C` (`C_doubly_exp_bracket`).  Uses only
+`2^(B k) ≤ (B k + 1)!` (`two_pow_le_succ_factorial`) and the fact that
+`B (k+1) = 4·(B k + 1)! − 1 ≥ (B k + 1)!`. -/
+theorem B_succ_ge_two_pow (k : ℕ) : 2 ^ B k ≤ B (k + 1) := by
+  have hf := two_pow_le_succ_factorial (B k)
+  have hpos := Nat.factorial_pos (B k + 1)
+  rw [B_succ]
+  omega
+
+/-- **One factorial step exceeds `2` raised to the whole primorial tower:
+`2^(C k) ≤ B (k+1)`.**  Chaining `C k ≤ B k` (`C_le_B`) with the exponential
+step `B_succ_ge_two_pow`, a single step of the factorial tower dominates
+`2^(C k)`.  Since the primorial tower only squares each step (`C (k+1) ≈ C k²`,
+still doubly-exponential by `C_doubly_exp_bracket`), this is a certified,
+`native_decide`-free quantification of the divergence of the gap between the two
+towers: the factorial replaces the squaring `C k ↦ C k²` by a full base-2
+exponentiation `C k ↦ 2^(C k)` of the primorial value, at every level. -/
+theorem two_pow_C_le_B_succ (k : ℕ) : 2 ^ C k ≤ B (k + 1) :=
+  le_trans (Nat.pow_le_pow_right (by norm_num) (C_le_B k)) (B_succ_ge_two_pow k)
+
 end DirichletsTheoremOQ02OQ03
