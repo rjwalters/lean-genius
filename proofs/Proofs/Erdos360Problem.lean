@@ -138,13 +138,115 @@ axiom primorial_totient_ratio :
 For small n, we can compute f(n) directly.
 -/
 
-/-- f(2) = 1: {1} is already 2-sum-free (can't sum to 2 with one element). -/
-theorem f_2 : f 2 = 1 := by
-  sorry -- Requires showing {1} is 2-sum-free and optimal
+/-- A set whose total sum is below `n` is automatically `n`-sum-free:
+    any subset sum is bounded by the whole-set sum. -/
+theorem isNSumFree_of_sum_lt {n : ℕ} {S : Finset ℕ} (h : S.sum id < n) :
+    IsNSumFree n S := by
+  intro T hT
+  have hle : T.sum id ≤ S.sum id := Finset.sum_le_sum_of_subset hT
+  omega
 
-/-- f(4) = 2: Need 2 classes because {1,3} sums to 4. -/
+/-- f(2) = 1: {1} is already 2-sum-free (can't sum to 2 with one element),
+    and no partition can use 0 classes. -/
+theorem f_2 : f 2 = 1 := by
+  have hvalid : IsValidPartition 2 {{1}} := by
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro P hP x hx
+      simp only [Finset.mem_singleton] at hP
+      subst hP
+      simp only [Finset.mem_singleton] at hx
+      subst hx
+      omega
+    · intro P Q hP hQ hPQ
+      simp only [Finset.mem_singleton] at hP hQ
+      subst hP; subst hQ
+      exact absurd rfl hPQ
+    · intro x hx1 hx2
+      interval_cases x
+      exact ⟨{1}, by decide, by decide⟩
+    · intro P hP
+      simp only [Finset.mem_singleton] at hP
+      subst hP
+      apply isNSumFree_of_sum_lt
+      decide
+  have hmem : (1 : ℕ) ∈ ValidPartitionSizes 2 := ⟨{{1}}, by decide, hvalid⟩
+  unfold f
+  apply le_antisymm
+  · exact Nat.sInf_le hmem
+  · rw [Nat.one_le_iff_ne_zero]
+    intro h
+    rw [Nat.sInf_eq_zero] at h
+    rcases h with h0 | hempty
+    · obtain ⟨parts, hcard, hvp⟩ := h0
+      rw [Finset.card_eq_zero] at hcard
+      subst hcard
+      obtain ⟨_, _, hcover, _⟩ := hvp
+      obtain ⟨P, hP, _⟩ := hcover 1 (by omega) (by omega)
+      exact absurd hP (Finset.not_mem_empty P)
+    · rw [Set.eq_empty_iff_forall_not_mem] at hempty
+      exact hempty 1 hmem
+
+/-- f(4) = 2: the classes {1,2} and {3} are both 4-sum-free and cover {1,2,3},
+    while a single class must contain {1,3}, which sums to 4. -/
 theorem f_4 : f 4 = 2 := by
-  sorry -- Partition into {1, 2} and {3}, for example
+  have hvalid : IsValidPartition 4 {{1, 2}, {3}} := by
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro P hP x hx
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hP
+      rcases hP with hP | hP <;> subst hP <;>
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hx <;> omega
+    · intro P Q hP hQ hPQ
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hP hQ
+      rcases hP with hP | hP <;> rcases hQ with hQ | hQ <;> subst hP <;> subst hQ
+      · exact absurd rfl hPQ
+      · exact Finset.disjoint_left.mpr (by decide)
+      · exact Finset.disjoint_left.mpr (by decide)
+      · exact absurd rfl hPQ
+    · intro x hx1 hx2
+      interval_cases x
+      · exact ⟨{1, 2}, by decide, by decide⟩
+      · exact ⟨{1, 2}, by decide, by decide⟩
+      · exact ⟨{3}, by decide, by decide⟩
+    · intro P hP
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hP
+      rcases hP with hP | hP <;> subst hP <;>
+        apply isNSumFree_of_sum_lt <;> decide
+  have hmem2 : (2 : ℕ) ∈ ValidPartitionSizes 4 := ⟨{{1, 2}, {3}}, by decide, hvalid⟩
+  have hno0 : (0 : ℕ) ∉ ValidPartitionSizes 4 := by
+    rintro ⟨parts, hcard, hvp⟩
+    rw [Finset.card_eq_zero] at hcard
+    subst hcard
+    obtain ⟨_, _, hcover, _⟩ := hvp
+    obtain ⟨P, hP, _⟩ := hcover 1 (by omega) (by omega)
+    exact absurd hP (Finset.not_mem_empty P)
+  have hno1 : (1 : ℕ) ∉ ValidPartitionSizes 4 := by
+    rintro ⟨parts, hcard, hvp⟩
+    rw [Finset.card_eq_one] at hcard
+    obtain ⟨P, hPeq⟩ := hcard
+    subst hPeq
+    obtain ⟨_, _, hcover, hsf⟩ := hvp
+    obtain ⟨Q1, hQ1, h1P⟩ := hcover 1 (by omega) (by omega)
+    obtain ⟨Q3, hQ3, h3P⟩ := hcover 3 (by omega) (by omega)
+    simp only [Finset.mem_singleton] at hQ1 hQ3
+    subst hQ1; subst hQ3
+    have hsfP : IsNSumFree 4 P := hsf P (Finset.mem_singleton_self P)
+    have hsub : ({1, 3} : Finset ℕ) ⊆ P := by
+      intro y hy
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hy
+      rcases hy with h | h <;> subst h <;> assumption
+    exact hsfP {1, 3} hsub (by decide)
+  unfold f
+  apply le_antisymm
+  · exact Nat.sInf_le hmem2
+  · have hne : (ValidPartitionSizes 4).Nonempty := ⟨2, hmem2⟩
+    have hm := Nat.sInf_mem hne
+    by_contra hlt
+    push_neg at hlt
+    have hcase : sInf (ValidPartitionSizes 4) = 0 ∨ sInf (ValidPartitionSizes 4) = 1 := by
+      omega
+    rcases hcase with h | h <;> rw [h] at hm
+    · exact hno0 hm
+    · exact hno1 hm
 
 /-
 ## Connection to Subset Sums and Ramsey Theory
