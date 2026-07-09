@@ -1064,6 +1064,22 @@ theorem colMin_eq_min_collatz (n : ℕ) : colMin n = min n (colMin (collatz n)) 
       exact hstep.symm
     exact le_trans (min_le_right _ _) hcn
 
+/-- **The orbit minimum is idempotent**: `colMin (colMin n) = colMin n`.  The orbit
+minimum is a *fixed point* of `colMin` — running the reduction a second time from the
+already-minimal value changes nothing.  Equivalently, the image of `colMin` is exactly
+its set of fixed points (the fully-reduced values).  `≤` is `colMin_le_self`; `≥` holds
+because `colMin n = collatz^[k] n` lies on the orbit of `n`, so its own orbit is the tail
+`{collatz^[j+k] n}` — a subset of the orbit of `n` — and every such value is `≥ colMin n`
+(`colMin_le_iterate`). -/
+theorem colMin_colMin (n : ℕ) : colMin (colMin n) = colMin n := by
+  refine Nat.le_antisymm (colMin_le_self _) ?_
+  obtain ⟨j, hj⟩ := colMin_mem_orbit (colMin n)
+  obtain ⟨k, hk⟩ := colMin_mem_orbit n
+  calc colMin n ≤ collatz^[j + k] n := colMin_le_iterate n (j + k)
+    _ = collatz^[j] (collatz^[k] n) := by rw [Function.iterate_add_apply]
+    _ = collatz^[j] (colMin n) := by rw [hk]
+    _ = colMin (colMin n) := hj
+
 /-- Sharpening `colMin_pow_two_le_one`: the orbit minimum of `2^k` is **exactly**
 `1` (the orbit hits `1` and, being positive, never goes lower). -/
 theorem colMin_pow_two_eq_one (k : ℕ) : colMin (2 ^ k) = 1 := by
