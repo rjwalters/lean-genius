@@ -797,4 +797,182 @@ theorem exists_refinement_energy_gain_of_irregular_in_partition
     (cardQ hA'ne) (cardQ hAcne) (cardQ hB'ne) (cardQ hBcne) (cardQ hBne)
     eps hε hdev
 
+-- ═══════════════════════════════════════════════════════════════════
+-- PART VIII: INTERNALIZING THE WITNESS — ¬IsEpsilonRegular ⇒ ∃ refinement
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **Partner-nonempty part freshness.**  Mirror of `ne_of_subset_part_of_disjoint`
+    that discharges the freshness of a *possibly empty* sub-part `S ⊆ A` using the
+    nonemptiness of the *other* part `Q` rather than that of `S`.  In a
+    pairwise-disjoint family, a part `Q ≠ A` that is nonempty cannot equal any
+    subset `S ⊆ A`: were `S = Q` then `Q ⊆ A`, but `Disjoint A Q` forces
+    `Q ⊆ A ∩ Q = ∅`, contradicting `Q.Nonempty`.
+
+    This is the enabling variant for *internalizing* the irregularity witness.
+    When the extracted witness `A'` happens to equal the whole part `A`, its
+    complement `A \ A'` is empty, so the earlier `ne_of_subset_part_of_disjoint`
+    (which leans on `S.Nonempty`) no longer applies.  The ambient partition's
+    parts, however, are always nonempty, so this version discharges the same
+    obligation with no strictness assumption on the carved sub-part. -/
+theorem ne_of_subset_part_of_disjoint'
+    (fam : Finset (Finset V))
+    (hdisj : ∀ P ∈ fam, ∀ Q ∈ fam, P ≠ Q → Disjoint P Q)
+    (A S Q : Finset V) (hA : A ∈ fam) (hQ : Q ∈ fam) (hQA : Q ≠ A)
+    (hSA : S ⊆ A) (hQne : Q.Nonempty) : S ≠ Q := by
+  intro heq
+  obtain ⟨x, hx⟩ := hQne
+  have hxA : x ∈ A := hSA (heq.symm ▸ hx)
+  exact absurd hxA (Finset.disjoint_left.mp (hdisj Q hQ A hA hQA) hx)
+
+/-- **Partner-nonempty cross-part freshness.**  Mirror of
+    `ne_of_subset_disjoint_parts` using the nonemptiness of `T ⊆ B` rather than of
+    `S ⊆ A`.  If `Disjoint A B`, `S ⊆ A`, `T ⊆ B` and `T` is nonempty then
+    `S ≠ T`: else `T = S ⊆ A`, so `T ⊆ A ∩ B = ∅`, contradicting `T.Nonempty`.
+    The companion to `ne_of_subset_part_of_disjoint'` that separates a possibly
+    empty sub-part of `A` from a nonempty sub-part of the disjoint partner `B`. -/
+theorem ne_of_subset_disjoint_parts'
+    (A B S T : Finset V) (hAB : Disjoint A B)
+    (hSA : S ⊆ A) (hTB : T ⊆ B) (hTne : T.Nonempty) : S ≠ T := by
+  intro heq
+  obtain ⟨x, hx⟩ := hTne
+  have hxA : x ∈ A := hSA (heq.symm ▸ hx)
+  have hxB : x ∈ B := hTB hx
+  exact absurd hxB (Finset.disjoint_left.mp hAB hxA)
+
+/-- **Fully internalized AFKS energy increment.**  The capstone of Parts VI–VII:
+    from *nothing but* a genuine partition and the raw hypothesis that the pair
+    `(A, B)` is `¬ ε`-regular, there EXISTS a refinement of `insert A (insert B R)`
+    whose `partitionEnergy` exceeds the current one by the uniform floor
+    `(ε/2)² / (2n²) = ε² / (8n²)`.
+
+    Every prior interface still carried the *extracted witness* `A', B'` and its
+    freshness/nonemptiness as explicit hypotheses.  Here the witness is produced
+    *internally* by `exists_onesided_deviation_of_irregular`, and all of its side
+    conditions are discharged from the partition data:
+
+    * **Nonemptiness of the witness sub-parts** `A', B'` follows from their size
+      thresholds `|A'| ≥ ε|A|`, `|B'| ≥ ε|B|` together with `ε > 0` and the
+      nonemptiness of `A, B`.
+    * **Strictness** `A' ⊊ A` (A-side) resp. `B' ⊊ B` (B-side) — the source of the
+      complement nonemptiness that the energy gain needs — is forced by the
+      deviation: an equality `A' = A` would make `d(A', B) = d(A, B)`, collapsing
+      the `≥ ε/2 > 0` deviation to `0`.  Crucially this strictness is available
+      *only on the deviating coordinate*; the off-coordinate complement (`A \ A'`
+      in the B-side branch) may be empty, which is exactly why freshness is
+      discharged through the *partner-nonempty* lemmas above rather than through
+      the sub-part's own nonemptiness.
+    * **Freshness** of all carved parts against the family being refined follows
+      from pairwise disjointness plus nonemptiness of the ambient parts (`hRne`,
+      `hAne`, `hBne`), via `ne_of_subset_part_of_disjoint'` /
+      `ne_of_subset_disjoint_parts'`.
+
+    This closes the reduction `¬ IsEpsilonRegular → ∃ refinement, energy jumps`:
+    the single remaining task for a full AFKS proof is the *outer loop* — iterate
+    this increment and feed the per-step gain into `afks_energy_iteration_count`. -/
+theorem exists_refinement_energy_gain_of_irregular
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B : Finset V)
+    (hdisj : ∀ P ∈ insert A (insert B R), ∀ Q ∈ insert A (insert B R),
+      P ≠ Q → Disjoint P Q)
+    (hRne : ∀ P ∈ R, P.Nonempty)
+    (hAR : A ∉ R) (hBR : B ∉ R) (hAB : A ≠ B)
+    (hAne : A.Nonempty) (hBne : B.Nonempty)
+    (eps : ℚ) (hε : 0 < eps)
+    (hirr : ¬ IsEpsilonRegular G eps A B) :
+    ∃ R' : Finset (Finset V),
+      partitionEnergy G (insert A (insert B R)) +
+          (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤ partitionEnergy G R' := by
+  -- Internal witness extraction.
+  obtain ⟨A', B', hA', hB', hAc, hBc, hdev⟩ :=
+    exists_onesided_deviation_of_irregular G eps A B hirr
+  -- Partition bookkeeping (mirrors `exists_refinement_energy_gain_of_irregular_in_partition`).
+  have hAfam : A ∈ insert A (insert B R) := Finset.mem_insert_self _ _
+  have hBfam : B ∈ insert A (insert B R) :=
+    Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
+  have disjAB : Disjoint A B := hdisj A hAfam B hBfam hAB
+  have memfam_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ∈ insert A (insert B R) :=
+    fun hQ => Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hQ)
+  have neA_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ≠ A := fun hQ h => hAR (h ▸ hQ)
+  have neB_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ≠ B := fun hQ h => hBR (h ▸ hQ)
+  have cardQ : ∀ {S : Finset V}, S.Nonempty → (1 : ℚ) ≤ (S.card : ℚ) := by
+    intro S hS
+    exact_mod_cast Finset.card_pos.mpr hS
+  have hAc' : A \ A' ⊆ A := Finset.sdiff_subset
+  have hBc' : B \ B' ⊆ B := Finset.sdiff_subset
+  -- Witness sub-parts `A', B'` are nonempty (from the size thresholds and ε > 0).
+  have hA'ne : A'.Nonempty := by
+    rw [← Finset.card_pos]
+    have hApos : (0 : ℚ) < (A.card : ℚ) := by exact_mod_cast Finset.card_pos.mpr hAne
+    have h2 : (0 : ℚ) < (A'.card : ℚ) := lt_of_lt_of_le (mul_pos hε hApos) hAc
+    exact_mod_cast h2
+  have hB'ne : B'.Nonempty := by
+    rw [← Finset.card_pos]
+    have hBpos : (0 : ℚ) < (B.card : ℚ) := by exact_mod_cast Finset.card_pos.mpr hBne
+    have h2 : (0 : ℚ) < (B'.card : ℚ) := lt_of_lt_of_le (mul_pos hε hBpos) hBc
+    exact_mod_cast h2
+  -- Shared A-side freshness (A' and A\A' fresh in `insert B R`); no strictness needed.
+  have hA'R_ : A' ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts' A B A' B disjAB hA' (Finset.Subset.refl B) hBne,
+      fun hmem => ne_of_subset_part_of_disjoint' _ hdisj A A' A' hAfam
+        (memfam_of_R hmem) (neA_of_R hmem) hA' (hRne _ hmem) rfl⟩
+  have hAcR_ : A \ A' ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts' A B (A \ A') B disjAB hAc' (Finset.Subset.refl B) hBne,
+      fun hmem => ne_of_subset_part_of_disjoint' _ hdisj A (A \ A') (A \ A') hAfam
+        (memfam_of_R hmem) (neA_of_R hmem) hAc' (hRne _ hmem) rfl⟩
+  have hAne_ : A' ≠ A \ A' := by
+    intro heq
+    obtain ⟨x, hx⟩ := hA'ne
+    exact absurd hx (Finset.disjoint_right.mp disjoint_sdiff_self_right (heq ▸ hx))
+  have hAR_ : A ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]; exact ⟨hAB, hAR⟩
+  rcases hdev with hAside | hBside
+  · -- A-side branch: strictness `A' ⊊ A` yields `A \ A'` nonempty.
+    have hAcne : (A \ A').Nonempty := by
+      rw [Finset.sdiff_nonempty]
+      intro hsub
+      have heq : A' = A := Finset.Subset.antisymm hA' hsub
+      rw [heq] at hAside
+      simp only [sub_self, abs_zero] at hAside
+      linarith
+    refine ⟨insert A' (insert (A \ A') (insert B R)), ?_⟩
+    exact partitionEnergy_Aside_gain_of_irregular G (insert B R) A B A'
+      hA' hA'R_ hAcR_ hAne_ hAR_ (Finset.mem_insert_self B R)
+      (cardQ hA'ne) (cardQ hAcne) (cardQ hBne) eps hε.le hAside
+  · -- B-side branch: strictness `B' ⊊ B` yields `B \ B'` nonempty.  Note `A \ A'`
+    -- may be empty here — its freshness is carried by the partner-nonempty lemmas.
+    have hBcne : (B \ B').Nonempty := by
+      rw [Finset.sdiff_nonempty]
+      intro hsub
+      have heq : B' = B := Finset.Subset.antisymm hB' hsub
+      rw [heq] at hBside
+      simp only [sub_self, abs_zero] at hBside
+      linarith
+    have hB'R_ : B' ∉ insert A' (insert (A \ A') R) := by
+      simp only [Finset.mem_insert, not_or]
+      exact ⟨ne_of_subset_disjoint_parts' B A B' A' disjAB.symm hB' hA' hA'ne,
+        (ne_of_subset_disjoint_parts' A B (A \ A') B' disjAB hAc' hB' hB'ne).symm,
+        fun hmem => ne_of_subset_part_of_disjoint' _ hdisj B B' B' hBfam
+          (memfam_of_R hmem) (neB_of_R hmem) hB' (hRne _ hmem) rfl⟩
+    have hBcR_ : B \ B' ∉ insert A' (insert (A \ A') R) := by
+      simp only [Finset.mem_insert, not_or]
+      exact ⟨ne_of_subset_disjoint_parts' B A (B \ B') A' disjAB.symm hBc' hA' hA'ne,
+        (ne_of_subset_disjoint_parts' A B (A \ A') (B \ B') disjAB hAc' hBc' hBcne).symm,
+        fun hmem => ne_of_subset_part_of_disjoint' _ hdisj B (B \ B') (B \ B') hBfam
+          (memfam_of_R hmem) (neB_of_R hmem) hBc' (hRne _ hmem) rfl⟩
+    have hBne_ : B' ≠ B \ B' := by
+      intro heq
+      obtain ⟨x, hx⟩ := hB'ne
+      exact absurd hx (Finset.disjoint_right.mp disjoint_sdiff_self_right (heq ▸ hx))
+    have hBR_ : B ∉ insert A' (insert (A \ A') R) := by
+      simp only [Finset.mem_insert, not_or]
+      exact ⟨ne_of_subset_disjoint_parts' B A B A' disjAB.symm (Finset.Subset.refl B) hA' hA'ne,
+        (ne_of_subset_disjoint_parts' A B (A \ A') B disjAB hAc' (Finset.Subset.refl B) hBne).symm,
+        hBR⟩
+    refine ⟨insert B' (insert (B \ B') (insert A' (insert (A \ A') R))), ?_⟩
+    exact partitionEnergy_twostep_Bside_gain_of_irregular G R A B A' B'
+      hA' hB' hA'R_ hAcR_ hAne_ hAR_ hB'R_ hBcR_ hBne_ hBR_
+      (cardQ hA'ne) (cardQ hB'ne) (cardQ hBcne) eps hε.le hBside
+
 end Szemeredi.RegularityOQ04Bridge
