@@ -807,12 +807,27 @@ the exact mechanism behind "every group of order `15` is cyclic": `15 = 5·3`, `
 centralises the order-`5` element, and the order-`3` quotient is cyclic — giving
 commutativity, a strict strengthening of the order-`15` nilpotency example above. -/
 
+/-- **A central element generates a normal subgroup.**  If `c ∈ Z(G)` then every element of
+`⟨c⟩` is central, hence fixed by conjugation, so `⟨c⟩ ⊴ G`.  This is exactly what makes the
+coset space `G ⧸ ⟨c⟩` a *group* (rather than a bare quotient), a prerequisite for even stating
+that it is cyclic below. -/
+theorem zpowers_normal_of_mem_center {G : Type*} [Group G] {c : G}
+    (hc : c ∈ Subgroup.center G) : (Subgroup.zpowers c).Normal := by
+  refine ⟨fun n hn g => ?_⟩
+  have hcen : n ∈ Subgroup.center G := Subgroup.zpowers_le.mpr hc hn
+  rw [Subgroup.mem_center_iff] at hcen
+  have hfix : g * n * g⁻¹ = n := by rw [hcen g]; group
+  rw [hfix]; exact hn
+
 /-- **Central element with cyclic quotient ⟹ abelian.**  If `c ∈ Z(G)` and the quotient
 `G ⧸ ⟨c⟩` is cyclic, then `G` is commutative.  This routes Mathlib's
 `commutative_of_cyclic_center_quotient` through the quotient map `G → G ⧸ ⟨c⟩`, whose kernel
-`⟨c⟩` lies in the centre exactly because `c` is central (`Subgroup.zpowers_le`). -/
+`⟨c⟩` lies in the centre exactly because `c` is central (`Subgroup.zpowers_le`).  The `Normal`
+instance — needed for `G ⧸ ⟨c⟩` to carry a group structure — follows from centrality via
+`zpowers_normal_of_mem_center`. -/
 theorem mul_comm_of_center_zpowers_cyclic_quotient {G : Type*} [Group G] (c : G)
-    (hc : c ∈ Subgroup.center G) [IsCyclic (G ⧸ Subgroup.zpowers c)] (a b : G) :
+    (hc : c ∈ Subgroup.center G) [(Subgroup.zpowers c).Normal]
+    [IsCyclic (G ⧸ Subgroup.zpowers c)] (a b : G) :
     a * b = b * a := by
   refine commutative_of_cyclic_center_quotient (QuotientGroup.mk' (Subgroup.zpowers c)) ?_ a b
   rw [QuotientGroup.ker_mk']
@@ -822,7 +837,7 @@ theorem mul_comm_of_center_zpowers_cyclic_quotient {G : Type*} [Group G] (c : G)
 `q` prime, then `G ⧸ ⟨c⟩` has order `q`, hence is cyclic.  (Lagrange:
 `|G| = |G ⧸ ⟨c⟩| · |⟨c⟩|` with `|⟨c⟩| = orderOf c = p`, cancel the `p`.) -/
 theorem isCyclic_quotient_zpowers_of_prime_index {G : Type*} [Group G] [Finite G]
-    (c : G) {p q : ℕ} (hc : orderOf c = p) (hq : q.Prime)
+    (c : G) [(Subgroup.zpowers c).Normal] {p q : ℕ} (hc : orderOf c = p) (hq : q.Prime)
     (hcard : Nat.card G = p * q) :
     IsCyclic (G ⧸ Subgroup.zpowers c) := by
   haveI : Fact q.Prime := ⟨hq⟩
@@ -846,10 +861,12 @@ theorem mul_comm_of_prime_index_coprime {G : Type*} [Group G] [Finite G] {p q : 
     (huniq : ∀ d : ℕ, d ∣ q → d % p = 1 → d = 1)
     (c : G) (hc : orderOf c = p) (hcop : Nat.Coprime q (p - 1)) (a b : G) :
     a * b = b * a := by
+  have hcent : c ∈ Subgroup.center G :=
+    mem_center_of_coprime_index q hcard hpq huniq c hc hcop
+  haveI : (Subgroup.zpowers c).Normal := zpowers_normal_of_mem_center hcent
   haveI : IsCyclic (G ⧸ Subgroup.zpowers c) :=
     isCyclic_quotient_zpowers_of_prime_index c hc hq hcard
-  exact mul_comm_of_center_zpowers_cyclic_quotient c
-    (mem_center_of_coprime_index q hcard hpq huniq c hc hcop) a b
+  exact mul_comm_of_center_zpowers_cyclic_quotient c hcent a b
 
 /-- **Every group of order `15` is abelian.**  Cauchy provides an order-`5` element `c`; with
 `15 = 5·3`, `3` prime, `5 ∤ 3`, and `gcd(3, 4) = 1`, `mul_comm_of_prime_index_coprime` gives
