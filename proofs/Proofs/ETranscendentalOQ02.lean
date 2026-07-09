@@ -818,6 +818,122 @@ theorem normal_imp_irrational_of_criterion (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
   obtain ⟨k, N₀, s, _, hmiss⟩ := rational_has_missing_ktuple_intCast b hb q
   exact not_normal_of_eventually_missing_ktuple b hb (q : ℝ) k N₀ s hmiss hn
 
+/-!
+### Frequency-mismatch strengthening
+
+The criteria above forbid normality using an *absent* tuple (asymptotic
+frequency `0`). But normality pins the frequency of **every** `k`-tuple to the
+exact value `b^(-k)`, so any tuple whose frequency merely *misses* `b^(-k)`
+already disqualifies `x`. The results below package this sharpening:
+
+* `not_normal_of_freq_le` — an eventual upper bound `< b^(-k)` (the absence
+  criterion `not_normal_of_eventually_missing_ktuple` is its `ρ → 0` shadow: an
+  absent tuple has frequency `0 < b^(-k)`);
+* `not_normal_of_freq_ge` — an eventual lower bound `> b^(-k)` (a tuple that
+  appears *too often*);
+* `not_normal_of_freq_tendsto_ne` — a *convergent* frequency with limit
+  `L ≠ b^(-k)`.
+
+All three compare the match-frequency against the normality target via
+`le_of_tendsto` / `ge_of_tendsto` / `tendsto_nhds_unique`. The `k = 1`
+specialisations (`not_normal_of_digit_freq_le` / `_ge`) express the cleanest
+form: a single digit occurring with asymptotic density `≠ 1/b` forbids
+normality.
+-/
+
+/-- **Upper-frequency obstruction.** If the match-frequency of the `k`-tuple `s`
+    is *eventually* bounded above by some `ρ < b^(-k)`, then `x` is not normal in
+    base `b`. Strictly generalises `not_normal_of_eventually_missing_ktuple`: an
+    absent tuple has frequency `0`, but a tuple merely appearing too *rarely*
+    (upper density `< b^(-k)`) is already disqualifying. -/
+theorem not_normal_of_freq_le (b : ℕ) (_hb : 2 ≤ b) (x : ℝ)
+    (k : ℕ) (s : Fin k → Fin b) (ρ : ℝ)
+    (hρ : ρ < (b : ℝ) ^ (-(k : ℤ)))
+    (hbound : ∀ᶠ N : ℕ in atTop,
+        (((Finset.range N).filter
+          (fun n => ∀ i : Fin k, nthDigit b (n + i.val) x = (s i : ℤ))).card : ℝ)
+          / (N : ℝ) ≤ ρ) :
+    ¬ IsNormalInBase b x := by
+  intro hn
+  have hle : (b : ℝ) ^ (-(k : ℤ)) ≤ ρ := le_of_tendsto (hn k s) hbound
+  linarith
+
+/-- **Lower-frequency obstruction.** If the match-frequency of the `k`-tuple `s`
+    is *eventually* bounded below by some `ρ > b^(-k)`, then `x` is not normal in
+    base `b` (the tuple appears too often). -/
+theorem not_normal_of_freq_ge (b : ℕ) (_hb : 2 ≤ b) (x : ℝ)
+    (k : ℕ) (s : Fin k → Fin b) (ρ : ℝ)
+    (hρ : (b : ℝ) ^ (-(k : ℤ)) < ρ)
+    (hbound : ∀ᶠ N : ℕ in atTop,
+        ρ ≤ (((Finset.range N).filter
+          (fun n => ∀ i : Fin k, nthDigit b (n + i.val) x = (s i : ℤ))).card : ℝ)
+          / (N : ℝ)) :
+    ¬ IsNormalInBase b x := by
+  intro hn
+  have hge : ρ ≤ (b : ℝ) ^ (-(k : ℤ)) := ge_of_tendsto (hn k s) hbound
+  linarith
+
+/-- **Frequency-mismatch criterion (sharp form).** If the match-frequency of the
+    `k`-tuple `s` *converges* to a value `L ≠ b^(-k)`, then `x` is not normal in
+    base `b`. Normality is exactly "every tuple-frequency equals `b^(-k)`", so a
+    single convergent-but-wrong frequency rules it out via uniqueness of limits. -/
+theorem not_normal_of_freq_tendsto_ne (b : ℕ) (_hb : 2 ≤ b) (x : ℝ)
+    (k : ℕ) (s : Fin k → Fin b) (L : ℝ)
+    (hL : Tendsto
+        (fun N : ℕ =>
+          (((Finset.range N).filter
+            (fun n => ∀ i : Fin k, nthDigit b (n + i.val) x = (s i : ℤ))).card : ℝ)
+            / (N : ℝ))
+        atTop (nhds L))
+    (hne : L ≠ (b : ℝ) ^ (-(k : ℤ))) :
+    ¬ IsNormalInBase b x :=
+  fun hn => hne (tendsto_nhds_unique hL (hn k s))
+
+/-- **Single-digit upper-frequency obstruction.** If digit `d` occurs with
+    eventual asymptotic frequency `≤ ρ < 1/b`, then `x` is not normal in base
+    `b`. The `k = 1` specialisation of `not_normal_of_freq_le`; recovers
+    `not_normal_of_eventually_missing_digit` (an absent digit, `ρ → 0`) and
+    strengthens it to any sub-uniform density. -/
+theorem not_normal_of_digit_freq_le (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
+    (d : Fin b) (ρ : ℝ) (hρ : ρ < (b : ℝ)⁻¹)
+    (hbound : ∀ᶠ N : ℕ in atTop,
+        (((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card : ℝ)
+          / (N : ℝ) ≤ ρ) :
+    ¬ IsNormalInBase b x := by
+  apply not_normal_of_freq_le b hb x 1 (fun _ => d) ρ
+  · rw [Nat.cast_one, zpow_neg, zpow_one]; exact hρ
+  · filter_upwards [hbound] with N hN
+    have hfe : (Finset.range N).filter
+          (fun n => ∀ i : Fin 1, nthDigit b (n + i.val) x = ((fun _ => d) i : ℤ))
+        = (Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ)) := by
+      apply Finset.filter_congr
+      intro n _
+      rw [Fin.forall_fin_one]
+      simp
+    rw [hfe]; exact hN
+
+/-- **Single-digit lower-frequency obstruction.** If digit `d` occurs with
+    eventual asymptotic frequency `≥ ρ > 1/b`, then `x` is not normal in base
+    `b` (the digit is over-represented). The `k = 1` specialisation of
+    `not_normal_of_freq_ge`. -/
+theorem not_normal_of_digit_freq_ge (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
+    (d : Fin b) (ρ : ℝ) (hρ : (b : ℝ)⁻¹ < ρ)
+    (hbound : ∀ᶠ N : ℕ in atTop,
+        ρ ≤ (((Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ))).card : ℝ)
+          / (N : ℝ)) :
+    ¬ IsNormalInBase b x := by
+  apply not_normal_of_freq_ge b hb x 1 (fun _ => d) ρ
+  · rw [Nat.cast_one, zpow_neg, zpow_one]; exact hρ
+  · filter_upwards [hbound] with N hN
+    have hfe : (Finset.range N).filter
+          (fun n => ∀ i : Fin 1, nthDigit b (n + i.val) x = ((fun _ => d) i : ℤ))
+        = (Finset.range N).filter (fun n => nthDigit b n x = (d : ℤ)) := by
+      apply Finset.filter_congr
+      intro n _
+      rw [Fin.forall_fin_one]
+      simp
+    rw [hfe]; exact hN
+
 -- ============================================================
 -- PART V: OPEN QUESTION
 -- ============================================================
