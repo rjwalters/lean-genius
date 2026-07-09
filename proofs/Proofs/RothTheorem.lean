@@ -1628,4 +1628,153 @@ theorem sqDiffFree_density_bound {N : ℕ} [NeZero N] (A : Finset (ZMod N)) {M :
     exact_mod_cast sqDiffCount_le_of_free A hfree
   linarith
 
+-- ═══════════════════════════════════════════════════════════════════
+-- PART VII: WEYL DIFFERENCING FOR THE QUADRATIC GAUSS SUM
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- Inner reindexing step of Weyl differencing.  For fixed `m`, substituting
+`n = h + m` (equivalently `h = n − m`, the bijection `Equiv.addRight (−m)`) turns
+the differenced summand `ψ(r·n²)·ψ(−r·m²)` into `ψ(r·h²)·ψ(m·(2rh))`: the
+`m`-dependence collapses onto the *linear* phase `2rh·m`, exactly the phenomenon
+that makes the second difference of a quadratic linear.  Since
+`r·n² − r·m² = r·(n−m)² + m·(2r(n−m))` as a polynomial identity in `ZMod N`, the
+per-term equality is closed by `ring` after folding the two characters with
+`psi_add`. -/
+private lemma sqGauss_inner_reindex {N : ℕ} [NeZero N] (r m : ZMod N) :
+    (Finset.univ.sum fun n : ZMod N => ψ (r * n ^ 2) * ψ (-(r * m ^ 2)))
+      = Finset.univ.sum fun h : ZMod N => ψ (r * h ^ 2) * ψ (m * (2 * r * h)) := by
+  apply Finset.sum_equiv (Equiv.addRight (-m))
+  · intro n; simp
+  · intro n _
+    show ψ (r * n ^ 2) * ψ (-(r * m ^ 2))
+      = ψ (r * (n + -m) ^ 2) * ψ (m * (2 * r * (n + -m)))
+    rw [← psi_add, ← psi_add]
+    congr 1
+    ring
+
+/-- **Weyl differencing identity for the quadratic Gauss sum.**  The squared
+magnitude of `G(r) = Σ_n ψ(r·n²)` collapses to an `N`-fold sum over the
+*linear* congruence `2r·h = 0`:
+
+    |G(r)|²  =  G(r)·conj G(r)  =  N · Σ_{h : 2rh = 0} ψ(r·h²).
+
+This is the exact structural heart of the classical Gauss-sum magnitude bound.
+Expanding `G(r)·conj G(r) = Σ_{n,m} ψ(r(n²−m²))` and differencing `n = h + m`
+factors the double sum as `Σ_h ψ(r·h²)·Σ_m ψ(m·(2rh))`; the inner `m`-sum is a
+character sum that vanishes unless the linear frequency `2rh` is zero, in which
+case it contributes `N` (character orthogonality).  So the *analytic* size of a
+quadratic exponential sum is reduced to the *arithmetic* count of solutions of a
+linear congruence.  `#print axioms → [propext, Classical.choice, Quot.sound]`. -/
+theorem sqGaussSum_normSq_eq {N : ℕ} [NeZero N] (r : ZMod N) :
+    sqGaussSum r * starRingEnd ℂ (sqGaussSum r) =
+      (N : ℂ) * (Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).sum
+        (fun h => ψ (r * h ^ 2)) := by
+  simp only [sqGaussSum, map_sum]
+  simp_rw [conj_psi, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  simp_rw [sqGauss_inner_reindex]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.mul_sum, char_orthogonality]
+  rw [Finset.mul_sum, Finset.sum_filter]
+  refine Finset.sum_congr rfl (fun h _ => ?_)
+  split_ifs <;> ring
+
+/-- **Counting bound for the quadratic Gauss sum.**  Taking norms in the Weyl
+differencing identity and using `‖ψ‖ = 1` term-by-term:
+
+    ‖G(r)‖²  ≤  N · #{h : 2rh = 0}.
+
+All arithmetic content of the Gauss-sum magnitude estimate is now isolated in the
+elementary count `#{h : 2rh = 0}` of solutions of a *linear* congruence — no
+analysis remains.  This is the finite, `0`-axiom replacement for the classical
+`|G(r)| ≲ √N` input abstracted as the hypothesis `M` in `sqDiff_error_le`. -/
+theorem sqGaussSum_norm_sq_le {N : ℕ} [NeZero N] (r : ZMod N) :
+    ‖sqGaussSum r‖ ^ 2
+      ≤ (N : ℝ) * (Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).card := by
+  have h1 : (‖sqGaussSum r‖ : ℝ) ^ 2
+      = ‖(N : ℂ) * (Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).sum
+          (fun h => ψ (r * h ^ 2))‖ := by
+    rw [← sqGaussSum_normSq_eq, Complex.mul_conj, Complex.norm_real,
+      Real.norm_of_nonneg (Complex.normSq_nonneg _), Complex.normSq_eq_norm_sq]
+  rw [h1, norm_mul, Complex.norm_natCast]
+  refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg N)
+  calc ‖(Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).sum (fun h => ψ (r * h ^ 2))‖
+      ≤ (Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).sum (fun h => ‖ψ (r * h ^ 2)‖) :=
+        norm_sum_le _ _
+    _ = ((Finset.univ.filter (fun h : ZMod N => 2 * r * h = 0)).card : ℝ) := by
+        simp only [psi_norm, Finset.sum_const, nsmul_eq_mul, mul_one]
+
+/-- **Unconditional quadratic Gauss-sum bound for an odd prime modulus.**  When
+`N = p` is an odd prime, the linear congruence `2r·h = 0` has the single solution
+`h = 0` for every `r ≠ 0` (in the field `ZMod p`, `2r ≠ 0` so `2r·h = 0 ⇒ h = 0`).
+So the counting bound `sqGaussSum_norm_sq_le` gives the *sharp classical estimate*
+
+    ‖G(r)‖  ≤  √p            (for `r ≠ 0`),
+
+with **no** remaining hypothesis.  This discharges the single analytic input that
+`sqDiff_error_le` / `sqDiffFree_density_bound` abstracted as `M`, for prime
+modulus.  `#print axioms → [propext, Classical.choice, Quot.sound]`. -/
+theorem sqGaussSum_norm_le_of_prime {p : ℕ} [Fact p.Prime] (hp : Odd p) (r : ZMod p)
+    (hr : r ≠ 0) : ‖sqGaussSum r‖ ≤ Real.sqrt p := by
+  haveI : NeZero p := ⟨(Fact.out : p.Prime).pos.ne'⟩
+  have h2ne : (2 : ZMod p) ≠ 0 := by
+    have hne : ((2 : ℕ) : ZMod p) ≠ 0 := by
+      rw [Ne, CharP.cast_eq_zero_iff (ZMod p) p 2]
+      intro hdvd
+      have hle := Nat.le_of_dvd (by norm_num) hdvd
+      have hge := (Fact.out : p.Prime).two_le
+      rw [le_antisymm hle hge] at hp
+      exact (by decide : ¬ Odd 2) hp
+    simpa using hne
+  have h2r : (2 : ZMod p) * r ≠ 0 := mul_ne_zero h2ne hr
+  have hcard : (Finset.univ.filter (fun h : ZMod p => 2 * r * h = 0)).card = 1 := by
+    rw [Finset.card_eq_one]
+    refine ⟨0, ?_⟩
+    ext h
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · intro hh
+      exact (mul_eq_zero.mp hh).resolve_left h2r
+    · intro hh; subst hh; ring
+  have hle2 : ‖sqGaussSum r‖ ^ 2 ≤ (p : ℝ) := by
+    have h := sqGaussSum_norm_sq_le r
+    rw [hcard] at h
+    simpa using h
+  calc ‖sqGaussSum r‖ = Real.sqrt (‖sqGaussSum r‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
+    _ ≤ Real.sqrt p := Real.sqrt_le_sqrt hle2
+
+/-- **Sárközy's theorem for an odd prime modulus (unconditional, `0`-axiom).**
+Feeding the unconditional prime Gauss-sum bound `M = √p` and the field fact
+`#{n : n² = 0} = 1` into the abstract density inequality
+`sqDiffFree_density_bound`, every square-difference-free `A ⊆ ℤ/pℤ` (odd prime `p`)
+satisfies
+
+    |A|²  ≤  |A|  +  p⁻¹ · √p · (|A|·p − |A|²).
+
+The right side is `|A| + √p · |A|·(p − |A|)/p ≲ |A|·√p`, forcing `|A| ≲ √p`, i.e.
+density `|A|/p → 0`.  This is the first *fully unconditional* form of the finite
+Sárközy statement in the gallery: the previously abstracted analytic hypothesis
+has been eliminated for prime modulus.  `#print axioms →
+[propext, Classical.choice, Quot.sound]`. -/
+theorem sqDiffFree_density_prime {p : ℕ} [Fact p.Prime] (hp : Odd p)
+    (A : Finset (ZMod p))
+    (hfree : ∀ x ∈ A, ∀ n : ZMod p, n ^ 2 ≠ 0 → x + n ^ 2 ∉ A) :
+    (A.card : ℝ) ^ 2 ≤ A.card
+      + (p : ℝ)⁻¹ * (Real.sqrt p * (A.card * p - (A.card : ℝ) ^ 2)) := by
+  haveI : NeZero p := ⟨(Fact.out : p.Prime).pos.ne'⟩
+  have hM : ∀ r : ZMod p, r ≠ 0 → ‖sqGaussSum r‖ ≤ Real.sqrt p :=
+    fun r hr => sqGaussSum_norm_le_of_prime hp r hr
+  have hcard : (Finset.univ.filter (fun n : ZMod p => n ^ 2 = 0)).card = 1 := by
+    rw [Finset.card_eq_one]
+    refine ⟨0, ?_⟩
+    ext n
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+    constructor
+    · intro hn
+      exact sq_eq_zero_iff.mp hn
+    · intro hn; subst hn; ring
+  have hbound := sqDiffFree_density_bound A hM hfree
+  rw [hcard] at hbound
+  simpa using hbound
+
 end Szemeredi.Roth
