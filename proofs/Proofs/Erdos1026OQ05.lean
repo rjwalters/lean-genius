@@ -213,4 +213,123 @@ theorem minMonotonicParts_bracket (seq : RealSeq n) :
     n / max (LIS seq) (LDS seq) ≤ minMonotonicParts seq ∧ minMonotonicParts seq ≤ n :=
   ⟨minMonotonicParts_ge seq, minMonotonicParts_le seq⟩
 
+/-! ## Sharpness of the elementary bracket
+
+The bracket `n / max(LIS, LDS) ≤ minMonotonicParts ≤ n` above is *sharp at both extremes*,
+showing the elementary (Mirsky/Dilworth) bounds already pin down the answer at the boundary
+and cannot be improved there without the hard constructive input:
+
+* **Upper end — the constant sequence.** With the strict notion of increasing/decreasing
+  used here, no monotone piece can contain two *equal* values, so a constant sequence forces
+  every piece to be a singleton and `minMonotonicParts = n`. Here `max(LIS, LDS) = 1`, so the
+  lower bound `n / 1 = n` meets the upper bound `n`: the whole bracket collapses to `{n}`
+  (`minMonotonicParts_constSeq`).
+
+* **Lower end — a strictly monotone sequence.** A strictly monotone sequence is a single
+  monotone piece (the identity index map), so `minMonotonicParts = 1`, matching the lower
+  bound `n / max(LIS, LDS) = n / n = 1` (`minMonotonicParts_of_strictMono`).
+-/
+
+/-- The constant sequence of length `n` with value `c`. -/
+def constSeq (n : ℕ) (c : ℝ) : RealSeq n := fun _ => c
+
+/-- A monotone (strictly increasing or decreasing) subsequence of a *constant* sequence has
+length at most `1`: two distinct positions would carry two equal values, contradicting strict
+monotonicity in either direction. -/
+lemma length_le_one_of_monotonic_const {c : ℝ} {sub : Subsequence n m}
+    (h : IsMonotonic (constSeq n c) sub) : m ≤ 1 := by
+  by_contra hm
+  push_neg at hm            -- `1 < m`
+  have h0 : (0 : ℕ) < m := by omega
+  have h1 : (1 : ℕ) < m := by omega
+  have hlt : (⟨0, h0⟩ : Fin m) < ⟨1, h1⟩ := Fin.mk_lt_mk.mpr (by omega)
+  rcases h with hInc | hDec
+  · have := hInc hlt
+    simp [constSeq, Function.comp] at this
+  · have := hDec ⟨0, h0⟩ ⟨1, h1⟩ hlt
+    simp [constSeq] at this
+
+/-- The length-`1` subsequence pointing at the first index (available when `n ≥ 1`). -/
+def firstSingleton (hn : 0 < n) : Subsequence n 1 where
+  indices := fun _ => ⟨0, hn⟩
+  strictMono := fin_one_strictMono _
+
+lemma isIncreasing_firstSingleton (seq : RealSeq n) (hn : 0 < n) :
+    IsIncreasing seq (firstSingleton hn) := fin_one_strictMono _
+
+lemma isDecreasing_firstSingleton (seq : RealSeq n) (hn : 0 < n) :
+    IsDecreasing seq (firstSingleton hn) := by
+  intro i j hij
+  have hij' : i = j := Subsingleton.elim i j
+  rw [hij'] at hij
+  exact absurd hij (lt_irrefl j)
+
+/-- For a constant sequence the longest increasing subsequence has length exactly `1`
+(when `n ≥ 1`): a single element is vacuously increasing, but no two equal values are. -/
+lemma LIS_constSeq (hn : 0 < n) (c : ℝ) : LIS (constSeq n c) = 1 := by
+  apply le_antisymm
+  · apply csSup_le ⟨1, firstSingleton hn, isIncreasing_firstSingleton _ hn⟩
+    rintro b ⟨sub, hInc⟩
+    exact length_le_one_of_monotonic_const (Or.inl hInc)
+  · exact le_csSup (lis_bddAbove _) ⟨firstSingleton hn, isIncreasing_firstSingleton _ hn⟩
+
+/-- For a constant sequence the longest decreasing subsequence has length exactly `1`
+(when `n ≥ 1`). -/
+lemma LDS_constSeq (hn : 0 < n) (c : ℝ) : LDS (constSeq n c) = 1 := by
+  apply le_antisymm
+  · apply csSup_le ⟨1, firstSingleton hn, isDecreasing_firstSingleton _ hn⟩
+    rintro b ⟨sub, hDec⟩
+    exact length_le_one_of_monotonic_const (Or.inr hDec)
+  · exact le_csSup (lds_bddAbove _) ⟨firstSingleton hn, isDecreasing_firstSingleton _ hn⟩
+
+/-- `max(LIS, LDS) = 1` for a constant sequence. -/
+lemma max_LIS_LDS_constSeq (hn : 0 < n) (c : ℝ) :
+    max (LIS (constSeq n c)) (LDS (constSeq n c)) = 1 := by
+  rw [LIS_constSeq hn, LDS_constSeq hn, max_self]
+
+/-- **Upper-end sharpness.** A constant sequence needs exactly `n` monotone pieces, so the
+bracket collapses: `n / max(LIS, LDS) = n = n`. This shows the crude singleton upper bound
+`minMonotonicParts ≤ n` is attained, and is the reason the strict interpretation of
+"monotone piece" matters. -/
+theorem minMonotonicParts_constSeq (hn : 0 < n) (c : ℝ) :
+    minMonotonicParts (constSeq n c) = n := by
+  refine le_antisymm (minMonotonicParts_le _) ?_
+  have h := minMonotonicParts_ge (constSeq n c)
+  rwa [max_LIS_LDS_constSeq hn, Nat.div_one] at h
+
+/-- The whole sequence viewed as one subsequence, via the identity index map. -/
+def wholeSubsequence (n : ℕ) : Subsequence n n where
+  indices := id
+  strictMono := strictMono_id
+
+/-- A strictly monotone sequence is a single monotone piece: the identity subsequence is
+increasing and covers every index. -/
+def wholeDecomposition {seq : RealSeq n} (h : StrictMono seq) :
+    MonotonicDecomposition n seq where
+  numParts := 1
+  parts := fun _ => ⟨n, wholeSubsequence n⟩
+  monotonic := fun _ => Or.inl (by
+    simpa [IsIncreasing, wholeSubsequence] using h)
+  disjoint := fun i j _ _ hij => absurd (Subsingleton.elim i j) hij
+  covering := fun k => ⟨0, k.val, k.isLt, by simp [wholeSubsequence]⟩
+
+/-- Any decomposition of a nonempty sequence uses at least one part (a part is needed to
+cover any given index). -/
+lemma numParts_pos {seq : RealSeq n} (hn : 0 < n) (D : MonotonicDecomposition n seq) :
+    0 < D.numParts := by
+  obtain ⟨i, _, _, _⟩ := D.covering ⟨0, hn⟩
+  exact lt_of_le_of_lt (Nat.zero_le i.val) i.isLt
+
+/-- **Lower-end sharpness.** A strictly monotone sequence needs exactly one monotone piece,
+matching the lower bound `n / max(LIS, LDS) = n / n = 1`. -/
+theorem minMonotonicParts_of_strictMono {seq : RealSeq n} (hn : 0 < n)
+    (h : StrictMono seq) : minMonotonicParts seq = 1 := by
+  refine le_antisymm ?_ ?_
+  · unfold minMonotonicParts
+    exact Nat.sInf_le ⟨wholeDecomposition h, rfl⟩
+  · unfold minMonotonicParts
+    apply le_csInf ⟨n, singletonDecomposition seq, rfl⟩
+    rintro p ⟨D, rfl⟩
+    exact numParts_pos hn D
+
 end Erdos1026OQ05
