@@ -2133,4 +2133,51 @@ theorem prime_pow_three_mod_four_family_not_reversal {p k : ℕ}
   rw [classifySeed_lt_iff hodd ha3 j]
   exact classifySeed_prime_pow_three_mod_four_ne_lt hp hp3 hk
 
+-- ---------------------------------------------------------------------------
+-- CAPSTONE:  THE EXCLUDED REGIME NEVER REVERSES  (structural conjecture proven)
+-- ---------------------------------------------------------------------------
+-- The excluded seeds are *exactly* the prime powers `p^k` with `p ≡ 3 (mod 4)`:
+--   `seedS a ≥ 2  ⟺  φ(a) ≡ 2 (mod 4)`   (`seedS_ge_two_iff_totient_mod_four`)
+--   `φ(a) ≡ 2 (mod 4)  ⟺  a = p^k, p ≡ 3 mod 4`
+--                                (`totient_mod_four_eq_two_iff_prime_pow_three_mod_four`).
+-- Having just shown that *every* such prime power never reverses, we obtain the
+-- full structural dichotomy that all prior sessions were circling: no excluded
+-- seed reverses, equivalently every reversing seed is transport-admissible
+-- (`seedS a = 1`).  This turns the long-standing structural CONJECTURE into a
+-- THEOREM (the analytically-hard density-1 forward direction is the only part of
+-- Erdős 1064 OQ-03 that stays open).
+-- ---------------------------------------------------------------------------
+
+/-- **No excluded seed reverses.**  Every odd `a ≥ 3` with `seedS a ≥ 2` (the
+    excluded regime, where the first cototient step has 2-adic valuation `≥ 2`)
+    classifies away from `.lt`.  Proof: such `a` is a prime power `p^k` with
+    `p ≡ 3 (mod 4)` (`seedS_ge_two_iff_totient_mod_four` composed with
+    `totient_mod_four_eq_two_iff_prime_pow_three_mod_four`), and every such power
+    never reverses (`classifySeed_prime_pow_three_mod_four_ne_lt`). -/
+theorem excluded_seed_never_reverses {a : ℕ} (ha : Odd a) (ha3 : 3 ≤ a)
+    (hexcl : 2 ≤ seedS a) : classifySeed a ≠ Ordering.lt := by
+  have hφ4 : Nat.totient a % 4 = 2 := (seedS_ge_two_iff_totient_mod_four ha ha3).1 hexcl
+  obtain ⟨p, k, hp, hp3, hk, rfl⟩ :=
+    (totient_mod_four_eq_two_iff_prime_pow_three_mod_four ha ha3).1 hφ4
+  exact classifySeed_prime_pow_three_mod_four_ne_lt hp hp3 hk
+
+/-- **Every reversing seed is transport-admissible (`seedS a = 1`).**  The
+    contrapositive of `excluded_seed_never_reverses`: if the family `a·2^(k+1)`
+    reverses (`classifySeed a = .lt`) then the first cototient step of `a` has
+    2-adic valuation exactly one.  This is the previously-conjectural structural
+    characterisation of the reversal regime, now proven. -/
+theorem reversal_seed_transport_admissible {a : ℕ} (ha : Odd a) (ha3 : 3 ≤ a)
+    (h : classifySeed a = Ordering.lt) : seedS a = 1 := by
+  have hs1 : 1 ≤ seedS a := (seed_spec ha3).2.2.1
+  by_contra hne
+  exact excluded_seed_never_reverses ha ha3 (by omega) h
+
+/-- **`ReversalSet` form of the structural dichotomy.**  Any member
+    `n = a·2^(k+1)` of `ReversalSet` (odd seed `a ≥ 3`) has `seedS a = 1`: every
+    actual totient-inequality reversal occurs strictly inside the
+    transport-admissible regime. -/
+theorem reversal_mem_implies_transport_regime {a : ℕ} (ha : Odd a) (ha3 : 3 ≤ a)
+    (k : ℕ) (h : a * 2 ^ (k + 1) ∈ ReversalSet) : seedS a = 1 :=
+  reversal_seed_transport_admissible ha ha3 ((classifySeed_lt_iff ha ha3 k).1 h)
+
 end Erdos1064OQ03
