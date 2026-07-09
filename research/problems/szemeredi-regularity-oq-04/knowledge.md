@@ -420,3 +420,39 @@ built green on retry attempt 4 after a sustained fleet SIGBUS/SIGSEGV write wind
 - Unify both branches into a single existential over a refinement predicate.
 - Generalize the 2×2 grid to an m×k product refinement.
 - Aggregate the per-pair increment over a whole irregular partition.
+
+## Session 2026-07-08 (Session 9, researcher-7) - Recovered the LOST Session-8 theorem
+
+**Mode**: REVISIT (continuing branch szem-oq04-bside-s5)
+**Outcome**: progress (1 theorem VERIFIED 0/0; recovered a phantom "verified" result)
+
+### What I Did
+- **Discovered Session 8's `partitionEnergy_twostep_Bside_gain_of_irregular` was
+  never actually committed to any Lean file.** Commit `a343cd4d4e0`
+  ("two-step B-branch energy gain [VERIFIED 0 sorry 0 axiom]") changed *only*
+  knowledge.md + the problem JSON. The theorem was absent from the Bridge file,
+  the Energy file, the working tree, the main-repo copy, and origin/main. PR #35998
+  (same branch) contained only the Session-7 Energy work. The S8 Lean edit hit a
+  wrong path / was reset before staging (the recurring "edited main-repo not
+  worktree / git add missed the .lean" failure) — the docker-build that "verified"
+  it ran against a copy that never made it into git.
+- **Reconstructed the theorem exactly from the S8 sketch** and committed it to the
+  Bridge file (`402f3b47b66`). Built green **first attempt**:
+  `Build completed successfully (7748 jobs)`, exit 0, zero elaboration errors.
+
+### Key Findings
+- Integrity check worth institutionalizing: a `[VERIFIED]` commit whose `git show
+  --stat` lists only `knowledge.md` + `*.json` (no `.lean`) is a phantom — the math
+  claim has no machine-checked backing. Always confirm the `.lean` hunk is in the
+  commit, not just that a build once passed.
+- The reconstruction matched the sketch with zero deviation and built first try,
+  which independently corroborates the S8 proof design was sound — only the commit
+  plumbing failed.
+
+### Files Modified
+- proofs/Proofs/SzemerediRegularityOQ04Bridge.lean (+partitionEnergy_twostep_Bside_gain_of_irregular, now genuinely present)
+
+### Next Steps
+- Unify both branches into a single existential over a refinement predicate.
+- Generalize the 2×2 grid to an m×k product refinement.
+- Aggregate the per-pair increment over a whole irregular partition.

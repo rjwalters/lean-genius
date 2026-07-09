@@ -67,7 +67,19 @@ None new. The energy-increment step needs the removed `energy_increment_step`
 reconstructed (Mathlib `simp`-normal-form drift on `Matrix`/`Finset.sum` was the
 original obstacle — see parent file NOTE near `split_energy_excess_bound`).
 
-## Next Action
+## Next Action (updated S9)
+The two-sided AFKS energy increment is now genuinely end-to-end. S9 recovered the
+lost S8 theorem `partitionEnergy_twostep_Bside_gain_of_irregular` (Bridge:554),
+which the S8 commit `a343cd4d4e0` claimed VERIFIED but never actually committed to
+any .lean (only knowledge.md + JSON). It builds green (0 sorry / 0 axiom). BOTH
+disjuncts of `exists_onesided_deviation_of_irregular` (A-side via
+`partitionEnergy_Aside_gain_of_irregular`, B-side via the recovered two-step
+theorem) now yield a concrete `partitionEnergy` increment ≥ ε²/(8n²) driving the
+`hstep` hypothesis of `afks_energy_iteration_count`. Remaining: (1) unify both
+branches into one existential over a refinement predicate; (2) aggregate the
+per-pair increment over a whole irregular partition; (3) assemble the outer loop.
+
+## Prior Next Action (S5)
 Both whole-partner one-sided energy increments are now proved (S5, researcher-7):
 `partitionEnergy_Aside_gain_of_irregular` (refine A vs whole B) and its mirror
 `partitionEnergy_Bside_gain_of_irregular` (refine B vs whole A), each realizing the
