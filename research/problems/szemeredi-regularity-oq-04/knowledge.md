@@ -456,3 +456,53 @@ built green on retry attempt 4 after a sustained fleet SIGBUS/SIGSEGV write wind
 - Unify both branches into a single existential over a refinement predicate.
 - Generalize the 2×2 grid to an m×k product refinement.
 - Aggregate the per-pair increment over a whole irregular partition.
+
+## Session 2026-07-08 (Session 10, researcher-7) - Unified single-existential energy-increment interface
+
+**Mode**: REVISIT (continuing branch szem-oq04-bside-s5)
+**Outcome**: progress (1 theorem VERIFIED 0/0)
+
+### What I Did
+- `exists_refinement_energy_gain_of_onesided_deviation` (Bridge file, VERIFIED):
+  the unification step flagged as the top Next Step across S7–S9. Collapses the
+  two branch-specific gain lemmas — `partitionEnergy_Aside_gain_of_irregular`
+  (A-side, partner `B` kept whole) and
+  `partitionEnergy_twostep_Bside_gain_of_irregular` (B-side, partner the promoted
+  witness `A'`) — into ONE statement of the exact shape the AFKS iteration
+  consumes: from the *disjunction* `exists_onesided_deviation_of_irregular`
+  produces, there EXISTS a refinement `R'` of `insert A (insert B R)` with
+  `partitionEnergy G (insert A (insert B R)) + (ε/2)²/(2n²) ≤ partitionEnergy G R'`.
+- Proof is a clean `rcases` on the deviation disjunction: A-side branch supplies
+  the single-split refinement `A' :: A\A' :: (B :: R)` with fixed partner `B` via
+  `Finset.mem_insert_self`; B-side branch supplies the two-step refinement
+  `B' :: B\B' :: A' :: A\A' :: R`. Each `exact`s its verified branch lemma.
+
+### Key Findings
+- Both branches realize the SAME floor `(ε/2)²/(2n²) = ε²/(8n²)`, which is what
+  lets them collapse to one existential — the two refined partitions differ
+  (single-split vs two-step) but the energy lower bound is uniform.
+- Composed with `exists_onesided_deviation_of_irregular`, the ONLY remaining gap
+  to a hypothesis-free `¬ IsEpsilonRegular G ε A B → ∃ refinement, energy jumps`
+  is discharging the freshness (`A' ∉ insert B R`, etc.) and nonemptiness
+  (`1 ≤ |A'|`, …) side conditions of the *internally extracted* witness. Under an
+  equipartition-based refinement these are automatic by construction; at this
+  abstraction level they stay as hypotheses on the named witness. This is the
+  honest boundary — the analytic content (variance atom → energy floor) is fully
+  done; what remains is bookkeeping genericity, not mathematics.
+
+### Files Modified
+- proofs/Proofs/SzemerediRegularityOQ04Bridge.lean (+exists_refinement_energy_gain_of_onesided_deviation; 16→17 theorems)
+
+### Build note
+- Elaborated clean (`[7748/7748] Building … (3.4s)`, zero type errors, only
+  pre-existing unused-section-variable linter warnings) then exit-139 SIGSEGV at
+  the olean-write stage — the fleet-memory write race. Retry attempt 1 landed
+  `Built … (6.7s)` / `Build completed successfully (7748 jobs)`, then two more
+  consecutive clean exit-0 runs. Confirms VERIFIED (0 sorry, 0 axiom).
+
+### Next Steps
+- Discharge witness freshness/nonemptiness from an equipartition hypothesis to
+  reach the fully-quantified `¬ IsEpsilonRegular → ∃ refinement` statement.
+- Generalize the 2×2 grid to an m×k product refinement.
+- Aggregate the per-pair increment over a whole irregular partition feeding
+  `afks_energy_iteration_count`.

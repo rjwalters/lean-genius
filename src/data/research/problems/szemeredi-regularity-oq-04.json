@@ -26,7 +26,7 @@
     "nextAction": "Reconstruct the energy-increment step (epsilon-irregular refinement raises partitionEnergy by >= delta) from split_energy_excess_bound, then assemble the outer AFKS loop using partitionEnergy_no_infinite_increments as termination certificate."
   },
   "knowledge": {
-    "progressSummary": "PROGRESS: two-sided AFKS energy increment end-to-end; recovered lost S8 two-step B-branch theorem (both disjuncts of exists_onesided_deviation_of_irregular now drive afks_energy_iteration_count)",
+    "progressSummary": "PROGRESS: unified two-sided AFKS energy increment into single existential interface; analytic core complete, only witness-genericity bookkeeping remains before the hypothesis-free irregular->refinement statement.",
     "builtItems": [
       "edgeDensity_union_mul in SzemerediRegularityOQ04Energy.lean — weighted-average identity |A1cupA2||B|d = |A1||B|d1+|A2||B|d2 for disjoint A-split (reusable public API; previously trapped inside density_sq_convex proof).",
       "pairEnergy def + pairEnergy_split_mono — one-sided refinement never decreases the normalized pair energy (|A||B|/n^2)d^2; transports density_sq_convex to partitionEnergy units.",
@@ -48,7 +48,8 @@
       "edgeDensity_prod_split: law of total density for a 2×2 refinement, |A||B|d(A,B)=Σ|Aᵢ||Bⱼ|d(Aᵢ,Bⱼ) [VERIFIED]",
       "pairEnergy_prod_refinement_gain: the genuine ε⁴ 2×2 energy increment [VERIFIED — built green on retry attempt 4]",
       "partitionEnergy_twostep_Bside_gain_of_irregular (Bridge.lean): two-step A-then-B refinement closing the B-branch — split A into {A',A\\A'} (monotone, promotes witness sub-part A' to a genuine part) then refine B against A' for the eps^2/(8n^2) gain; VERIFIED 0/0",
-      "partitionEnergy_twostep_Bside_gain_of_irregular in SzemerediRegularityOQ04Bridge.lean:554 (VERIFIED 0/0) — two-step A-split-then-B-refine chaining single_split_mono with Bside_gain_of_irregular"
+      "partitionEnergy_twostep_Bside_gain_of_irregular in SzemerediRegularityOQ04Bridge.lean:554 (VERIFIED 0/0) — two-step A-split-then-B-refine chaining single_split_mono with Bside_gain_of_irregular",
+      "exists_refinement_energy_gain_of_onesided_deviation in SzemerediRegularityOQ04Bridge.lean (VERIFIED 0/0): rcases on the exists_onesided_deviation_of_irregular disjunction, each branch exacts its verified gain lemma to produce a refinement with partitionEnergy jump >= eps^2/(8n^2)."
     ],
     "insights": [
       "partitionEnergy IS the standard size-weighted energy |Pi||Pj|/n^2 d^2 (SzemerediCore:63), NOT 1/k^2. The abandoned energy_increment_step note in SzemerediRegularity (lines 212-219) rests on a false premise; refinement monotonicity is genuine and now proven per-pair.",
@@ -64,13 +65,17 @@
       "Bool×Bool index + Fintype.sum_prod_type/sum_bool cleanly instantiates the abstract atom gain over 4 cells; linear_combination needs coeff −1 against edgeDensity_prod_split (whole=Σcells orientation).",
       "Final /n² scaling: avoid convert (mis-pairs the + tree); prove goal=1/n²·raw via unfold+ring both sides then exact the scaled inequality.",
       "B-branch obstruction RESOLVED: the witness B-side deviation |d(A',B')-d(A',B)|>=eps/2 is against the witness sub-part A' not a whole part, so partitionEnergy_Bside_gain_of_irregular cannot consume it directly. Fix = refine A FIRST (monotone) to make A' a genuine part, THEN refine B against it. Chaining monotone-step against gain-step gives the composite increment. Both branches of exists_onesided_deviation_of_irregular now drive afks_energy_iteration_count.hstep.",
-      "Session-8 partitionEnergy_twostep_Bside_gain_of_irregular was a phantom VERIFIED result: commit a343cd4d4e0 committed only knowledge.md+JSON, no .lean; recovered and genuinely committed in 402f3b47b66 (builds green first try)."
+      "Session-8 partitionEnergy_twostep_Bside_gain_of_irregular was a phantom VERIFIED result: commit a343cd4d4e0 committed only knowledge.md+JSON, no .lean; recovered and genuinely committed in 402f3b47b66 (builds green first try).",
+      "S10: both A-side and B-side irregular-pair energy-increment branches unify to ONE existential (exists_refinement_energy_gain_of_onesided_deviation) because both realize the same floor (eps/2)^2/(2n^2) = eps^2/(8n^2), despite producing different refined partitions."
     ],
     "mathlibGaps": [],
     "nextSteps": [
       "Unify both branches into a single existential: given not-IsEpsilonRegular G eps A B (A,B parts), produce SOME refinement P' with partitionEnergy P + eps^2/(8n^2) <= partitionEnergy P' — needs a refinement predicate to state uniformly.",
       "Generalize 2x2 grid to m x k product refinement (pairEnergy_prod_refinement_gain over arbitrary finite index).",
-      "Aggregate the per-pair increment over a whole irregular partition to recover the mean-energy jump feeding the global iteration count."
+      "Aggregate the per-pair increment over a whole irregular partition to recover the mean-energy jump feeding the global iteration count.",
+      "Discharge witness freshness/nonemptiness from an equipartition hypothesis to reach hypothesis-free not-IsEpsilonRegular -> exists-refinement.",
+      "Generalize 2x2 grid to m x k product refinement.",
+      "Aggregate per-pair increment over whole irregular partition feeding afks_energy_iteration_count."
     ],
     "markdown": "# Knowledge Base: szemeredi-regularity-oq-04\n\nInsights accumulated during research on this problem.\n\n---\n\n## Problem Understanding\n\n[Initial observations about the problem will be recorded here]\n\n---\n\n## Insights\n\n[Insights from research attempts will be accumulated here]\n\n---\n\n## Dead Ends\n\n[Approaches known not to work will be documented here]\n"
   },
