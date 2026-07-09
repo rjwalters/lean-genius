@@ -35,7 +35,7 @@
     }
   ],
   "knowledge": {
-    "progressSummary": "PROGRESS (researcher-6, VERIFIED 0/0, PR #35885): general transport dblIter_transport_general removes the v₂(2a−φ(a))=1 restriction; the k-free three-way criterion now covers arbitrary first-step 2-adic valuation. Excluded seeds realise equality (3,9) and forward (7,27) but — brute a<120 — never reversal. Density-1 forward is the sole deep-open direction.",
+    "progressSummary": "PROGRESS (researcher-6, VERIFIED 0/0): total DECIDABLE classifier classifySeed:ℕ→Ordering reads the three-way regime off any odd seed a≥3 via two 2-adic valuations (seed_spec proves the extraction meets every general-criterion hypothesis). The reversal seed set is now the decidable predicate {a | classifySeed a = .lt}. Density-1 forward remains the sole analytically-blocked direction.",
     "builtItems": [
       "dblIter (EulerTotientOQ04OQ03.lean) — the double cototient iterate D(n) = n − φ(n − φ(n)), the object of OQ-03.",
       "dblIter_prime — collapse lemma: for EVERY prime p, D(p) = p − 1 exactly (φ(p)=p−1 ⟹ p−φ(p)=1 ⟹ φ(1)=1 ⟹ D(p)=p−1).",
@@ -71,7 +71,10 @@
       "threeway_criterion_classifies: bundles all three regimes as one k-free classifier",
       "dblIter_transport_general (EulerTotientOQ04OQ03.lean): D(a·2^(k+1))=(2a−φ(b)·2^(s−1))·2^k for 2a−φ(a)=2^s·b, s≥1 — removes v₂=1 restriction",
       "dblIter_{reversal,equality,forward}_iff_general + dblIter_totient_values_general: k-free criterion for arbitrary first-step 2-adic valuation",
-      "New excluded-seed families: 3·2^(k+1),9·2^(k+1)∈EqualitySet; 7·2^(k+1),27·2^(k+1)∈ForwardSet (all v₂≥2, outside s=1 criterion)"
+      "New excluded-seed families: 3·2^(k+1),9·2^(k+1)∈EqualitySet; 7·2^(k+1),27·2^(k+1)∈ForwardSet (all v₂≥2, outside s=1 criterion)",
+      "EulerTotientOQ04OQ03.lean: seedS/seedB/seedC/seedT/seedE (computable 2-adic extraction) + classifySeed a := compare (φ a) (φ(seedE a)·2^(seedT a −1))",
+      "EulerTotientOQ04OQ03.lean: seed_spec — for a≥3, extracted (s,b,t,e) satisfy Odd b, Odd e, s≥1, t≥1, 2a−φ(a)=2^s·b, 2a−φ(b)·2^(s−1)=e·2^t (via Nat.ordProj_mul_ordCompl_eq_self / not_dvd_ordCompl; C-even by case split on s=1 vs s≥2 — s=1∧b=1 ruled out since it forces φ(a)=2a−2)",
+      "EulerTotientOQ04OQ03.lean: classifySeed_lt_iff / _eq_iff / _gt_iff and classifySeed_classifies — classifySeed correctly decides Reversal/Equality/Forward regime of a·2^(k+1) for every odd a≥3 [VERIFIED 0/0]"
     ],
     "insights": [
       "On primes the higher iterate is trivial: D(p) = p − 1 for all primes p, because the first cototient step p − φ(p) = 1 and φ(1) = 1. So φ(D(p)) = φ(p−1), and φ(p−1) < p−1 = φ(p) for every p ≥ 3 (with equality only at p = 2). This gives the forward direction on an infinite explicit family with a one-line reduction to Nat.totient_lt — no density machinery needed.",
@@ -89,12 +92,14 @@
       "The transport lemma is GENERATIVE, not a mere refactor: feeding new odd seeds produces brand-new infinite families. a=5,b=3 gives equality family 5·2^(k+1) (D=8·2^k=2^(k+3), φ(n)=φ(D)=4·2^k) — smaller than the recorded 15·2^(k+1). a=13,b=7 gives a composite forward family 13·2^(k+1) (D=20·2^k=5·2^(k+2), φ(n)=12·2^k>8·2^k=φ(D)) distinct from the powers of two. Numerically the seed-to-sign map: a=5→'=', a=13/17→'>', a=15→'=', a=21→'<'.",
       "k-INDEPENDENT THREE-WAY CRITERION (2026-07-08, r4): the double-iterate regime of every transport family n=a·2^(k+1) is decided by a single k-free comparison φ(a) vs φ(e)·2^(t−1), where the landing constant C=2a−φ(b)=e·2^t (e odd, t≥1). Both totients factor through the inert 2^k: φ(n)=φ(a)·2^k, φ(D(n))=φ(e)·2^(t−1)·2^k. The power of two carries NO information; the sign is fixed by the odd data (a,e,t) alone.",
       "Excluded case v₂(2a−φ(a))>1 is fully tractable: general transport gives landing C=2a−φ(b)·2^(s−1)=e·2^t, criterion reads φ(a)⋛φ(e)·2^(t−1)",
-      "Structural: among excluded seeds a<120 (v₂≥2) ONLY equality/forward regimes occur — no excluded seed reverses; all known reversal seeds (21,55,129,165,175) have v₂=1"
+      "Structural: among excluded seeds a<120 (v₂≥2) ONLY equality/forward regimes occur — no excluded seed reverses; all known reversal seeds (21,55,129,165,175) have v₂=1",
+      "Total decidable classifier: the k-free three-way criterion becomes a COMPUTABLE function classifySeed : ℕ → Ordering. From an odd seed a it extracts (s,b,t,e) by two 2-adic valuations — s=v₂(2a−φ(a)), b=oddpart, C=2a−φ(b)·2^(s−1), t=v₂(C), e=oddpart(C) — and compares φ(a) ⋛ φ(e)·2^(t−1). seed_spec proves the extraction meets every criterion hypothesis for ALL a≥3 (oddness of a not even needed for the extraction; only for the family's coprimality in the criterion). So the reversal seed set is the decidable predicate {a | classifySeed a = .lt}."
     ],
     "mathlibGaps": [
       "Kernel `decide` on Nat.totient of a seed (e.g. totient 21) blows the stack → SIGBUS (Lean exit 135, line-less); must prove totient values by factorisation (Nat.totient_mul + Nat.totient_prime). Reconfirms the file's existing note."
     ],
     "nextSteps": [
+      "classifySeed gives a decidable reversal predicate; a natural capstone is now to characterise {odd a≥3 | classifySeed a = .lt} structurally (density / arithmetic description) OR prove no excluded seed (v₂(2a−φ(a))≥2) reverses by showing classifySeed a ≠ .lt whenever seedS a ≥ 2 — the observed a<120 pattern.",
       "Density-1 forward statement φ(n)>φ(D(n)) for almost all n remains the sole analytically-blocked open direction (needs Luca–Pomerance / ψ(x,y) density, a real Mathlib gap); the explicit families + criterion settle only the infinitely-often / structural questions.",
       "Turn the criterion into a genuine DECIDABLE classifier: given odd a, compute b=(2a−φ(a))/2 (requires v₂(2a−φ(a))=1), then the 2-adic split C=2a−φ(b)=e·2^t, and decide the regime by φ(a) vs φ(e)·2^(t−1). Formalising the v₂ extraction (t,e) as a computable function would give a decision procedure over all odd seeds.",
       "Characterise the reversal seed set {odd a : φ(a) < φ(e)·2^(t−1)} — a structural description of which odd seeds reverse (a=21 smallest) would be a new elementary result now that the per-seed test is k-free.",
