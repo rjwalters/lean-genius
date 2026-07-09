@@ -42,11 +42,15 @@ theorem planar_bound_le_3n (n : ℕ) : 3 * n - 6 ≤ 3 * n := by omega
 
 -- 3n - 6 < n² for n ≥ 5
 theorem planar_bound_lt_square_5 (n : ℕ) (hn : n ≥ 5) : 3 * n - 6 < n ^ 2 := by
-  sorry
+  have h3 : 3 ≤ n := by omega
+  have h : 3 * n ≤ n ^ 2 := by rw [pow_two]; exact mul_le_mul_right' h3 n
+  omega
 
 -- 3n - 6 < n² for n ≥ 7 (a common threshold in planarity arguments)
 theorem planar_bound_lt_square_7 (n : ℕ) (hn : n ≥ 7) : 3 * n - 6 < n ^ 2 := by
-  sorry
+  have h3 : 3 ≤ n := by omega
+  have h : 3 * n ≤ n ^ 2 := by rw [pow_two]; exact mul_le_mul_right' h3 n
+  omega
 
 -- Monotonicity: planar bound grows with n
 theorem planar_bound_mono (n m : ℕ) (h : n ≤ m) : 3 * n - 6 ≤ 3 * m - 6 := by
@@ -73,28 +77,32 @@ theorem planar_bound_gt_n (n : ℕ) (hn : n > 6) : 3 * n - 6 > n := by
 
 -- n^2 ≥ 3n for n ≥ 3
 theorem sq_ge_3n (n : ℕ) (hn : n ≥ 3) : n ^ 2 ≥ 3 * n := by
-  sorry
+  rw [pow_two]; exact mul_le_mul_right' hn n
 
 -- n^2 > 3n - 6 for n ≥ 4 (key bound for the planarity argument)
 theorem sq_gt_planar_bound (n : ℕ) (hn : n ≥ 4) : n ^ 2 > 3 * n - 6 := by
-  sorry
+  have h3 : 3 ≤ n := by omega
+  have h : 3 * n ≤ n ^ 2 := by rw [pow_two]; exact mul_le_mul_right' h3 n
+  omega
 
 -- n^2 ≥ 4n for n ≥ 4
 theorem sq_ge_4n (n : ℕ) (hn : n ≥ 4) : n ^ 2 ≥ 4 * n := by
-  sorry
+  rw [pow_two]; exact mul_le_mul_right' hn n
 
 -- n^3 > 3n - 6 for n ≥ 3
 theorem cube_gt_planar_bound (n : ℕ) (hn : n ≥ 3) : n ^ 3 > 3 * n - 6 := by
-  sorry
+  have h2 : 3 * n ≤ n ^ 2 := by rw [pow_two]; exact mul_le_mul_right' hn n
+  have h3 : n ^ 2 ≤ n ^ 3 := Nat.pow_le_pow_right (by omega) (by omega)
+  omega
 
 -- Power monotonicity: n^k ≤ n^(k+1) for n ≥ 1
 theorem pow_le_pow_succ (n k : ℕ) (hn : n ≥ 1) : n ^ k ≤ n ^ (k + 1) := by
-  sorry
+  exact Nat.pow_le_pow_right hn (Nat.le_succ k)
 
 -- If n^2 > 3n - 6 and edgeCount ≥ n^2, then edgeCount > 3n - 6
 theorem edgecount_dense_exceeds_planar (e n : ℕ) (hn : n ≥ 4)
     (h : e ≥ n ^ 2) : e > 3 * n - 6 := by
-  have hq : n ^ 2 > 3 * n - 6 := by sorry
+  have hq : n ^ 2 > 3 * n - 6 := sq_gt_planar_bound n hn
   omega
 
 /-
@@ -113,20 +121,27 @@ theorem inv_sq_pos (ε : ℝ) (hε : ε > 0) : 1 / ε ^ 2 > 0 := by
 
 -- 1/ε² ≥ 1 when 0 < ε ≤ 1
 theorem inv_sq_ge_one (ε : ℝ) (hε : ε > 0) (hε1 : ε ≤ 1) : 1 / ε ^ 2 ≥ 1 := by
-  sorry
+  have hpos : (0 : ℝ) < ε ^ 2 := by positivity
+  have hle : ε ^ 2 ≤ 1 := by nlinarith [hε, hε1]
+  have := one_div_le_one_div_of_le hpos hle
+  simpa using this
 
 -- ε² ≤ 1 when 0 < ε ≤ 1
 theorem sq_le_one_of_le_one (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1) : ε ^ 2 ≤ 1 := by
-  sorry
+  nlinarith [hε, hε1]
 
 -- 1/ε² is antitone: ε₁ ≤ ε₂ → 1/ε₁² ≥ 1/ε₂²
 theorem inv_sq_antitone (ε₁ ε₂ : ℝ) (hε₁ : ε₁ > 0) (hε₂ : ε₂ > 0)
     (h : ε₁ ≤ ε₂) : 1 / ε₁ ^ 2 ≥ 1 / ε₂ ^ 2 := by
-  sorry
+  have h1 : (0 : ℝ) < ε₁ ^ 2 := by positivity
+  have h2 : ε₁ ^ 2 ≤ ε₂ ^ 2 := by nlinarith [hε₁, hε₂, h]
+  exact one_div_le_one_div_of_le h1 h2
 
 -- 1/ε is less than 1/ε² when 0 < ε < 1
 theorem inv_lt_inv_sq (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) : 1 / ε < 1 / ε ^ 2 := by
-  sorry
+  have h1 : (0 : ℝ) < ε ^ 2 := by positivity
+  have h2 : ε ^ 2 < ε := by nlinarith [hε, hε1]
+  exact one_div_lt_one_div_of_lt h1 h2
 
 /-
   ## Section 4: Nat Ceiling Properties
@@ -136,14 +151,15 @@ theorem inv_lt_inv_sq (ε : ℝ) (hε : 0 < ε) (hε1 : ε < 1) : 1 / ε < 1 / �
 
 -- ⌈x⌉ ≥ 1 when x > 0
 theorem ceil_pos_of_pos (x : ℝ) (hx : x > 0) : ⌈x⌉ ≥ 1 := by
-  sorry
+  have : 0 < ⌈x⌉ := Int.ceil_pos.mpr hx
+  omega
 
 -- ⌈x⌉ ≤ ⌈y⌉ when x ≤ y
 theorem ceil_mono_of_le (x y : ℝ) (h : x ≤ y) : ⌈x⌉ ≤ ⌈y⌉ := by
-  sorry
+  exact Int.ceil_mono h
 
 -- ⌈x⌉ ≥ x (Nat.ceil lower bound)
 theorem ceil_ge (x : ℝ) (hx : 0 ≤ x) : (⌈x⌉ : ℝ) ≥ x := by
-  sorry
+  exact Int.le_ceil x
 
 end Erdos1018.Aristotle
