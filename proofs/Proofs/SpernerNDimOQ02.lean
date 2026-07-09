@@ -3685,4 +3685,135 @@ theorem topPivotCell_zeroPivotCell (s : GridSimplex d N) (hd1 : 0 < d)
       congr 1; apply Fin.ext; show (k.val - 1) + 1 = k.val; omega
   · rw [topPivotCell_miss, zeroPivotCell_miss]
 
+-- ============================================================
+-- The reverse composition: `zeroPivotCell (topPivotCell u) = u`
+--
+-- The forward capstone `topPivotCell_zeroPivotCell` shows the top-facet pivot
+-- inverts the facet-`0` pivot (`topPivotCell (zeroPivotCell s) = s`).  This
+-- section proves the *other* direction — the facet-`0` pivot inverts the
+-- top-facet pivot (`zeroPivotCell (topPivotCell u) = u`).  Together the two
+-- give a genuine **two-sided partial involution** at the shared cross-chain
+-- facet, exactly the reciprocity the boundary `adj` requires: the pair of
+-- cells filling a boundary facet map to each other under the pivot, and the
+-- pivot is its own inverse there.
+--
+-- The single new geometric input is the vertex-level recovery
+-- `zeroPivotTop_topPivotCell`: applying the facet-`0` pivot's new-apex
+-- construction to the dual cell `topPivotCell u` reconstructs `u`'s deleted
+-- apex `u.verts (last)` (dual to `topPivotBottom_zeroPivotCell`).  Feasibility
+-- of the facet-`0` pivot on `topPivotCell u` is automatic
+-- (`topPivotCell_zeroPivot_feasible`) since the dual cell's top vertex is
+-- `u.verts (d-1)`, whose `miss` coordinate is `base_miss - (d-1) ≥ 1`.
+-- All 0-sorry, 0-axiom.
+-- ============================================================
+
+/-- **Feasibility of the facet-`0` pivot on the dual top-facet partner.**  The
+dual cell `topPivotCell u`'s last vertex is `u.verts (d-1)`, whose `miss`
+coordinate is `base_miss − (d-1)`.  Since the base `miss` coordinate is at
+least `d` (`GridSimplex.base_miss_ge_d`, it decreases by 1 over `d` chain
+steps), this is `≥ 1`.  So the facet-`0` pivot `zeroPivotCell` is always
+applicable to `topPivotCell u` — the reverse composition is well-defined. -/
+theorem topPivotCell_zeroPivot_feasible (u : GridSimplex d N) (hd1 : 0 < d)
+    (hfeas : 1 ≤ (u.verts 0).coords (lastIncDir u hd1)) :
+    1 ≤ ((topPivotCell u hd1 hfeas).verts (Fin.last d)).coords
+          (topPivotCell u hd1 hfeas).miss := by
+  have hlast : (topPivotCell u hd1 hfeas).verts (Fin.last d)
+      = u.verts (⟨d - 1, by omega⟩ : Fin (d + 1)) := by
+    rw [topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas (Fin.last d)
+      (by show d ≠ 0; omega)]
+    congr 1; apply Fin.ext; show (Fin.last d).val - 1 = d - 1; rfl
+  rw [hlast, topPivotCell_miss, u.miss_coord_at ⟨d - 1, by omega⟩]
+  have hb := u.base_miss_ge_d
+  show 1 ≤ (u.verts 0).coords u.miss - (d - 1)
+  omega
+
+/-- **Reverse vertex-level reciprocity: the facet-`0` pivot recovers `u`'s
+deleted apex.**  The dual cell `t = topPivotCell u` drops `u`'s apex
+`u.verts (last)` and prepends the reciprocal base.  Applying the facet-`0`
+pivot's new-apex construction `zeroPivotTop` to `t` — appending a new top vertex
+that reverses `t`'s first increment (`= lastIncDir u`,
+`topPivotInc_eq_lastIncDir`) — reconstructs exactly `u.verts (last)`: increment
+`lastIncDir`, decrement `miss` from `t.verts (last) = u.verts (d-1)`, precisely
+`u`'s final chain step (`step_inc`/`step_dec`/`step_same` at `k = d-1`).  Dual to
+`topPivotBottom_zeroPivotCell`; this is the upward reciprocal vertex completing
+the two-sided partial involution. -/
+theorem zeroPivotTop_topPivotCell (u : GridSimplex d N) (hd1 : 0 < d)
+    (hfeas : 1 ≤ (u.verts 0).coords (lastIncDir u hd1)) :
+    zeroPivotTop (topPivotCell u hd1 hfeas) hd1
+        (topPivotCell_zeroPivot_feasible u hd1 hfeas) = u.verts (Fin.last d) := by
+  have hk : d - 1 < d := by omega
+  have hinc : (topPivotCell u hd1 hfeas).incDir ⟨0, hd1⟩ = lastIncDir u hd1 := by
+    rw [topPivotCell_incDir, topPivotInc_eq_lastIncDir u hd1 ⟨0, hd1⟩ rfl]
+  have hasucc : ((⟨d - 1, hk⟩ : Fin d).succ) = Fin.last d := by
+    apply Fin.ext; show (d - 1) + 1 = d; omega
+  have hvlast : (topPivotCell u hd1 hfeas).verts (Fin.last d)
+      = u.verts (⟨d - 1, hk⟩ : Fin d).castSucc := by
+    rw [topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas (Fin.last d)
+      (by show d ≠ 0; omega)]
+    congr 1; apply Fin.ext
+    show (Fin.last d).val - 1 = ((⟨d - 1, hk⟩ : Fin d).castSucc).val
+    rfl
+  have hmiss : (topPivotCell u hd1 hfeas).miss = u.miss := topPivotCell_miss u hd1 hfeas
+  have haincd : u.incDir ⟨d - 1, hk⟩ = lastIncDir u hd1 := rfl
+  ext j
+  by_cases hP : j = (topPivotCell u hd1 hfeas).incDir ⟨0, hd1⟩
+  · subst hP
+    rw [zeroPivotTop_coords_incDir0, hinc, hvlast]
+    have hstep := u.step_inc ⟨d - 1, hk⟩
+    rw [hasucc, haincd] at hstep
+    omega
+  · by_cases hQ : j = (topPivotCell u hd1 hfeas).miss
+    · subst hQ
+      rw [zeroPivotTop_coords_miss, hvlast, hmiss]
+      have hstep := u.step_dec ⟨d - 1, hk⟩
+      rw [hasucc] at hstep
+      omega
+    · rw [zeroPivotTop_coords_other (topPivotCell u hd1 hfeas) hd1 _ j hP hQ, hvlast]
+      have hjp : j ≠ u.incDir ⟨d - 1, hk⟩ := by rw [haincd, ← hinc]; exact hP
+      have hjq : j ≠ u.miss := by rw [← hmiss]; exact hQ
+      have hstep := u.step_same ⟨d - 1, hk⟩ j hjp hjq
+      rw [hasucc] at hstep
+      omega
+
+/-- **Cell-level reverse reciprocity: the facet-`0` pivot inverts the top-facet
+pivot.**  Applying the facet-`0` cross-chain pivot `zeroPivotCell` to the dual
+top-facet cell `topPivotCell u` reconstructs `u` exactly.  Vertex `d` (the new
+apex `zeroPivotCell` appends) is `u`'s deleted apex `u.verts (last)`
+(`zeroPivotTop_topPivotCell`); each lower vertex `k < d` is `u.verts k` because
+`zeroPivotCell` reuses `topPivotCell u`'s upper chain (`verts 1, …, verts d`),
+which is `u`'s own chain `verts 0, …, verts (d-1)` slid back down; `incDir`
+matches by the two mutually-inverse cyclic rotations, and `miss` is preserved.
+Together with the forward capstone `topPivotCell_zeroPivotCell`
+(`topPivotCell (zeroPivotCell s) = s`) this exhibits the two pivots as a genuine
+**two-sided partial involution** at the shared cross-chain facet — the exact
+reciprocity the boundary `adj` requires. -/
+theorem zeroPivotCell_topPivotCell (u : GridSimplex d N) (hd1 : 0 < d)
+    (hfeas : 1 ≤ (u.verts 0).coords (lastIncDir u hd1)) :
+    zeroPivotCell (topPivotCell u hd1 hfeas) hd1
+        (topPivotCell_zeroPivot_feasible u hd1 hfeas) = u := by
+  apply gridSimplex_ext
+  · funext k
+    by_cases hk0 : k.val = d
+    · have hk : k = Fin.last d := by apply Fin.ext; show k.val = d; exact hk0
+      rw [hk, zeroPivotCell_verts_last]
+      exact zeroPivotTop_topPivotCell u hd1 hfeas
+    · have hkd : k.val < d := by have := k.isLt; omega
+      rw [zeroPivotCell_verts_of_lt (topPivotCell u hd1 hfeas) hd1 _ k hkd,
+        topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas ⟨k.val + 1, by omega⟩
+          (by show k.val + 1 ≠ 0; omega)]
+      congr 1; apply Fin.ext; show (k.val + 1) - 1 = k.val; omega
+  · funext k
+    show zeroPivotInc (topPivotCell u hd1 hfeas) hd1 k = u.incDir k
+    by_cases hlt : k.val + 1 < d
+    · rw [zeroPivotInc_of_lt (topPivotCell u hd1 hfeas) hd1 k hlt,
+        topPivotCell_incDir, topPivotInc_of_pos u hd1 ⟨k.val + 1, hlt⟩
+          (by show k.val + 1 ≠ 0; omega)]
+      congr 1; apply Fin.ext; show (k.val + 1) - 1 = k.val; omega
+    · rw [zeroPivotInc_last (topPivotCell u hd1 hfeas) hd1 k hlt,
+        topPivotCell_incDir, topPivotInc_eq_lastIncDir u hd1 ⟨0, hd1⟩ rfl]
+      show u.incDir ⟨d - 1, by omega⟩ = u.incDir k
+      congr 1; apply Fin.ext; show d - 1 = k.val
+      have := k.isLt; omega
+  · rw [zeroPivotCell_miss, topPivotCell_miss]
+
 end SpernerNDimOQ02
