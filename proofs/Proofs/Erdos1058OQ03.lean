@@ -148,4 +148,91 @@ theorem not_isPrimePow_five_factorial_sub_one : ¬ IsPrimePow (Nat.factorial 5 -
     eq_of_prime_dvd_of_isPrimePow h (by norm_num) (by norm_num) h7 h17
   norm_num at this
 
+/-! ## Structural direction: prime factors of `n! ± 1` all exceed `n`
+
+  The lemmas above characterise *which shift* `n + 1` divides the factorial
+  expressions.  The complementary structural question is *which primes can divide
+  `n! ± 1` at all*.  The Euclid-style answer — **every** prime factor exceeds `n` —
+  is the exact converse framing of the obstruction `not_dvd_factorial_add_one_of_dvd_factorial`,
+  and it is what turns the technique into a proof of the infinitude of primes. -/
+
+/-- **Every prime factor of `n! + 1` exceeds `n`.**  If a prime `p` divides
+    `n! + 1`, then `n < p`: a prime `p ≤ n` divides `n!`, hence cannot divide
+    `n! + 1`.  This is the structural converse of the obstruction lemma and the
+    engine behind Euclid's proof of the infinitude of primes. -/
+theorem lt_of_prime_dvd_factorial_add_one {p n : ℕ} (hp : p.Prime)
+    (hdvd : p ∣ (n ! + 1)) : n < p := by
+  by_contra hle
+  push_neg at hle
+  have hpn : p ∣ n ! := Nat.dvd_factorial hp.pos hle
+  exact absurd hdvd (not_dvd_factorial_add_one_of_dvd_factorial hp.one_lt hpn)
+
+/-- **Every prime factor of `n! - 1` exceeds `n`.**  Sibling of the `+1` result:
+    a prime `p ≤ n` divides `n!`, so if it also divided `n! - 1` it would divide
+    their difference `1`. -/
+theorem lt_of_prime_dvd_factorial_sub_one {p n : ℕ} (hp : p.Prime)
+    (hdvd : p ∣ (n ! - 1)) : n < p := by
+  by_contra hle
+  push_neg at hle
+  have hpn : p ∣ n ! := Nat.dvd_factorial hp.pos hle
+  have hone : p ∣ 1 := by
+    have hsub := Nat.dvd_sub' hpn hdvd
+    have he : n ! - (n ! - 1) = 1 := by
+      have := Nat.factorial_pos n; omega
+    rwa [he] at hsub
+  exact absurd (Nat.dvd_one.mp hone) hp.one_lt.ne'
+
+/-! ## Payoff: the factorial technique proves the infinitude of primes -/
+
+/-- For every `n` there is a prime `p > n` dividing `n! + 1`.  Combining the
+    existence of a prime factor of `n! + 1 > 1` with the fact that all such
+    factors exceed `n`. -/
+theorem exists_prime_gt_dvd_factorial_add_one (n : ℕ) :
+    ∃ p, p.Prime ∧ n < p ∧ p ∣ (n ! + 1) := by
+  have hne : n ! + 1 ≠ 1 := by have := Nat.factorial_pos n; omega
+  obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd hne
+  exact ⟨p, hp, lt_of_prime_dvd_factorial_add_one hp hdvd, hdvd⟩
+
+/-- Sibling witness: for `n ≥ 3` there is a prime `p > n` dividing `n! - 1`
+    (for `n ≥ 3`, `n! - 1 ≥ 5 > 1` has a prime factor, and every such factor
+    exceeds `n`). -/
+theorem exists_prime_gt_dvd_factorial_sub_one {n : ℕ} (hn : 3 ≤ n) :
+    ∃ p, p.Prime ∧ n < p ∧ p ∣ (n ! - 1) := by
+  have hfac : 6 ≤ n ! := by
+    calc (6 : ℕ) = 3 ! := rfl
+      _ ≤ n ! := Nat.factorial_le hn
+  have hne : n ! - 1 ≠ 1 := by omega
+  obtain ⟨p, hp, hdvd⟩ := Nat.exists_prime_and_dvd hne
+  exact ⟨p, hp, lt_of_prime_dvd_factorial_sub_one hp hdvd, hdvd⟩
+
+/-- **Euclid's theorem via the factorial technique.**  For every `n` there is a
+    prime strictly greater than `n`; hence the primes are infinite.  The witness
+    is any prime factor of `n! + 1`.  This shows the Wilson/factorial-expression
+    engine of #1058 reproduces the classical infinitude of primes. -/
+theorem exists_infinite_primes_via_factorial (n : ℕ) : ∃ p, p.Prime ∧ n < p :=
+  let ⟨p, hp, hgt, _⟩ := exists_prime_gt_dvd_factorial_add_one n
+  ⟨p, hp, hgt⟩
+
+/-! ## Coprimality of the two factorial expressions -/
+
+/-- **`n! + 1` and `n! - 1` are coprime for `n ≥ 2`.**  Any common divisor divides
+    their difference `2`, but `n! + 1` is odd (since `2 ∣ n!`), so the common
+    divisor is `1`.  The two "adjacent" factorial expressions therefore share no
+    prime factor. -/
+theorem coprime_factorial_add_one_sub_one {n : ℕ} (hn : 2 ≤ n) :
+    Nat.Coprime (n ! + 1) (n ! - 1) := by
+  have hodd : ¬ (2 : ℕ) ∣ (n ! + 1) := by
+    have h : (2 : ℕ) ∣ n ! := Nat.dvd_factorial (by norm_num) hn
+    omega
+  have hg1 : Nat.gcd (n ! + 1) (n ! - 1) ∣ (n ! + 1) := Nat.gcd_dvd_left _ _
+  have hg2 : Nat.gcd (n ! + 1) (n ! - 1) ∣ (n ! - 1) := Nat.gcd_dvd_right _ _
+  have hd2 : Nat.gcd (n ! + 1) (n ! - 1) ∣ 2 := by
+    have hsub := Nat.dvd_sub' hg1 hg2
+    have he : (n ! + 1) - (n ! - 1) = 2 := by
+      have := Nat.factorial_pos n; omega
+    rwa [he] at hsub
+  rcases (Nat.dvd_prime Nat.prime_two).mp hd2 with h | h
+  · exact h
+  · exact absurd (h ▸ hg1) hodd
+
 end Erdos1058OQ03
