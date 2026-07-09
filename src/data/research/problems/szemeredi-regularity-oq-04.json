@@ -26,7 +26,7 @@
     "nextAction": "Reconstruct the energy-increment step (epsilon-irregular refinement raises partitionEnergy by >= delta) from split_energy_excess_bound, then assemble the outer AFKS loop using partitionEnergy_no_infinite_increments as termination certificate."
   },
   "knowledge": {
-    "progressSummary": "PROGRESS S7: closed the increment analytic core — 2×2 law-of-total-density + variance-atom gain assemble the genuine ε⁴ energy increment (5 theorems VERIFIED 0/0, capstone pairEnergy_prod_refinement_gain built green).",
+    "progressSummary": "PROGRESS: two-sided AFKS energy increment now end-to-end — B-branch closed via two-step A-then-B refinement (partitionEnergy_twostep_Bside_gain_of_irregular, VERIFIED). Both branches drive the explicit 2n^2/eps^2 iteration bound.",
     "builtItems": [
       "edgeDensity_union_mul in SzemerediRegularityOQ04Energy.lean — weighted-average identity |A1cupA2||B|d = |A1||B|d1+|A2||B|d2 for disjoint A-split (reusable public API; previously trapped inside density_sq_convex proof).",
       "pairEnergy def + pairEnergy_split_mono — one-sided refinement never decreases the normalized pair energy (|A||B|/n^2)d^2; transports density_sq_convex to partitionEnergy units.",
@@ -46,7 +46,8 @@
       "weighted_second_moment_atom_gain (SzemerediRegularityOQ04Energy.lean): atom gain in mean-identity form (Σwᵢ)μ²+w₀d²≤Σwᵢxᵢ² [VERIFIED]",
       "edgeDensity_union_mul_right + edge_count_union_right: B-side (second-coordinate) weighted-average/edge-count identities [VERIFIED]",
       "edgeDensity_prod_split: law of total density for a 2×2 refinement, |A||B|d(A,B)=Σ|Aᵢ||Bⱼ|d(Aᵢ,Bⱼ) [VERIFIED]",
-      "pairEnergy_prod_refinement_gain: the genuine ε⁴ 2×2 energy increment [VERIFIED — built green on retry attempt 4]"
+      "pairEnergy_prod_refinement_gain: the genuine ε⁴ 2×2 energy increment [VERIFIED — built green on retry attempt 4]",
+      "partitionEnergy_twostep_Bside_gain_of_irregular (Bridge.lean): two-step A-then-B refinement closing the B-branch — split A into {A',A\\A'} (monotone, promotes witness sub-part A' to a genuine part) then refine B against A' for the eps^2/(8n^2) gain; VERIFIED 0/0"
     ],
     "insights": [
       "partitionEnergy IS the standard size-weighted energy |Pi||Pj|/n^2 d^2 (SzemerediCore:63), NOT 1/k^2. The abandoned energy_increment_step note in SzemerediRegularity (lines 212-219) rests on a false premise; refinement monotonicity is genuine and now proven per-pair.",
@@ -60,12 +61,14 @@
       "The S5 mixed-second-difference (defect) obstruction is bypassed by treating the two-coordinate refinement as a weighted point distribution: the witness cell is one atom, and variance≥single-atom-contribution gives the energy gain directly, with no triangle-through-mixed-density detour.",
       "The ε-irregular witness deviation |d(A,B)−d(A,B)| is DIRECTLY against the coarse mean, so refining both coords simultaneously makes the witness cell a single variance atom — dodging the S5 mixed-second-difference defect entirely (no Cauchy–Schwarz on cross terms).",
       "Bool×Bool index + Fintype.sum_prod_type/sum_bool cleanly instantiates the abstract atom gain over 4 cells; linear_combination needs coeff −1 against edgeDensity_prod_split (whole=Σcells orientation).",
-      "Final /n² scaling: avoid convert (mis-pairs the + tree); prove goal=1/n²·raw via unfold+ring both sides then exact the scaled inequality."
+      "Final /n² scaling: avoid convert (mis-pairs the + tree); prove goal=1/n²·raw via unfold+ring both sides then exact the scaled inequality.",
+      "B-branch obstruction RESOLVED: the witness B-side deviation |d(A',B')-d(A',B)|>=eps/2 is against the witness sub-part A' not a whole part, so partitionEnergy_Bside_gain_of_irregular cannot consume it directly. Fix = refine A FIRST (monotone) to make A' a genuine part, THEN refine B against it. Chaining monotone-step against gain-step gives the composite increment. Both branches of exists_onesided_deviation_of_irregular now drive afks_energy_iteration_count.hstep."
     ],
     "mathlibGaps": [],
     "nextSteps": [
-      "Generalize 2×2 → m×k product refinement via Finset(Finset V) families + card_biUnion + edge_count over a Finset.biUnion product partition.",
-      "Wire pairEnergy_prod_refinement_gain + exists_irregular_witness into whole-partition energy monotonicity feeding afks_energy_iteration_count."
+      "Unify both branches into a single existential: given not-IsEpsilonRegular G eps A B (A,B parts), produce SOME refinement P' with partitionEnergy P + eps^2/(8n^2) <= partitionEnergy P' — needs a refinement predicate to state uniformly.",
+      "Generalize 2x2 grid to m x k product refinement (pairEnergy_prod_refinement_gain over arbitrary finite index).",
+      "Aggregate the per-pair increment over a whole irregular partition to recover the mean-energy jump feeding the global iteration count."
     ],
     "markdown": "# Knowledge Base: szemeredi-regularity-oq-04\n\nInsights accumulated during research on this problem.\n\n---\n\n## Problem Understanding\n\n[Initial observations about the problem will be recorded here]\n\n---\n\n## Insights\n\n[Insights from research attempts will be accumulated here]\n\n---\n\n## Dead Ends\n\n[Approaches known not to work will be documented here]\n"
   },

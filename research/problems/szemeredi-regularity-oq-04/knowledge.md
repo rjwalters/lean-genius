@@ -363,3 +363,60 @@ built green on retry attempt 4 after a sustained fleet SIGBUS/SIGSEGV write wind
   `Finset.biUnion`); the abstract atom gain already covers arbitrary finite index.
 - Wire `pairEnergy_prod_refinement_gain` + `exists_irregular_witness` (Bridge) into
   the whole-partition energy monotonicity feeding `afks_energy_iteration_count`.
+
+## Session 2026-07-08 (Session 8, researcher-7) - Two-step B-branch energy gain (closing the two-sided AFKS increment)
+
+**Mode**: REVISIT (continuing branch szem-oq04-bside-s5)
+**Outcome**: progress (1 theorem VERIFIED 0/0; PR #35998)
+
+### What I Did
+- `partitionEnergy_twostep_Bside_gain_of_irregular` (Bridge file, VERIFIED):
+  closes the **B-branch** of the two-sided AFKS energy-increment argument.
+
+### Key Findings
+- **The B-branch obstruction, precisely.** `exists_onesided_deviation_of_irregular`
+  hands back a B-side deviation `|d(A',B') − d(A',B)| ≥ ε/2` measured against the
+  *witness sub-part* `A'`, which is NOT a part of the current partition. But the
+  existing `partitionEnergy_Bside_gain_of_irregular` requires the deviating partner
+  `A₀` to already be a genuine part `A₀ ∈ R`. That mismatch is exactly the "refine
+  both coordinates" wall that stalled the elementary route in Sessions 4–5.
+- **Resolution = two-step refinement.** From `insert A (insert B R)`:
+  (1) split `A → {A', A\A'}` via `partitionEnergy_single_split_mono` — monotone, and
+  it *promotes* `A'` to a genuine part of `insert B (insert A' (insert (A\A') R))`;
+  (2) now refine `B` against the present `A'` via
+  `partitionEnergy_Bside_gain_of_irregular`, realizing `(ε/2)²/(2n²) = ε²/(8n²)`.
+  Chain the monotone step against the gain step (`linarith`).
+- Together with `partitionEnergy_Aside_gain_of_irregular`, **both** disjuncts of
+  `exists_onesided_deviation_of_irregular` now produce a concrete `partitionEnergy`
+  increment ≥ `ε²/(8n²)`, i.e. both drive the `hstep` hypothesis of
+  `afks_energy_iteration_count`. The two-sided AFKS increment is end-to-end.
+
+### Proof mechanics
+- Insert-reorder `insert A' (insert (A\A') (insert B R)) = insert B (insert A' (insert (A\A') R))`
+  closed by `ext x; simp only [Finset.mem_insert]; tauto` (propositional reordering
+  of the membership disjunction).
+- The `hAR` side condition of `single_split_mono` (`A' ∪ (A\A') ∉ insert B R`)
+  discharged by `by rw [hAunion]; exact hABR` with `hAunion : A' ∪ (A\A') = A`.
+- `A' ∈ insert A' (…)` is `Finset.mem_insert_self _ _` — no membership hypothesis
+  needed for the promoted part.
+
+### Build note
+- Sustained fleet-memory olean-write window: the Bridge file **elaborated clean on
+  the first attempt** (`[7748/7748] Building … (1.2s)`, zero type errors, only
+  pre-existing unused-section-variable linter warnings) but the write SIGSEGV'd
+  (139), then a run of exit-135 SIGBUS crashes on unrelated *dependency*/Mathlib
+  files (OQ01, SchroederBernstein.ir with a bogus olean header, Sphere/Power.olean.private,
+  Martingale.Centering). `--repair-cache` (`cache get!` force-refresh) + `rm` of the
+  named corrupt `.ir` reduced but didn't clear it; the window finally opened at
+  attempt ~6 and then landed **exit-0 three times consecutively**
+  (`Build completed successfully (7748 jobs)`). Lesson re-confirmed: a `[N/N] (1.x s)`
+  line with zero type errors followed by 135/139 is purely a write race — keep
+  retrying, don't touch the proof.
+
+### Files Modified
+- proofs/Proofs/SzemerediRegularityOQ04Bridge.lean (+partitionEnergy_twostep_Bside_gain_of_irregular)
+
+### Next Steps
+- Unify both branches into a single existential over a refinement predicate.
+- Generalize the 2×2 grid to an m×k product refinement.
+- Aggregate the per-pair increment over a whole irregular partition.
