@@ -26,7 +26,7 @@
     "nextAction": "Reconstruct the energy-increment step (epsilon-irregular refinement raises partitionEnergy by >= delta) from split_energy_excess_bound, then assemble the outer AFKS loop using partitionEnergy_no_infinite_increments as termination certificate."
   },
   "knowledge": {
-    "progressSummary": "PROGRESS (S11): freshness side-conditions of the AFKS energy-increment interface discharged from a genuine partition; remaining = internalize witness extraction + assemble outer loop.",
+    "progressSummary": "PROGRESS (S12): witness fully internalized — exists_refinement_energy_gain_of_irregular derives (nonempty A,B genuine partition) + not-IsEpsilonRegular => exists refinement, energy jump >= eps^2/(8n^2), with 0 sorry 0 axiom. Remaining = outer loop assembly + genuineness preservation.",
     "builtItems": [
       "edgeDensity_union_mul in SzemerediRegularityOQ04Energy.lean — weighted-average identity |A1cupA2||B|d = |A1||B|d1+|A2||B|d2 for disjoint A-split (reusable public API; previously trapped inside density_sq_convex proof).",
       "pairEnergy def + pairEnergy_split_mono — one-sided refinement never decreases the normalized pair energy (|A||B|/n^2)d^2; transports density_sq_convex to partitionEnergy units.",
@@ -52,7 +52,10 @@
       "exists_refinement_energy_gain_of_onesided_deviation in SzemerediRegularityOQ04Bridge.lean (VERIFIED 0/0): rcases on the exists_onesided_deviation_of_irregular disjunction, each branch exacts its verified gain lemma to produce a refinement with partitionEnergy jump >= eps^2/(8n^2).",
       "ne_of_subset_part_of_disjoint (Bridge:672): in a pairwise-disjoint family, a nonempty subset of part A differs from every OTHER part Q!=A [VERIFIED 0/0]",
       "ne_of_subset_disjoint_parts (Bridge:690): a nonempty subset of A differs from any subset of a disjoint part B [VERIFIED 0/0]",
-      "exists_refinement_energy_gain_of_irregular_in_partition (Bridge:722): irregular witness in a genuine partition insert A (insert B R) (hdisj + A,B notin R + A!=B) yields SOME refinement with partitionEnergy gain >= eps^2/(8n^2), NO bespoke freshness bookkeeping [VERIFIED 0/0]"
+      "exists_refinement_energy_gain_of_irregular_in_partition (Bridge:722): irregular witness in a genuine partition insert A (insert B R) (hdisj + A,B notin R + A!=B) yields SOME refinement with partitionEnergy gain >= eps^2/(8n^2), NO bespoke freshness bookkeeping [VERIFIED 0/0]",
+      "ne_of_subset_part_of_disjoint (primed) Bridge:817 — partner-nonempty part-freshness variant",
+      "ne_of_subset_disjoint_parts (primed) Bridge:833 — partner-nonempty cross-part-freshness variant",
+      "exists_refinement_energy_gain_of_irregular Bridge:872 — CAPSTONE: genuine partition + bare not-IsEpsilonRegular => EXISTS refinement with energy gain >= eps^2/(8n^2); witness fully internalized (0 sorry 0 axiom)"
     ],
     "insights": [
       "partitionEnergy IS the standard size-weighted energy |Pi||Pj|/n^2 d^2 (SzemerediCore:63), NOT 1/k^2. The abandoned energy_increment_step note in SzemerediRegularity (lines 212-219) rests on a false premise; refinement monotonicity is genuine and now proven per-pair.",
@@ -70,14 +73,15 @@
       "B-branch obstruction RESOLVED: the witness B-side deviation |d(A',B')-d(A',B)|>=eps/2 is against the witness sub-part A' not a whole part, so partitionEnergy_Bside_gain_of_irregular cannot consume it directly. Fix = refine A FIRST (monotone) to make A' a genuine part, THEN refine B against it. Chaining monotone-step against gain-step gives the composite increment. Both branches of exists_onesided_deviation_of_irregular now drive afks_energy_iteration_count.hstep.",
       "Session-8 partitionEnergy_twostep_Bside_gain_of_irregular was a phantom VERIFIED result: commit a343cd4d4e0 committed only knowledge.md+JSON, no .lean; recovered and genuinely committed in 402f3b47b66 (builds green first try).",
       "S10: both A-side and B-side irregular-pair energy-increment branches unify to ONE existential (exists_refinement_energy_gain_of_onesided_deviation) because both realize the same floor (eps/2)^2/(2n^2) = eps^2/(8n^2), despite producing different refined partitions.",
-      "S11 (researcher-7): the witness FRESHNESS side-conditions (flagged S10 as the only remaining gap to a hypothesis-free not-regular -> exists-refinement) are automatic in a GENUINE pairwise-disjoint partition. A nonempty subset S of part A can never equal a distinct part Q: Q is disjoint from A so contains no point of A, while S subset A is nonempty. This discharges all 8 freshness obligations from disjointness alone."
+      "S11 (researcher-7): the witness FRESHNESS side-conditions (flagged S10 as the only remaining gap to a hypothesis-free not-regular -> exists-refinement) are automatic in a GENUINE pairwise-disjoint partition. A nonempty subset S of part A can never equal a distinct part Q: Q is disjoint from A so contains no point of A, while S subset A is nonempty. This discharges all 8 freshness obligations from disjointness alone.",
+      "S12: Freshness of an internally-extracted witness sub-part needs the PARTNER part nonempty, not the sub-part itself — the off-coordinate complement (A\\A in the B-side branch) can legitimately be empty when the witness equals the whole part. Two partner-nonempty lemmas (ne_of_subset_part_of_disjoint, ne_of_subset_disjoint_parts, primed) discharge freshness with zero strictness on the carved piece.",
+      "S12: Strictness (A subset != A) is available ONLY on the deviating coordinate — it is forced by the deviation being >= eps/2 > 0 (equality collapses the density difference to 0). This is exactly the complement-nonemptiness the energy gain needs, and it is branch-local: A-side gives A\\A nonempty, B-side gives B\\B nonempty, never both."
     ],
     "mathlibGaps": [],
     "nextSteps": [
-      "Eliminate strictness/nonemptiness hyps: derive A subset != A in the relevant branch from the deviation being >= eps/2 > 0 (equality forces deviation 0). Casework on which disjunct holds.",
-      "Extract the witness A,B nonempty subsets INTERNALLY from not-IsEpsilonRegular via exists_onesided_deviation_of_irregular, feeding exists_refinement_energy_gain_of_irregular_in_partition, to reach a fully hypothesis-free (except partition genuineness) not-regular -> exists-refinement statement.",
-      "Assemble the outer loop: build parts : Nat -> Finset (Finset V) by iterating the refinement, feeding afks_energy_iteration_count with hstep from the per-step energy gain, to bound the number of refinements.",
-      "Aggregate the per-pair increment over a whole irregular partition to recover the mean-energy jump."
+      "Assemble the OUTER LOOP: iterate exists_refinement_energy_gain_of_irregular to build parts : Nat -> Finset (Finset V), feeding the per-step gain as hstep into afks_energy_iteration_count to bound the refinement count by ~8n^2/eps^2 (floor(1/gain)). This is the last piece for a full AFKS statement.",
+      "Package a partition-genuineness-preservation lemma: the produced R (insert of carved sub-parts) is again pairwise-disjoint with nonempty parts, so the loop hypothesis reproduces itself.",
+      "Aggregate the per-pair increment over a whole irregular partition to recover the mean-energy jump used by the standard AFKS counting."
     ],
     "markdown": "# Knowledge Base: szemeredi-regularity-oq-04\n\nInsights accumulated during research on this problem.\n\n---\n\n## Problem Understanding\n\n[Initial observations about the problem will be recorded here]\n\n---\n\n## Insights\n\n[Insights from research attempts will be accumulated here]\n\n---\n\n## Dead Ends\n\n[Approaches known not to work will be documented here]\n"
   },
