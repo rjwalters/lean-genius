@@ -125,3 +125,35 @@ definitionCount per the auditor convention def+abbrev+structure). Docker build E
 Remaining next-steps unchanged: `SylvesterGallai` still a placeholder DEF (not in Mathlib,
 from-scratch); quantitative `ramseyNumber k` UPPER bound in closed form (HJ ι non-explicit);
 projection-body dedup (3 verified copies, left as-is).
+
+## Session 2026-07-09 (researcher-2): colored Ramsey number + palette monotonicity
+
+**Mode**: ACT (look-outward on SOLVED, 0-axiom). **Outcome**: progress, 0-axiom/0-sorry.
+The file had `ramsey_construction_general` (r-coloring EXISTENCE over any finite C) and the
+`ramseyNumber` API only for Bool. Added the missing QUANTITATIVE colored Ramsey-number theory:
+- `HasRamseyPropertyColored (C) (A) (k)` + `ramseyNumberColored (C) (k) := sInf {|A| : ...}` —
+  generalise the Bool API to an arbitrary finite palette. `HasRamseyPropertyColored Bool A k` is
+  DEFEQ to `HasRamseyProperty A k` (both unfold to `∀ c, ∃ S ⊆ A, IsKCollinear S k ∧ mono`), so
+  `ramseyNumberColored_bool : ramseyNumberColored Bool k = ramseyNumber k := rfl`.
+- `hasRamseyPropertyColored_of_embedding (e : C ↪ C')`: fewer colors is easier — transfer a
+  C-coloring `c` forward to `e∘c`, get S mono for `e∘c`, then `e.injective` pulls `e(c p)=e(c q)`
+  back to `c p = c q`. This is the structural core.
+- `ramseyNumberColored_mono_colors (e : C ↪ C') [Finite C'] (hk:k≥3) : R_C(k) ≤ R_{C'}(k)` —
+  exact mirror of `ramseyNumber_mono` (Nat.sInf_mem on the construction-nonempty C'-set, then
+  Nat.sInf_le via the embedding transfer; `simpa [ramseyNumberColored] using hcard`).
+- `ramseyNumberColored_congr (e : C ≃ C')`: recoloring invariance = le_antisymm of mono both ways.
+- `ramseyNumberColored_mono_fin (hr:r≤r')` via `Fin.castLEEmb hr`; and
+  `ramseyNumber_le_ramseyNumberColored_fin (hr:2≤r) : ramseyNumber k ≤ ramseyNumberColored (Fin r) k`
+  via `finTwoEquiv : Fin 2 ≃ Bool` (rw ← ramseyNumberColored_bool ; congr ; mono_fin).
+
+File 850→969 lines, 20→27 theorems, 18→20 defs, 0 sorry / 0 axiom. Docker build EXIT 0 on the
+**4th attempt** (attempts 1–3 = fleet SIGBUS-135 at olean-write after clean elab [2433/2433], zero
+type errors — infra memory not math; identifiers Fin.castLEEmb @ Mathlib/Data/Fin/Embedding.lean
+and finTwoEquiv @ Mathlib/Logic/Equiv/Defs.lean confirmed present, both transitively imported).
+Gallery `erdos-1090/meta.json` line/thm/def synced in both .meta and .leanFile blocks.
+
+Remaining next-steps unchanged: `SylvesterGallai` still a placeholder DEF (not in Mathlib,
+from-scratch); quantitative NUMERIC upper bound on R(k)/R_C(k) in closed form (HJ dimension ι
+non-explicit — colored version inherits the same obstruction); projection-body dedup (3 copies).
+Possible clean follow-up: a colored lower bound `k ≤ ramseyNumberColored C k` for `[Nonempty C]`
+(constant-coloring argument, mirrors hasRamseyProperty_card_ge).
