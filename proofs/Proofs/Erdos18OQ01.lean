@@ -25,7 +25,16 @@
     the full closed segment `0 ≤ k ≤ m` (boundary cases `0` and `m`);
   * that evenness is **necessary but not sufficient** — `not_practical_ten` /
     `even_not_sufficient`: `10` is even yet not practical (`4` is not a sum of
-    distinct divisors of `10`), so the converse of `practical_even` fails.
+    distinct divisors of `10`), so the converse of `practical_even` fails;
+  * the **Stewart–Sierpiński closure for the base `2^k`** —
+    `pow_two_mul_practical_of_le`: `2^k · q` is practical for every
+    `1 ≤ q ≤ 2^{k+1} - 1` (the admissible multipliers `q ≤ σ(2^k) + 1`, with no
+    parity or practicality hypothesis on `q`), generalising `practical_two_mul`
+    beyond doubling, and its consequence
+    `two_pow_mul_mersenne_practical`: every `2^{p-1}(2^p - 1)` is practical — so
+    **every even perfect number is practical** (Euclid–Euler), witnessed
+    structurally at `28` and `496` (`perfect_twentyeight_practical`,
+    `perfect_four_ninety_six_practical`).
 
   All results are fully machine-checked (0 axioms, 0 sorries).
 
@@ -440,5 +449,143 @@ theorem practical_mul {m n : ℕ} (hpm : IsPractical m) (hpn : IsPractical n) :
   have hunion := representable_union hAsub hBsub hdisj
   rw [hAsum, hSrsum, hdecomp] at hunion
   exact hunion
+
+/-! ## Even perfect numbers are practical
+
+The doubling closure `practical_two_mul` is the smallest instance of the
+Stewart–Sierpiński criterion "`m·d` is practical when `m` is practical and
+`d ≤ σ(m) + 1`".  Specialising `m = 2^k` (practical, with `σ(2^k) = 2^{k+1}-1`)
+gives the closure for *any odd* multiplier `q ≤ 2^{k+1} - 1`, and taking the
+boundary `q = 2^{k+1} - 1 = 2^p - 1` (with `k = p-1`) shows that every number of
+the form `2^{p-1}(2^p - 1)` is practical.  Since the even perfect numbers are
+*exactly* the `2^{p-1}(2^p-1)` with `2^p-1` prime (Euclid–Euler), this proves the
+classical fact that **every even perfect number is practical** — and, without
+needing the Mersenne-prime hypothesis, that the whole family `2^{p-1}(2^p-1)` is.
+The proof does not use `practical_mul` (`2^p-1` need not be practical); it splits
+each target `n < 2^k·q` as `n = q·s + t` with `s = n / q < 2^k` and `t = n % q < q`,
+representing `s` by powers of two scaled by `q` (each a divisor `2^a·q ≥ q`) and
+`t` by plain powers of two (each `≤ t < q`), the two blocks disjoint by size. -/
+
+/-- **A power of two `≤ t < 2^{k+1}` divides `2^k`** (hence divides `2^k · q`).
+    Used to place the "remainder" powers of two among the divisors of `2^k·q`:
+    a divisor of `2^{k+1}` that is strictly below `2^{k+1}` is one of
+    `1,2,…,2^k`, all of which divide `2^k`. -/
+theorem mem_divisors_two_pow_mul_of_lt {k q x : ℕ} (hq : 1 ≤ q)
+    (hx : x ∣ 2 ^ (k + 1)) (hxlt : x < 2 ^ (k + 1)) : x ∈ divisors (2 ^ k * q) := by
+  obtain ⟨j, hjle, rfl⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hx
+  have hjk : j ≤ k := by
+    by_contra hc
+    have : k + 1 ≤ j := by omega
+    exact absurd hxlt (not_lt.mpr (Nat.pow_le_pow_right (by norm_num) this))
+  have hdvd : (2 : ℕ) ^ j ∣ 2 ^ k * q := (pow_dvd_pow 2 hjk).trans ⟨q, rfl⟩
+  exact Nat.mem_divisors.mpr ⟨hdvd, Nat.mul_ne_zero (by positivity) (by omega)⟩
+
+/-- **Every `t < 2^{k+1}` is representable by divisors of `2^k · q`** (`q ≥ 1`).
+    The binary expansion of `t` uses only powers `1,2,…,2^k` (the top bit
+    `2^{k+1}` is absent because `t < 2^{k+1}`), and each such power divides
+    `2^k · q` by `mem_divisors_two_pow_mul_of_lt`. -/
+theorem two_pow_sub_representable {k q t : ℕ} (hq : 1 ≤ q) (ht : t < 2 ^ (k + 1)) :
+    IsRepresentable t (2 ^ k * q) := by
+  obtain ⟨S, hS, hSsum⟩ := two_pow_representable (k + 1) ht
+  refine ⟨S, fun x hx => ?_, hSsum⟩
+  have hxdvd : x ∣ 2 ^ (k + 1) := Nat.dvd_of_mem_divisors (hS hx)
+  have hxle : x ≤ t := by
+    calc x = id x := rfl
+      _ ≤ S.sum id := Finset.single_le_sum (fun i _ => Nat.zero_le _) hx
+      _ = t := hSsum
+  exact mem_divisors_two_pow_mul_of_lt hq hxdvd (by omega)
+
+/-- **`2^k · q` is practical for every `q` with `1 ≤ q ≤ 2^{k+1} - 1`.**
+    The Stewart–Sierpiński closure specialised to the practical base `2^k`:
+    `σ(2^k) = 2^{k+1} - 1`, so the admissible multipliers are exactly the
+    `q ≤ σ(2^k) + 1`.  Strengthens `practical_two_mul`/`practical_two_pow_mul`
+    beyond doubling — and note `q` need *not* be practical (e.g. `q` an odd
+    prime), which is what makes the perfect-number corollary work.  The two
+    divisor blocks are disjoint purely by size (the scaled block lies in
+    `[q, ∞)`, the remainder block in `[0, t]` with `t < q`), so no parity
+    hypothesis on `q` is needed. -/
+theorem pow_two_mul_practical_of_le {k q : ℕ} (hq1 : 1 ≤ q)
+    (hqle : q ≤ 2 ^ (k + 1) - 1) : IsPractical (2 ^ k * q) := by
+  have hpow1 : (1 : ℕ) ≤ 2 ^ k := Nat.one_le_pow _ _ (by norm_num)
+  have hN0 : 2 ^ k * q ≠ 0 := Nat.mul_ne_zero (by omega) (by omega)
+  refine ⟨Nat.one_le_iff_ne_zero.mpr hN0, fun n hn1 hnN => ?_⟩
+  -- split `n = q·s + t`, `s = n / q < 2^k`, `t = n % q < q`.
+  set s := n / q with hsdef
+  set t := n % q with htdef
+  have hqpos : 0 < q := by omega
+  have hst : q * s + t = n := Nat.div_add_mod n q
+  have hslt : s < 2 ^ k := (Nat.div_lt_iff_lt_mul hqpos).mpr hnN
+  have htlt : t < q := Nat.mod_lt n hqpos
+  -- block A: represent `s` by divisors of `2^k`, scale each by `q` → divisors `2^a·q ≥ q`.
+  obtain ⟨Ss, hSs, hSssum⟩ := two_pow_representable k hslt
+  have hqinj : ∀ a ∈ Ss, ∀ b ∈ Ss, q * a = q * b → a = b :=
+    fun a _ b _ hab => Nat.eq_of_mul_eq_mul_left (by omega) hab
+  set A := Ss.image (q * ·) with hAdef
+  have hAsub : A ⊆ divisors (2 ^ k * q) := by
+    intro x hx
+    rw [hAdef, Finset.mem_image] at hx
+    obtain ⟨d, hdSs, rfl⟩ := hx
+    have hddvd : d ∣ 2 ^ k := Nat.dvd_of_mem_divisors (hSs hdSs)
+    have hqd : q * d ∣ 2 ^ k * q := by
+      rw [Nat.mul_comm q d]; exact mul_dvd_mul_right hddvd q
+    exact Nat.mem_divisors.mpr ⟨hqd, hN0⟩
+  have hAsum : A.sum id = q * s := by
+    rw [hAdef, Finset.sum_image hqinj]
+    calc ∑ d ∈ Ss, id (q * d) = q * ∑ d ∈ Ss, d := by simp only [id_eq]; rw [Finset.mul_sum]
+      _ = q * Ss.sum id := rfl
+      _ = q * s := by rw [hSssum]
+  -- block B: represent `t` by plain powers of two dividing `2^k·q`.
+  obtain ⟨B, hBsub, hBsum⟩ := two_pow_sub_representable hq1 (by omega : t < 2 ^ (k + 1))
+  -- disjointness: every element of `A` is `≥ q`, every element of `B` is `≤ t < q`.
+  have hdisj : Disjoint A B := by
+    rw [Finset.disjoint_left]
+    intro a haA haB
+    rw [hAdef, Finset.mem_image] at haA
+    obtain ⟨d, hdSs, rfl⟩ := haA
+    have hd1 : 1 ≤ d := Nat.pos_of_mem_divisors (hSs hdSs)
+    have haq : q ≤ q * d := le_mul_of_one_le_right (by omega) hd1
+    have hat : q * d ≤ t := by
+      calc q * d = id (q * d) := rfl
+        _ ≤ B.sum id := Finset.single_le_sum (fun i _ => Nat.zero_le _) haB
+        _ = t := hBsum
+    omega
+  have hunion := representable_union hAsub hBsub hdisj
+  rw [hAsum, hBsum, hst] at hunion
+  exact hunion
+
+/-- **Every number of the form `2^{p-1}(2^p - 1)` is practical** (`p ≥ 1`).
+    Instance of `practical_pow_two_mul_odd` at the boundary `q = 2^p - 1 =
+    2^{(p-1)+1} - 1`: `2^p - 1` is odd and meets the multiplier bound with
+    equality.  As the even perfect numbers are precisely the `2^{p-1}(2^p-1)`
+    with `2^p-1` prime (Euclid–Euler), this gives the classical result that
+    **every even perfect number is practical** — here even without assuming
+    `2^p - 1` is prime. -/
+theorem two_pow_mul_mersenne_practical {p : ℕ} (hp : 1 ≤ p) :
+    IsPractical (2 ^ (p - 1) * (2 ^ p - 1)) := by
+  have hp1 : p - 1 + 1 = p := by omega
+  have hq1 : 1 ≤ 2 ^ p - 1 := by
+    have h : (2 : ℕ) ^ p ≥ 2 := by
+      calc (2 : ℕ) ^ p ≥ 2 ^ 1 := Nat.pow_le_pow_right (by norm_num) hp
+        _ = 2 := by norm_num
+    omega
+  have hqle : 2 ^ p - 1 ≤ 2 ^ (p - 1 + 1) - 1 := by rw [hp1]
+  exact pow_two_mul_practical_of_le hq1 hqle
+
+/-- **The even perfect number `28 = 2^2·(2^3-1)` is practical.**  Instance of
+    `two_pow_mul_mersenne_practical` at `p = 3`, obtained structurally rather
+    than by the `decide` used for the small examples `four/six/eight_practical`. -/
+theorem perfect_twentyeight_practical : IsPractical 28 := by
+  have h := two_pow_mul_mersenne_practical (p := 3) (by norm_num)
+  have e : (2 : ℕ) ^ (3 - 1) * (2 ^ 3 - 1) = 28 := by norm_num
+  rwa [e] at h
+
+/-- **The even perfect number `496 = 2^4·(2^5-1)` is practical.**  Instance of
+    `two_pow_mul_mersenne_practical` at `p = 5`; `496` is far beyond the range a
+    `decide` over `(divisors 496).powerset` could certify, yet the structural
+    theorem yields it immediately. -/
+theorem perfect_four_ninety_six_practical : IsPractical 496 := by
+  have h := two_pow_mul_mersenne_practical (p := 5) (by norm_num)
+  have e : (2 : ℕ) ^ (5 - 1) * (2 ^ 5 - 1) = 496 := by norm_num
+  rwa [e] at h
 
 end Erdos18OQ01
