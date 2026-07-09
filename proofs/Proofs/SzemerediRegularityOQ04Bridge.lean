@@ -975,4 +975,76 @@ theorem exists_refinement_energy_gain_of_irregular
       hA' hB' hA'R_ hAcR_ hAne_ hAR_ hB'R_ hBcR_ hBne_ hBR_
       (cardQ hA'ne) (cardQ hB'ne) (cardQ hBcne) eps hε.le hBside
 
+-- ═══════════════════════════════════════════════════════════════════
+-- PART VII: EMPTY-PART CLEANUP — REPRODUCING THE NONEMPTY LOOP HYPOTHESIS
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **Empty parts carry no energy.**  `partitionEnergy` is unchanged by deleting
+    the empty members of a family: every ordered pair `(P, Q)` in which `P` or `Q`
+    is empty contributes `pairEnergy G P Q = (|P|·|Q|/n²)·d(P,Q)² = 0`, because the
+    size weight `|P|·|Q|` vanishes.  Formally, filtering the family down to its
+    parts of nonzero cardinality preserves the gallery energy.
+
+    This is the bookkeeping tool that lets the AFKS outer loop *reproduce its own
+    hypothesis*.  The one-sided refinement produced by
+    `exists_refinement_energy_gain_of_irregular` inserts the complement `A \ A'`
+    even on the `B`-side branch, where strictness is unavailable and `A \ A'` may
+    be **empty** (the witness can return `A' = A`).  Such an empty part would break
+    the *nonempty-parts* precondition (`hRne`) needed to feed the refinement back
+    into the next iteration.  This lemma shows the empty part can be dropped for
+    free, at no energy cost — see
+    `exists_refinement_energy_gain_of_irregular_nonempty`. -/
+theorem partitionEnergy_filter_card_ne_zero (G : SimpleGraph V) [DecidableRel G.Adj]
+    (parts : Finset (Finset V)) :
+    partitionEnergy G (parts.filter (fun P => P.card ≠ 0)) = partitionEnergy G parts := by
+  rw [partitionEnergy_eq_sum_pairEnergy, partitionEnergy_eq_sum_pairEnergy]
+  refine (Finset.sum_subset
+    (Finset.product_subset_product (Finset.filter_subset _ _) (Finset.filter_subset _ _))
+    ?_)
+  intro pq hpq hnot
+  obtain ⟨h1, h2⟩ := Finset.mem_product.mp hpq
+  -- `pq` sits in the full ordered-pair set; not being in the filtered product
+  -- forces one of its two parts to be empty (`card = 0`).
+  have hzero : pq.1.card = 0 ∨ pq.2.card = 0 := by
+    by_contra h
+    push_neg at h
+    exact hnot (Finset.mem_product.mpr
+      ⟨Finset.mem_filter.mpr ⟨h1, h.1⟩, Finset.mem_filter.mpr ⟨h2, h.2⟩⟩)
+  rcases hzero with h | h <;> simp [pairEnergy, h]
+
+/-- **One-sided refinement with a genuinely nonempty output family.**  Strengthens
+    the capstone `exists_refinement_energy_gain_of_irregular`: from a bare
+    `¬ IsEpsilonRegular G eps A B` inside a genuine partition, it produces a
+    refinement `R'` whose parts are all nonempty *and* whose energy exceeds that of
+    `insert A (insert B R)` by the uniform floor `(ε/2)² / (2n²) = ε² / (8n²)`.
+
+    The nonemptiness is recovered by discarding the empty parts (via
+    `partitionEnergy_filter_card_ne_zero`, which leaves the energy untouched).
+    This closes the *nonempty-parts half* of genuineness preservation: the produced
+    family satisfies the `hRne`-style precondition that the outer AFKS loop needs to
+    feed the refinement back into the next iteration.  (Pairwise-disjointness of the
+    output — the remaining half of genuineness — is inherited from the concrete
+    inserts and is orthogonal to this cleanup.) -/
+theorem exists_refinement_energy_gain_of_irregular_nonempty
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B : Finset V)
+    (hdisj : ∀ P ∈ insert A (insert B R), ∀ Q ∈ insert A (insert B R),
+      P ≠ Q → Disjoint P Q)
+    (hRne : ∀ P ∈ R, P.Nonempty)
+    (hAR : A ∉ R) (hBR : B ∉ R) (hAB : A ≠ B)
+    (hAne : A.Nonempty) (hBne : B.Nonempty)
+    (eps : ℚ) (hε : 0 < eps)
+    (hirr : ¬ IsEpsilonRegular G eps A B) :
+    ∃ R' : Finset (Finset V),
+      (∀ P ∈ R', P.Nonempty) ∧
+      partitionEnergy G (insert A (insert B R)) +
+          (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤ partitionEnergy G R' := by
+  obtain ⟨R', hR'⟩ :=
+    exists_refinement_energy_gain_of_irregular G R A B hdisj hRne hAR hBR hAB
+      hAne hBne eps hε hirr
+  refine ⟨R'.filter (fun P => P.card ≠ 0), ?_, ?_⟩
+  · intro P hP
+    exact Finset.card_pos.mp (Nat.pos_of_ne_zero (Finset.mem_filter.mp hP).2)
+  · rwa [partitionEnergy_filter_card_ne_zero]
+
 end Szemeredi.RegularityOQ04Bridge
