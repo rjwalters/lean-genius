@@ -403,3 +403,32 @@ index/coordinate bookkeeping on the existing chain primitives.
 2. Assemble the total `adj` from the now-two-sided pivot involution + the
    terminal partner; identify its none-fibre.
 3. Phase-2 parity.
+
+## Session 2026-07-08 (Session 24, researcher-2) — Mathlib-drift repair
+
+**Mode**: MAINTENANCE. **Outcome**: FIX — `SpernerNDimOQ02.lean` had regressed
+under Mathlib drift and no longer built. A Mathlib update strengthened `congr 1`
+so it now *fully* closes the four defeq `Fin`-index goals in the reverse-pivot
+theorems (`topPivotCell_zeroPivot_feasible`, `zeroPivotTop_topPivotCell`,
+`zeroPivotCell_topPivotCell`), whereas it previously left a `Fin.mk = Fin.mk`
+subgoal for the trailing `apply Fin.ext; show …; rfl`/`omega`. That trailing
+tactic therefore errored `No goals to be solved` at L3724/3753/3804/3811.
+
+**Fix**: replaced each dead `congr 1; apply Fin.ext; show …; rfl`/`omega` with a
+bare `rfl` — the two indices (`(Fin.last d).val-1` vs `d-1`; `(k+1)-1` vs `k`)
+are definitionally equal, so `rfl` closes at default transparency directly after
+the `rw`. Also updated the deprecated `Finset.eq_empty_iff_forall_not_mem`
+→ `_notMem`. `docker-build.sh Proofs.SpernerNDimOQ02` → `Built (6.4s)`, 7745 jobs,
+0 errors/0 warnings. Still 0-sorry, 0-axiom. No mathematical content changed —
+pure drift hygiene restoring the file to a building state.
+
+### Lean gotcha
+- After a Mathlib bump, `congr 1` on `f ⟨a,_⟩ = f ⟨b,_⟩` with `a ≡ b` defeq now
+  discharges the residual `Fin.mk` equality itself; the old
+  `congr 1; apply Fin.ext; …` idiom then hits `No goals`. Prefer a bare `rfl`
+  when the indices are defeq — it is stable across this change.
+
+### Frontier UNCHANGED (genuine blocker)
+1. **(crux)** Cross-miss TERMINAL partner for the infeasible regime `base_miss = d`.
+2. Total `adj` with none-fibre `{Fin.last d}`; discharge `boundary_face`.
+3. Assemble `SpernerTriangulation`; Phase-2 door-parity induction; apply `sperner_ndim`.
