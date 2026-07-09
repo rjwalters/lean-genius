@@ -2278,7 +2278,7 @@ theorem boundary_faces_eq (s : SpernerGrid.GridSimplex d N) (hd : 2 ≤ d) :
     intro k
     rw [mem_boundary_faces_iff s hd, Finset.mem_singleton]
     exact ⟨fun h => h.1, fun h => ⟨h, hcond⟩⟩
-  · rw [if_neg hcond, Finset.eq_empty_iff_forall_not_mem]
+  · rw [if_neg hcond, Finset.eq_empty_iff_forall_notMem]
     intro k hk
     rw [mem_boundary_faces_iff s hd] at hk
     exact hcond hk.2
@@ -3721,7 +3721,7 @@ theorem topPivotCell_zeroPivot_feasible (u : GridSimplex d N) (hd1 : 0 < d)
       = u.verts (⟨d - 1, by omega⟩ : Fin (d + 1)) := by
     rw [topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas (Fin.last d)
       (by show d ≠ 0; omega)]
-    congr 1; apply Fin.ext; show (Fin.last d).val - 1 = d - 1; rfl
+    rfl
   rw [hlast, topPivotCell_miss, u.miss_coord_at ⟨d - 1, by omega⟩]
   have hb := u.base_miss_ge_d
   show 1 ≤ (u.verts 0).coords u.miss - (d - 1)
@@ -3750,8 +3750,6 @@ theorem zeroPivotTop_topPivotCell (u : GridSimplex d N) (hd1 : 0 < d)
       = u.verts (⟨d - 1, hk⟩ : Fin d).castSucc := by
     rw [topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas (Fin.last d)
       (by show d ≠ 0; omega)]
-    congr 1; apply Fin.ext
-    show (Fin.last d).val - 1 = ((⟨d - 1, hk⟩ : Fin d).castSucc).val
     rfl
   have hmiss : (topPivotCell u hd1 hfeas).miss = u.miss := topPivotCell_miss u hd1 hfeas
   have haincd : u.incDir ⟨d - 1, hk⟩ = lastIncDir u hd1 := rfl
@@ -3801,14 +3799,14 @@ theorem zeroPivotCell_topPivotCell (u : GridSimplex d N) (hd1 : 0 < d)
       rw [zeroPivotCell_verts_of_lt (topPivotCell u hd1 hfeas) hd1 _ k hkd,
         topPivotCell_verts, topPivotVerts_of_pos u hd1 hfeas ⟨k.val + 1, by omega⟩
           (by show k.val + 1 ≠ 0; omega)]
-      congr 1; apply Fin.ext; show (k.val + 1) - 1 = k.val; omega
+      rfl
   · funext k
     show zeroPivotInc (topPivotCell u hd1 hfeas) hd1 k = u.incDir k
     by_cases hlt : k.val + 1 < d
     · rw [zeroPivotInc_of_lt (topPivotCell u hd1 hfeas) hd1 k hlt,
         topPivotCell_incDir, topPivotInc_of_pos u hd1 ⟨k.val + 1, hlt⟩
           (by show k.val + 1 ≠ 0; omega)]
-      congr 1; apply Fin.ext; show (k.val + 1) - 1 = k.val; omega
+      rfl
     · rw [zeroPivotInc_last (topPivotCell u hd1 hfeas) hd1 k hlt,
         topPivotCell_incDir, topPivotInc_eq_lastIncDir u hd1 ⟨0, hd1⟩ rfl]
       show u.incDir ⟨d - 1, by omega⟩ = u.incDir k
