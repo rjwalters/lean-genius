@@ -87,7 +87,8 @@
       "Orthonormality on the torus is a Fubini fact: the tensor structure of the character e_k = ∏ᵢ fourier(kᵢ) means the n-dimensional integral is literally the product of n one-dimensional integrals, so the multi-dimensional orthonormality reduces to Mathlib's 1-D orthonormality coordinate by coordinate — no new analytic estimate is needed, only the product-measure Fubini theorem.",
       "Mathlib records 1-D orthonormality only abstractly (orthonormal_fourier, an Orthonormal predicate in the Lp space); to use it under Fubini one needs the explicit integral ∫ fourier a · conj(fourier b) = δ_{a,b}, which ContinuousMap.inner_toLp delivers — the inner product literally IS that integral.",
       "On the unit circle (T = 1) the Lebesgue volume coincides with the normalised Haar probability measure (volume_eq_smul_haarAddCircle with ofReal 1 = 1), so the parent's volume-based coefficient and Mathlib's haar-based orthonormality are about the same integral.",
-      "The product of Kronecker deltas ∏ᵢ δ_{jᵢ,kᵢ} is the multi-index delta δ_{j,k}: two multi-indices agree iff they agree in every coordinate, and a single disagreement annihilates the product — the discrete shadow of the tensor structure."
+      "The product of Kronecker deltas ∏ᵢ δ_{jᵢ,kᵢ} is the multi-index delta δ_{j,k}: two multi-indices agree iff they agree in every coordinate, and a single disagreement annihilates the product — the discrete shadow of the tensor structure.",
+      "This is the character-orthogonality relation for the compact abelian group Tⁿ. The tensor characters e_k are exactly the Pontryagin dual T̂ⁿ ≅ ℤⁿ — the continuous homomorphisms Tⁿ → S¹, closed under pointwise product (e_j·e_k = e_{j+k}) — and ∫ e_j·conj(e_k) = δ_{j,k} is the Schur orthogonality ∫_G χ·conj(ψ) = δ_{χ,ψ}. The coordinate-wise Fubini proof is the analytic shadow of the duality (A×B)^ ≅ Â×B̂: the torus factors as Tⁿ = T×⋯×T and its dual as ℤⁿ = ℤ×⋯×ℤ, so the n-dimensional orthonormality is forced by the 1-D case plus the product structure — no genuinely new harmonic analysis, only the tensor decomposition made explicit."
     ]
   },
   "sections": [
@@ -95,25 +96,41 @@
       "id": "docstring",
       "title": "Module Docstring: Torus Character Orthonormality",
       "startLine": 1,
-      "endLine": 47,
+      "endLine": 37,
       "summary": "States the open question (orthonormality of the n-dimensional characters as the heart of Parseval) and the two-bridge strategy: Fubini for the product measure plus the 1-D orthogonality relation extracted from orthonormal_fourier. Notes that full Plancherel additionally needs completeness (a tensor Hilbert-basis construction not yet in Mathlib).",
       "mathContext": "$\\int_{T^n} e_j(x)\\,\\overline{e_k(x)}\\,dx = \\delta_{j,k}$."
     },
     {
+      "id": "imports-setup",
+      "title": "Imports, Namespace, and Opens",
+      "startLine": 38,
+      "endLine": 46,
+      "summary": "Imports Mathlib and the parent module Proofs.FourierSeriesOQ04WIP01 (supplying torusChar, fourierCoeffND, Torus, MultiIndex) and opens the working namespaces — MeasureTheory (integral, volume, haarAddCircle), Complex, Finset (prod), AddCircle (volume_eq_smul_haarAddCircle), and ComplexConjugate (conj) — that make the two-bridge proof read cleanly.",
+      "mathContext": "Torus n = (Fin n → AddCircle 1); MultiIndex n = (Fin n → ℤ); conj = complex conjugation."
+    },
+    {
       "id": "one-dimensional",
       "title": "One-Dimensional Orthogonality (concrete integral)",
-      "startLine": 49,
-      "endLine": 73,
-      "summary": "char1d_integral: ∫_{AddCircle 1} fourier a · conj(fourier b) = δ_{a,b}, extracted from orthonormal_fourier via orthonormal_iff_ite and ContinuousMap.inner_toLp, with volume = haarAddCircle on the unit circle.",
+      "startLine": 47,
+      "endLine": 65,
+      "summary": "char1d_integral: ∫_{AddCircle 1} fourier a · conj(fourier b) = δ_{a,b}, extracted from orthonormal_fourier via orthonormal_iff_ite and ContinuousMap.inner_toLp, using volume = haarAddCircle on the unit circle (T = 1). The by_cases on a = b aligns the ite branches (Ne.symm for the off-diagonal).",
       "mathContext": "$\\int_{\\mathbb{R}/\\mathbb{Z}} e^{2\\pi i a x}\\,e^{-2\\pi i b x}\\,dx = \\delta_{a,b}$."
     },
     {
       "id": "n-dimensional",
-      "title": "n-Dimensional Orthonormality and the Fourier-Coefficient Form",
-      "startLine": 74,
+      "title": "n-Dimensional Orthonormality via Fubini",
+      "startLine": 67,
+      "endLine": 96,
+      "summary": "torusChar_orthonormal: the torus orthonormality ∫_{Tⁿ} e_j conj(e_k) = δ_{j,k}. The integrand is rewritten pointwise as ∏ᵢ fourier(jᵢ)·conj(fourier(kᵢ)) via map_prod + Finset.prod_mul_distrib; integral_fintype_prod_volume_eq_prod (Fubini) factors it into ∏ᵢ ∫ ... = ∏ᵢ δ_{jᵢ,kᵢ} by char1d_integral; and the delta-product collapses — if j = k all factors are 1, else Function.ne_iff supplies a coordinate with jᵢ ≠ kᵢ and Finset.prod_eq_zero kills the product.",
+      "mathContext": "$\\prod_i \\delta_{j_i,k_i} = \\delta_{j,k}$."
+    },
+    {
+      "id": "coefficient-form",
+      "title": "The Fourier-Coefficient Form",
+      "startLine": 98,
       "endLine": 108,
-      "summary": "torusChar_orthonormal: the torus orthonormality ∫_{Tⁿ} e_j conj(e_k) = δ_{j,k} via conj/product distribution, Fubini, char1d_integral, and the delta-product collapse; fourierCoeffND_torusChar: the same relation read through the parent's coefficient as fourierCoeffND (torusChar k) j = δ_{k,j}.",
-      "mathContext": "$\\prod_i \\delta_{j_i,k_i} = \\delta_{j,k}$; $\\widehat{e_k}(j) = \\delta_{k,j}$."
+      "summary": "fourierCoeffND_torusChar: the orthonormality restated through the parent's coefficient, fourierCoeffND (torusChar k) j = δ_{k,j} — the j-th Fourier coefficient of the character e_k is the Kronecker delta at k, i.e. the characters are an orthonormal system read off by the Fourier transform. A one-line unfold + rewrite by torusChar_orthonormal.",
+      "mathContext": "$\\widehat{e_k}(j) = \\delta_{k,j}$."
     }
   ],
   "openQuestions": [
