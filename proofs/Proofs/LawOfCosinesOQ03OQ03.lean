@@ -630,6 +630,171 @@ theorem hyperbolic_law_of_sines (t : HyperbolicTriangle) :
   · rw [div_eq_div_iff hB hC]; linear_combination law_of_sines_bc t
 
 -- ============================================================
+-- PART 9a: The FIRST (dual) law of cosines, recovered from the SECOND
+-- ============================================================
+
+/-- **Product of two `sinh`-numerators equals the Gram numerator (pair `a,b`).**
+    Both `sinh a · sin B · sin C` and `sinh b · sin A · sin C` are positive and square to
+    the common Gram numerator, so their product — being positive with square `G²` — equals
+    `G` itself. This is the sign-resolved companion of `sinh_*_num_sq`, needed to evaluate the
+    product `sinh a · sinh b` that appears in the first law of cosines. -/
+private theorem sinh_prod_ab (t : HyperbolicTriangle) :
+    Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+        * (Real.sinh t.b * (Real.sin t.A * Real.sin t.C)) = gramNumerator t := by
+  have hpa : 0 < Real.sinh t.a * (Real.sin t.B * Real.sin t.C) :=
+    mul_pos (sinh_a_pos t) (mul_pos (sin_B_pos t) (sin_C_pos t))
+  have hpb : 0 < Real.sinh t.b * (Real.sin t.A * Real.sin t.C) :=
+    mul_pos (sinh_b_pos t) (mul_pos (sin_A_pos t) (sin_C_pos t))
+  have hGpos : 0 < gramNumerator t := by
+    rw [← sinh_a_num_sq t]; exact pow_pos hpa 2
+  have hsq : (Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+      * (Real.sinh t.b * (Real.sin t.A * Real.sin t.C))) ^ 2 = (gramNumerator t) ^ 2 := by
+    rw [mul_pow, sinh_a_num_sq t, sinh_b_num_sq t]; ring
+  exact eq_of_sq_eq_of_pos hsq (mul_pos hpa hpb) hGpos
+
+/-- **Product of two `sinh`-numerators (pair `b,c`).** -/
+private theorem sinh_prod_bc (t : HyperbolicTriangle) :
+    Real.sinh t.b * (Real.sin t.A * Real.sin t.C)
+        * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B)) = gramNumerator t := by
+  have hpb : 0 < Real.sinh t.b * (Real.sin t.A * Real.sin t.C) :=
+    mul_pos (sinh_b_pos t) (mul_pos (sin_A_pos t) (sin_C_pos t))
+  have hpc : 0 < Real.sinh t.c * (Real.sin t.A * Real.sin t.B) :=
+    mul_pos (sinh_c_pos t) (mul_pos (sin_A_pos t) (sin_B_pos t))
+  have hGpos : 0 < gramNumerator t := by
+    rw [← sinh_b_num_sq t]; exact pow_pos hpb 2
+  have hsq : (Real.sinh t.b * (Real.sin t.A * Real.sin t.C)
+      * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B))) ^ 2 = (gramNumerator t) ^ 2 := by
+    rw [mul_pow, sinh_b_num_sq t, sinh_c_num_sq t]; ring
+  exact eq_of_sq_eq_of_pos hsq (mul_pos hpb hpc) hGpos
+
+/-- **Product of two `sinh`-numerators (pair `a,c`).** -/
+private theorem sinh_prod_ac (t : HyperbolicTriangle) :
+    Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+        * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B)) = gramNumerator t := by
+  have hpa : 0 < Real.sinh t.a * (Real.sin t.B * Real.sin t.C) :=
+    mul_pos (sinh_a_pos t) (mul_pos (sin_B_pos t) (sin_C_pos t))
+  have hpc : 0 < Real.sinh t.c * (Real.sin t.A * Real.sin t.B) :=
+    mul_pos (sinh_c_pos t) (mul_pos (sin_A_pos t) (sin_B_pos t))
+  have hGpos : 0 < gramNumerator t := by
+    rw [← sinh_a_num_sq t]; exact pow_pos hpa 2
+  have hsq : (Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+      * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B))) ^ 2 = (gramNumerator t) ^ 2 := by
+    rw [mul_pow, sinh_a_num_sq t, sinh_c_num_sq t]; ring
+  exact eq_of_sq_eq_of_pos hsq (mul_pos hpa hpc) hGpos
+
+/-- **First hyperbolic law of cosines at vertex `C`.**
+
+      cosh c = cosh a · cosh b − sinh a · sinh b · cos C.
+
+    Unlike the *second* law (`lawC`, a structure field relating a side to the two
+    *angles*), the first law relates a side to the other two *sides*, exactly mirroring the
+    Euclidean law of cosines. Remarkably, it is **not an independent axiom**: it is a
+    theorem, derived here purely from the three second laws. Clearing denominators reduces it
+    to the polynomial identity `(cos C + cos A cos B)·sin²C = (cos A + cos B cos C)(cos B +
+    cos A cos C) − G·cos C`, where `G` is the shared Gram numerator; the `sinh a · sinh b`
+    term is evaluated through `sinh_prod_ab`. This shows the two laws of cosines are two faces
+    of a single relation. -/
+theorem first_law_cosines_C (t : HyperbolicTriangle) :
+    Real.cosh t.c
+      = Real.cosh t.a * Real.cosh t.b - Real.sinh t.a * Real.sinh t.b * Real.cos t.C := by
+  have hsA := sin_A_pos t
+  have hsB := sin_B_pos t
+  have hsC := sin_C_pos t
+  have hca : Real.cosh t.a * (Real.sin t.B * Real.sin t.C)
+      = Real.cos t.A + Real.cos t.B * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsB.ne' hsC.ne')).mp (cosh_a_eq t)
+  have hcb : Real.cosh t.b * (Real.sin t.A * Real.sin t.C)
+      = Real.cos t.B + Real.cos t.A * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsC.ne')).mp (cosh_b_eq t)
+  have hcc : Real.cosh t.c * (Real.sin t.A * Real.sin t.B)
+      = Real.cos t.C + Real.cos t.A * Real.cos t.B :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsB.ne')).mp (cosh_c_eq t)
+  have hab : Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+        * (Real.sinh t.b * (Real.sin t.A * Real.sin t.C))
+      = Real.cos t.A ^ 2 + Real.cos t.B ^ 2 + Real.cos t.C ^ 2
+        + 2 * Real.cos t.A * Real.cos t.B * Real.cos t.C - 1 := sinh_prod_ab t
+  have pC : Real.sin t.C ^ 2 = 1 - Real.cos t.C ^ 2 := by
+    have := Real.sin_sq_add_cos_sq t.C; linarith
+  have hDpos : (0 : ℝ) < Real.sin t.A * Real.sin t.B * Real.sin t.C ^ 2 :=
+    mul_pos (mul_pos hsA hsB) (pow_pos hsC 2)
+  have GEQ : Real.cosh t.c * (Real.sin t.A * Real.sin t.B * Real.sin t.C ^ 2)
+      = (Real.cosh t.a * Real.cosh t.b
+          - Real.sinh t.a * Real.sinh t.b * Real.cos t.C)
+        * (Real.sin t.A * Real.sin t.B * Real.sin t.C ^ 2) := by
+    linear_combination Real.sin t.C ^ 2 * hcc - hca * hcb
+      + Real.cos t.C * hab
+      + (Real.cos t.C + Real.cos t.A * Real.cos t.B) * pC
+  exact mul_right_cancel₀ hDpos.ne' GEQ
+
+/-- **First hyperbolic law of cosines at vertex `A`.**
+      cosh a = cosh b · cosh c − sinh b · sinh c · cos A. -/
+theorem first_law_cosines_A (t : HyperbolicTriangle) :
+    Real.cosh t.a
+      = Real.cosh t.b * Real.cosh t.c - Real.sinh t.b * Real.sinh t.c * Real.cos t.A := by
+  have hsA := sin_A_pos t
+  have hsB := sin_B_pos t
+  have hsC := sin_C_pos t
+  have hca : Real.cosh t.a * (Real.sin t.B * Real.sin t.C)
+      = Real.cos t.A + Real.cos t.B * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsB.ne' hsC.ne')).mp (cosh_a_eq t)
+  have hcb : Real.cosh t.b * (Real.sin t.A * Real.sin t.C)
+      = Real.cos t.B + Real.cos t.A * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsC.ne')).mp (cosh_b_eq t)
+  have hcc : Real.cosh t.c * (Real.sin t.A * Real.sin t.B)
+      = Real.cos t.C + Real.cos t.A * Real.cos t.B :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsB.ne')).mp (cosh_c_eq t)
+  have hbc : Real.sinh t.b * (Real.sin t.A * Real.sin t.C)
+        * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B))
+      = Real.cos t.A ^ 2 + Real.cos t.B ^ 2 + Real.cos t.C ^ 2
+        + 2 * Real.cos t.A * Real.cos t.B * Real.cos t.C - 1 := sinh_prod_bc t
+  have pA : Real.sin t.A ^ 2 = 1 - Real.cos t.A ^ 2 := by
+    have := Real.sin_sq_add_cos_sq t.A; linarith
+  have hDpos : (0 : ℝ) < Real.sin t.A ^ 2 * Real.sin t.B * Real.sin t.C :=
+    mul_pos (mul_pos (pow_pos hsA 2) hsB) hsC
+  have GEQ : Real.cosh t.a * (Real.sin t.A ^ 2 * Real.sin t.B * Real.sin t.C)
+      = (Real.cosh t.b * Real.cosh t.c
+          - Real.sinh t.b * Real.sinh t.c * Real.cos t.A)
+        * (Real.sin t.A ^ 2 * Real.sin t.B * Real.sin t.C) := by
+    linear_combination Real.sin t.A ^ 2 * hca - hcb * hcc
+      + Real.cos t.A * hbc
+      + (Real.cos t.A + Real.cos t.B * Real.cos t.C) * pA
+  exact mul_right_cancel₀ hDpos.ne' GEQ
+
+/-- **First hyperbolic law of cosines at vertex `B`.**
+      cosh b = cosh a · cosh c − sinh a · sinh c · cos B. -/
+theorem first_law_cosines_B (t : HyperbolicTriangle) :
+    Real.cosh t.b
+      = Real.cosh t.a * Real.cosh t.c - Real.sinh t.a * Real.sinh t.c * Real.cos t.B := by
+  have hsA := sin_A_pos t
+  have hsB := sin_B_pos t
+  have hsC := sin_C_pos t
+  have hca : Real.cosh t.a * (Real.sin t.B * Real.sin t.C)
+      = Real.cos t.A + Real.cos t.B * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsB.ne' hsC.ne')).mp (cosh_a_eq t)
+  have hcb : Real.cosh t.b * (Real.sin t.A * Real.sin t.C)
+      = Real.cos t.B + Real.cos t.A * Real.cos t.C :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsC.ne')).mp (cosh_b_eq t)
+  have hcc : Real.cosh t.c * (Real.sin t.A * Real.sin t.B)
+      = Real.cos t.C + Real.cos t.A * Real.cos t.B :=
+    (eq_div_iff (mul_ne_zero hsA.ne' hsB.ne')).mp (cosh_c_eq t)
+  have hac : Real.sinh t.a * (Real.sin t.B * Real.sin t.C)
+        * (Real.sinh t.c * (Real.sin t.A * Real.sin t.B))
+      = Real.cos t.A ^ 2 + Real.cos t.B ^ 2 + Real.cos t.C ^ 2
+        + 2 * Real.cos t.A * Real.cos t.B * Real.cos t.C - 1 := sinh_prod_ac t
+  have pB : Real.sin t.B ^ 2 = 1 - Real.cos t.B ^ 2 := by
+    have := Real.sin_sq_add_cos_sq t.B; linarith
+  have hDpos : (0 : ℝ) < Real.sin t.A * Real.sin t.B ^ 2 * Real.sin t.C :=
+    mul_pos (mul_pos hsA (pow_pos hsB 2)) hsC
+  have GEQ : Real.cosh t.b * (Real.sin t.A * Real.sin t.B ^ 2 * Real.sin t.C)
+      = (Real.cosh t.a * Real.cosh t.c
+          - Real.sinh t.a * Real.sinh t.c * Real.cos t.B)
+        * (Real.sin t.A * Real.sin t.B ^ 2 * Real.sin t.C) := by
+    linear_combination Real.sin t.B ^ 2 * hcb - hca * hcc
+      + Real.cos t.B * hac
+      + (Real.cos t.B + Real.cos t.A * Real.cos t.C) * pB
+  exact mul_right_cancel₀ hDpos.ne' GEQ
+
+-- ============================================================
 -- PART 10: Realizability — the defect condition A+B+C<π is SUFFICIENT
 -- ============================================================
 
