@@ -97,31 +97,35 @@ theorem admissible_diam_ge3 {a : Finset ℕ} (ha : Admissible a) (hne : a.Nonemp
       ((ZMod.natCast_eq_natCast_iff _ _ _).mpr (Nat.mod_modEq _ 3)).symm
     rw [e1, hmod, ht]
     exact ZMod.natCast_rightInverse s3
-  -- the rank injection into `range (2·⌊(max-min)/2/3⌋ + 2)`
-  have hmap : ∀ x ∈ a,
-      ((x - a.min' hne) / 2 - ((x - a.min' hne) / 2 + 2 - t) / 3)
-        ∈ Finset.range (2 * ((a.max' hne - a.min' hne) / 2 / 3) + 2) := by
-    intro x hx
-    rw [Finset.mem_range]
-    have hmx : a.min' hne ≤ x := a.min'_le x hx
-    have hxM : x ≤ a.max' hne := a.le_max' x hx
-    have h2 := havoid x hx
-    obtain ⟨u, hu⟩ := hdvd x hx
-    omega
-  have hinj : Set.InjOn
-      (fun x => (x - a.min' hne) / 2 - ((x - a.min' hne) / 2 + 2 - t) / 3) a := by
+  -- pass to the half-coordinate set `S = { (x-min)/2 : x ∈ a }`, then count via
+  -- `card_le_of_avoid_mod3`
+  set S := a.image (fun x => (x - a.min' hne) / 2) with hS
+  have hScard : S.card = a.card := by
+    rw [hS]
+    apply Finset.card_image_of_injOn
     intro x hx x' hx' h
     simp only at h
     have hmx : a.min' hne ≤ x := a.min'_le x hx
     have hmx' : a.min' hne ≤ x' := a.min'_le x' hx'
-    have h2 := havoid x hx
-    have h2' := havoid x' hx'
     obtain ⟨u, hu⟩ := hdvd x hx
     obtain ⟨u', hu'⟩ := hdvd x' hx'
     omega
+  have hSbound : ∀ y ∈ S, y ≤ (a.max' hne - a.min' hne) / 2 := by
+    intro y hy
+    rw [hS] at hy
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+    have hmx : a.min' hne ≤ x := a.min'_le x hx
+    have hxM : x ≤ a.max' hne := a.le_max' x hx
+    obtain ⟨u, hu⟩ := hdvd x hx
+    omega
+  have hSavoid : ∀ y ∈ S, y % 3 ≠ t := by
+    intro y hy
+    rw [hS] at hy
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hy
+    exact havoid x hx
   have hcard : a.card ≤ 2 * ((a.max' hne - a.min' hne) / 2 / 3) + 2 := by
-    have h := Finset.card_le_card_of_injOn hmap hinj
-    simpa using h
+    rw [← hScard]
+    exact card_le_of_avoid_mod3 htlt hSbound hSavoid
   omega
 
 /-- **Sharpened lower bound (primes 2 and 3).** Any admissible `k`-set has largest
