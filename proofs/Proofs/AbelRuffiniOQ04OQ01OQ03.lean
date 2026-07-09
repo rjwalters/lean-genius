@@ -883,4 +883,47 @@ theorem mul_comm_of_card_fifteen {G : Type*} [Group G] [Finite G]
     (hcard.trans (by norm_num)) (by norm_num)
     (huniq_of_lt (by norm_num) (by norm_num)) c hc (by norm_num) a b
 
+/-- **Coprime prime index ⟹ cyclic.**  The sharp upgrade of `mul_comm_of_prime_index_coprime`
+from *abelian* to *cyclic*, under exactly the same hypotheses (`Nat.card G = p·q`, `q` prime,
+`p ∤ q`, the divisor condition `huniq`, and `gcd(q, p−1) = 1`).  Being abelian (previous
+theorem), an order-`p` element `c` and an order-`q` element `d` (both from Cauchy) commute,
+and their coprime orders multiply: `orderOf (c·d) = p·q = |G|` via
+`orderOf_mul_eq_mul_orderOf_of_coprime`, so `c·d` generates `G`
+(`isCyclic_of_orderOf_eq_card`).  This yields the *full* classical classification of order-`pq`
+groups in the coprime regime: up to isomorphism there is a unique such group, the cyclic one. -/
+theorem isCyclic_of_prime_index_coprime {G : Type*} [Group G] [Finite G] {p q : ℕ}
+    [hp : Fact p.Prime] (hq : q.Prime)
+    (hcard : Nat.card G = p * q) (hpq : ¬ (p ∣ q))
+    (huniq : ∀ d : ℕ, d ∣ q → d % p = 1 → d = 1)
+    (hcop : Nat.Coprime q (p - 1)) : IsCyclic G := by
+  haveI : Fact q.Prime := ⟨hq⟩
+  haveI : Fintype G := Fintype.ofFinite G
+  obtain ⟨c, hc⟩ : ∃ x : G, orderOf x = p :=
+    exists_prime_orderOf_dvd_card p
+      (by rw [← Nat.card_eq_fintype_card, hcard]; exact dvd_mul_right p q)
+  obtain ⟨d, hd⟩ : ∃ x : G, orderOf x = q :=
+    exists_prime_orderOf_dvd_card q
+      (by rw [← Nat.card_eq_fintype_card, hcard]; exact dvd_mul_left q p)
+  have hcomm : ∀ a b : G, a * b = b * a :=
+    mul_comm_of_prime_index_coprime hq hcard hpq huniq c hc hcop
+  have hcd : Commute c d := hcomm c d
+  have hcoprime : (orderOf c).Coprime (orderOf d) := by
+    rw [hc, hd]
+    exact (Nat.coprime_primes hp.out hq).mpr (by rintro rfl; exact hpq (dvd_refl p))
+  have horder : orderOf (c * d) = p * q := by
+    rw [hcd.orderOf_mul_eq_mul_orderOf_of_coprime hcoprime, hc, hd]
+  exact isCyclic_of_orderOf_eq_card (c * d) (by rw [horder, hcard])
+
+/-- **Every group of order `15` is cyclic** — the complete classification of order-`15` groups:
+up to isomorphism there is exactly one, namely `C₁₅`.  Immediate from
+`isCyclic_of_prime_index_coprime` with `15 = 5·3` (`5 ∤ 3`, `gcd(3, 4) = 1`).  This is the final
+strengthening of the chain `not_isSimpleGroup_order5` → `isSolvable_…` → `mul_comm_of_card_fifteen`
+(abelian) → cyclic. -/
+theorem isCyclic_of_card_fifteen {G : Type*} [Group G] [Finite G]
+    (hcard : Nat.card G = 15) : IsCyclic G := by
+  haveI : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  exact isCyclic_of_prime_index_coprime (p := 5) (q := 3) (by norm_num)
+    (hcard.trans (by norm_num)) (by norm_num)
+    (huniq_of_lt (by norm_num) (by norm_num)) (by norm_num)
+
 end AbelRuffiniSylowElim
