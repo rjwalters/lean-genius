@@ -654,4 +654,147 @@ theorem exists_refinement_energy_gain_of_onesided_deviation (G : SimpleGraph V)
       hA' hB' hA'R hAcR hAne hAR hB'R hBcR hBne hBR
       hnA' hnB' hnBc eps hε hBside
 
+-- ═══════════════════════════════════════════════════════════════════
+-- PART VII: DISCHARGING WITNESS FRESHNESS FROM A GENUINE PARTITION
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **A nonempty subset of one part differs from every other part.**  In a
+    pairwise-disjoint family `fam`, if `S ⊆ A` is nonempty and `Q ∈ fam` is a part
+    *distinct from* `A`, then `S ≠ Q`.  Reason: `Q` and `A` are disjoint, so `Q`
+    contains no point of `A`, whereas the nonempty `S ⊆ A` does.
+
+    This is the structural fact behind every "freshness" side-condition of the
+    refinement lemmas.  The energy-increment machinery insists that the newly
+    carved sub-parts (`A'`, `A \ A'`, …) are *not already present* in the family
+    being refined, because inserting a duplicate part into a `Finset` is a no-op
+    and would silently break the intended split.  In a genuine partition that can
+    never happen, and this lemma is why. -/
+theorem ne_of_subset_part_of_disjoint
+    (fam : Finset (Finset V))
+    (hdisj : ∀ P ∈ fam, ∀ Q ∈ fam, P ≠ Q → Disjoint P Q)
+    (A S Q : Finset V) (hA : A ∈ fam) (hQ : Q ∈ fam) (hQA : Q ≠ A)
+    (hSA : S ⊆ A) (hSne : S.Nonempty) : S ≠ Q := by
+  intro heq
+  obtain ⟨x, hx⟩ := hSne
+  have hxA : x ∈ A := hSA hx
+  have hxQ : x ∈ Q := heq ▸ hx
+  exact absurd hxA (Finset.disjoint_left.mp (hdisj Q hQ A hA hQA) hxQ)
+
+/-- **A nonempty subset of `A` differs from any subset of a disjoint part `B`.**
+    If `Disjoint A B`, `S ⊆ A` is nonempty and `T ⊆ B`, then `S ≠ T` — the two
+    live in disjoint parts, so a common element would sit in `A ∩ B = ∅`.  Used
+    to separate witness sub-parts of `A` (namely `A'`, `A \ A'`) from witness
+    sub-parts of the disjoint partner `B` (namely `B'`, `B \ B'`), which are
+    *not* members of the ambient family and so out of reach of
+    `ne_of_subset_part_of_disjoint`. -/
+theorem ne_of_subset_disjoint_parts
+    (A B S T : Finset V) (hAB : Disjoint A B)
+    (hSA : S ⊆ A) (hTB : T ⊆ B) (hSne : S.Nonempty) : S ≠ T := by
+  intro heq
+  obtain ⟨x, hx⟩ := hSne
+  have hxA : x ∈ A := hSA hx
+  have hxB : x ∈ B := hTB (heq ▸ hx)
+  exact absurd hxA (Finset.disjoint_right.mp hAB hxB)
+
+/-- **Irregular pair in a genuine partition ⇒ refinement with an energy jump —
+    freshness discharged.**  This is `exists_refinement_energy_gain_of_onesided_deviation`
+    with *all eight* freshness side-conditions replaced by the single, natural
+    hypothesis that the ambient family `insert A (insert B R)` is a genuine
+    partition: its parts are pairwise disjoint (`hdisj`), `A` and `B` are two
+    distinct genuine parts (`hAR`, `hBR`, `hAB` say `A, B ∉ R` and `A ≠ B`).
+
+    From disjointness alone, the two structural lemmas above discharge every
+    freshness obligation:
+
+    * each witness sub-part (`A'`, `A \ A'`) is a nonempty subset of `A`, hence —
+      by `ne_of_subset_part_of_disjoint` — distinct from every other part of the
+      family, and — by `ne_of_subset_disjoint_parts` — distinct from every
+      sub-part of the disjoint partner `B`;
+    * symmetrically for `B'`, `B \ B'`;
+    * `A ≠ B` and `A, B ∉ R` handle the whole-part obligations directly.
+
+    The card-`≥ 1` obligations collapse to plain nonemptiness of the four
+    sub-parts and of `B`.  What remains is exactly the deviation disjunction
+    produced by `exists_onesided_deviation_of_irregular`.  This is the first
+    statement in which a *bare partition + irregular witness* — with no bespoke
+    non-membership bookkeeping — yields the AFKS energy increment, closing the
+    freshness gap flagged by `exists_refinement_energy_gain_of_onesided_deviation`. -/
+theorem exists_refinement_energy_gain_of_irregular_in_partition
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B A' B' : Finset V)
+    (hdisj : ∀ P ∈ insert A (insert B R), ∀ Q ∈ insert A (insert B R),
+      P ≠ Q → Disjoint P Q)
+    (hAR : A ∉ R) (hBR : B ∉ R) (hAB : A ≠ B)
+    (hA' : A' ⊆ A) (hB' : B' ⊆ B)
+    (hA'ne : A'.Nonempty) (hAcne : (A \ A').Nonempty)
+    (hB'ne : B'.Nonempty) (hBcne : (B \ B').Nonempty)
+    (hBne : B.Nonempty)
+    (eps : ℚ) (hε : 0 ≤ eps)
+    (hdev : |edgeDensity G A' B - edgeDensity G A B| ≥ eps / 2 ∨
+            |edgeDensity G A' B' - edgeDensity G A' B| ≥ eps / 2) :
+    ∃ R' : Finset (Finset V),
+      partitionEnergy G (insert A (insert B R)) +
+          (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤ partitionEnergy G R' := by
+  -- Basic membership / disjointness facts about the genuine partition.
+  have hAfam : A ∈ insert A (insert B R) := Finset.mem_insert_self _ _
+  have hBfam : B ∈ insert A (insert B R) :=
+    Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
+  have disjAB : Disjoint A B := hdisj A hAfam B hBfam hAB
+  have memfam_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ∈ insert A (insert B R) :=
+    fun hQ => Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hQ)
+  have neA_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ≠ A := fun hQ h => hAR (h ▸ hQ)
+  have neB_of_R : ∀ {Q : Finset V}, Q ∈ R → Q ≠ B := fun hQ h => hBR (h ▸ hQ)
+  -- Convenient nonempty ⇒ (1 : ℚ) ≤ card.
+  have cardQ : ∀ {S : Finset V}, S.Nonempty → (1 : ℚ) ≤ (S.card : ℚ) := by
+    intro S hS
+    have h1 : 1 ≤ S.card := Finset.card_pos.mpr hS
+    exact_mod_cast h1
+  -- A' and A \ A' are nonempty subsets of A; B' and B \ B' of B.
+  have hAc' : A \ A' ⊆ A := Finset.sdiff_subset
+  have hBc' : B \ B' ⊆ B := Finset.sdiff_subset
+  -- ─── A-side freshness ─────────────────────────────────────────────
+  have hA'R_ : A' ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts A B A' B disjAB hA' (Finset.Subset.refl B) hA'ne,
+      fun hmem => ne_of_subset_part_of_disjoint _ hdisj A A' A' hAfam
+        (memfam_of_R hmem) (neA_of_R hmem) hA' hA'ne rfl⟩
+  have hAcR_ : A \ A' ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts A B (A \ A') B disjAB hAc' (Finset.Subset.refl B) hAcne,
+      fun hmem => ne_of_subset_part_of_disjoint _ hdisj A (A \ A') (A \ A') hAfam
+        (memfam_of_R hmem) (neA_of_R hmem) hAc' hAcne rfl⟩
+  have hAne_ : A' ≠ A \ A' := by
+    intro heq
+    obtain ⟨x, hx⟩ := hA'ne
+    exact absurd hx (Finset.disjoint_right.mp disjoint_sdiff_self_right (heq ▸ hx))
+  have hAR_ : A ∉ insert B R := by
+    simp only [Finset.mem_insert, not_or]; exact ⟨hAB, hAR⟩
+  -- ─── B-side freshness (against `insert A' (insert (A \ A') R)`) ────
+  have hB'R_ : B' ∉ insert A' (insert (A \ A') R) := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts B A B' A' disjAB.symm hB' hA' hB'ne,
+      ne_of_subset_disjoint_parts B A B' (A \ A') disjAB.symm hB' hAc' hB'ne,
+      fun hmem => ne_of_subset_part_of_disjoint _ hdisj B B' B' hBfam
+        (memfam_of_R hmem) (neB_of_R hmem) hB' hB'ne rfl⟩
+  have hBcR_ : B \ B' ∉ insert A' (insert (A \ A') R) := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts B A (B \ B') A' disjAB.symm hBc' hA' hBcne,
+      ne_of_subset_disjoint_parts B A (B \ B') (A \ A') disjAB.symm hBc' hAc' hBcne,
+      fun hmem => ne_of_subset_part_of_disjoint _ hdisj B (B \ B') (B \ B') hBfam
+        (memfam_of_R hmem) (neB_of_R hmem) hBc' hBcne rfl⟩
+  have hBne_ : B' ≠ B \ B' := by
+    intro heq
+    obtain ⟨x, hx⟩ := hB'ne
+    exact absurd hx (Finset.disjoint_right.mp disjoint_sdiff_self_right (heq ▸ hx))
+  have hBR_ : B ∉ insert A' (insert (A \ A') R) := by
+    simp only [Finset.mem_insert, not_or]
+    exact ⟨ne_of_subset_disjoint_parts B A B A' disjAB.symm (Finset.Subset.refl B) hA' hBne,
+      ne_of_subset_disjoint_parts B A B (A \ A') disjAB.symm (Finset.Subset.refl B) hAc' hBne,
+      hBR⟩
+  -- Assemble via the S10 single-existential interface.
+  exact exists_refinement_energy_gain_of_onesided_deviation G R A B A' B'
+    hA' hB' hA'R_ hAcR_ hAne_ hAR_ hB'R_ hBcR_ hBne_ hBR_
+    (cardQ hA'ne) (cardQ hAcne) (cardQ hB'ne) (cardQ hBcne) (cardQ hBne)
+    eps hε hdev
+
 end Szemeredi.RegularityOQ04Bridge
