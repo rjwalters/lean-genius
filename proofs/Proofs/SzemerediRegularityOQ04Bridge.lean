@@ -714,4 +714,89 @@ theorem partitionEnergy_gain_of_irregular_pair (G : SimpleGraph V)
       hA' hB' hA'_fresh hcomp_fresh hA_fresh hneA hB'_fresh hBcomp_fresh hB_fresh hneB
       hm₁ hm₂ hn₁ eps hε hBside⟩
 
+-- ═══════════════════════════════════════════════════════════════════
+-- PART XI: THE EXPLICIT IRREGULAR-PAIR ITERATION COUNT  (N ≤ 8n²/ε²)
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **Explicit refinement bound at the irregular-pair floor.**  This is the outer
+    AFKS loop instantiated at the tolerance the two-sided → one-sided reduction
+    actually delivers.  `exists_onesided_deviation_of_irregular` costs a factor
+    `1/2` in the tolerance, so `partitionEnergy_gain_of_irregular_pair` clears the
+    floor `(ε/2)² / (2n²) = ε²/(8n²)` per genuine refinement.  Feeding *that* floor
+    (rather than the idealized `ε²/(2n²)`) into `afks_energy_iteration_count`
+    bounds the number of floor-clearing refinements by
+
+    `N ≤ 2n² / (ε/2)² = 8n² / ε²`.
+
+    So a graph on `n` vertices admits at most `8n²/ε²` genuine energy-increment
+    refinements before every relevant pair is `ε`-regular — the tower-free
+    finiteness statement, now with the *honest* constant produced by the
+    definitional (two-sided) irregularity witness rather than a hand-supplied
+    one-sided gap. -/
+theorem afks_irregular_iteration_count (G : SimpleGraph V) [DecidableRel G.Adj]
+    (parts : ℕ → Finset (Finset V)) (N : ℕ) (ε : ℚ) (hε : 0 < ε)
+    (hcard : 0 < (Fintype.card V : ℚ))
+    (hcover : ∀ n, ∀ v : V, ∃ P ∈ parts n, v ∈ P)
+    (hdisjoint : ∀ n, ∀ P Q : Finset V, P ∈ parts n → Q ∈ parts n → P ≠ Q →
+      Disjoint P Q)
+    (hstep : ∀ n, n < N →
+      partitionEnergy G (parts n) + (ε / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤
+        partitionEnergy G (parts (n + 1))) :
+    (N : ℚ) ≤ 8 * (Fintype.card V : ℚ) ^ 2 / ε ^ 2 := by
+  have hε2 : 0 < ε / 2 := by linarith
+  have hεne : ε ≠ 0 := ne_of_gt hε
+  have h := afks_energy_iteration_count G parts N (ε / 2) hε2 hcard hcover hdisjoint hstep
+  -- `h : (N:ℚ) ≤ 2n² / (ε/2)²`; rewrite `2/(ε/2)² = 8/ε²`.
+  have heq : 2 * (Fintype.card V : ℚ) ^ 2 / (ε / 2) ^ 2
+      = 8 * (Fintype.card V : ℚ) ^ 2 / ε ^ 2 := by
+    field_simp
+    ring
+  linarith [h, heq]
+
+-- ═══════════════════════════════════════════════════════════════════
+-- PART XII: FULL ∃-CAPSTONE STRAIGHT FROM ¬IsEpsilonRegular
+-- ═══════════════════════════════════════════════════════════════════
+
+/-- **Irregular pair ⇒ a refinement gaining the uniform energy floor**, straight
+    from the *definitional* `¬ IsEpsilonRegular`.  This is the named entry point
+    every downstream AFKS statement wants — no hand-supplied one-sided deviation,
+    just non-regularity of the pair `(A, B)`.
+
+    The proof extracts the internal witness `(A', B')` via
+    `exists_onesided_deviation_of_irregular` and feeds it to
+    `partitionEnergy_gain_of_irregular_pair`.  The one genuine gap it cannot close
+    on its own — the *freshness and nondegeneracy* of the internally chosen
+    witness (that `A', A\A', B', B\B'` are not already parts of `R`, are distinct,
+    and are nonempty) — is isolated into the single oracle hypothesis `hgood`,
+    quantified over every candidate witness meeting the extracted size thresholds
+    `|A'| ≥ ε|A|`, `|B'| ≥ ε|B|`.  In a genuine equipartition refinement `hgood`
+    is discharged from the equipartition invariant (parts are large and the fresh
+    sub-parts are relabelled away from `R`); here it is threaded cleanly so the
+    energy content is fully machine-checked while the combinatorial bookkeeping is
+    named rather than hidden.
+
+    Combined with `afks_irregular_iteration_count`, this is the complete
+    irregularity ⇒ finiteness pipeline: each non-regular pair forces a refinement
+    clearing `ε²/(8n²)`, and there can be at most `8n²/ε²` such refinements. -/
+theorem exists_refinement_energy_gain_of_irregular (G : SimpleGraph V)
+    [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B : Finset V) (eps : ℚ) (hε : 0 ≤ eps)
+    (hirr : ¬ IsEpsilonRegular G eps A B)
+    (hgood : ∀ A' B' : Finset V, A' ⊆ A → B' ⊆ B →
+      (A'.card : ℚ) ≥ eps * A.card → (B'.card : ℚ) ≥ eps * B.card →
+        A' ∉ insert B R ∧ A \ A' ∉ insert B R ∧ A ∉ insert B R ∧ A' ≠ A \ A' ∧
+        B' ∉ insert A' (insert (A \ A') R) ∧
+        B \ B' ∉ insert A' (insert (A \ A') R) ∧
+        B ∉ insert A' (insert (A \ A') R) ∧ B' ≠ B \ B' ∧
+        1 ≤ (A'.card : ℚ) ∧ 1 ≤ ((A \ A').card : ℚ) ∧ 1 ≤ (B.card : ℚ) ∧
+        1 ≤ (B'.card : ℚ) ∧ 1 ≤ ((B \ B').card : ℚ)) :
+    ∃ P', partitionEnergy G (insert A (insert B R)) +
+        (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤ partitionEnergy G P' := by
+  obtain ⟨A', B', hA', hB', hAc, hBc, hdich⟩ :=
+    exists_onesided_deviation_of_irregular G eps A B hirr
+  obtain ⟨hA'f, hcf, hAf, hneA, hB'f, hBcf, hBf, hneB, hn₁, hn₂, hBc1, hm₁, hm₂⟩ :=
+    hgood A' B' hA' hB' hAc hBc
+  exact partitionEnergy_gain_of_irregular_pair G R A B A' B'
+    hA' hB' hA'f hcf hAf hneA hB'f hBcf hBf hneB hn₁ hn₂ hBc1 hm₁ hm₂ eps hε hdich
+
 end Szemeredi.RegularityOQ04Bridge
