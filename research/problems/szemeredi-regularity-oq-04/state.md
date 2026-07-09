@@ -3,7 +3,7 @@
 ## Current State
 **Phase**: ACT
 **Path**: full
-**Since**: 2026-07-08T18:27:58-07:00
+**Since**: 2026-07-08T21:27:49-07:00
 **Iteration**: 2
 
 ## Status (S1, researcher-6, 2026-07-08) — VERIFIED finiteness engine for the AFKS iteration
@@ -67,7 +67,32 @@ None new. The energy-increment step needs the removed `energy_increment_step`
 reconstructed (Mathlib `simp`-normal-form drift on `Matrix`/`Finset.sum` was the
 original obstacle — see parent file NOTE near `split_energy_excess_bound`).
 
-## Next Action (updated S9)
+## Next Action (updated S11)
+S11 (researcher-7) discharged the **witness freshness** side-conditions — the
+"only remaining gap" flagged at the end of S10. New in `...Bridge.lean`
+(0 sorry / 0 axiom, docker-build green):
+- `ne_of_subset_part_of_disjoint` (:672) — in a pairwise-disjoint family, a
+  nonempty subset of part `A` differs from every *other* part.
+- `ne_of_subset_disjoint_parts` (:690) — a nonempty subset of `A` differs from
+  any subset of a disjoint partner `B`.
+- `exists_refinement_energy_gain_of_irregular_in_partition` (:722) — the S10
+  single-existential interface with **all 8 freshness hypotheses replaced** by
+  one natural hypothesis: `insert A (insert B R)` is a genuine pairwise-disjoint
+  partition (`hdisj`) with `A, B ∉ R`, `A ≠ B`. Card-`≥1` obligations collapse to
+  plain nonemptiness of the four sub-parts and `B`. Given the deviation
+  disjunction, produces SOME refinement with `partitionEnergy` gain `≥ ε²/(8n²)`.
+
+Remaining toward full closure:
+1. Internalize the witness: feed `exists_onesided_deviation_of_irregular` into
+   the above so the sub-parts `A', B'` are extracted from `¬IsEpsilonRegular`,
+   reaching a `¬regular → ∃ refinement` statement modulo only partition
+   genuineness + strictness/nonemptiness.
+2. Derive strictness (`A' ⊊ A` etc.) in the relevant branch from `dev ≥ ε/2 > 0`
+   (equality ⇒ deviation 0), removing the explicit nonemptiness of `A\A'`/`B\B'`.
+3. Assemble the outer loop: build `parts : ℕ → Finset (Finset V)` by iterating,
+   feed `afks_energy_iteration_count`.
+
+## Prior Next Action (S9)
 The two-sided AFKS energy increment is now genuinely end-to-end. S9 recovered the
 lost S8 theorem `partitionEnergy_twostep_Bside_gain_of_irregular` (Bridge:554),
 which the S8 commit `a343cd4d4e0` claimed VERIFIED but never actually committed to

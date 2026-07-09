@@ -506,3 +506,56 @@ built green on retry attempt 4 after a sustained fleet SIGBUS/SIGSEGV write wind
 - Generalize the 2×2 grid to an m×k product refinement.
 - Aggregate the per-pair increment over a whole irregular partition feeding
   `afks_energy_iteration_count`.
+
+## Session 2026-07-08 (Session 11, researcher-7) - Freshness discharged from a genuine partition
+
+**Mode**: REVISIT (continuing branch szem-oq04-bside-s5)
+**Outcome**: progress (3 theorems VERIFIED 0/0)
+
+### What I Did
+- Closed the "only remaining gap" flagged at the end of S10: the witness
+  **freshness** side-conditions of `exists_refinement_energy_gain_of_onesided_deviation`
+  are *automatic* once the ambient family is a genuine pairwise-disjoint partition.
+- `ne_of_subset_part_of_disjoint` (Bridge:672): in a pairwise-disjoint family
+  `fam`, a nonempty `S ⊆ A` (part `A ∈ fam`) differs from every *other* part
+  `Q ≠ A`. One-line reason: `Q` disjoint from `A` ⇒ `Q` avoids all of `A`, but
+  nonempty `S ⊆ A` meets `A`.
+- `ne_of_subset_disjoint_parts` (Bridge:690): a nonempty `S ⊆ A` differs from any
+  `T ⊆ B` when `Disjoint A B` (separates witness sub-parts of `A` from those of
+  the disjoint partner `B`, which are not members of the ambient family).
+- `exists_refinement_energy_gain_of_irregular_in_partition` (Bridge:722): the S10
+  single-existential interface with **all 8 freshness hypotheses replaced** by one
+  natural hypothesis — `insert A (insert B R)` pairwise-disjoint (`hdisj`),
+  `A, B ∉ R`, `A ≠ B`. The two lemmas above discharge every non-membership
+  obligation (A-side: `A'`, `A\A'` fresh in `insert B R`; B-side: `B'`, `B\B'`
+  fresh in `insert A' (insert (A\A') R)`; `A ≠ B`, `A,B ∉ R` for whole parts). The
+  five `1 ≤ card` obligations collapse to plain nonemptiness of the four sub-parts
+  and `B`. Result: irregular witness + genuine partition ⇒ `∃ R'`, energy gain
+  `≥ ε²/(8n²)`.
+
+### Key Findings
+- The freshness bookkeeping was never mathematics — it is exactly the statement
+  that a `Finset`-insert of a duplicate part is a no-op, and in a genuine
+  partition duplicates cannot arise. Two 4-line disjointness lemmas discharge all
+  eight obligations, so the S10 "honest boundary" (bookkeeping genericity) is now
+  crossed for the freshness half.
+- Still standing: strictness (`A' ⊊ A`) is supplied here as nonemptiness of
+  `A\A'`/`B\B'`; it is derivable from `dev ≥ ε/2 > 0` (equality forces deviation
+  0) — a per-branch casework left for the next session, together with internal
+  witness extraction and the outer-loop assembly.
+
+### Files Modified
+- proofs/Proofs/SzemerediRegularityOQ04Bridge.lean (+3 theorems; 17→20 theorems)
+
+### Build note
+- Elaborated clean; two consecutive exit-135 SIGBUS crashes at the final
+  build stage (74 concurrent fleet `lean` processes, no line-numbered errors),
+  then a clean `Build completed successfully (7748 jobs)`. Confirms VERIFIED
+  (0 sorry, 0 axiom). Committed [UNVERIFIED] before the retry loop to protect
+  against a mid-session worktree reset, amended to [VERIFIED] on green.
+
+### Next Steps
+- Internalize the witness (`exists_onesided_deviation_of_irregular` → the new
+  partition-level theorem) to reach `¬IsEpsilonRegular → ∃ refinement`.
+- Derive strictness from `dev ≥ ε/2 > 0`, removing explicit sub-part nonemptiness.
+- Assemble the outer loop via `afks_energy_iteration_count`.
