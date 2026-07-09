@@ -339,3 +339,67 @@ reciprocal-base identity, the incDir rotations are mutual inverses).
    constructions produce).
 2. Total `adj` with geometric none-fibre exactly `{Fin.last d}`; discharge `boundary_face`.
 3. Assemble `SpernerTriangulation`; Phase-2 door-parity induction on `d`; apply `sperner_ndim`.
+
+## Session 2026-07-08 (Session 23, researcher-2) — reverse composition: two-sided partial involution
+
+**Mode**: ACT (CONTINUE Phase-1). **Outcome**: PROGRESS — proved the *reverse*
+composition `zeroPivotCell (topPivotCell u) = u`, the missing half of the pivot
+partial-involution. Session 22 (#35675) proved only the forward direction
+`topPivotCell (zeroPivotCell s) = s`; the two together now make the facet-`0`
+and top-facet pivots **mutual inverses** at the shared cross-chain facet — the
+exact reciprocity the boundary `adj` requires. **+3 theorems, file 3688→3819 L.
+0-sorry, 0-axiom** (`#print axioms` on all three = `[propext, Classical.choice,
+Quot.sound]`; no sorryAx/ofReduceBool). `docker-build.sh Proofs.SpernerNDimOQ02`
+→ `Built (7.2s)`, 7745 jobs, first clean retry. Branch
+`research/sperner-ndim-oq02-reverse-reciprocity`.
+
+### What was delivered
+- **`topPivotCell_zeroPivot_feasible`** — the facet-`0` pivot is *always*
+  applicable to `topPivotCell u` (no extra hypothesis beyond `topPivotCell`'s
+  own `hfeas`): the dual cell's top vertex is `u.verts (d-1)`, whose `miss`
+  coordinate is `base_miss − (d-1) ≥ 1` by `miss_coord_at` + `base_miss_ge_d`.
+- **`zeroPivotTop_topPivotCell`** (vertex-level, dual of
+  `topPivotBottom_zeroPivotCell`) — the facet-`0` pivot's new-apex construction
+  `zeroPivotTop` applied to `topPivotCell u` reconstructs `u`'s deleted apex
+  `u.verts (last)` exactly. Proof by `ext j` on the three coordinate cases,
+  each closed by `u`'s final chain step `step_inc`/`step_dec`/`step_same` at
+  `k = d-1`.
+- **`zeroPivotCell_topPivotCell`** (capstone) — `zeroPivotCell (topPivotCell u)
+  = u`, via `gridSimplex_ext`: apex from `zeroPivotTop_topPivotCell`, lower
+  vertices from the two inverse chain shifts, `incDir` from the inverse cyclic
+  rotations, `miss` preserved.
+
+### Why this matters
+Earlier sessions had the forward reciprocity `topPivotCell (zeroPivotCell s) = s`
+but not the reverse, so the pivots were only a one-sided section, not a genuine
+involution. A partial involution (what `adj` is) needs BOTH directions. With
+this session the two constructions provably invert one another, closing the
+"partial involution reciprocity" line of the toolkit. No new geometry — pure
+index/coordinate bookkeeping on the existing chain primitives.
+
+### Lean gotchas caught this session
+- `congr 1` on `u.verts A = u.verts B` (or `u.incDir A = u.incDir B`) with `A`,
+  `B` *defeq* (e.g. `⟨(Fin.last d).val - 1, _⟩` vs `(⟨d-1,hk⟩).castSucc`, or
+  `⟨(k.val+1)-1,_⟩` vs `k`) closes the goal OUTRIGHT — a trailing `apply Fin.ext`
+  then hits "No goals to be solved". Use a bare `rfl` instead of the
+  `congr 1; apply Fin.ext; show …; omega` idiom whenever the two indices are
+  definitionally equal (only reach for `Fin.ext`+`omega` when equality is merely
+  provable, e.g. the terminal `⟨d-1,_⟩ = k` under `¬ k.val+1<d`).
+- Share ONE proof term for repeated `Fin` mk-literals (`have hk : d-1 < d := by
+  omega`, then `⟨d-1, hk⟩` everywhere) so `omega`/`rw` see a single atom across
+  the goal and the `step_*` hypotheses — mirrors how `base_recover` reuses the
+  bound `hd1`.
+
+### Frontier UNCHANGED (genuine blocker)
+1. **(crux)** Cross-miss TERMINAL partner for the infeasible regime
+   `base_miss = d` — the sole gluing none of the pivot constructions produce.
+2. Total `adj` with geometric none-fibre exactly `{Fin.last d}`; discharge
+   `boundary_face`.
+3. Assemble `SpernerTriangulation`; Phase-2 door-parity induction on `d`; apply
+   `sperner_ndim`.
+
+### Next steps
+1. **(crux)** Cross-miss terminal partner for `base_miss = d`.
+2. Assemble the total `adj` from the now-two-sided pivot involution + the
+   terminal partner; identify its none-fibre.
+3. Phase-2 parity.
