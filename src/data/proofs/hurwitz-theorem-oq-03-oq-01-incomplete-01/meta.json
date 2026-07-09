@@ -89,7 +89,8 @@
       "A dimension bound and a classification are different claims: the parent proves finrank ℝ F ≤-in-{1,2}, but sharpness additionally requires witnesses for each value. ℝ and ℂ are those witnesses.",
       "Gelfand-Mazur makes the commutative case an exact ℝ-or-ℂ dichotomy, so {1,2} is not just an upper bound but the precise set of achievable dimensions once realizability is added.",
       "The realizability endpoints are elementary (finrank of ℝ over ℝ and of ℂ over ℝ) yet are exactly what turns the parent's one-sided bound into a complete characterization of the commutative case.",
-      "None of this touches the non-commutative division-ring case (ℍ at dim 4, and the non-associative octonions at dim 8), which needs Clifford-algebra / Radon-Hurwitz machinery and remains the parent's open sorry."
+      "None of this touches the non-commutative division-ring case (ℍ at dim 4, and the non-associative octonions at dim 8), which needs Clifford-algebra / Radon-Hurwitz machinery and remains the parent's open sorry.",
+      "The commutative case sits at the bottom of a three-rung ladder of division-algebra classifications over ℝ, each rung dropping one algebraic hypothesis: Gelfand–Mazur settles the commutative (field) case (ℝ, ℂ; dims 1,2 — this entry), Frobenius's theorem (1878) the associative case (ℝ, ℂ, ℍ; dims 1,2,4), and Hurwitz's theorem the general normed case (ℝ, ℂ, ℍ, 𝕆; dims 1,2,4,8). The parent's open non-commutative sorry is exactly the climb from this bottom rung to the higher ones."
     ]
   },
   "sections": [
@@ -133,6 +134,13 @@
       "year": 1922,
       "venue": "Mathematische Annalen",
       "note": "Origin of the {1,2,4,8} classification of normed division algebras."
+    },
+    {
+      "authors": "F. G. Frobenius",
+      "title": "Über lineare Substitutionen und bilineare Formen",
+      "year": 1878,
+      "venue": "Journal für die reine und angewandte Mathematik (Crelle) 84",
+      "note": "Classifies the finite-dimensional associative real division algebras as ℝ, ℂ, ℍ (dims 1,2,4) — the associative rung between the commutative Gelfand-Mazur case proved here and the full Hurwitz classification."
     },
     {
       "authors": "The mathlib Community",
