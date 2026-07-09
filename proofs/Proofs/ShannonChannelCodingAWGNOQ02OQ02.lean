@@ -984,4 +984,80 @@ theorem stddev_add_eq_iff_affine_pos [IsProbabilityMeasure μ] {X Y : Ω → ℝ
   rw [stddev_add_eq_iff_correlation_eq_one hX hY hXnd hYnd,
     correlation_eq_one_iff_affine_pos hX hY hXnd hYnd]
 
+/-!
+### Strict form of the standard-deviation triangle inequality
+
+`stddev_add_le` gives `σ[X+Y] ≤ σ[X] + σ[Y]` and `stddev_add_eq_iff_correlation_eq_one` pins its
+equality boundary at perfect positive correlation `ρ = 1`.  Combining the two yields the **strict**
+inequality: away from the fully-aligned endpoint (`ρ < 1`) the triangle inequality is strict.  This
+is the non-degenerate strict companion of `stddev_add_le`, dual to the strict-inequality regime
+`ρ > -1` of the reverse (variance-cancellation) endpoint.
+-/
+
+/-- **Strict standard-deviation triangle inequality (correlation hypothesis).**  For non-degenerate
+`X, Y` with correlation strictly below the perfect-alignment value, `ρ[X,Y] < 1`, the L² triangle
+inequality is *strict*:
+
+        σ[X + Y] < σ[X] + σ[Y].
+
+The strict companion of `stddev_add_le`: equality in `stddev_add_le` is attained *only* at `ρ = 1`
+(`stddev_add_eq_iff_correlation_eq_one`), so any smaller correlation forces the inequality to be
+strict. -/
+theorem stddev_add_lt_of_correlation_lt_one [IsFiniteMeasure μ] {X Y : Ω → ℝ}
+    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hXnd : Var[X; μ] ≠ 0) (hYnd : Var[Y; μ] ≠ 0)
+    (hρ : correlation X Y μ < 1) :
+    Real.sqrt (Var[X + Y; μ]) < Real.sqrt (Var[X; μ]) + Real.sqrt (Var[Y; μ]) :=
+  (stddev_add_le hX hY).lt_of_ne fun heq =>
+    (ne_of_lt hρ) ((stddev_add_eq_iff_correlation_eq_one hX hY hXnd hYnd).mp heq)
+
+/-- **Strict standard-deviation triangle inequality ⟺ imperfect correlation.**  For non-degenerate
+`X, Y` the L² triangle inequality is *strict* exactly when the correlation falls short of perfect
+positive alignment:
+
+        σ[X + Y] < σ[X] + σ[Y]  ↔  ρ[X, Y] < 1.
+
+The strict counterpart of `stddev_add_eq_iff_correlation_eq_one`: `stddev_add_le` gives `≤` and
+`abs_correlation_le_one` gives `ρ ≤ 1`, so on both sides the strict order splits as
+`(non-strict) ∧ (≠)`, and the two `≠` conditions coincide through the equality boundary. -/
+theorem stddev_add_lt_iff_correlation_lt_one [IsFiniteMeasure μ] {X Y : Ω → ℝ}
+    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hXnd : Var[X; μ] ≠ 0) (hYnd : Var[Y; μ] ≠ 0) :
+    Real.sqrt (Var[X + Y; μ]) < Real.sqrt (Var[X; μ]) + Real.sqrt (Var[Y; μ]) ↔
+      correlation X Y μ < 1 := by
+  constructor
+  · intro h
+    exact lt_of_le_of_ne (abs_le.mp (abs_correlation_le_one hX hY)).2 fun h1 =>
+      absurd ((stddev_add_eq_iff_correlation_eq_one hX hY hXnd hYnd).mpr h1) (ne_of_lt h)
+  · exact stddev_add_lt_of_correlation_lt_one hX hY hXnd hYnd
+
+/-- **Strict standard-deviation triangle inequality ⟺ no increasing-affine dependence.**  For
+non-degenerate `X, Y` the L² triangle inequality is *strict* precisely when `X` is *not* almost
+everywhere an increasing affine function of `Y`:
+
+        σ[X + Y] < σ[X] + σ[Y]  ↔  ¬ ∃ a b, 0 < a ∧ X =ᵐ a·Y + b.
+
+The structural strict companion of `stddev_add_eq_iff_affine_pos`: equality holds exactly on the
+perfectly-positively-correlated (fully-aligned) locus, so its complement is exactly where the
+inequality is strict. -/
+theorem stddev_add_lt_iff_not_affine_pos [IsProbabilityMeasure μ] {X Y : Ω → ℝ}
+    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) (hXnd : Var[X; μ] ≠ 0) (hYnd : Var[Y; μ] ≠ 0) :
+    Real.sqrt (Var[X + Y; μ]) < Real.sqrt (Var[X; μ]) + Real.sqrt (Var[Y; μ]) ↔
+      ¬ ∃ a b : ℝ, 0 < a ∧ X =ᵐ[μ] fun ω => a * Y ω + b := by
+  rw [← stddev_add_eq_iff_affine_pos hX hY hXnd hYnd, lt_iff_le_and_ne, ne_eq]
+  exact and_iff_right (stddev_add_le hX hY)
+
+/-- **Scale-and-shift invariance (orientation-reversing case).**  Under an increasing affine
+reparametrisation of `X` (`a > 0`) and a *decreasing* one of `Y` (`c < 0`), the correlation
+coefficient flips sign:
+
+        ρ[a·X + b, c·Y + d] = -ρ[X, Y]        (a > 0, c < 0).
+
+The negative companion of `correlation_affine_invariant_of_pos`: the specialisation of
+`correlation_affine_invariant` at `sign(a·c) = -1`, capturing that reflecting one axis reverses the
+sign of the Pearson coefficient while preserving its magnitude. -/
+theorem correlation_affine_invariant_of_neg [IsProbabilityMeasure μ] {X Y : Ω → ℝ}
+    (hX : MemLp X 2 μ) (hY : MemLp Y 2 μ) {a c : ℝ} (ha : 0 < a) (hc : c < 0) (b d : ℝ) :
+    correlation (fun ω => a * X ω + b) (fun ω => c * Y ω + d) μ = -correlation X Y μ := by
+  rw [correlation_affine_invariant hX hY a b c d, Real.sign_of_neg (mul_neg_of_pos_of_neg ha hc),
+    neg_one_mul]
+
 end ShannonAWGNMultiSymbolPower
