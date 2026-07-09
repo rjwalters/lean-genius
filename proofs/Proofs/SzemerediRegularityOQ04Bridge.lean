@@ -591,4 +591,67 @@ theorem partitionEnergy_twostep_Bside_gain_of_irregular (G : SimpleGraph V)
     hnB' hnBc hnA' eps hε hdev
   linarith [hmono, hgain]
 
+/-- **Unified irregular-pair energy increment (single existential interface).**
+    Collapses the two branch-specific gain lemmas
+    (`partitionEnergy_Aside_gain_of_irregular` and
+    `partitionEnergy_twostep_Bside_gain_of_irregular`) into one statement of the
+    exact shape the AFKS iteration consumes: *from a one-sided deviation of an
+    irregular pair there EXISTS a refinement of `insert A (insert B R)` whose
+    `partitionEnergy` exceeds the current one by the uniform floor
+    `(ε/2)² / (2n²) = ε² / (8n²)`.*
+
+    The hypothesis is the disjunction produced by
+    `exists_onesided_deviation_of_irregular`:
+
+    * the **A-side** branch (`|d(A', B) − d(A, B)| ≥ ε/2`, partner `B` kept whole)
+      returns the single-split refinement `A' :: A\A' :: (B :: R)` via
+      `partitionEnergy_Aside_gain_of_irregular` with the fixed partner `B` supplied
+      by `Finset.mem_insert_self`;
+    * the **B-side** branch (`|d(A', B') − d(A', B)| ≥ ε/2`, partner the witness
+      sub-part `A'`) returns the two-step refinement
+      `B' :: B\B' :: A' :: A\A' :: R` via
+      `partitionEnergy_twostep_Bside_gain_of_irregular`.
+
+    Either way the SAME floor is realized, so the two branches unify to one
+    existential.  This is the clean interface theorem: composed with
+    `exists_onesided_deviation_of_irregular`, the only remaining gap to a fully
+    hypothesis-free `¬ IsEpsilonRegular → ∃ refinement` statement is discharging
+    the freshness/nonemptiness side conditions of the *internally extracted*
+    witness (automatic under an equipartition-based refinement, but not available
+    at this level of abstraction — hence kept as hypotheses on the named
+    witness). -/
+theorem exists_refinement_energy_gain_of_onesided_deviation (G : SimpleGraph V)
+    [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B A' B' : Finset V)
+    (hA' : A' ⊆ A) (hB' : B' ⊆ B)
+    -- freshness of the `A`-split parts inside `insert B R`
+    (hA'R : A' ∉ insert B R) (hAcR : A \ A' ∉ insert B R) (hAne : A' ≠ A \ A')
+    (hAR : A ∉ insert B R)
+    -- freshness of the `B`-split parts against the refined family `A' :: A\A' :: R`
+    (hB'R : B' ∉ insert A' (insert (A \ A') R))
+    (hBcR : B \ B' ∉ insert A' (insert (A \ A') R))
+    (hBne : B' ≠ B \ B')
+    (hBR : B ∉ insert A' (insert (A \ A') R))
+    -- nonemptiness of the witness sub-parts, their complements, and partner `B`
+    (hnA' : 1 ≤ (A'.card : ℚ)) (hnAc : 1 ≤ ((A \ A').card : ℚ))
+    (hnB' : 1 ≤ (B'.card : ℚ)) (hnBc : 1 ≤ ((B \ B').card : ℚ))
+    (hnB : 1 ≤ (B.card : ℚ))
+    (eps : ℚ) (hε : 0 ≤ eps)
+    (hdev : |edgeDensity G A' B - edgeDensity G A B| ≥ eps / 2 ∨
+            |edgeDensity G A' B' - edgeDensity G A' B| ≥ eps / 2) :
+    ∃ R' : Finset (Finset V),
+      partitionEnergy G (insert A (insert B R)) +
+          (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤ partitionEnergy G R' := by
+  rcases hdev with hAside | hBside
+  · -- A-side branch: refine `A` against the whole partner `B` (a genuine part).
+    refine ⟨insert A' (insert (A \ A') (insert B R)), ?_⟩
+    exact partitionEnergy_Aside_gain_of_irregular G (insert B R) A B A'
+      hA' hA'R hAcR hAne hAR (Finset.mem_insert_self B R)
+      hnA' hnAc hnB eps hε hAside
+  · -- B-side branch: two-step refinement, `B` against the promoted witness `A'`.
+    refine ⟨insert B' (insert (B \ B') (insert A' (insert (A \ A') R))), ?_⟩
+    exact partitionEnergy_twostep_Bside_gain_of_irregular G R A B A' B'
+      hA' hB' hA'R hAcR hAne hAR hB'R hBcR hBne hBR
+      hnA' hnB' hnBc eps hε hBside
+
 end Szemeredi.RegularityOQ04Bridge
