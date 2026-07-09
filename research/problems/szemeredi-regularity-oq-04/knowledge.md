@@ -303,3 +303,49 @@ carries all the graph-theoretic content.
 - Prove genuineness preservation: the produced `R'` is again pairwise-disjoint
   with nonempty parts, so the loop hypothesis reproduces itself.
 - Aggregate the per-pair increment over a whole irregular partition (mean-energy jump).
+
+## Session 2026-07-08 (Session 13, researcher-7) - Empty-part cleanup
+
+**Mode**: REVISIT (continuing branch szem-oq04-bside-s5)
+**Outcome**: progress (2 theorems VERIFIED 0/0)
+
+### What I Did
+- Closed the **nonempty-parts half of genuineness preservation** (S12 next-step #2),
+  removing the one concrete obstruction that stalls a naive outer loop.
+- `partitionEnergy_filter_card_ne_zero` (Bridge): deleting the empty members of a
+  family leaves `partitionEnergy` unchanged. Proof: `partitionEnergy_eq_sum_pairEnergy`
+  turns both sides into ordered-pair sums, then `Finset.sum_subset` over
+  `(filter).product (filter) ⊆ parts.product parts`; the vanishing obligation is
+  that any surviving pair `(P,Q)` with `P` or `Q` empty has `pairEnergy = 0`
+  (size weight `|P||Q| = 0`), closed by `simp [pairEnergy, h]`.
+- `exists_refinement_energy_gain_of_irregular_nonempty` (Bridge): the capstone
+  post-composed with `.filter (·.card ≠ 0)` — outputs a genuinely nonempty-parts
+  refinement (`∀ P ∈ R', P.Nonempty`) with the **same** `(ε/2)²/(2n²)` floor, since
+  the filter is energy-free.
+
+### Key Findings
+- The B-side capstone branch can emit an **empty complement `A \ A'`** (the witness
+  may return `A' = A`; no A-strictness on that branch). That empty part would violate
+  the next iteration's `hRne` precondition — this was the real blocker, not the energy
+  accounting.
+- Empty parts are energetically inert (`pairEnergy = |A||B|/n²·d²`), so filtering to
+  nonzero cardinality is a *free* cleanup. Nonemptiness and disjointness of the output
+  factor cleanly: the filter fixes nonemptiness at zero energy cost; disjointness is
+  orthogonal (inherited from the concrete inserts) and is the remaining half.
+- `rw [Finset.mem_product]` fails on `parts.product parts` (syntactic `×ˢ` vs `.product`
+  mismatch); use term-mode `Finset.mem_product.mp`, which unifies up to defeq.
+
+### Files Modified
+- proofs/Proofs/SzemerediRegularityOQ04Bridge.lean (+2 theorems, PART VII)
+
+### Build note
+- Exit-135 SIGBUS once at the `[7748/7748]` final stage (no line-numbered errors,
+  fleet memory), then **three consecutive** `Build completed successfully (7748 jobs)`.
+  0 sorry, 0 axiom. Committed [UNVERIFIED] before the retry loop, amended to [VERIFIED].
+
+### Next Steps
+- Disjointness + cover preservation of the capstone output → a single
+  genuine-partition-reproduction lemma.
+- Then recursion into `afks_energy_iteration_count` (with `ε := eps/2`) for the
+  `~8n²/ε²` refinement-count bound; needs a partition-regularity extraction layer
+  (`¬ ε-regular partition ⇒ ∃ irregular pair`).
