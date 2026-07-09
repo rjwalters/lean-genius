@@ -366,6 +366,113 @@ theorem cnorm3_not_surjective : ¬ Function.Surjective cnorm3 := by
   obtain ⟨p, hp⟩ := hsurj 7
   exact cnorm_ne_seven p.1 p.2.1 p.2.2 hp
 
+/-!
+## The inert-prime family of non-norms
+
+The `p = 7` argument used only that the norm form is **anisotropic mod 7**. Abstracting
+that hypothesis gives a uniform non-norm criterion for *every* prime at which `N` is
+anisotropic — precisely the primes **inert** in `ℚ(∛2)`, i.e. those `p` for which `2` is
+a cubic non-residue mod `p` (equivalently `x³ - 2` is irreducible over `𝔽_p`). Each such
+prime is a non-norm, so the non-norms form an infinite family, not a single accident. The
+`p = 7` results above are the instance `p = 7`; below we abstract the argument once and
+then record a second concrete member, `p = 13` (the cubes mod 13 are `{0,1,5,8,12}`, so
+`2` is a cubic non-residue and 13 is inert).
+-/
+
+/-- Homogeneity of the cubic norm: `N(p·a, p·b, p·c) = p³ · N(a,b,c)`, since every
+    monomial of `N` has total degree 3. -/
+theorem cnorm_smul (p a b c : ℤ) :
+    cnorm (p * a) (p * b) (p * c) = p ^ 3 * cnorm a b c := by
+  simp only [cnorm]; ring
+
+/-- **General inert-prime divisibility.** If the cubic norm form is anisotropic mod a
+    prime `p` (its only zero over `𝔽_p` is the trivial one — equivalently `p` is inert in
+    `ℚ(∛2)`), then `p ∣ N(a,b,c)` iff `p` divides each coordinate. The `p = 7` special
+    case is `seven_dvd_cnorm_iff`. -/
+theorem prime_dvd_cnorm_iff_of_anisotropic {p : ℕ} (hp : p.Prime)
+    (haniso : ∀ a b c : ZMod p,
+      a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c = 0 → a = 0 ∧ b = 0 ∧ c = 0)
+    (a b c : ℤ) :
+    (p : ℤ) ∣ cnorm a b c ↔ (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b ∧ (p : ℤ) ∣ c := by
+  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  constructor
+  · intro h
+    have hp0 : ((cnorm a b c : ℤ) : ZMod p) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mpr h
+    rw [cnorm] at hp0
+    push_cast at hp0
+    obtain ⟨ha, hb, hc⟩ := haniso (a : ZMod p) (b : ZMod p) (c : ZMod p) hp0
+    exact ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd a p).mp ha,
+           (ZMod.intCast_zmod_eq_zero_iff_dvd b p).mp hb,
+           (ZMod.intCast_zmod_eq_zero_iff_dvd c p).mp hc⟩
+  · rintro ⟨⟨a', rfl⟩, ⟨b', rfl⟩, ⟨c', rfl⟩⟩
+    exact ⟨(p : ℤ) ^ 2 * cnorm a' b' c', by rw [cnorm_smul]; ring⟩
+
+/-- **General inert-prime non-norm.** An anisotropic prime `p` is never a norm:
+    `N(a,b,c) ≠ p`. Indeed `p ∣ N` forces `p ∣ a,b,c`, whence homogeneity gives
+    `p³ ∣ N = p`, so `p² ∣ 1` — impossible for a prime. Generalizes `cnorm_ne_seven`. -/
+theorem cnorm_ne_prime_of_anisotropic {p : ℕ} (hp : p.Prime)
+    (haniso : ∀ a b c : ZMod p,
+      a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c = 0 → a = 0 ∧ b = 0 ∧ c = 0)
+    (a b c : ℤ) : cnorm a b c ≠ (p : ℤ) := by
+  intro h
+  have hdvd : (p : ℤ) ∣ cnorm a b c := ⟨1, by rw [h, mul_one]⟩
+  obtain ⟨⟨a', rfl⟩, ⟨b', rfl⟩, ⟨c', rfl⟩⟩ :=
+    (prime_dvd_cnorm_iff_of_anisotropic hp haniso a b c).mp hdvd
+  rw [cnorm_smul] at h
+  have hpne : (p : ℤ) ≠ 0 := by exact_mod_cast hp.pos.ne'
+  have hp2 : (2 : ℤ) ≤ (p : ℤ) := by exact_mod_cast hp.two_le
+  have hstep : (p : ℤ) * ((p : ℤ) ^ 2 * cnorm a' b' c') = (p : ℤ) * 1 := by
+    rw [mul_one]; linear_combination h
+  have h1 : (p : ℤ) ^ 2 * cnorm a' b' c' = 1 := mul_left_cancel₀ hpne hstep
+  have hdvd1 : ((p : ℤ) ^ 2) ∣ 1 := ⟨cnorm a' b' c', h1.symm⟩
+  have hle : (p : ℤ) ^ 2 ≤ 1 := Int.le_of_dvd one_pos hdvd1
+  nlinarith [hp2, hle]
+
+/-- Symmetrically, an anisotropic prime `p` is never `-N`: `N(a,b,c) ≠ -p`. -/
+theorem cnorm_ne_neg_prime_of_anisotropic {p : ℕ} (hp : p.Prime)
+    (haniso : ∀ a b c : ZMod p,
+      a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c = 0 → a = 0 ∧ b = 0 ∧ c = 0)
+    (a b c : ℤ) : cnorm a b c ≠ -(p : ℤ) := by
+  intro h
+  have hdvd : (p : ℤ) ∣ cnorm a b c := ⟨-1, by rw [h]; ring⟩
+  obtain ⟨⟨a', rfl⟩, ⟨b', rfl⟩, ⟨c', rfl⟩⟩ :=
+    (prime_dvd_cnorm_iff_of_anisotropic hp haniso a b c).mp hdvd
+  rw [cnorm_smul] at h
+  have hpne : (p : ℤ) ≠ 0 := by exact_mod_cast hp.pos.ne'
+  have hp2 : (2 : ℤ) ≤ (p : ℤ) := by exact_mod_cast hp.two_le
+  have hstep : (p : ℤ) * ((p : ℤ) ^ 2 * cnorm a' b' c') = (p : ℤ) * (-1) := by
+    rw [mul_neg, mul_one]; linear_combination h
+  have h1 : (p : ℤ) ^ 2 * cnorm a' b' c' = -1 := mul_left_cancel₀ hpne hstep
+  have hdvd1 : ((p : ℤ) ^ 2) ∣ 1 := ⟨-cnorm a' b' c', by rw [mul_neg, h1]; ring⟩
+  have hle : (p : ℤ) ^ 2 ≤ 1 := Int.le_of_dvd one_pos hdvd1
+  nlinarith [hp2, hle]
+
+/-- **The cubic norm form is anisotropic mod 13**: its only zero over `𝔽₁₃` is `(0,0,0)`.
+    Equivalently `x³ - 2` is irreducible over `𝔽₁₃` (13 is inert in `ℚ(∛2)`, since `2` is
+    not among the cubes `{0,1,5,8,12}`). A finite kernel `decide` over the `13³ = 2197`
+    residue triples — axiom-free (no `native_decide`). -/
+theorem cnorm_anisotropic_mod13 :
+    ∀ a b c : ZMod 13,
+      a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c = 0 → a = 0 ∧ b = 0 ∧ c = 0 := by
+  decide
+
+/-- **13 is never a norm**: `N(a,b,c) ≠ 13`. The second concrete inert-prime non-norm,
+    obtained from the general criterion `cnorm_ne_prime_of_anisotropic` at `p = 13`. -/
+theorem cnorm_ne_thirteen (a b c : ℤ) : cnorm a b c ≠ 13 :=
+  cnorm_ne_prime_of_anisotropic (p := 13) (by norm_num) cnorm_anisotropic_mod13 a b c
+
+/-- Symmetrically, `-13` is never a norm. -/
+theorem cnorm_ne_neg_thirteen (a b c : ℤ) : cnorm a b c ≠ -13 :=
+  cnorm_ne_neg_prime_of_anisotropic (p := 13) (by norm_num) cnorm_anisotropic_mod13 a b c
+
+/-- **`N(ξ) = 13` has no integral solution** — a second empty norm equation beside
+    `norm_eq_seven_no_solution`, at the inert prime 13. -/
+theorem norm_eq_thirteen_no_solution : {p : ℤ × ℤ × ℤ | cnorm3 p = 13} = ∅ := by
+  ext ⟨a, b, c⟩
+  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, cnorm3]
+  exact cnorm_ne_thirteen a b c
+
 /-
 ## Recovering Pell (rank-1 special case)
 
@@ -409,6 +516,15 @@ Pell's equation OQ-05 (norm equations in degree > 2), concrete-core formalizatio
    7 is never a norm (`cnorm_ne_seven`, `cnorm_ne_neg_seven`): N(ξ) = 7 has **no**
    solution (`norm_eq_seven_no_solution`) and N is **not surjective**
    (`cnorm3_not_surjective`) — the empty counterpart to item 6's N = 2.
+8. (NEW, S8) **The inert-prime family of non-norms.** The p = 7 argument is abstracted to
+   a hypothesis-parametrized criterion: for *any* prime p at which N is anisotropic mod p
+   (`prime_dvd_cnorm_iff_of_anisotropic`), p is never a norm
+   (`cnorm_ne_prime_of_anisotropic`, `cnorm_ne_neg_prime_of_anisotropic`), via homogeneity
+   `N(p·a,p·b,p·c) = p³·N(a,b,c)` (`cnorm_smul`) forcing p²∣1. These are exactly the primes
+   **inert** in ℚ(∛2) (2 a cubic non-residue). A second concrete member is recorded:
+   13 is inert (`cnorm_anisotropic_mod13`, finite `decide` over 13³ = 2197 triples) and so
+   a non-norm (`cnorm_ne_thirteen`, `cnorm_ne_neg_thirteen`, `norm_eq_thirteen_no_solution`),
+   obtained by instantiating the general criterion — witnessing that item 7 was no accident.
 
 Deferred (Mathlib-bearer-less): the unit *rank* = 1 via signature (1,1) of ℚ(∛2),
 needing `card (InfinitePlace (AdjoinRoot (X³-2))) = 2`, for which Mathlib ships no
