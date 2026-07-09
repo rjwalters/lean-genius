@@ -527,4 +527,68 @@ theorem partitionEnergy_Bside_gain_of_irregular (G : SimpleGraph V)
     hdisj hB'R hcompR hne hBR' hA₀ hn₁ hn₂ hA (eps / 2) (by linarith) hdev'
   rwa [hunion] at hgain
 
+/-- **Two-step B-branch energy increment.**  Closes the `B`-branch of the two-sided
+    AFKS energy-increment argument, where the deviating coordinate is measured
+    against a *witness sub-part* `A' ⊆ A` rather than a genuine existing part.
+
+    `exists_onesided_deviation_of_irregular` hands back a `B`-side deviation
+    `|d(A', B') − d(A', B)| ≥ ε/2` measured against the witness sub-part `A'`, which
+    is *not* a part of the current partition `insert A (insert B R)`.  The direct
+    `partitionEnergy_Bside_gain_of_irregular` cannot consume it, since it needs the
+    deviating partner to already be a genuine part.  Resolution — a two-step
+    refinement:
+
+    1. split `A → {A', A \ A'}` via `partitionEnergy_single_split_mono`.  This step
+       is monotone (energy never drops) and, crucially, *promotes* `A'` to a genuine
+       part of the intermediate partition `insert B (insert A' (insert (A \ A') R))`;
+    2. now refine `B` against the present part `A'` via
+       `partitionEnergy_Bside_gain_of_irregular`, realizing the uniform floor
+       `(ε/2)² / (2n²) = ε² / (8n²)`.
+
+    Chaining the monotone step against the gain step (`linarith`) yields the full
+    increment on the composite `2×2`-style refinement.  Together with
+    `partitionEnergy_Aside_gain_of_irregular`, *both* disjuncts of
+    `exists_onesided_deviation_of_irregular` now produce a concrete `partitionEnergy`
+    increment `≥ ε² / (8n²)`, i.e. both drive the `hstep` hypothesis of
+    `afks_energy_iteration_count`: the two-sided AFKS increment is end-to-end. -/
+theorem partitionEnergy_twostep_Bside_gain_of_irregular (G : SimpleGraph V)
+    [DecidableRel G.Adj]
+    (R : Finset (Finset V)) (A B A' B' : Finset V)
+    (hA' : A' ⊆ A) (hB' : B' ⊆ B)
+    -- freshness of the `A`-split parts inside `insert B R`
+    (hA'R : A' ∉ insert B R) (hAcR : A \ A' ∉ insert B R) (hAne : A' ≠ A \ A')
+    (hAR : A ∉ insert B R)
+    -- freshness of the `B`-split parts against the refined family `A' :: A\A' :: R`
+    (hB'R : B' ∉ insert A' (insert (A \ A') R))
+    (hBcR : B \ B' ∉ insert A' (insert (A \ A') R))
+    (hBne : B' ≠ B \ B')
+    (hBR : B ∉ insert A' (insert (A \ A') R))
+    -- nonemptiness of the promoted part and the `B`-split pieces
+    (hnA' : 1 ≤ (A'.card : ℚ)) (hnB' : 1 ≤ (B'.card : ℚ))
+    (hnBc : 1 ≤ ((B \ B').card : ℚ))
+    (eps : ℚ) (hε : 0 ≤ eps)
+    (hdev : |edgeDensity G A' B' - edgeDensity G A' B| ≥ eps / 2) :
+    partitionEnergy G (insert A (insert B R)) +
+        (eps / 2) ^ 2 / (2 * (Fintype.card V : ℚ) ^ 2) ≤
+      partitionEnergy G
+        (insert B' (insert (B \ B') (insert A' (insert (A \ A') R)))) := by
+  have hAunion : A' ∪ (A \ A') = A := Finset.union_sdiff_of_subset hA'
+  have hAdisj : Disjoint A' (A \ A') := disjoint_sdiff_self_right
+  -- Step 1: split `A` into `{A', A \ A'}` inside `insert B R` (monotone).
+  have hmono := partitionEnergy_single_split_mono G (insert B R) A' (A \ A')
+    hAdisj hA'R hAcR hAne (by rw [hAunion]; exact hAR)
+  rw [hAunion] at hmono
+  -- Reorder so the intermediate partition presents `B` on the outside, with `A'`
+  -- now a genuine part of the remaining family `insert A' (insert (A \ A') R)`.
+  have hreorder : insert A' (insert (A \ A') (insert B R)) =
+      insert B (insert A' (insert (A \ A') R)) := by
+    ext x; simp only [Finset.mem_insert]; tauto
+  rw [hreorder] at hmono
+  -- Step 2: B-side gain against the promoted part `A'`.
+  have hgain := partitionEnergy_Bside_gain_of_irregular G
+    (insert A' (insert (A \ A') R)) B A' B'
+    hB' hB'R hBcR hBne hBR (Finset.mem_insert_self _ _)
+    hnB' hnBc hnA' eps hε hdev
+  linarith [hmono, hgain]
+
 end Szemeredi.RegularityOQ04Bridge
