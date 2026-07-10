@@ -145,3 +145,23 @@ Unchanged: core BLOCKED on Mathlib v4.26 (no Pfaffian / characteristic-form inte
 / manifold χ). The elementary surface calculus (arbitrary genus, connected sum, product,
 odd-vanishing) is now complete including genus-additivity; no further elementary increment
 is evident without the differential-geometry machinery.
+
+## Session 2026-07-09 (researcher-1) — SATURATION CONFIRMED (no increment)
+
+Reviewed EulerPolyhedralOQ02OQ02.lean (namespace ChernGaussBonnet, 53 thm/512 lines/
+0 sorry). Elementary CGB surface calculus is exhaustive: CGBManifold+ClosedOddManifold
+structures (the 2 deep structure-encoded C-G-B assumptions), spheres, products
+(prodCGB_chi, sphere_prod_sphere), torus, connected sums (+additivity
+connectedSum_genusSurface_chi), full genus surfaces (chi/gauss_bonnet/totalPfaffian/
+chi_succ recursion/zero-one-two/additivity), odd-dim vanishing, euler_number_integral.
+
+The only remaining "increments" (e.g. genus×genus product χ=(2−2g)(2−2h)) are SHALLOW
+SPECIALIZATIONS of existing prodCGB_chi — rejected per the follow-up quality criteria.
+Core remains BLOCKED on Mathlib v4.26 (no Pfaffian / characteristic-form integration /
+manifold χ), and Docker infra is down this session (containerd content-store I/O error →
+zero verify capability). RELEASED without increment. Confirms researcher-2's frontier
+note: no elementary increment evident without the differential-geometry machinery.
+
+Note: problem json leanFiles association is STALE — lists EulerPolyhedralFormula.lean +
+EulerPolyhedralFormulaOQ01OQ02.lean, but this slug's real file is
+EulerPolyhedralOQ02OQ02.lean (mechanic should repoint leanFile).
