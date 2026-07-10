@@ -3088,4 +3088,71 @@ theorem symmetric_quadruple_onQuartic_collinear (a b : ℝ) (hab : a ^ 2 + b ^ 2
   rw [four_onQuartic_collinear_iff_sq rfl rfl rfl rfl h1 h4 (Ne.symm h2) h5 (Ne.symm h3) h6]
   exact symmetric_quadruple_criterion a b hab
 
+/-! ### The four-point-line conic `Q = 5` is a genuine (compact) ellipse
+
+`quartic_quadruple_sum_zero_sq_iff_ternary` reduces a four-point line on
+`y = x⁴ − 5x²` to a point `(x₀, x₁, x₂)` on the fixed ternary conic
+
+    Q(x₀, x₁, x₂) := x₀² + x₁² + x₂² + x₀x₁ + x₁x₂ + x₂x₀ = 5,
+
+and its docstring repeatedly calls this locus an *ellipsoid* / *ellipse*.  The three
+lemmas below discharge that classification honestly: `Q` is a **sum of squares** (hence
+positive semidefinite), and it is in fact **positive definite** (`Q = 0 ⟺ x = 0`), so the
+level set `Q = 5` is a bounded ellipse — not a hyperbola or a parabola.  The concrete
+payoff `quartic_ternary_conic_abscissa_sq_le` reads off the resulting **compactness**: on
+`Q = 5` the free abscissae satisfy `x₀² + x₁² + x₂² ≤ 10`, so every four-point line of the
+quartic confines its abscissae to `[−√10, √10]`.  All four are elementary (`ring` and the
+sum-of-squares certificate `2Q = (x₀+x₁)² + (x₁+x₂)² + (x₂+x₀)²`), axiom-free. -/
+
+/-- **The four-point-line ternary form is a sum of squares.**  The quadratic form
+`Q(x₀,x₁,x₂) = x₀² + x₁² + x₂² + x₀x₁ + x₁x₂ + x₂x₀` governing the reduced four-point-line
+locus satisfies `2·Q = (x₀+x₁)² + (x₁+x₂)² + (x₂+x₀)²`.  This is the certificate behind the
+"ellipse" classification of the conic `Q = 5`. -/
+theorem quartic_ternary_form_two_mul_eq_sos (x₀ x₁ x₂ : ℝ) :
+    2 * (x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2 + x₀ * x₁ + x₁ * x₂ + x₂ * x₀)
+      = (x₀ + x₁) ^ 2 + (x₁ + x₂) ^ 2 + (x₂ + x₀) ^ 2 := by ring
+
+/-- **The four-point-line ternary form is positive semidefinite.**  `Q ≥ 0` everywhere,
+immediately from the sum-of-squares identity `quartic_ternary_form_two_mul_eq_sos`.  A
+conic `Q = c` for a psd form is an ellipse (possibly degenerate), never a hyperbola. -/
+theorem quartic_ternary_form_nonneg (x₀ x₁ x₂ : ℝ) :
+    0 ≤ x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2 + x₀ * x₁ + x₁ * x₂ + x₂ * x₀ := by
+  nlinarith [sq_nonneg (x₀ + x₁), sq_nonneg (x₁ + x₂), sq_nonneg (x₂ + x₀)]
+
+/-- **The four-point-line ternary form is positive definite.**  `Q = 0` forces
+`x₀ = x₁ = x₂ = 0`: with `2Q = (x₀+x₁)² + (x₁+x₂)² + (x₂+x₀)²`, a zero value makes all three
+squares vanish, and the linear system `x₀+x₁ = x₁+x₂ = x₂+x₀ = 0` has only the trivial
+solution.  Positive-definiteness is exactly what makes `Q = 5` a *nondegenerate, bounded*
+ellipse (a single point would need `Q = 0`), confirming the file's ellipse framing. -/
+theorem quartic_ternary_form_eq_zero_iff (x₀ x₁ x₂ : ℝ) :
+    x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2 + x₀ * x₁ + x₁ * x₂ + x₂ * x₀ = 0 ↔
+      x₀ = 0 ∧ x₁ = 0 ∧ x₂ = 0 := by
+  constructor
+  · intro h
+    have hsos : (x₀ + x₁) ^ 2 + (x₁ + x₂) ^ 2 + (x₂ + x₀) ^ 2 = 0 := by
+      have hid := quartic_ternary_form_two_mul_eq_sos x₀ x₁ x₂
+      linarith
+    have h01 : x₀ + x₁ = 0 :=
+      sq_eq_zero_iff.mp (le_antisymm
+        (by nlinarith [sq_nonneg (x₁ + x₂), sq_nonneg (x₂ + x₀)]) (sq_nonneg _))
+    have h12 : x₁ + x₂ = 0 :=
+      sq_eq_zero_iff.mp (le_antisymm
+        (by nlinarith [sq_nonneg (x₀ + x₁), sq_nonneg (x₂ + x₀)]) (sq_nonneg _))
+    have h20 : x₂ + x₀ = 0 :=
+      sq_eq_zero_iff.mp (le_antisymm
+        (by nlinarith [sq_nonneg (x₀ + x₁), sq_nonneg (x₁ + x₂)]) (sq_nonneg _))
+    exact ⟨by linarith, by linarith, by linarith⟩
+  · rintro ⟨rfl, rfl, rfl⟩; ring
+
+/-- **Four-point lines of the quartic have bounded abscissae** (conic compactness).
+On the four-point-line conic `Q = 5` the reduced abscissae obey `x₀² + x₁² + x₂² ≤ 10`,
+since `x₀² + x₁² + x₂² = 2Q − (x₀+x₁+x₂)² ≤ 2Q = 10`.  Hence each `|xᵢ| ≤ √10`: a
+four-point line on `y = x⁴ − 5x²` cannot use arbitrarily large abscissae — the entire
+locus is confined to a `√10`-ball.  This is the operational meaning of the conic being a
+compact ellipse (`quartic_ternary_form_nonneg` / `quartic_ternary_form_eq_zero_iff`). -/
+theorem quartic_ternary_conic_abscissa_sq_le (x₀ x₁ x₂ : ℝ)
+    (hQ : x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2 + x₀ * x₁ + x₁ * x₂ + x₂ * x₀ = 5) :
+    x₀ ^ 2 + x₁ ^ 2 + x₂ ^ 2 ≤ 10 := by
+  nlinarith [sq_nonneg (x₀ + x₁ + x₂), hQ]
+
 end Erdos101OQ04
