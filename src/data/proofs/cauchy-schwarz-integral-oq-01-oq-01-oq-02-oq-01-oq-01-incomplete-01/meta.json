@@ -61,75 +61,19 @@
   "sections": [
     {
       "id": "overview",
-      "title": "Overview and Statement",
+      "title": "Module Header and Setup",
       "startLine": 1,
-      "endLine": 42,
-      "summary": "Module header for the sigma-finite Riesz Lp representation theorem: states what is proved (Steps A localization, B Lp truncation convergence, C density extension), the dependency on σ-finiteness rather than finiteness of the measure, and references.",
-      "mathContext": "Riesz Lp representation for $\\sigma$-finite $\\mu$: every continuous functional on $L^p$ is $\\varphi(f) = \\int f g$ for some $g \\in L^q$, $1/p + 1/q = 1$."
-    },
-    {
-      "id": "helper-lemmas",
-      "title": "§0. Helper Lemmas",
-      "startLine": 43,
-      "endLine": 78,
-      "summary": "indicator_memLp_sf, lintegral_mul_le_sf (Hölder), integrable_mul_sf — all proved without IsFiniteMeasure.",
-      "mathContext": "Hölder's inequality for $L^p \\times L^q \\to L^1$ integrability holds for any measure. These lemmas isolate the minimal measure-theoretic content needed."
-    },
-    {
-      "id": "integration-clm",
-      "title": "§1. Integration CLM for Sigma-Finite Measures",
-      "startLine": 79,
-      "endLine": 119,
-      "summary": "integrationCLM_sf and integrationCLM_sf_apply: define and evaluate the integration functional Λ(f) = ∫ fg for SigmaFinite μ.",
-      "mathContext": "LinearMap.mkContinuous with Hölder bound. The IsFiniteMeasure hypothesis in the parent's integrationCLM was superfluous."
-    },
-    {
-      "id": "density-extension",
-      "title": "§2. Density Extension (Step C, Proved)",
-      "startLine": 120,
-      "endLine": 168,
-      "summary": "integral_representation_sf: if φ agrees with ∫ fg on indicators, then φ = ∫ fg everywhere. Uses Lp.induction (valid for SigmaFinite).",
-      "mathContext": "The proof is essentially the parent's integral_representation with IsFiniteMeasure dropped. Three cases: indicators, additivity, closedness. All work for sigma-finite."
-    },
-    {
-      "id": "spanning-set-lemmas",
-      "title": "§3. Spanning-Set Approximation Lemmas",
-      "startLine": 169,
-      "endLine": 189,
-      "summary": "mem_spanningSets_eventually and pointwise_mul_indicator_tendsto — proved, identical to parent entry.",
-      "mathContext": "Basic set-theoretic consequences of the sigma-finite exhaustion. Used in the proof of lp_truncation_tendsto_zero (Step B)."
-    },
-    {
-      "id": "lp-truncation",
-      "title": "§4. Lp Truncation Convergence (Step B, Proved)",
-      "startLine": 190,
-      "endLine": 238,
-      "summary": "lp_truncation_tendsto_zero: eLpNorm(f - f·1_{Sₙ}) → 0 via Vitali's convergence theorem.",
-      "mathContext": "unifIntegrable_const + unifTight_const + tendsto_Lp_of_tendsto_ae. Domination $|f - f\\cdot 1_{S_n}| \\le |f|$ propagates UI/UT from the constant-f sequence."
-    },
-    {
-      "id": "ext-by-zero-infra",
-      "title": "§4.5. Extension-by-Zero Infrastructure",
-      "startLine": 239,
-      "endLine": 317,
-      "summary": "Extension-by-zero machinery used by Step A: eLpNorm_indicator_eq_restrict_loc (eLpNorm of an indicator under μ equals eLpNorm under μ.restrict S), memLp_indicator_of_restrict_loc, and the continuous linear map extByZeroCLM : Lp(μ.restrict S) →L[ℝ] Lp(μ).",
-      "mathContext": "Extension-by-zero $L^p(\\mu\\!\\restriction\\! S) \\to L^p(\\mu)$ is an isometry: $\\lVert S.\\mathrm{indicator}\\,f\\rVert_{L^p(\\mu)} = \\lVert f\\rVert_{L^p(\\mu\\restriction S)}$. Bypasses the standard Lp.restrict_comap path."
-    },
-    {
-      "id": "localization",
-      "title": "§5. Localization (Step A, Proved)",
-      "startLine": 318,
-      "endLine": 928,
-      "summary": "localization_existence: constructs g ∈ Lq(μ) with indicator agreement on every finite-measure set. ~600 lines, fully proved without an Lp restriction map.",
-      "mathContext": "Classical Folland §6.2 proof, but the standard Lp.restrict_comap path was bypassed: extByZeroCLM (Lp(μ.restrict Sₙ) →L[ℝ] Lp(μ)) plus the Hölder-extremizer norm bound (truncation + lintegral_iSup MCT) plus ae_eq_of_forall_setIntegral_eq_of_sigmaFinite for cross-level consistency suffice. Global g built via Nat.find on the spanning-set cover; MemLp g via lintegral_iSup over Sₙ ↑ univ; indicator agreement extended from E ⊆ Sₙ to general E via Step B truncation + CLM continuity."
+      "endLine": 22,
+      "summary": "Module docstring and setup for this split-out assembly file: explains why the ~1020-line monolith was split (it elaborated past the 32GB/40min Docker envelope so its error summary never flushed), imports the localization companion (…Incomplete01Loc), and opens the σ-finite measure context under namespace RieszSigmaFiniteComplete. Steps A (localization), B (Lp-truncation convergence), and C (density extension) live in the companion split files under the same namespace/public names.",
+      "mathContext": "Riesz $L^p$ representation for $\\sigma$-finite $\\mu$: every continuous functional on $L^p$ is $\\varphi(f) = \\int f g$ for some $g \\in L^q$, $1/p + 1/q = 1$. Depends only on $\\sigma$-finiteness, not finiteness, of $\\mu$."
     },
     {
       "id": "main-theorem",
       "title": "§6. Main Theorem (Assembled)",
-      "startLine": 929,
-      "endLine": 952,
-      "summary": "riesz_lp_surjective_sigma_finite: full Riesz Lp for sigma-finite, assembled from Steps A, B, and C — all three proved in this file.",
-      "mathContext": "Steps A (localization_existence), B (lp_truncation_tendsto_zero / pointwise_mul_indicator_tendsto), and C (integral_representation_sf) compose directly."
+      "startLine": 23,
+      "endLine": 47,
+      "summary": "riesz_lp_surjective_sigma_finite: the full Riesz Lp representation for σ-finite μ, assembled here by composing the imported Step A/B/C pieces — localization_existence and integral_representation_sf (proved in the companion split files). This stub only wires the final theorem together so it elaborates within the build budget.",
+      "mathContext": "Steps A (localization_existence), B (lp_truncation_tendsto_zero / pointwise_mul_indicator_tendsto), and C (integral_representation_sf) compose directly. The detailed per-step development is documented in the companion Infra/Norm/Loc split files."
     }
   ],
   "openQuestions": [

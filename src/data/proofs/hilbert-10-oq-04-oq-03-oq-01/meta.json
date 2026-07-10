@@ -161,15 +161,15 @@
       "id": "n-variable-solver",
       "title": "The n-Variable Constructive Solver",
       "startLine": 88,
-      "endLine": 135,
+      "endLine": 120,
       "summary": "exists_vec_combo: by recursion on n, builds an explicit x with ∑ aᵢxᵢ = c whenever vecGcd n a ∣ c. linear_solvable_of_gcd_dvd packages the existence statement.",
       "mathContext": "Head/tail recursion: solve a₀·x₀ + d·t = c with the two-variable solver (d = gcd of tail), then recurse to realise d·t over the tail; Fin.cons / Fin.sum_univ_succ assemble the witness."
     },
     {
       "id": "sanity-checks",
       "title": "Worked Instances",
-      "startLine": 137,
-      "endLine": 148,
+      "startLine": 121,
+      "endLine": 131,
       "summary": "3x + 5y = 1 and 6x + 4y = 10 are produced by the solver, demonstrating computability.",
       "mathContext": "gcd 3 5 = 1 ∣ 1 and gcd 6 4 = 2 ∣ 10, so each is solvable and the solver returns a witness."
     }
