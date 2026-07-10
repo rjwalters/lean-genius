@@ -231,4 +231,43 @@ theorem powerForm_exponents_unique {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
   · have := congrArg (fun n => n.factorization q) h
     simpa only [factorization_powerForm_right hp hq hpq] using this
 
+/-- **The identity is the unique unit exponent pair.** For distinct primes `p ≠ q`,
+`p^k q^l = 1` iff both exponents vanish — the exponent-uniqueness readout at the monoid
+identity `1 = p^0 q^0`. So `(0, 0)` is the only exponent vector representing the unit of
+the power-form submonoid. -/
+theorem powerForm_eq_one_iff {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (k l : ℕ) : p ^ k * q ^ l = 1 ↔ k = 0 ∧ l = 0 := by
+  constructor
+  · intro h
+    exact powerForm_exponents_unique hp hq hpq (by simpa using h)
+  · rintro ⟨rfl, rfl⟩; simp
+
+/-! ### The antichain condition in exponent coordinates
+
+Erdős #1110's summand condition is that *no summand divides another* — the power-form
+summands form an **antichain** under divisibility. `powerForm_dvd_iff` turns each
+divisibility test into a coordinatewise `≤` on exponent vectors, so the mutual
+non-divisibility of two distinct summands `p^k q^l`, `p^{k'} q^{l'}` becomes the
+statement that their exponent vectors `(k,l)` and `(k',l')` are **incomparable** in the
+product order: one coordinate strictly larger and the other strictly smaller. This is the
+exact combinatorial content of the antichain hypothesis for a two-base pair. -/
+
+/-- **Antichain condition = incomparable exponent vectors.** For distinct primes
+`p ≠ q`, two power forms are mutually non-dividing exactly when their exponent vectors
+are incomparable in the product order — one exponent strictly larger, the other strictly
+smaller:
+
+  `¬ p^k q^l ∣ p^{k'} q^{l'} ∧ ¬ p^{k'} q^{l'} ∣ p^k q^l`
+      `↔ (k < k' ∧ l' < l) ∨ (k' < k ∧ l < l')`.
+
+Both directions collapse to linear arithmetic once `powerForm_dvd_iff` rewrites each
+divisibility as a coordinatewise `≤`. This is the exponent-coordinate form of #1110's
+"no summand divides another" antichain hypothesis. -/
+theorem powerForm_antichain_iff {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (k l k' l' : ℕ) :
+    (¬ p ^ k * q ^ l ∣ p ^ k' * q ^ l' ∧ ¬ p ^ k' * q ^ l' ∣ p ^ k * q ^ l) ↔
+      (k < k' ∧ l' < l) ∨ (k' < k ∧ l < l') := by
+  rw [powerForm_dvd_iff hp hq hpq, powerForm_dvd_iff hp hq hpq]
+  omega
+
 end Erdos1110
