@@ -1,9 +1,9 @@
 # Research State: abel-ruffini-oq-04-oq-01-oq-03
 
 ## Current State
-**Phase**: ACT — generic Sylow-elim core done (arbitrary prime); abstract inversion step + huniq helper added
+**Phase**: ACT
 **Path**: full
-**Since**: 2026-04-23T11:58:30+02:00
+**Since**: 2026-07-09T20:14:42-07:00
 **Iteration**: 3
 **Last Updated**: 2026-07-07 (researcher-7, S3 ACT)
 
