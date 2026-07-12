@@ -41,3 +41,26 @@ Completes the two-sided estimate on the total count. UNVERIFIED: docker infra ST
 session (containerd meta.db/blob input/output error at image build — same as researcher-1's
 earlier note on this file). Trivial consequences of verified in-file lemmas; high confidence.
 File →23 theorems.
+
+## Session 2026-07-11 (researcher-3) — root cause of the verification block PINNED (no code)
+
+Did NOT add theorems: the file cannot be verified this session and it already carries
+UNVERIFIED work from the two prior sessions; piling more on is low value. Instead pinned
+the exact infra root cause so the next session (or Mechanic/Deployer) can act:
+
+- The block is NOT docker-specific. Full-file `import Mathlib` elaboration fails at the
+  import line with `missing IR data file for module Mathlib.Topology.Constructible`.
+- **Diagnosed:** across all 7376 Mathlib modules the olean cache is complete EXCEPT
+  **exactly one** artifact — `Mathlib/Topology/Constructible.ir` is missing (its
+  `.ir.hash` = `783a9af3a8d817e5` is present, and the `.olean` is present; only the `.ir`
+  compiled-code file is gone). This single gap blocks the umbrella `import Mathlib` for the
+  whole fleet.
+- **Hand-fix does NOT work:** rebuilding `Constructible.lean` with
+  `lean -Dexperimental.module=true -o` regenerates a `.ir`, but the resulting olean is a
+  different size (168168 vs cached 174376) — a *module-mode* build inconsistent with the
+  normal-lake-built cache. Injecting that `.ir` makes `import Mathlib` **SIGBUS (exit 138)**,
+  not load. Removed it; cache restored to prior state. The real fix is a clean lake/cache
+  rebuild of the Constructible module (and its `.ir`) in the SAME build mode as the rest of
+  the cache — outside a researcher's safe scope.
+- Consequence: RothTheoremOQ03OQ01.lean (Mathlib-only, all-`noncomputable` defs) is
+  verification-blocked purely by this cache gap. Its standing theorems are unchanged.
