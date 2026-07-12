@@ -186,7 +186,8 @@ theorem Monster_commutator_eq_top : commutator Monster = ⊤ := by
     h | h
   · exfalso
     apply Monster_not_commutative
-    have hcenter : Subgroup.center Monster = ⊤ := commutator_eq_bot_iff_center_eq_top.mp h
+    have hcenter : Subgroup.center Monster = ⊤ :=
+      (commutator_eq_bot_iff_center_eq_top Monster).mp h
     intro a b
     have ha : a ∈ Subgroup.center Monster := hcenter ▸ Subgroup.mem_top a
     exact (Subgroup.mem_center_iff.mp ha b).symm
@@ -277,7 +278,6 @@ theorem Monster_realizing_field_finrank :
       Module.finrank ℚ K =
         808017424794512875886459904961710757005754368000000000 := by
   obtain ⟨K, fK, aK, fdK, gK, ⟨e⟩⟩ := Monster_realizable_over_Q
-  haveI := fK; haveI := aK; haveI := fdK; haveI := gK
   refine ⟨K, fK, aK, fdK, gK, ?_⟩
   have hgal : Nat.card (K ≃ₐ[ℚ] K) = Module.finrank ℚ K :=
     IsGalois.card_aut_eq_finrank ℚ K
@@ -298,7 +298,6 @@ theorem Monster_realizing_field_not_solvable :
     ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ K) (_ : FiniteDimensional ℚ K)
       (_ : IsGalois ℚ K), ¬ IsSolvable (K ≃ₐ[ℚ] K) := by
   obtain ⟨K, fK, aK, fdK, gK, ⟨e⟩⟩ := Monster_realizable_over_Q
-  haveI := fK; haveI := aK; haveI := fdK; haveI := gK
   refine ⟨K, fK, aK, fdK, gK, ?_⟩
   intro hsolv
   haveI := hsolv
@@ -357,5 +356,65 @@ Status of sporadic simple groups for the Inverse Galois Problem over ℚ:
 
 /-- 25 sporadic groups realized + 1 open (M₂₃) = 26 sporadic groups total. -/
 theorem sporadic_census : 25 + 1 = 26 := by norm_num
+
+-- ============================================================================
+-- Part VIII: Element orders via Cauchy's theorem — Thompson's rigid triple
+-- ============================================================================
+
+/-
+The realizability of 𝕄 over ℚ (Thompson 1984) rests on a *rigid rational triple*
+of conjugacy classes — the classes 2A, 3B, 29A, of element orders 2, 3, 29
+respectively. The existence axioms in Part I say nothing directly about element
+orders, but Cauchy's theorem (`exists_prime_orderOf_dvd_card`) recovers, for each
+prime `p` dividing |𝕄|, an actual element of order `p`. We record the three
+element orders underlying Thompson's triple (2, 3, 29) together with the largest
+prime order 71, all derived — no new axioms — from `Monster_card` alone.
+-/
+
+/-- **Cauchy's theorem for 𝕄.** For every prime `p` dividing `|𝕄|`, the Monster
+    contains an element of order exactly `p`. A direct application of Cauchy's
+    theorem (`exists_prime_orderOf_dvd_card`) to the abstract group 𝕄; the only
+    Monster-specific input is the order divisibility, itself read off `Monster_card`. -/
+theorem Monster_exists_orderOf_of_prime_dvd (p : ℕ) (hp : p.Prime)
+    (hdvd : p ∣ Fintype.card Monster) : ∃ g : Monster, orderOf g = p := by
+  haveI : Fact p.Prime := ⟨hp⟩
+  exact exists_prime_orderOf_dvd_card p hdvd
+
+/-- **𝕄 contains an involution** (element of order 2): the class **2A** of
+    Thompson's rigid triple `(2A, 3B, 29A)`. -/
+theorem Monster_exists_orderOf_two : ∃ g : Monster, orderOf g = 2 :=
+  Monster_exists_orderOf_of_prime_dvd 2 (by norm_num) two_dvd_Monster_card
+
+/-- **𝕄 contains an element of order 3**: the class **3B** of Thompson's rigid
+    triple `(2A, 3B, 29A)`. -/
+theorem Monster_exists_orderOf_three : ∃ g : Monster, orderOf g = 3 :=
+  Monster_exists_orderOf_of_prime_dvd 3 (by norm_num) three_dvd_Monster_card
+
+/-- 29 divides `|𝕄|` (the prime of Thompson's class 29A). -/
+theorem twentynine_dvd_Monster_card : 29 ∣ Fintype.card Monster := by
+  rw [Monster_card]; norm_num
+
+/-- **𝕄 contains an element of order 29**: the class **29A** of Thompson's rigid
+    triple `(2A, 3B, 29A)` — the rational rigid triple whose existence forces,
+    via the rigidity criterion, the Galois realization `Gal(K/ℚ) ≅ 𝕄`
+    (`Monster_realizable_over_Q`). -/
+theorem Monster_exists_orderOf_twentynine : ∃ g : Monster, orderOf g = 29 :=
+  Monster_exists_orderOf_of_prime_dvd 29 (by norm_num) twentynine_dvd_Monster_card
+
+/-- **𝕄 contains an element of order 71**, the largest prime order in 𝕄
+    (71 is the largest prime factor of `|𝕄|`, cf. `seventyone_dvd_Monster_card`). -/
+theorem Monster_exists_orderOf_seventyone : ∃ g : Monster, orderOf g = 71 :=
+  Monster_exists_orderOf_of_prime_dvd 71 (by norm_num) seventyone_dvd_Monster_card
+
+/-- **Thompson's rigid triple has genuine group elements.** Packaging the three
+    class orders `(2, 3, 29)` of the rigid triple `(2A, 3B, 29A)` into a single
+    statement: 𝕄 simultaneously contains elements of orders 2, 3 and 29 — the
+    element-order skeleton of the rational rigid triple underlying Thompson's
+    (1984) realization of 𝕄 over ℚ. -/
+theorem Monster_rigid_triple_orders :
+    (∃ g : Monster, orderOf g = 2) ∧ (∃ g : Monster, orderOf g = 3) ∧
+      (∃ g : Monster, orderOf g = 29) :=
+  ⟨Monster_exists_orderOf_two, Monster_exists_orderOf_three,
+    Monster_exists_orderOf_twentynine⟩
 
 end InverseGaloisOQ03
