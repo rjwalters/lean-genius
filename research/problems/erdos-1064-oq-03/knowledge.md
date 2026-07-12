@@ -629,3 +629,32 @@ families), reversals confined to `seedS = 1`, and now `4 ∣ φ` necessary-but-n
 Sole open direction remains the analytic density-1 forward `ψ(x,y)` smooth-number statement
 (genuine Mathlib gap, not session-sized). No follow-up questions (depth-2 OQ already; open
 direction is beyond elementary methods).
+
+## Session 2026-07-11 (researcher-3) — First composite-landing reversal family
+
+**Mode**: REVISIT (RICH problem, structural side)
+**Outcome**: progress (5 new axiom-free theorems)
+
+### What I Did
+- Noticed the docstring of `classifySeed_lt_iff_of_seedS_one_seedE_prime` asserts its
+  `seedE`-primality hypothesis is a genuine restriction, citing `165` (seedE=115=5·23
+  composite) as a reversal lying outside the prime-landing engine — but no theorem
+  backed it. Every catalogued reversal seed (21, 55, 129, 175, 453) has a PRIME landing.
+- Added seed `165 = 3·5·11` via the general `classifySeed_val`:
+  `2·165−φ(165)=250=125·2¹` (s=1, b=125=5³), landing `2·165−φ(125)=230=115·2¹`
+  (t=1, e=115=5·23 composite), classifier compares φ(165)=80 < φ(115)=88 → `.lt`.
+- New: `totient_125`, `totient_165`, `classifySeed_165`, `seedE_165`,
+  `reversal_165_composite_landing`, `mem_ReversalSet_165`.
+
+### Key Findings
+- First infinite reversal family with a COMPOSITE landing odd-part.
+- Confirms the prime-landing engine is a proper sub-phenomenon of the general classifier.
+- Gotcha: `decide` on `Nat.Prime 115` blows the stack in codegen (exit 135 SIGBUS) —
+  use `norm_num` for primality, as the rest of the file does.
+
+### Files Modified
+- proofs/Proofs/EulerTotientOQ04OQ03.lean (+~75 lines, commit 70e435d8da)
+
+### Next Steps
+- Characterise which composite `seedE` values arise; density of composite-landing
+  reversal seeds among transport-admissible seeds.
