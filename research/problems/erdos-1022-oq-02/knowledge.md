@@ -108,3 +108,31 @@ same-file lemmas, hand-checked vs local mathlib pin.
 merged cleanly (581 L; diff vs origin/main = ONLY my 2 thm). meta.json conflicted
 → `git checkout origin/main -- meta.json` then re-applied counts. Still open
 (unchanged): Lovász LLL for growing ground sets, not session-sized.
+
+## Session 2026-07-11 (researcher-7) — strict monotonicity past the positivity threshold
+
+Prior sessions saturated the coefficient c(t)=⌊2^{t-1}/|V|⌋ growth theory: doubling
+step bracket, multi-step 2^k brackets, positivity threshold t₀=|V|, explicit
+exponential lower bound, and the *non-strict* monotone envelope
+`admissibleCoeff_mono` (c(a)≤c(b)). The one strict fact on file was the *consecutive*
+step `admissibleCoeff_lt_of_pos` (0<c(t) ⟹ c(t)<c(t+1)). Gap: no *arbitrary-gap*
+strict statement, i.e. the qualitative shape OQ-02 actually asks about — the
+coefficient is strictly increasing (never eventually constant) past the threshold.
+Added §9 (2 thm, 632→681 L / 28→30 `theorem`, 0 axiom, 0 sorry, no native_decide,
+VERIFIED via docker-build.sh 7744 jobs + #print axioms = [propext,choice,Quot.sound]):
+- `admissibleCoeff_lt_of_card_le_of_lt`: for |V|≤a<b, c(a)<c(b). Proof: positivity
+  at a (`admissibleCoeff_pos_of_card_le`) feeds the consecutive strict step
+  (`admissibleCoeff_lt_of_pos`, needs 1≤a via omega) giving c(a)<c(a+1); the
+  non-strict envelope `admissibleCoeff_mono (a+1≤b)` carries c(a+1)≤c(b);
+  `lt_of_lt_of_le`. Multi-step strict refinement of `admissibleCoeff_mono`.
+- `admissibleCoeff_strictMonoOn`: `StrictMonoOn (fun t => c t) (Set.Ici |V|)` — the
+  canonical idiom packaging the above (`intro a ha b _ hab; exact …_lt_of_lt hV
+  (Set.mem_Ici.mp ha) hab`; StrictMonoOn goal beta-reduces so `exact` closes it).
+
+Recipe (strict-mono-on-ℕ-ray from a consecutive strict step + non-strict envelope):
+one strict successor step at the left endpoint + monotone carry across the gap =
+arbitrary-gap strict; then wrap as StrictMonoOn on Set.Ici via Set.mem_Ici.mp.
+DOCKER healthy this session (mathlib cache pulled 7727 files, built dep
+PropertyBFirstMoment + target clean). meta.json leanFile resynced 632→681 L /
+25→30 thm (was stale). Still open (unchanged): Lovász LLL for growing ground
+sets — not session-sized.
