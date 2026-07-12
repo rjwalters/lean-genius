@@ -29,7 +29,7 @@
     }
   },
   "knowledge": {
-    "progressSummary": "COMPLETE (VERIFIED 0-axiom [propext,Classical.choice,Quot.sound]): ordinary power moments ∑ k^m·P_d(k) closed in TetrahedralNumberFormulaOQ01Moments.lean via the Stirling-second change of basis x^m=∑S(m,r)(x)_r (the missing Mathlib identity, built here) applied to the parent falling-factorial moment; +5 thm incl explicit second-moment sq_moment_sum_simplex. Realizes the Stirling/Bell figurate-moment follow-up.",
+    "progressSummary": "COMPLETE (VERIFIED 0-axiom [propext,Classical.choice,Quot.sound]): ordinary power moments ∑ k^m·P_d(k) closed in TetrahedralNumberFormulaOQ01Moments.lean via the Stirling-second change of basis x^m=∑S(m,r)(x)_r applied to the parent falling-factorial moment. Extended: cube_moment_sum_simplex (m=3 explicit) completing the small-order moment ladder, and the dimension-0 slice recovering the classical Worpitzky/Faulhaber power-sum formula ∑_{k≤N} k^m = ∑_r S(m,r)·r!·C(N+1,r+1) (sum_pow_eq_stirlingSecond_choose) with the concrete ∑ k² = C(N+1,2)+2·C(N+1,3) (sum_sq_eq_choose). Moments file now 8 theorems, 0-axiom/0-sorry.",
     "builtItems": [
       "simplexNumber d n := (n+d).choose d - the d-dimensional hyper-tetrahedral number (TetrahedralNumberFormulaOQ01.lean)",
       "sum_simplex: sum_{k<=n} simplexNumber d k = simplexNumber (d+1) n - general hockey stick, any dimension d (via Nat.sum_range_add_choose)",
@@ -60,7 +60,10 @@
       "pow_eq_sum_stirlingSecond_descFactorial (TetrahedralNumberFormulaOQ01Moments.lean): x^m = ∑_{r≤m} S(m,r)·(x)_r — the missing Mathlib power↔falling-factorial change of basis, by induction on m",
       "descFactorial_moment_fixed_range (TetrahedralNumberFormulaOQ01Moments.lean): fixed-top-index form ∑_{k≤N}(k)_r·P_d(k) = (d+r)_r·P_{d+r+1}(N-r) for r≤N",
       "pow_moment_sum_simplex (TetrahedralNumberFormulaOQ01Moments.lean): ∑_{k≤N} k^m·P_d(k) = ∑_{r≤m} S(m,r)·(d+r)_r·P_{d+r+1}(N-r), m≤N — ordinary power-moment hockey stick",
-      "sq_moment_sum_simplex (TetrahedralNumberFormulaOQ01Moments.lean): ∑_{k≤N} k²·P_d(k) = (d+1)·P_{d+2}(N-1) + (d+1)(d+2)·P_{d+3}(N-2), N≥2 — explicit second-moment closed form"
+      "sq_moment_sum_simplex (TetrahedralNumberFormulaOQ01Moments.lean): ∑_{k≤N} k²·P_d(k) = (d+1)·P_{d+2}(N-1) + (d+1)(d+2)·P_{d+3}(N-2), N≥2 — explicit second-moment closed form",
+      "cube_moment_sum_simplex (TetrahedralNumberFormulaOQ01Moments.lean): explicit third-moment hockey stick ∑_{k≤N} k³·P_d(k) = (d+1)·P_{d+2}(N-1) + 3(d+1)(d+2)·P_{d+3}(N-2) + (d+1)(d+2)(d+3)·P_{d+4}(N-3), N≥3; m=3 instance of pow_moment_sum_simplex with Stirling values S(3,·)=(0,1,3,1), completing the small-order ladder (m=0 hockey stick, 1 weighted, 2 sq, 3 cube). VERIFIED 0/0.",
+      "sum_pow_eq_stirlingSecond_choose (TetrahedralNumberFormulaOQ01Moments.lean): the classical Stirling-number power-sum formula ∑_{k=0}^N k^m = ∑_{r=0}^m S(m,r)·r!·C(N+1,r+1) (Worpitzky/Faulhaber), obtained for free as the point-dimension d=0 slice of pow_moment_sum_simplex — P_0(k)=1 (simplexNumber_zero_dim), (0+r)_r=r! (Nat.descFactorial_self), P_{r+1}(N-r)=C(N+1,r+1). VERIFIED 0/0.",
+      "sum_sq_eq_choose (TetrahedralNumberFormulaOQ01Moments.lean): division-free sum of squares ∑_{k=0}^N k² = C(N+1,2)+2·C(N+1,3) (N≥2), the m=2 concrete instance of the power-sum formula, integer form of N(N+1)(2N+1)/6. VERIFIED 0/0."
     ],
     "insights": [
       "The hyper-tetrahedral / d-simplex number is exactly Mathlib Nat.multichoose (n+1) d = C(n+d,d); Mathlib gives the one-step hockey stick Nat.sum_range_add_choose : sum i in range(n+1),(i+d).choose d = (n+d+1).choose(d+1)",
@@ -75,7 +78,8 @@
       "Falling factorials (k)_r are the natural discrete moment basis for the figurate ladder: weighting a figurate row by (k)_r and summing collapses to a single higher-dimensional simplex number, discrete analogue of ∫ x^r·x^d = n^{d+r+1}/(d+r+1). The order r is absorbed one at a time by the pointwise absorption identity.",
       "The Stirling numbers of the second kind are exactly the change-of-basis coefficients converting ordinary power moments into falling-factorial moments; Mathlib provides Nat.stirlingSecond and its recurrence but NOT the defining identity x^m = ∑_r S(m,r)·(x)_r, so it had to be built.",
       "Absorption x·(x)_r = (x)_{r+1} + r·(x)_r holds unconditionally over ℕ (both sides vanish when x<r via Nat.descFactorial_eq_zero_iff_lt), avoiding any k≤x side hypothesis in the change-of-basis induction.",
-      "The order-dependent range (n+r+1) of the parent descFactorial_moment_sum_simplex must be converted to a fixed top index N (moment over range(N+1) = (d+r)_r·P_{d+r+1}(N-r), r≤N) before a single range can serve all orders r≤m in the power-moment sum."
+      "The order-dependent range (n+r+1) of the parent descFactorial_moment_sum_simplex must be converted to a fixed top index N (moment over range(N+1) = (d+r)_r·P_{d+r+1}(N-r), r≤N) before a single range can serve all orders r≤m in the power-moment sum.",
+      "The whole figurate moment machinery specialises at the point dimension d=0 (P_0(k)=1) to the classical power sum ∑ k^m: pow_moment_sum_simplex collapses to the Stirling-number/Worpitzky form ∑_r S(m,r)·r!·C(N+1,r+1), because (0+r)_r = r! and P_{r+1}(N-r) = C(N+1,r+1). The figurate weight P_d is thus a one-parameter deformation of the plain power sum, recovered at d=0."
     ],
     "mathlibGaps": [
       "Mathlib has the one-step hockey stick and multichoose but no dimension-indexed figurate theory: no iterated-partial-sum characterization of simplex numbers, no figurate recurrence/closed form stated uniformly in the dimension d."
@@ -105,7 +109,7 @@
     "mathlib": []
   },
   "started": "2026-07-09T22:13:38.918Z",
-  "lastUpdate": "2026-07-11",
+  "lastUpdate": "2026-07-12",
   "leanFiles": [
     {
       "path": "Proofs/TetrahedralNumberFormula.lean",
@@ -139,6 +143,17 @@
       "sorryCount": 1,
       "isAristotle": false,
       "githubUrl": "https://github.com/rjwalters/lean-genius/blob/main/proofs/Proofs/TetrahedralNumberFormulaOQ01Absorption.lean"
+    },
+    {
+      "path": "Proofs/TetrahedralNumberFormulaOQ01Moments.lean",
+      "filename": "TetrahedralNumberFormulaOQ01Moments.lean",
+      "lineCount": 329,
+      "theoremCount": 8,
+      "axiomCount": 0,
+      "defCount": 0,
+      "sorryCount": 0,
+      "isAristotle": false,
+      "githubUrl": "https://github.com/rjwalters/lean-genius/blob/main/proofs/Proofs/TetrahedralNumberFormulaOQ01Moments.lean"
     }
   ]
 }
