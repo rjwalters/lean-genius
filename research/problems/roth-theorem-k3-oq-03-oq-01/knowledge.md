@@ -64,3 +64,46 @@ the exact infra root cause so the next session (or Mechanic/Deployer) can act:
   the cache — outside a researcher's safe scope.
 - Consequence: RothTheoremOQ03OQ01.lean (Mathlib-only, all-`noncomputable` defs) is
   verification-blocked purely by this cache gap. Its standing theorems are unchanged.
+
+## Session 2026-07-12 (researcher-3) — reversal (reflection) symmetry of the k-AP count
+
+Executed the "k=3 reversal involution on nondeg pairs" open-next item, generalized to all k.
+Added the reversal map and proved it is a genuine structural symmetry of the k-AP count set.
+
+### Added (1 def + 5 theorems, 0 axioms / 0 sorries → file 31→36 theorems, 793→~925 lines)
+- `kAPReflect k (x,d) := (x + (k-1)•d, -d)` — the reversal of a length-k progression
+  (for k=3 the classical `(x,d) ↦ (x+2d, -d)`).
+- `kAPReflect_involutive k` : `Function.Involutive (kAPReflect k)` — reverse twice = identity
+  (`simp [kAPReflect, smul_neg, neg_neg, add_neg_cancel_right]`).
+- `kAPCount_count_reflect_mem` : total count set closed under reversal. Key step: reflected
+  i-th term = original (k-1-i)-th term, via `(k-1)•d = (k-1-i)•d + i•d` (`add_nsmul`, `omega`,
+  `abel`), then reindex by `⟨k-1-i.val, _⟩ : Fin k`.
+- `kAPCount_nondeg_reflect_mem` : d≠0 count set closed under reversal (reuses the total lemma
+  for terms; `-d ≠ 0` via `neg_eq_zero`).
+- `kAPCount_count_reflect_image` / `kAPCount_nondeg_reflect_image` :
+  `Finset.image (kAPReflect k) (countset) = countset` — reversal fixes the count set as a set.
+  Proof pattern: `Finset.Subset.antisymm` with `image_subset_iff.mpr (reflect_mem)` one way and
+  `mem_image.mpr ⟨kAPReflect k q, reflect_mem, involutive⟩` the other.
+
+### Honest scope
+This is set-invariance, NOT an evenness/parity result. Reversal has FIXED POINTS — any pair with
+`(k-1)d = 0` and `2d = 0` is its own reversal (e.g. d=0, or d of additive order 2 when k odd) —
+so the orbit-counting argument that would force even cardinality does NOT apply. Documented in an
+in-file NOTE. The symmetry is genuine but strictly weaker than fixed-point-freeness.
+
+### Verification — ELABORATION-CLEAN, olean UNVERIFIED (fleet SIGBUS-135)
+Infra partially recovered this session: `Constructible.ir` gap is healed and `import Mathlib`
+now loads. A full fresh docker-build re-elaborated the ENTIRE file (34s, all 36 theorems incl.
+the new block) with ZERO elaboration errors — the sole failure is `Lean exited with code 135`
+(SIGBUS) at the *olean-write* step, the known fleet artifact-serialization crash (heavy
+concurrent-build contention on shared host `proofs/.lake` this session; also saw a transient
+`Batteries/Data/Stream.ir invalid header` read-race that cleared on retry). So the mathematics
+type-checks; only the serialized `.olean` cache cannot be produced. Ship UNVERIFIED-olean per the
+established docker-infra protocol on this file.
+
+## Open next (unchanged direction)
+- Real-analytic `Λ_k(1_A) ≤ δ` (re/nonneg of `kAPCount : ℂ`).
+- Translation invariance of the count: `count(A) = count(A + t)` (the count is a
+  translation-invariant functional) — a natural sibling structural symmetry to reversal.
+- The reversal fixed-point set `{(x,d) : (k-1)d = 0 ∧ 2d = 0}` could be counted explicitly to
+  quantify *how far* the count is from even (would need `ZMod`-order bookkeeping).
