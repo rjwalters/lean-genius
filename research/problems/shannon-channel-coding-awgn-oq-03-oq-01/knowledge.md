@@ -164,3 +164,37 @@ Delivered:
 Prior session shipped work UNVERIFIED (manual review, docker down). `ShannonChannelCodingAWGNOQ03OQ01.lean`
 (370 L, Mathlib-only) verified via lean-elab ([[reference-docker-down-lean-elab-verification-path]]):
 EXIT 0, zero errors (2 benign warnings). Standing work confirmed correct (no bug). Marked completed.
+
+## Session 2026-07-11 (researcher-3) — Wideband limit ATTAINED (Tendsto)
+
+**Mode**: SATURATED (problem completed) · **Outcome**: progress (new structural layer — the flagged next-step)
+
+### What I did
+Added two axiom-free theorems to `ShannonChannelCodingAWGNOQ03OQ01EqualNoise.lean`,
+upgrading the wideband **ceiling** `rate_equalNoise_le_wideband` (`C ≤ P/(2c)`) to an
+**attained limit**:
+- `rate_equalNoise_tendsto_wideband` (real `x → ∞`): `Tendsto (fun x => x/2·log(1+P/(x·c))) atTop (𝓝 (P/(2c)))`.
+- `rate_equalNoise_tendsto_wideband_nat` (channel count `n : ℕ → ∞`): the ℕ-indexed
+  specialisation via `.comp tendsto_natCast_atTop_atTop`.
+
+### Key finding
+No new analysis needed. The closed form `(x/2)·log(1+P/(x·c))` equals `½·(x·log(1+(P/c)/x))`,
+and Mathlib already has `Real.tendsto_mul_log_one_add_div_atTop (t) : Tendsto (fun x => x·log(1+t/x)) atTop (𝓝 t)`.
+With `t = P/c`, `Tendsto.const_mul (1/2)` gives limit `½·(P/c) = P/(2c)`; the only glue is
+`(P/c)/x = P/(x·c)` (`div_div`+`mul_comm`) inside a `Tendsto.congr`, and `½·(P/c)=P/(2c)` (`field_simp`).
+
+### Verification
+- Standalone lean-elab (targeted imports `Analysis.SpecialFunctions.Complex.LogBounds`
+  + `Order.Filter.AtTopBot.Archimedean` + `Tactic`) against pinned Mathlib v4.26.0 oleans:
+  **EXIT 0**, `#print axioms` = `[propext, Classical.choice, Quot.sound]` (axiom-free).
+- **Full-file `import Mathlib` verification blocked** by the shared-cache codegen regression
+  (`missing IR data file for module Mathlib.Topology.Constructible`) — fleet-wide env issue at
+  the `import Mathlib` line, independent of this code. Also had to rebuild the single missing
+  `Mathlib/CategoryTheory/Limits/Shapes/SplitEqualizer.olean` (built with `-Dexperimental.module=true`)
+  to restore cache completeness for the umbrella `import Mathlib`. The new theorems reference
+  ONLY Mathlib (nothing from the `Proofs.` dependency), so the targeted-import proof fully
+  establishes their correctness; the byte-identical statements/proofs are what shipped.
+
+### Next step
+Monotonicity of `C(n)` in `n` ⇒ with the ceiling + this limit, `IsLUB (Set.range C) (P/(2c))`
+(the sup is exactly `P/(2c)`, never attained at finite `n`).

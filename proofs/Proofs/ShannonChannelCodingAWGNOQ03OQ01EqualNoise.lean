@@ -280,4 +280,36 @@ theorem rate_equalNoise_concaveOn_power [Nonempty ι] {c : ℝ} (hc : 0 < c) :
         mul_le_mul_of_nonneg_left hstep hN
     _ = (Fintype.card ι : ℝ) / 2 * Real.log (1 + (a * x + b * y) / k) := by rw [hsum]
 
+/-! ## The wideband limit as an attained value -/
+
+/-- **Wideband capacity limit (continuum of channels).**  As the number of equal
+    parallel Gaussian channels grows without bound, the equal-noise capacity
+    `C(x) = (x/2)·log(1 + P/(x·c))` converges to the wideband ceiling `P/(2c)`:
+    `C(x) → P/(2c)` as `x → ∞`.  This upgrades the `≤ P/(2c)` bound of
+    `rate_equalNoise_le_wideband` to an *attained* limit — the true infinite-bandwidth
+    capacity of the AWGN channel.  Proof: the closed form is `½·(x·log(1 + (P/c)/x))`,
+    and `x·log(1 + t/x) → t` (`Real.tendsto_mul_log_one_add_div_atTop`) with `t = P/c`,
+    so the limit is `½·(P/c) = P/(2c)`. -/
+theorem rate_equalNoise_tendsto_wideband {c : ℝ} (hc : 0 < c) (P : ℝ) :
+    Filter.Tendsto (fun x : ℝ => x / 2 * Real.log (1 + P / (x * c)))
+      Filter.atTop (nhds (P / (2 * c))) := by
+  have hcne : c ≠ 0 := hc.ne'
+  have h := (Real.tendsto_mul_log_one_add_div_atTop (P / c)).const_mul (1 / 2)
+  have hval : (1 / 2) * (P / c) = P / (2 * c) := by field_simp
+  rw [hval] at h
+  refine h.congr (fun x => ?_)
+  have harg : 1 + P / c / x = 1 + P / (x * c) := by rw [div_div, mul_comm c x]
+  rw [harg]; ring
+
+/-- **Wideband capacity limit, indexed by the channel count `n : ℕ`.**  The
+    `ℕ`-indexed specialisation of `rate_equalNoise_tendsto_wideband`: splitting a
+    fixed total power `P` over `n` identical Gaussian sub-channels of noise `c`, the
+    aggregate capacity `(n/2)·log(1 + P/(n·c))` tends to `P/(2c)` as `n → ∞`.  Together
+    with `rate_equalNoise_le_wideband` (each finite `n` stays below `P/(2c)`) this
+    exhibits `P/(2c)` as the supremum of the achievable rate over all channel counts. -/
+theorem rate_equalNoise_tendsto_wideband_nat {c : ℝ} (hc : 0 < c) (P : ℝ) :
+    Filter.Tendsto (fun n : ℕ => (n : ℝ) / 2 * Real.log (1 + P / ((n : ℝ) * c)))
+      Filter.atTop (nhds (P / (2 * c))) :=
+  (rate_equalNoise_tendsto_wideband hc P).comp tendsto_natCast_atTop_atTop
+
 end ShannonWaterFilling
