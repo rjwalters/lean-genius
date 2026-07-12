@@ -2933,6 +2933,82 @@ theorem classifySeed_175 : classifySeed 175 = Ordering.lt := by
 theorem mem_ReversalSet_175 (k : ℕ) : 175 * 2 ^ (k + 1) ∈ ReversalSet :=
   (classifySeed_lt_iff (by decide) (by norm_num) k).mpr classifySeed_175
 
+-- ----------------------------------------------------------------------------
+-- The FIRST composite-landing reversal seed: `165 = 3·5·11`
+-- ----------------------------------------------------------------------------
+-- Every reversal seed catalogued above (`21, 55, 129, 175, 453`) has a *prime*
+-- landing: its odd landing part `seedE a` is prime, so the streamlined
+-- prime-landing engine `classifySeed_lt_iff_of_seedS_one_seedE_prime` applies.
+-- The docstring of that engine already asserts its prime-landing restriction is
+-- genuine, citing `165` (`b = 125`, `e = 115 = 5·23` composite) as a reversal
+-- lying *outside* it — but no theorem backed that claim.  Here we supply it: the
+-- general classifier `classifySeed_val` (which never assumes `seedE` prime)
+-- machine-verifies `classifySeed 165 = lt`, and hence the entire family
+-- `165·2^(k+1)` reverses, with a *composite* landing odd-part `seedE 165 = 115`.
+-- So the prime-landing engine is genuinely a proper sub-phenomenon: reversal
+-- occurs with composite landings too, infinitely often.
+--
+-- Transport data for `a = 165`:
+--   * `2a − φ(a) = 330 − 80 = 250 = 125·2¹`, so `s = 1`, `b = 125 = 5³` (odd);
+--   * landing `C = 2a − φ(125)·2⁰ = 330 − 100 = 230 = 115·2¹`, so `t = 1`,
+--     `e = 115 = 5·23` (odd, COMPOSITE);
+--   * classifier compares `φ(165) = 80` against `φ(115)·2⁰ = 88`; `80 < 88`, so
+--     `classifySeed 165 = lt`.
+
+/-- `φ(125) = 100`  (`125 = 5³`; proved via the prime-power formula, not kernel
+    `decide`, which would blow the stack on a value this large). -/
+theorem totient_125 : Nat.totient 125 = 100 := by
+  rw [show (125 : ℕ) = 5 ^ 3 from rfl,
+      Nat.totient_prime_pow (by norm_num) (by norm_num)]
+
+/-- `φ(165) = 80`  (`165 = 3·55`, coprime factors, `φ(55) = 40`). -/
+theorem totient_165 : Nat.totient 165 = 80 := by
+  rw [show (165 : ℕ) = 3 * 55 from rfl, Nat.totient_mul (by decide),
+      Nat.totient_prime (by norm_num), totient_55]
+
+/-- **Classifier value on the seed `165 = 3·5·11`.**  Transport data:
+    `b = 125 = 5³` (`2·165 − φ(165) = 250 = 125·2¹`, so `s = 1`), landing
+    `C = 2·165 − φ(125) = 230 = 115·2¹` (so `t = 1`, `e = 115 = 5·23`, which is
+    **composite**), and the classifier compares `φ(165) = 80` against
+    `φ(115)·2^0 = 88`; `80 < 88`, so the total decision procedure classifies
+    `165` as `lt` (reversal) — the first catalogued reversal seed with a
+    *composite* landing, outside the reach of the prime-landing engine. -/
+theorem classifySeed_165 : classifySeed 165 = Ordering.lt := by
+  rw [classifySeed_val (s := 1) (b := 125) (t := 1) (e := 115) (by decide) (by decide)
+      (by norm_num [totient_165]) (by norm_num [totient_125])]
+  rw [totient_165, totient_115]; decide
+
+/-- **The landing odd-part of `165` is composite.**  `seedE 165 = 115 = 5·23`,
+    extracted from the transport factorisations via `factor_two_split`. -/
+theorem seedE_165 : seedE 165 = 115 := by
+  have hstep : 2 * 165 - Nat.totient 165 = 125 * 2 ^ 1 := by norm_num [totient_165]
+  have hS : seedS 165 = 1 := (factor_two_split (show Odd 125 by decide) hstep).1
+  have hB : seedB 165 = 125 := (factor_two_split (show Odd 125 by decide) hstep).2
+  have hSC : seedC 165 = 115 * 2 ^ 1 := by
+    show 2 * 165 - Nat.totient (seedB 165) * 2 ^ (seedS 165 - 1) = 115 * 2 ^ 1
+    rw [hB, hS]; norm_num [totient_125]
+  show seedC 165 / 2 ^ (seedC 165).factorization 2 = 115
+  exact (factor_two_split (show Odd 115 by decide) hSC).2
+
+/-- **Composite-landing reversal.**  The seed `165` reverses (`classifySeed 165 =
+    lt`) yet its landing odd-part `seedE 165 = 115 = 5·23` is *composite*, so `165`
+    lies outside the prime-landing engine `classifySeed_lt_iff_of_seedS_one_seedE_prime`.
+    This substantiates that engine's claim that its `seedE` primality hypothesis is
+    a genuine restriction — reversal is not confined to prime landings. -/
+theorem reversal_165_composite_landing :
+    ¬ (seedE 165).Prime ∧ classifySeed 165 = Ordering.lt := by
+  refine ⟨?_, classifySeed_165⟩
+  rw [seedE_165]; norm_num
+
+/-- **Composite-landing reversal family `165·2^(k+1)`.**  Since `classifySeed 165 =
+    lt`, the whole family lies in `ReversalSet` (`φ(n) < φ(D(n))` for every `k`).
+    Unlike the prime-landing families `21, 55, 129, 175, 453`, the landing odd-part
+    here (`seedE 165 = 115 = 5·23`) is composite: this is the first infinite
+    reversal family whose landing is composite, showing the prime-landing engine
+    captures only part of the reversal phenomenon. -/
+theorem mem_ReversalSet_165 (k : ℕ) : 165 * 2 ^ (k + 1) ∈ ReversalSet :=
+  (classifySeed_lt_iff (by decide) (by norm_num) k).mpr classifySeed_165
+
 /-- **The necessary condition `4 ∣ φ(a)` is not sufficient for reversal.**
 `reversal_seed_four_dvd_totient` proves every reversing seed `a` (`classifySeed a = lt`)
 satisfies `4 ∣ φ(a)`.  The converse *fails*: the Sophie–Germain equality seed `a = 15 = 3·5`
