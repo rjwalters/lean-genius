@@ -749,4 +749,130 @@ theorem exists_torsion_of_not_isPrimitive {v : Fin n → ℤ} (hv0 : v ≠ 0)
       primitivePart_mem_span_iff_isPrimitive hv0]
     exact hnp
 
+/-! ### Capstone: the complete isomorphism type `ℤⁿ / (ℤ·v) ≃ ℤ/d × ℤ^(n-1)`
+
+The rank form (`IsPrimitive.quotientEquiv_fin`) computed the quotient for **primitive**
+`v` and the torsion boundary (`exists_torsion_of_not_isPrimitive`) exhibited the failing
+torsion for **non-primitive** `v`.  This section unifies them into the full invariant-factor
+decomposition of the quotient by an **arbitrary** nonzero `v`.  Writing `v = d • p` with
+`d = gcd(v)` its content and `p` its primitive part:
+
+`ℤⁿ / (ℤ·v)  ≃ₗ  (ℤ / dℤ) × ℤ^(n-1).`
+
+This is the Smith-normal-form answer for a rank-`1` sublattice: a single invariant factor
+`d` (the content) times a free rank-`(n-1)` part.  It specialises to both earlier results —
+`d = 1` (primitive) kills the `ℤ/dℤ` factor and recovers `ℤ^(n-1)`, while the torsion of the
+quotient is exactly the cyclic `ℤ/dℤ` factor.
+
+**Construction.**  Let `f : ℤⁿ → ℤ` be the dual functional with `f p = 1` (primitivity),
+so `ℤⁿ = ℤ·p ⊕ ker f` (`isCompl_span_singleton_ker_of_apply_eq_one`).  The explicit map
+`φ : ℤⁿ → (ℤ/dℤ) × ker f`, `x ↦ ([f x], x − (f x)·p)`, is `ℤ`-linear, **surjective**
+(lift the two coordinates independently along the splitting), and has **kernel exactly
+`ℤ·v`**: `x ∈ ker φ ⟺ x = (f x)·p ∧ d ∣ f x ⟺ x ∈ ℤ·(d·p) = ℤ·v`.  The first isomorphism
+theorem (`LinearMap.quotKerEquivOfSurjective`) then gives `ℤⁿ/(ℤ·v) ≃ (ℤ/dℤ) × ker f`, and
+`ker f ≃ ℤⁿ/(ℤ·p) ≃ ℤ^(n-1)` via the complement equivalence and the primitive rank form.
+Everything stays `propext`/`Classical.choice`/`Quot.sound`-only. -/
+
+/-- **Structure theorem for the quotient by a scaled primitive line.**  For a nonzero
+scalar `d` and a primitive `p`, the quotient of `ℤⁿ` by the line `ℤ·(d·p)` is `ℤ`-linearly
+isomorphic to `(ℤ / dℤ) × ℤ^(n-1)`.  The torsion factor `ℤ/dℤ` records the index `d` of
+`ℤ·(d·p)` inside the saturation `ℤ·p`, and the free factor `ℤ^(n-1)` is the primitive
+quotient `ℤⁿ/(ℤ·p)`.  Proof by the explicit first-isomorphism map `x ↦ ([f x], x−(f x)·p)`
+for the Bézout dual functional `f` (`f p = 1`); its kernel is exactly `ℤ·(d·p)` and it is
+surjective, and `ker f ≃ ℤ^(n-1)` by the complement/rank form. -/
+theorem quotient_smul_primitive_equiv_prod {d : ℤ} (hd0 : d ≠ 0) {p : Fin n → ℤ}
+    (hprim : IsPrimitive p) :
+    Nonempty (((Fin n → ℤ) ⧸ Submodule.span ℤ ({d • p} : Set (Fin n → ℤ)))
+      ≃ₗ[ℤ] (ℤ ⧸ Submodule.span ℤ ({d} : Set ℤ)) × (Fin (n - 1) → ℤ)) := by
+  classical
+  obtain ⟨f, hf⟩ := (isPrimitive_iff_exists_dual_functional p).mp hprim
+  have hcompl : IsCompl (Submodule.span ℤ ({p} : Set (Fin n → ℤ))) (LinearMap.ker f) :=
+    isCompl_span_singleton_ker_of_apply_eq_one hf
+  have hfdp : f (d • p) = d := by rw [map_smul, hf, smul_eq_mul, mul_one]
+  set Sd : Submodule ℤ ℤ := Submodule.span ℤ ({d} : Set ℤ) with hSd
+  set φ₁ : (Fin n → ℤ) →ₗ[ℤ] ℤ ⧸ Sd := Sd.mkQ.comp f with hφ₁
+  set g : (Fin n → ℤ) →ₗ[ℤ] (Fin n → ℤ) := LinearMap.id - LinearMap.smulRight f p with hg
+  have hgapp : ∀ x, g x = x - f x • p := fun x => by
+    rw [hg]; simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearMap.smulRight_apply]
+  have hgker : ∀ x, g x ∈ LinearMap.ker f := fun x => by
+    rw [LinearMap.mem_ker, hgapp, map_sub, map_smul, hf, smul_eq_mul, mul_one, sub_self]
+  set φ₂ : (Fin n → ℤ) →ₗ[ℤ] LinearMap.ker f := LinearMap.codRestrict _ g hgker with hφ₂
+  have hφ₂app : ∀ x, ((φ₂ x : Fin n → ℤ)) = x - f x • p := fun x => by
+    rw [hφ₂, LinearMap.codRestrict_apply]; exact hgapp x
+  set φ : (Fin n → ℤ) →ₗ[ℤ] (ℤ ⧸ Sd) × (LinearMap.ker f) := LinearMap.prod φ₁ φ₂ with hφ
+  have hφ₁x : ∀ x, φ₁ x = Sd.mkQ (f x) := fun x => by rw [hφ₁]; rfl
+  have hφx : ∀ x, φ x = (φ₁ x, φ₂ x) := fun x => by rw [hφ]; rfl
+  -- kernel of φ is exactly the line ℤ·(d·p)
+  have hker : LinearMap.ker φ = Submodule.span ℤ ({d • p} : Set (Fin n → ℤ)) := by
+    apply le_antisymm
+    · intro x hx
+      rw [LinearMap.mem_ker, hφx, Prod.mk_eq_zero] at hx
+      obtain ⟨h1, h2⟩ := hx
+      rw [hφ₁x, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
+        hSd, Submodule.mem_span_singleton] at h1
+      obtain ⟨a, ha⟩ := h1
+      have hxeq : x = f x • p := by
+        have hv : (φ₂ x : Fin n → ℤ) = 0 := by rw [h2]; rfl
+        rw [hφ₂app, sub_eq_zero] at hv; exact hv
+      rw [Submodule.mem_span_singleton]
+      refine ⟨a, ?_⟩
+      rw [smul_smul, hxeq, ← smul_eq_mul, ha]
+    · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker,
+        hφx, Prod.mk_eq_zero]
+      refine ⟨?_, ?_⟩
+      · rw [hφ₁x, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
+          hSd, Submodule.mem_span_singleton, hfdp]
+        exact ⟨1, one_smul _ _⟩
+      · apply Subtype.ext
+        rw [hφ₂app, hfdp, sub_self, ZeroMemClass.coe_zero]
+  -- φ is surjective: lift the two coordinates along the splitting
+  have hsurj : Function.Surjective φ := by
+    rintro ⟨a₀, y⟩
+    obtain ⟨a, ha⟩ := Sd.mkQ_surjective a₀
+    have hfy : f (y : Fin n → ℤ) = 0 := by have := y.2; rwa [LinearMap.mem_ker] at this
+    have hfx : f (a • p + (y : Fin n → ℤ)) = a := by
+      rw [map_add, map_smul, hf, smul_eq_mul, mul_one, hfy, add_zero]
+    refine ⟨a • p + (y : Fin n → ℤ), ?_⟩
+    rw [hφx, Prod.mk.injEq]
+    refine ⟨?_, ?_⟩
+    · rw [hφ₁x, hfx]; exact ha
+    · apply Subtype.ext
+      rw [hφ₂app, hfx, add_sub_cancel_left]
+  -- assemble the isomorphism
+  obtain ⟨eF⟩ := hprim.quotientEquiv_fin
+  have eKquot := Submodule.quotientEquivOfIsCompl
+    (Submodule.span ℤ ({p} : Set (Fin n → ℤ))) (LinearMap.ker f) hcompl
+  have eK : (LinearMap.ker f) ≃ₗ[ℤ] (Fin (n - 1) → ℤ) := eKquot.symm.trans eF
+  have e₁ := LinearMap.quotKerEquivOfSurjective φ hsurj
+  have e₀ := Submodule.quotEquivOfEq _ _ hker.symm
+  exact ⟨(e₀.trans e₁).trans (LinearEquiv.prodCongr (LinearEquiv.refl ℤ (ℤ ⧸ Sd)) eK)⟩
+
+/-- **Complete isomorphism type of the quotient by an arbitrary nonzero vector.**  For any
+nonzero `v` with content `d = gcd(v₁,…,vₙ)`,
+
+`ℤⁿ / (ℤ·v)  ≃ₗ  (ℤ / dℤ) × ℤ^(n-1).`
+
+This is the invariant-factor / Smith-normal-form decomposition of the quotient by a rank-`1`
+sublattice: one torsion factor `ℤ/dℤ` (the content, i.e. the index of `ℤ·v` in its
+saturation) and a free rank-`(n-1)` part.  It subsumes both faces of the primitivity story:
+at `d = 1` (`v` primitive) the torsion factor vanishes and this is the rank form
+`IsPrimitive.quotientEquiv_fin`; for `d > 1` the torsion factor `ℤ/dℤ` is exactly the cyclic
+torsion produced by `exists_torsion_of_not_isPrimitive`.  Obtained from
+`quotient_smul_primitive_equiv_prod` at `v = d • p` (`content_smul_primitivePart`,
+`isPrimitive_primitivePart`). -/
+theorem quotientEquiv_prod_of_ne_zero {v : Fin n → ℤ} (hv0 : v ≠ 0) :
+    Nonempty (((Fin n → ℤ) ⧸ Submodule.span ℤ ({v} : Set (Fin n → ℤ)))
+      ≃ₗ[ℤ] (ℤ ⧸ Submodule.span ℤ ({(Finset.univ.gcd v : ℤ)} : Set ℤ))
+        × (Fin (n - 1) → ℤ)) := by
+  have hd0 : (Finset.univ.gcd v : ℤ) ≠ 0 := fun h =>
+    hv0 (funext fun i => (Finset.gcd_eq_zero_iff.mp h) i (Finset.mem_univ i))
+  have hvdp : Finset.univ.gcd v • (fun i => v i / Finset.univ.gcd v) = v :=
+    content_smul_primitivePart
+  obtain ⟨e⟩ := quotient_smul_primitive_equiv_prod hd0 (isPrimitive_primitivePart hv0)
+  exact ⟨(Submodule.quotEquivOfEq
+    (Submodule.span ℤ ({v} : Set (Fin n → ℤ)))
+    (Submodule.span ℤ ({Finset.univ.gcd v • (fun i => v i / Finset.univ.gcd v)}
+      : Set (Fin n → ℤ)))
+    (by rw [hvdp])).trans e⟩
+
 end BezoutPrimitive
