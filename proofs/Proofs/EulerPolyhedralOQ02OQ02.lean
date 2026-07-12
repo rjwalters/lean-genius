@@ -415,6 +415,24 @@ theorem connectedSum_sphere_totalPfaffian (n : ℕ) (N : CGBManifold)
   show 2 * cgbConst n + N.totalPfaffian - 2 * cgbConst n = N.totalPfaffian
   ring
 
+/-- **Connected sum is commutative on Euler characteristics**: `χ(M # N) = χ(N # M)`.  With the
+    sphere identity `connectedSum_sphere_chi` this is one of the commutative-monoid laws for `(2n`-manifolds`, #)`
+    at the `χ`-level (`χ(M # N) = M.chi + N.chi − 2` is symmetric in `M, N`). -/
+theorem connectedSumCGB_chi_comm (M N : CGBManifold) (h : M.halfDim = N.halfDim) :
+    (connectedSumCGB M N h).chi = (connectedSumCGB N M h.symm).chi := by
+  rw [connectedSumCGB_chi, connectedSumCGB_chi]; ring
+
+/-- **Connected sum is associative on Euler characteristics**:
+    `χ((M # N) # P) = χ(M # (N # P))`.  Together with commutativity (`connectedSumCGB_chi_comm`)
+    and the sphere identity (`connectedSum_sphere_chi`), this completes the *commutative monoid*
+    structure on `2n`-manifolds under connected sum, as seen by `χ`: the map `M ↦ M.chi − 2` is the
+    monoid homomorphism to `(ℤ, +)` (`(χ_M − 2) + (χ_N − 2) = χ(M # N) − 2`). -/
+theorem connectedSumCGB_chi_assoc (M N P : CGBManifold)
+    (hMN : M.halfDim = N.halfDim) (hNP : N.halfDim = P.halfDim) :
+    (connectedSumCGB (connectedSumCGB M N hMN) P (hMN.trans hNP)).chi
+      = (connectedSumCGB M (connectedSumCGB N P hNP) hMN).chi := by
+  simp only [connectedSumCGB_chi]; ring
+
 /-- **Genus-2 surface from two tori.** The connected sum T² # T² is the genus-2
     closed orientable surface, with χ = 0 + 0 − 2 = −2 — matching the classical
     χ(Σ_g) = 2 − 2g at g = 2. -/
@@ -550,6 +568,36 @@ theorem genusSurfaceCGB_chi_ne_of_ne {g h : ℕ} (hgh : g ≠ h) :
 theorem genusSurfaceCGB_genus_of_chi (g : ℕ) :
     2 * (g : ℤ) = 2 - (genusSurfaceCGB g).chi := by
   rw [genusSurfaceCGB_chi]; ring
+
+/-- **Total curvature is also a complete invariant of the genus surfaces**:
+    `∫Pf(Σ_g) = ∫Pf(Σ_h) ↔ g = h`.  The Gauss-Bonnet total curvature `4π(1 − g)` is faithful in the
+    genus, exactly like the Euler characteristic (`genusSurfaceCGB_chi_inj`) — unsurprising since the
+    two differ only by the positive constant `2π` (`genusSurfaceCGB_gauss_bonnet`), but it records that
+    the *analytic* invariant, not just the topological one, distinguishes all closed orientable
+    surfaces. -/
+theorem genusSurfaceCGB_totalPfaffian_inj (g h : ℕ) :
+    (genusSurfaceCGB g).totalPfaffian = (genusSurfaceCGB h).totalPfaffian ↔ g = h := by
+  rw [genusSurfaceCGB_totalPfaffian, genusSurfaceCGB_totalPfaffian]
+  have hpi : (0 : ℝ) < 2 * π := by positivity
+  constructor
+  · intro heq
+    have h2 : (2 - 2 * (g : ℝ)) = (2 - 2 * (h : ℝ)) :=
+      mul_right_cancel₀ (ne_of_gt hpi) heq
+    have : (g : ℝ) = (h : ℝ) := by linarith
+    exact_mod_cast this
+  · intro hgh; subst hgh; rfl
+
+/-- **Total curvature strictly decreases with genus**: `g < h ⟹ ∫Pf(Σ_h) < ∫Pf(Σ_g)`.  Each added
+    handle makes the total Gauss-Bonnet curvature `4π(1 − g)` strictly more negative — the monotone
+    refinement of the sign trichotomy below, and the quantitative form of "more topology forces more
+    negative curvature". -/
+theorem genusSurfaceCGB_totalPfaffian_strictAnti {g h : ℕ} (hgh : g < h) :
+    (genusSurfaceCGB h).totalPfaffian < (genusSurfaceCGB g).totalPfaffian := by
+  rw [genusSurfaceCGB_totalPfaffian, genusSurfaceCGB_totalPfaffian]
+  have hpi : (0 : ℝ) < 2 * π := by positivity
+  have hgh' : (g : ℝ) < (h : ℝ) := by exact_mod_cast hgh
+  have hfac : (2 - 2 * (h : ℝ)) < (2 - 2 * (g : ℝ)) := by linarith
+  exact mul_lt_mul_of_pos_right hfac hpi
 
 -- ============================================================================
 -- Part XIV: The Gauss-Bonnet sign trichotomy — total curvature detects the
