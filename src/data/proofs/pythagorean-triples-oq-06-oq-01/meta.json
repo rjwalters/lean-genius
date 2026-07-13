@@ -131,6 +131,14 @@
       "endLine": 107,
       "summary": "The refinements at (3,4,5) directly and at the non-base triple (15, 8, 17) by applying the general theorems.",
       "mathContext": "Concrete witnesses: 4 ∣ 4, 4 ∣ 8, 5 ≡ 17 ≡ 1 (mod 4)."
+    },
+    {
+      "id": "summary-table-provenance",
+      "title": "Summary Table and Provenance",
+      "startLine": 109,
+      "endLine": 128,
+      "summary": "The closing docstring tabulates the five exported results (one_leg_even, hyp_odd, even_leg_div_four, hyp_one_mod_four, example_8_15_17) and records their provenance: the leg dichotomy is Mathlib's even_odd_of_coprime, while the three refinements (hyp_odd, even_leg_div_four, hyp_one_mod_four) are the new content not available in Mathlib and all rest on coprime_classification' (the Euclid parametrization y = 2mn, z = m² + n²). It certifies the file as 0 sorries, 0 axioms.",
+      "mathContext": "Provenance chain: bare dichotomy (Mathlib) → Euclid parametrization coprime_classification' → the mod-4 refinements that read off m, n of opposite parity."
     }
   ],
   "conclusion": {
@@ -141,6 +149,11 @@
         "id": "pythagorean-triples-oq-06-oq-01-oq-01",
         "question": "Strengthen the even-leg result: show the even leg of a primitive triple is divisible by 4 and, refining further, that exactly one of the legs is divisible by 3 and exactly one of the three sides is divisible by 5 — so 60 always divides the product xyz.",
         "significance": "low"
+      },
+      {
+        "id": "pythagorean-triples-oq-06-oq-01-oq-02",
+        "question": "Characterise which integers occur as hypotenuses: z is the hypotenuse of a primitive triple iff z is a product of primes ≡ 1 (mod 4) (iff z = m² + n² with coprime m, n of opposite parity), upgrading the necessary condition z ≡ 1 (mod 4) proved here to a full biconditional via Fermat's two-squares theorem and the Gaussian-integer factorization z = (m + ni)(m − ni).",
+        "significance": "medium"
       }
     ]
   },
@@ -177,6 +190,11 @@
       "id": "pythagorean-triples-oq-06-oq-01-oq-01",
       "question": "Strengthen to the divisibility package: the even leg is divisible by 4, exactly one leg is divisible by 3, one side by 5, hence 60 ∣ xyz for every primitive triple.",
       "significance": "low"
+    },
+    {
+      "id": "pythagorean-triples-oq-06-oq-01-oq-02",
+      "question": "Characterise the hypotenuses: prove that a positive integer z is the hypotenuse of a primitive Pythagorean triple iff z is a product of primes ≡ 1 (mod 4) (equivalently z = m² + n² with gcd(m, n) = 1 and m, n of opposite parity). This upgrades the necessary condition z ≡ 1 (mod 4) proved here to a full iff via Fermat's two-squares theorem, and would connect the entry to the Gaussian-integer factorization z = (m + ni)(m − ni).",
+      "significance": "medium"
     }
   ],
   "sorries": 0
