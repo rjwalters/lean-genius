@@ -40,6 +40,8 @@ open Set Finset
 
 namespace Erdos831
 
+set_option autoImplicit false
+
 /-
 ## Part I: Points in the Plane
 
@@ -176,6 +178,248 @@ of the number of distinct circumradii.
 noncomputable def h (n : ℕ) : ℕ :=
   sInf {k : ℕ | ∃ S : Finset Point, S.card = n ∧
     isInGeneralPosition (↑S : Set Point) ∧ countDistinctRadii S = k}
+
+/-
+## Part IV½: Infrastructure for Small Cases
+
+Helper lemmas for constructing explicit point configurations in EuclideanSpace ℝ (Fin 2).
+These enable proofs of h_three and h_upper_bound (Part V) by providing concrete GP
+configurations, so they must be declared before those theorems.
+-/
+
+section PointHelpers
+
+/-- circumradiusOf agrees with circumradius for matching triples. -/
+theorem circumradiusOf_eq_circumradius (t : PointTriple) :
+    circumradiusOf t.p1 t.p2 t.p3 = circumradius t := rfl
+
+/-- circumradiusOf is invariant under swapping the first two arguments.
+    Proof: side lengths are permuted but the product abc is unchanged
+    (commutativity), and the signed area negates (absolute value preserved). -/
+theorem circumradiusOf_perm12 (p1 p2 p3 : Point) :
+    circumradiusOf p1 p2 p3 = circumradiusOf p2 p1 p3 := by
+  simp only [circumradiusOf]
+  -- The cross product for (p2,p1,p3) is the negative of that for (p1,p2,p3)
+  have h_neg : (p1 0 - p2 0) * (p3 1 - p2 1) - (p3 0 - p2 0) * (p1 1 - p2 1) =
+    -((p2 0 - p1 0) * (p3 1 - p1 1) - (p3 0 - p1 0) * (p2 1 - p1 1)) := by ring
+  rw [h_neg, abs_neg, norm_sub_rev p2 p1]
+  -- Now conditions and denominators match; numerators differ by mul_comm
+  split_ifs with h
+  · rfl
+  · have h_mul : ‖p2 - p3‖ * ‖p1 - p3‖ * ‖p1 - p2‖ =
+        ‖p1 - p3‖ * ‖p2 - p3‖ * ‖p1 - p2‖ := by ring
+    rw [h_mul]
+
+/-- circumradiusOf is invariant under cyclic permutation (1→2→3→1).
+    Combined with perm12, this generates all of S₃. The signed area is
+    literally equal (not just up to sign) under cyclic permutation. -/
+theorem circumradiusOf_cycle (p1 p2 p3 : Point) :
+    circumradiusOf p1 p2 p3 = circumradiusOf p2 p3 p1 := by
+  simp only [circumradiusOf]
+  -- The cross product is literally equal under cyclic permutation
+  have h_cross : (p3 0 - p2 0) * (p1 1 - p2 1) - (p1 0 - p2 0) * (p3 1 - p2 1) =
+    (p2 0 - p1 0) * (p3 1 - p1 1) - (p3 0 - p1 0) * (p2 1 - p1 1) := by ring
+  rw [h_cross, norm_sub_rev p3 p1, norm_sub_rev p2 p1]
+  -- Conditions and denominators now match; numerators differ by mul_comm
+  split_ifs with h
+  · rfl
+  · have h_mul : ‖p2 - p3‖ * ‖p1 - p3‖ * ‖p1 - p2‖ =
+        ‖p1 - p3‖ * ‖p1 - p2‖ * ‖p2 - p3‖ := by ring
+    rw [h_mul]
+
+/-- circumradiusOf is invariant under swapping the last two arguments.
+    Derived from perm12 and cycle. -/
+theorem circumradiusOf_perm23 (p1 p2 p3 : Point) :
+    circumradiusOf p1 p2 p3 = circumradiusOf p1 p3 p2 := by
+  calc circumradiusOf p1 p2 p3
+      = circumradiusOf p2 p3 p1 := circumradiusOf_cycle p1 p2 p3
+    _ = circumradiusOf p3 p2 p1 := circumradiusOf_perm12 p2 p3 p1
+    _ = circumradiusOf p1 p3 p2 := (circumradiusOf_cycle p1 p3 p2).symm
+
+/-- circumradiusOf is invariant under swapping the first and third arguments.
+    Derived from perm12 and cycle. -/
+theorem circumradiusOf_perm13 (p1 p2 p3 : Point) :
+    circumradiusOf p1 p2 p3 = circumradiusOf p3 p2 p1 := by
+  calc circumradiusOf p1 p2 p3
+      = circumradiusOf p2 p3 p1 := circumradiusOf_cycle p1 p2 p3
+    _ = circumradiusOf p3 p2 p1 := circumradiusOf_perm12 p2 p3 p1
+
+/-- The origin (0, 0) as a point in the plane. -/
+private noncomputable def p_origin : Point := ![0, 0]
+
+/-- The point (1, 0) in the plane. -/
+private noncomputable def p_e1 : Point := ![1, 0]
+
+/-- The point (0, 1) in the plane. -/
+private noncomputable def p_e2 : Point := ![0, 1]
+
+/-- (0,0) ≠ (1,0): they differ in the first coordinate. -/
+private theorem p_origin_ne_e1 : p_origin ≠ p_e1 := by
+  intro h
+  have := congr_fun h (0 : Fin 2)
+  simp [p_origin, p_e1, Matrix.cons_val_zero] at this
+
+/-- (0,0) ≠ (0,1): they differ in the second coordinate. -/
+private theorem p_origin_ne_e2 : p_origin ≠ p_e2 := by
+  intro h
+  have := congr_fun h (1 : Fin 2)
+  simp [p_origin, p_e2, Matrix.cons_val_one, Matrix.cons_val_zero] at this
+
+/-- (1,0) ≠ (0,1): they differ in the first coordinate. -/
+private theorem p_e1_ne_e2 : p_e1 ≠ p_e2 := by
+  intro h
+  have := congr_fun h (0 : Fin 2)
+  simp [p_e1, p_e2, Matrix.cons_val_zero] at this
+
+/-- The points (0,0), (1,0), (0,1) are not collinear.
+    Proof: the only line ax + by + c = 0 through all three forces a = b = c = 0. -/
+private theorem triangle_not_collinear : ¬areCollinear p_origin p_e1 p_e2 := by
+  intro ⟨a, b, c, hab, h1, h2, h3⟩
+  -- From p_origin = (0,0): a·0 + b·0 + c = 0, so c = 0
+  simp [p_origin, areCollinear] at h1
+  -- From p_e1 = (1,0): a·1 + b·0 + 0 = 0, so a = 0
+  simp [p_e1, h1] at h2
+  -- From p_e2 = (0,1): 0·0 + b·1 + 0 = 0, so b = 0
+  simp [p_e2, h1, h2] at h3
+  -- But a ≠ 0 ∨ b ≠ 0, contradiction
+  rcases hab with ha | hb
+  · exact ha h2
+  · exact hb h3
+
+/-- The standard triangle {(0,0), (1,0), (0,1)} has cardinality 3. -/
+private theorem standard_triangle_card :
+    ({p_origin, p_e1, p_e2} : Finset Point).card = 3 := by
+  have h1 : p_e1 ∉ ({p_e2} : Finset Point) := by
+    simp [Finset.mem_singleton, p_e1_ne_e2]
+  have h2 : p_origin ∉ ({p_e1, p_e2} : Finset Point) := by
+    simp [Finset.mem_insert, Finset.mem_singleton, p_origin_ne_e1, p_origin_ne_e2]
+  rw [Finset.card_insert_of_notMem h2, Finset.card_insert_of_notMem h1,
+      Finset.card_singleton]
+
+/-- The standard triangle {(0,0), (1,0), (0,1)} is in general position. -/
+private theorem standard_triangle_gp :
+    isInGeneralPosition (↑({p_origin, p_e1, p_e2} : Finset Point) : Set Point) := by
+  constructor
+  · intro q1 q2 q3 hq1 hq2 hq3 hd12 hd23 hd13
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+               Set.mem_singleton_iff] at hq1 hq2 hq3
+    rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
+      rcases hq3 with rfl | rfl | rfl <;>
+    first
+    | exact absurd rfl hd12 | exact absurd rfl hd23 | exact absurd rfl hd13
+    | exact absurd rfl (Ne.symm hd12) | exact absurd rfl (Ne.symm hd23)
+    | exact absurd rfl (Ne.symm hd13)
+    | (intro ⟨a, b, c, hab, h1, h2, h3⟩; exact triangle_not_collinear
+        (by first | exact ⟨a, b, c, hab, h1, h2, h3⟩
+                  | exact ⟨a, b, c, hab, h1, h3, h2⟩
+                  | exact ⟨a, b, c, hab, h2, h1, h3⟩
+                  | exact ⟨a, b, c, hab, h2, h3, h1⟩
+                  | exact ⟨a, b, c, hab, h3, h1, h2⟩
+                  | exact ⟨a, b, c, hab, h3, h2, h1⟩))
+  · intro q1 q2 q3 q4 hq1 hq2 hq3 hq4 hd12 hd23 hd34 hd13 hd14 hd24
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
+               Set.mem_singleton_iff] at hq1 hq2 hq3 hq4
+    rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
+      rcases hq3 with rfl | rfl | rfl <;> rcases hq4 with rfl | rfl | rfl <;>
+    first
+    | exact absurd rfl hd12 | exact absurd rfl hd13 | exact absurd rfl hd14
+    | exact absurd rfl hd23 | exact absurd rfl hd24 | exact absurd rfl hd34
+    | exact absurd rfl (Ne.symm hd12) | exact absurd rfl (Ne.symm hd13)
+    | exact absurd rfl (Ne.symm hd14) | exact absurd rfl (Ne.symm hd23)
+    | exact absurd rfl (Ne.symm hd24) | exact absurd rfl (Ne.symm hd34)
+
+/-- circumradiusOf is invariant under all S₃ permutations of elements from a 3-element set.
+    If q1, q2, q3 are pairwise distinct members of {p1, p2, p3}, then
+    circumradiusOf q1 q2 q3 = circumradiusOf p1 p2 p3. -/
+private theorem circumradiusOf_eq_of_mem_triple
+    {p1 p2 p3 q1 q2 q3 : Point}
+    (hq1 : q1 ∈ ({p1, p2, p3} : Finset Point))
+    (hq2 : q2 ∈ ({p1, p2, p3} : Finset Point))
+    (hq3 : q3 ∈ ({p1, p2, p3} : Finset Point))
+    (dq12 : q1 ≠ q2) (dq23 : q2 ≠ q3) (dq13 : q1 ≠ q3) :
+    circumradiusOf q1 q2 q3 = circumradiusOf p1 p2 p3 := by
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hq1 hq2 hq3
+  rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
+    rcases hq3 with rfl | rfl | rfl <;>
+  first
+  | exact absurd rfl dq12 | exact absurd rfl dq23 | exact absurd rfl dq13
+  | exact absurd rfl (Ne.symm dq12) | exact absurd rfl (Ne.symm dq23)
+  | exact absurd rfl (Ne.symm dq13)
+  | rfl
+  | rw [circumradiusOf_perm12]
+  | rw [circumradiusOf_perm23]
+  | rw [circumradiusOf_perm13]
+  | rw [circumradiusOf_cycle]
+  | rw [circumradiusOf_cycle, circumradiusOf_cycle]
+
+/-- Circumradius of a triple, extracted via Multiset.toList.
+    Well-defined by circumradiusOf S₃ invariance. -/
+private noncomputable def tripleCircumradius (T : Finset Point) : ℝ :=
+  let l := T.val.toList
+  if h : l.length ≥ 3 then
+    circumradiusOf (l.get ⟨0, by omega⟩) (l.get ⟨1, by omega⟩) (l.get ⟨2, by omega⟩)
+  else 0
+
+/-- allCircumradiiFinset S is contained in the image of S.powersetCard 3
+    under tripleCircumradius. This is because each ordered triple (p,q,s) maps
+    to circumradiusOf p q s, and {p,q,s} ∈ powersetCard 3 maps to the same
+    value by S₃ invariance of circumradiusOf. -/
+private theorem allCircumradiiFinset_subset_powersetCard (S : Finset Point) :
+    allCircumradiiFinset S ⊆ (S.powersetCard 3).image tripleCircumradius := by
+  intro r hr
+  simp only [allCircumradiiFinset, Finset.mem_image, Finset.mem_filter,
+             Finset.mem_product] at hr
+  obtain ⟨⟨p, q, s⟩, ⟨⟨hp, hq, hs⟩, dpq, dqs, dps⟩, heq⟩ := hr
+  rw [Finset.mem_image]
+  refine ⟨{p, q, s}, ?mem, ?val⟩
+  case mem =>
+    rw [Finset.mem_powersetCard]
+    constructor
+    · exact Finset.insert_subset_iff.mpr ⟨hp,
+        Finset.insert_subset_iff.mpr ⟨hq, Finset.singleton_subset_iff.mpr hs⟩⟩
+    · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
+          Finset.card_singleton]
+      · exact Finset.notMem_singleton.mpr dqs
+      · simp [Finset.mem_insert, Finset.mem_singleton, dpq, dps]
+  case val =>
+    rw [← heq]
+    simp only [tripleCircumradius]
+    -- l = ({p,q,s}).val.toList has length 3 (since card = 3)
+    set T : Finset Point := {p, q, s}
+    set l := T.val.toList
+    have hcard : T.card = 3 := by
+      rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
+          Finset.card_singleton]
+      · exact Finset.notMem_singleton.mpr dqs
+      · simp [Finset.mem_insert, Finset.mem_singleton, dpq, dps]
+    have hlen : l.length = 3 := by
+      rw [show l.length = T.val.card from (Multiset.length_toList T.val).symm]
+      exact hcard
+    simp only [dif_pos (show l.length ≥ 3 by omega)]
+    -- l's elements are in T = {p,q,s} and are pairwise distinct (T is nodup)
+    have h_mem : ∀ i : Fin l.length, l.get i ∈ T := by
+      intro i
+      exact Finset.mem_def.mpr (Multiset.mem_toList.mp (List.get_mem l i.val i.isLt))
+    have h_nodup : l.Nodup := by
+      rw [show l = T.val.toList from rfl, ← Multiset.coe_nodup, Multiset.coe_toList]
+      exact T.nodup
+    -- Apply S₃ invariance
+    exact circumradiusOf_eq_of_mem_triple
+      (h_mem ⟨0, by omega⟩) (h_mem ⟨1, by omega⟩) (h_mem ⟨2, by omega⟩)
+      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
+      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
+      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
+
+/-- The number of distinct circumradii of S is at most C(|S|, 3). -/
+private theorem countDistinctRadii_le_choose (S : Finset Point) :
+    countDistinctRadii S ≤ Nat.choose S.card 3 := by
+  calc (allCircumradiiFinset S).card
+      ≤ ((S.powersetCard 3).image tripleCircumradius).card :=
+        Finset.card_le_card (allCircumradiiFinset_subset_powersetCard S)
+    _ ≤ (S.powersetCard 3).card := Finset.card_image_le
+    _ = Nat.choose S.card 3 := S.card_powersetCard 3
+
+end PointHelpers
 
 /-
 ## Part V: Basic Bounds
@@ -436,247 +680,6 @@ theorem areConcyclic_perm {p1 p2 p3 p4 : Point} :
     areConcyclic p1 p2 p3 p4 ↔ areConcyclic p2 p1 p3 p4 := by
   simp only [areConcyclic]
   constructor <;> (intro ⟨c, r, hr, h1, h2, h3, h4⟩; exact ⟨c, r, hr, h2, h1, h3, h4⟩)
-
-/-
-## Part IX: Infrastructure for Small Cases
-
-Helper lemmas for constructing explicit point configurations in EuclideanSpace ℝ (Fin 2).
-These enable proofs of h_three and h_upper_bound by providing concrete GP configurations.
--/
-
-section PointHelpers
-
-/-- circumradiusOf agrees with circumradius for matching triples. -/
-theorem circumradiusOf_eq_circumradius (t : PointTriple) :
-    circumradiusOf t.p1 t.p2 t.p3 = circumradius t := rfl
-
-/-- circumradiusOf is invariant under swapping the first two arguments.
-    Proof: side lengths are permuted but the product abc is unchanged
-    (commutativity), and the signed area negates (absolute value preserved). -/
-theorem circumradiusOf_perm12 (p1 p2 p3 : Point) :
-    circumradiusOf p1 p2 p3 = circumradiusOf p2 p1 p3 := by
-  simp only [circumradiusOf]
-  -- The cross product for (p2,p1,p3) is the negative of that for (p1,p2,p3)
-  have h_neg : (p1 0 - p2 0) * (p3 1 - p2 1) - (p3 0 - p2 0) * (p1 1 - p2 1) =
-    -((p2 0 - p1 0) * (p3 1 - p1 1) - (p3 0 - p1 0) * (p2 1 - p1 1)) := by ring
-  rw [h_neg, abs_neg, norm_sub_rev p2 p1]
-  -- Now conditions and denominators match; numerators differ by mul_comm
-  split_ifs with h
-  · rfl
-  · have h_mul : ‖p2 - p3‖ * ‖p1 - p3‖ * ‖p1 - p2‖ =
-        ‖p1 - p3‖ * ‖p2 - p3‖ * ‖p1 - p2‖ := by ring
-    rw [h_mul]
-
-/-- circumradiusOf is invariant under cyclic permutation (1→2→3→1).
-    Combined with perm12, this generates all of S₃. The signed area is
-    literally equal (not just up to sign) under cyclic permutation. -/
-theorem circumradiusOf_cycle (p1 p2 p3 : Point) :
-    circumradiusOf p1 p2 p3 = circumradiusOf p2 p3 p1 := by
-  simp only [circumradiusOf]
-  -- The cross product is literally equal under cyclic permutation
-  have h_cross : (p3 0 - p2 0) * (p1 1 - p2 1) - (p1 0 - p2 0) * (p3 1 - p2 1) =
-    (p2 0 - p1 0) * (p3 1 - p1 1) - (p3 0 - p1 0) * (p2 1 - p1 1) := by ring
-  rw [h_cross, norm_sub_rev p3 p1, norm_sub_rev p2 p1]
-  -- Conditions and denominators now match; numerators differ by mul_comm
-  split_ifs with h
-  · rfl
-  · have h_mul : ‖p2 - p3‖ * ‖p1 - p3‖ * ‖p1 - p2‖ =
-        ‖p1 - p3‖ * ‖p1 - p2‖ * ‖p2 - p3‖ := by ring
-    rw [h_mul]
-
-/-- circumradiusOf is invariant under swapping the last two arguments.
-    Derived from perm12 and cycle. -/
-theorem circumradiusOf_perm23 (p1 p2 p3 : Point) :
-    circumradiusOf p1 p2 p3 = circumradiusOf p1 p3 p2 := by
-  calc circumradiusOf p1 p2 p3
-      = circumradiusOf p2 p3 p1 := circumradiusOf_cycle p1 p2 p3
-    _ = circumradiusOf p3 p2 p1 := circumradiusOf_perm12 p2 p3 p1
-    _ = circumradiusOf p1 p3 p2 := (circumradiusOf_cycle p1 p3 p2).symm
-
-/-- circumradiusOf is invariant under swapping the first and third arguments.
-    Derived from perm12 and cycle. -/
-theorem circumradiusOf_perm13 (p1 p2 p3 : Point) :
-    circumradiusOf p1 p2 p3 = circumradiusOf p3 p2 p1 := by
-  calc circumradiusOf p1 p2 p3
-      = circumradiusOf p2 p3 p1 := circumradiusOf_cycle p1 p2 p3
-    _ = circumradiusOf p3 p2 p1 := circumradiusOf_perm12 p2 p3 p1
-
-/-- The origin (0, 0) as a point in the plane. -/
-private noncomputable def p_origin : Point := ![0, 0]
-
-/-- The point (1, 0) in the plane. -/
-private noncomputable def p_e1 : Point := ![1, 0]
-
-/-- The point (0, 1) in the plane. -/
-private noncomputable def p_e2 : Point := ![0, 1]
-
-/-- (0,0) ≠ (1,0): they differ in the first coordinate. -/
-private theorem p_origin_ne_e1 : p_origin ≠ p_e1 := by
-  intro h
-  have := congr_fun h (0 : Fin 2)
-  simp [p_origin, p_e1, Matrix.cons_val_zero] at this
-
-/-- (0,0) ≠ (0,1): they differ in the second coordinate. -/
-private theorem p_origin_ne_e2 : p_origin ≠ p_e2 := by
-  intro h
-  have := congr_fun h (1 : Fin 2)
-  simp [p_origin, p_e2, Matrix.cons_val_one, Matrix.cons_val_zero] at this
-
-/-- (1,0) ≠ (0,1): they differ in the first coordinate. -/
-private theorem p_e1_ne_e2 : p_e1 ≠ p_e2 := by
-  intro h
-  have := congr_fun h (0 : Fin 2)
-  simp [p_e1, p_e2, Matrix.cons_val_zero] at this
-
-/-- The points (0,0), (1,0), (0,1) are not collinear.
-    Proof: the only line ax + by + c = 0 through all three forces a = b = c = 0. -/
-private theorem triangle_not_collinear : ¬areCollinear p_origin p_e1 p_e2 := by
-  intro ⟨a, b, c, hab, h1, h2, h3⟩
-  -- From p_origin = (0,0): a·0 + b·0 + c = 0, so c = 0
-  simp [p_origin, areCollinear] at h1
-  -- From p_e1 = (1,0): a·1 + b·0 + 0 = 0, so a = 0
-  simp [p_e1, h1] at h2
-  -- From p_e2 = (0,1): 0·0 + b·1 + 0 = 0, so b = 0
-  simp [p_e2, h1, h2] at h3
-  -- But a ≠ 0 ∨ b ≠ 0, contradiction
-  rcases hab with ha | hb
-  · exact ha h2
-  · exact hb h3
-
-/-- The standard triangle {(0,0), (1,0), (0,1)} has cardinality 3. -/
-private theorem standard_triangle_card :
-    ({p_origin, p_e1, p_e2} : Finset Point).card = 3 := by
-  have h1 : p_e1 ∉ ({p_e2} : Finset Point) := by
-    simp [Finset.mem_singleton, p_e1_ne_e2]
-  have h2 : p_origin ∉ ({p_e1, p_e2} : Finset Point) := by
-    simp [Finset.mem_insert, Finset.mem_singleton, p_origin_ne_e1, p_origin_ne_e2]
-  rw [Finset.card_insert_of_notMem h2, Finset.card_insert_of_notMem h1,
-      Finset.card_singleton]
-
-/-- The standard triangle {(0,0), (1,0), (0,1)} is in general position. -/
-private theorem standard_triangle_gp :
-    isInGeneralPosition (↑({p_origin, p_e1, p_e2} : Finset Point) : Set Point) := by
-  constructor
-  · intro q1 q2 q3 hq1 hq2 hq3 hd12 hd23 hd13
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
-               Set.mem_singleton_iff] at hq1 hq2 hq3
-    rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
-      rcases hq3 with rfl | rfl | rfl <;>
-    first
-    | exact absurd rfl hd12 | exact absurd rfl hd23 | exact absurd rfl hd13
-    | exact absurd rfl (Ne.symm hd12) | exact absurd rfl (Ne.symm hd23)
-    | exact absurd rfl (Ne.symm hd13)
-    | (intro ⟨a, b, c, hab, h1, h2, h3⟩; exact triangle_not_collinear
-        (by first | exact ⟨a, b, c, hab, h1, h2, h3⟩
-                  | exact ⟨a, b, c, hab, h1, h3, h2⟩
-                  | exact ⟨a, b, c, hab, h2, h1, h3⟩
-                  | exact ⟨a, b, c, hab, h2, h3, h1⟩
-                  | exact ⟨a, b, c, hab, h3, h1, h2⟩
-                  | exact ⟨a, b, c, hab, h3, h2, h1⟩))
-  · intro q1 q2 q3 q4 hq1 hq2 hq3 hq4 hd12 hd23 hd34 hd13 hd14 hd24
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
-               Set.mem_singleton_iff] at hq1 hq2 hq3 hq4
-    rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
-      rcases hq3 with rfl | rfl | rfl <;> rcases hq4 with rfl | rfl | rfl <;>
-    first
-    | exact absurd rfl hd12 | exact absurd rfl hd13 | exact absurd rfl hd14
-    | exact absurd rfl hd23 | exact absurd rfl hd24 | exact absurd rfl hd34
-    | exact absurd rfl (Ne.symm hd12) | exact absurd rfl (Ne.symm hd13)
-    | exact absurd rfl (Ne.symm hd14) | exact absurd rfl (Ne.symm hd23)
-    | exact absurd rfl (Ne.symm hd24) | exact absurd rfl (Ne.symm hd34)
-
-/-- circumradiusOf is invariant under all S₃ permutations of elements from a 3-element set.
-    If q1, q2, q3 are pairwise distinct members of {p1, p2, p3}, then
-    circumradiusOf q1 q2 q3 = circumradiusOf p1 p2 p3. -/
-private theorem circumradiusOf_eq_of_mem_triple
-    {p1 p2 p3 q1 q2 q3 : Point}
-    (hq1 : q1 ∈ ({p1, p2, p3} : Finset Point))
-    (hq2 : q2 ∈ ({p1, p2, p3} : Finset Point))
-    (hq3 : q3 ∈ ({p1, p2, p3} : Finset Point))
-    (dq12 : q1 ≠ q2) (dq23 : q2 ≠ q3) (dq13 : q1 ≠ q3) :
-    circumradiusOf q1 q2 q3 = circumradiusOf p1 p2 p3 := by
-  simp only [Finset.mem_insert, Finset.mem_singleton] at hq1 hq2 hq3
-  rcases hq1 with rfl | rfl | rfl <;> rcases hq2 with rfl | rfl | rfl <;>
-    rcases hq3 with rfl | rfl | rfl <;>
-  first
-  | exact absurd rfl dq12 | exact absurd rfl dq23 | exact absurd rfl dq13
-  | exact absurd rfl (Ne.symm dq12) | exact absurd rfl (Ne.symm dq23)
-  | exact absurd rfl (Ne.symm dq13)
-  | rfl
-  | rw [circumradiusOf_perm12]
-  | rw [circumradiusOf_perm23]
-  | rw [circumradiusOf_perm13]
-  | rw [circumradiusOf_cycle]
-  | rw [circumradiusOf_cycle, circumradiusOf_cycle]
-
-/-- Circumradius of a triple, extracted via Multiset.toList.
-    Well-defined by circumradiusOf S₃ invariance. -/
-private noncomputable def tripleCircumradius (T : Finset Point) : ℝ :=
-  let l := T.val.toList
-  if h : l.length ≥ 3 then
-    circumradiusOf (l.get ⟨0, by omega⟩) (l.get ⟨1, by omega⟩) (l.get ⟨2, by omega⟩)
-  else 0
-
-/-- allCircumradiiFinset S is contained in the image of S.powersetCard 3
-    under tripleCircumradius. This is because each ordered triple (p,q,s) maps
-    to circumradiusOf p q s, and {p,q,s} ∈ powersetCard 3 maps to the same
-    value by S₃ invariance of circumradiusOf. -/
-private theorem allCircumradiiFinset_subset_powersetCard (S : Finset Point) :
-    allCircumradiiFinset S ⊆ (S.powersetCard 3).image tripleCircumradius := by
-  intro r hr
-  simp only [allCircumradiiFinset, Finset.mem_image, Finset.mem_filter,
-             Finset.mem_product] at hr
-  obtain ⟨⟨p, q, s⟩, ⟨⟨hp, hq, hs⟩, dpq, dqs, dps⟩, heq⟩ := hr
-  rw [Finset.mem_image]
-  refine ⟨{p, q, s}, ?mem, ?val⟩
-  case mem =>
-    rw [Finset.mem_powersetCard]
-    constructor
-    · exact Finset.insert_subset_iff.mpr ⟨hp,
-        Finset.insert_subset_iff.mpr ⟨hq, Finset.singleton_subset_iff.mpr hs⟩⟩
-    · rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-          Finset.card_singleton]
-      · exact Finset.notMem_singleton.mpr dqs
-      · simp [Finset.mem_insert, Finset.mem_singleton, dpq, dps]
-  case val =>
-    rw [← heq]
-    simp only [tripleCircumradius]
-    -- l = ({p,q,s}).val.toList has length 3 (since card = 3)
-    set T : Finset Point := {p, q, s}
-    set l := T.val.toList
-    have hcard : T.card = 3 := by
-      rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-          Finset.card_singleton]
-      · exact Finset.notMem_singleton.mpr dqs
-      · simp [Finset.mem_insert, Finset.mem_singleton, dpq, dps]
-    have hlen : l.length = 3 := by
-      rw [show l.length = T.val.card from (Multiset.length_toList T.val).symm]
-      exact hcard
-    simp only [dif_pos (show l.length ≥ 3 by omega)]
-    -- l's elements are in T = {p,q,s} and are pairwise distinct (T is nodup)
-    have h_mem : ∀ i : Fin l.length, l.get i ∈ T := by
-      intro i
-      exact Finset.mem_def.mpr (Multiset.mem_toList.mp (List.get_mem l i.val i.isLt))
-    have h_nodup : l.Nodup := by
-      rw [show l = T.val.toList from rfl, ← Multiset.coe_nodup, Multiset.coe_toList]
-      exact T.nodup
-    -- Apply S₃ invariance
-    exact circumradiusOf_eq_of_mem_triple
-      (h_mem ⟨0, by omega⟩) (h_mem ⟨1, by omega⟩) (h_mem ⟨2, by omega⟩)
-      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
-      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
-      (by intro h; exact absurd ((List.Nodup.get_inj_iff h_nodup).mp h) (by omega))
-
-/-- The number of distinct circumradii of S is at most C(|S|, 3). -/
-private theorem countDistinctRadii_le_choose (S : Finset Point) :
-    countDistinctRadii S ≤ Nat.choose S.card 3 := by
-  calc (allCircumradiiFinset S).card
-      ≤ ((S.powersetCard 3).image tripleCircumradius).card :=
-        Finset.card_le_card (allCircumradiiFinset_subset_powersetCard S)
-    _ ≤ (S.powersetCard 3).card := Finset.card_image_le
-    _ = Nat.choose S.card 3 := S.card_powersetCard 3
-
-end PointHelpers
 
 /-
 ## Part X: Summary
