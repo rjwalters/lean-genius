@@ -117,14 +117,14 @@
     },
     {
       "title": "Cantor and König constraints",
-      "startLine": 61,
-      "endLine": 73,
+      "startLine": 50,
+      "endLine": 69,
       "summary": "aleph_lt_contFn (Cantor), aleph_lt_cof_contFn (König, generalized, from lt_cof_power), and the classical aleph0_lt_cof_continuum; plus contFn_ne_aleph (no fixed point).",
       "mathContext": "Cantor: $\\aleph_\\alpha < 2^{\\aleph_\\alpha}$. König: $\\operatorname{cf}(2^{\\aleph_\\alpha}) > \\aleph_\\alpha$ (so $2^{\\aleph_0} \\ne \\aleph_\\omega$). Together they give $2^{\\aleph_\\alpha} \\ne \\aleph_\\alpha$ (no fixed point)."
     },
     {
       "title": "Packaged admissibility constraints",
-      "startLine": 75,
+      "startLine": 71,
       "endLine": 79,
       "summary": "contFn_constraints: the three Easton constraints (Cantor, König, monotonicity) bundled as the necessary conditions on any consistent continuum pattern.",
       "mathContext": "The conjunction $\\aleph_\\alpha < 2^{\\aleph_\\alpha}$, $\\operatorname{cf}(2^{\\aleph_\\alpha}) > \\aleph_\\alpha$, and $\\alpha\\le\\beta \\Rightarrow 2^{\\aleph_\\alpha}\\le 2^{\\aleph_\\beta}$ — by Easton's theorem, the complete list of ZFC constraints on the continuum function."
