@@ -73,82 +73,90 @@
   },
   "sections": [
     {
+      "id": "header",
+      "title": "Module Header and Imports",
+      "startLine": 1,
+      "endLine": 31,
+      "summary": "Module docstring for OQ-02: the exact BSC(p) capacity C = log 2 − h(p) proved from first principles (0 axioms, 0 sorries), the five-step proof outline (H(Y|X)=h(p); chain rule; H(Y)≤log 2 upper bound; uniform-input achievability; C=sSup), and imports/namespace.",
+      "mathContext": "BSC capacity $C=\\log 2-h(p)$."
+    },
+    {
       "id": "uniform-input",
       "title": "Uniform Input Distribution",
-      "startLine": 33,
-      "endLine": 41,
+      "startLine": 32,
+      "endLine": 43,
       "description": "Defines the uniform Bernoulli(1/2) distribution on Bool and proves positivity.",
       "summary": "Defines the uniform Bernoulli(1/2) distribution on Bool and proves positivity."
     },
     {
       "id": "bsc-properties",
       "title": "BSC Properties",
-      "startLine": 43,
-      "endLine": 54,
+      "startLine": 44,
+      "endLine": 51,
       "description": "BSC transition probability positivity for 0 < p < 1.",
       "summary": "BSC transition probability positivity for 0 < p < 1."
     },
     {
       "id": "marginals",
       "title": "Channel Marginal Distributions",
-      "startLine": 56,
-      "endLine": 72,
+      "startLine": 52,
+      "endLine": 68,
       "description": "X-marginal equals input distribution; BSC+uniform Y-marginal is uniform.",
       "summary": "X-marginal equals input distribution; BSC+uniform Y-marginal is uniform."
     },
     {
       "id": "bsc-symmetry",
       "title": "BSC Output Entropy Symmetry",
-      "startLine": 74,
-      "endLine": 85,
+      "startLine": 69,
+      "endLine": 80,
       "description": "Per-input output entropy is constant across all input symbols.",
       "summary": "Per-input output entropy is constant across all input symbols."
     },
     {
       "id": "chain-rule",
       "title": "Chain Rule: MI = H(Y) - H(Y|X)",
-      "startLine": 87,
-      "endLine": 100,
+      "startLine": 81,
+      "endLine": 97,
       "description": "Derives the H(Y) - H(Y|X) form of mutual information via symmetry and the standard chain rule.",
       "summary": "Derives the H(Y) - H(Y|X) form of mutual information via symmetry and the standard chain rule."
     },
     {
       "id": "conditional-entropy",
       "title": "BSC Conditional Output Entropy",
-      "startLine": 102,
-      "endLine": 146,
+      "startLine": 98,
+      "endLine": 150,
       "description": "The main computation: H(Y|X) = h(p) for BSC with any positive input distribution.",
       "summary": "The main computation: H(Y|X) = h(p) for BSC with any positive input distribution."
     },
     {
       "id": "uniform-entropy",
       "title": "Entropy of Uniform Distribution",
-      "startLine": 148,
-      "endLine": 161,
+      "startLine": 151,
+      "endLine": 164,
       "description": "Shannon entropy of uniform distribution on Bool equals log 2.",
       "summary": "Shannon entropy of uniform distribution on Bool equals log 2."
     },
     {
       "id": "bsc-mi",
       "title": "BSC Mutual Information Bounds",
-      "startLine": 163,
-      "endLine": 220,
+      "startLine": 165,
+      "endLine": 248,
       "description": "MI = log 2 - h(p) for uniform input; MI ≤ log 2 - h(p) for all inputs.",
       "summary": "MI = log 2 - h(p) for uniform input; MI ≤ log 2 - h(p) for all inputs."
     },
     {
       "id": "capacity",
       "title": "BSC Capacity Theorem",
-      "startLine": 222,
-      "endLine": 240,
+      "startLine": 249,
+      "endLine": 273,
       "description": "Channel capacity equals log 2 - h(p), proved via antisymmetry of sSup.",
       "summary": "Channel capacity equals log 2 - h(p), proved via antisymmetry of sSup."
     },
     {
       "id": "random-coding",
       "title": "Random Coding Existence Lemma",
-      "startLine": 242,
-      "endLine": 262,
+      "startLine": 274,
+      "endLine": 299,
       "description": "The probabilistic method for codebook selection in Shannon's achievability proof.",
       "summary": "The probabilistic method for codebook selection in Shannon's achievability proof."
     }

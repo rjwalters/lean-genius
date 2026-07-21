@@ -73,74 +73,65 @@
       "id": "problem-header",
       "title": "Problem Statement and Background",
       "startLine": 1,
-      "endLine": 35,
+      "endLine": 42,
       "summary": "Header documenting Erdős Problem #835: the Erdős-Rosenfeld question on coloring $k$-subsets with a rainbow property, equivalent to $\\chi(J(2k,k)) = k+1$. Imports Mathlib graph coloring and Finset modules.",
       "mathContext": "Header documenting Erdős Problem #835: the Erdős-Rosenfeld question on coloring $k$-subsets with a rainbow property, equivalent to $\\chi(J(2k,k)) = k+1$."
     },
     {
       "id": "johnson-graphs",
       "title": "Johnson Graph Definition",
-      "startLine": 36,
-      "endLine": 55,
+      "startLine": 43,
+      "endLine": 74,
       "summary": "Defines the base set $\\{1,\\ldots,n\\}$, the vertex type `kSubsets` as $\\binom{n}{k}$ subsets, and the Johnson graph $J(n,k)$ with adjacency $|S \\cap T| = k - 1$ (differing by exactly one element).",
       "mathContext": "Formal definition: Defines the base set $\\{1,\\ldots,n\\}$, the vertex type `kSubsets` as $\\binom{n}{k}$ subsets, and the Johnson graph $J(n,k)$ with adjacency $|S \\cap T| = k - 1$ (differing by exactly one element)."
     },
     {
       "id": "coloring",
       "title": "Colorings and Chromatic Number",
-      "startLine": 56,
-      "endLine": 67,
+      "startLine": 75,
+      "endLine": 90,
       "summary": "Defines `ProperColoring` as $\\text{Coloring}(J(n,k), \\text{Fin}\\,c)$ from Mathlib, and `chromaticNumber` as $\\chi(J(n,k)) = \\min\\{c : \\exists \\text{proper } c\\text{-coloring}\\}$ via `Nat.find`.",
       "mathContext": "Formal definition: Defines `ProperColoring` as $\\text{Coloring}(J(n,k), \\text{Fin}\\,c)$ from Mathlib, and `chromaticNumber` as $\\chi(J(n,k)) = \\min\\{c : \\exists \\text{proper } c\\text{-coloring}\\}$ via `Nat.find`."
     },
     {
       "id": "erdos-rosenfeld",
       "title": "The Erdős-Rosenfeld Rainbow Property",
-      "startLine": 68,
-      "endLine": 81,
+      "startLine": 91,
+      "endLine": 104,
       "summary": "Defines `hasErdosRosenfeldProperty`: a $(k+1)$-coloring where $\\forall A \\subseteq \\{1,\\ldots,2k\\}$ with $|A| = k+1$, every color $c \\in \\text{Fin}(k+1)$ appears among the $k$-subsets of $A$.",
       "mathContext": "Formal definition: Defines `hasErdosRosenfeldProperty`: a $(k+1)$-coloring where $\\forall A \\subseteq \\{1,\\ldots,2k\\}$ with $|A| = k+1$, every color $c \\in \\text{Fin}(k+1)$ appears among the $k$-subsets of $A$."
     },
     {
       "id": "equivalence",
       "title": "Equivalence to Chromatic Number",
-      "startLine": 82,
-      "endLine": 90,
+      "startLine": 105,
+      "endLine": 112,
       "summary": "Documents (as a docstring only) the key equivalence: $\\text{ErdosRosenfeldQuestion}(k) \\iff \\chi(J(2k,k)) = k + 1$. No axiom or theorem is declared — the connection to $\\chi(J(2k,k)) = k+1$ is noted in a comment only.",
       "mathContext": "The equivalence between the Erdős-Rosenfeld rainbow property and $\\chi(J(2k,k)) = k + 1$ is stated in a docstring comment but is not formally declared as an axiom or theorem. The connection is well-known but lies outside the scope of the current formalization."
     },
     {
       "id": "known-results",
       "title": "Known Results: $k = 2$ through $k = 8$",
-      "startLine": 91,
-      "endLine": 120,
+      "startLine": 113,
+      "endLine": 159,
       "summary": "Base case $k = 2$ proved constructively. Failure for $k = 3,\\ldots,8$ axiomatized from computational results: $\\chi(J(6,3)) = 4$, $\\chi(J(8,4)) = 7$, $\\chi(J(10,5)) = 8$, $\\chi(J(12,6)) = 11$, $\\chi(J(14,7)) = 13$, $\\chi(J(16,8)) = 15$.",
       "mathContext": "Base case $k = 2$ proved constructively. Failure for $k = 3,\\ldots,8$ axiomatized from computational results: $\\chi(J(6,3)) = 4$, $\\chi(J(8,4)) = 7$, $\\chi(J(10,5)) = 8$, $\\chi(J(12,6)) = 11$, $\\chi(J(14,7)) = 13$, $\\chi(J(16,8)) = 15$."
     },
     {
       "id": "bounds",
       "title": "Chromatic Number Bounds",
-      "startLine": 121,
-      "endLine": 127,
+      "startLine": 160,
+      "endLine": 164,
       "summary": "Documents (as dangling docstrings only) the lower bound $k + 1 \\leq \\chi(J(2k,k))$, upper bound $\\chi(J(2k,k)) \\leq 2k$, and the table of computed values. No axiom or theorem is declared for these bounds.",
       "mathContext": "The bounds $k+1 \\leq \\chi(J(2k,k)) \\leq 2k$ are described in three dangling docstrings (\\`Lower bound\\`, \\`Upper bound\\`, \\`Computed values\\`) at lines 125-127 with no following declarations. The known chromatic values for $k = 3,\\ldots,8$ are given only in the docstring text."
     },
     {
       "id": "main-theorem",
       "title": "Main Theorem and Answer",
-      "startLine": 128,
-      "endLine": 177,
+      "startLine": 165,
+      "endLine": 214,
       "summary": "The main theorem `erdos_835` proves $\\forall k,\\, 3 \\leq k \\leq 8 \\Rightarrow \\neg\\text{ErdosRosenfeldQuestion}(k)$ via `interval_cases`. Also proves $k = 2$ is the unique solution in range $[2, 8]$.",
       "mathContext": "Verified: The main theorem `erdos_835` proves $\\forall k,\\, 3 \\leq k \\leq 8 \\Rightarrow \\neg\\text{ErdosRosenfeldQuestion}(k)$ via `interval_cases`. Also proves $k = 2$ is the unique solution in range $[2, 8]$."
-    },
-    {
-      "id": "uniqueness-and-answer",
-      "title": "Uniqueness (k=2) and Answer Strings",
-      "startLine": 178,
-      "endLine": 214,
-      "significance": "supporting",
-      "summary": "only_k_equals_2_works (the uniqueness companion to the main theorem) and the human-readable erdos_835_answer / erdos_835_status definitions recording the resolved status (SOLVED for 3 ≤ k ≤ 8).",
-      "mathContext": "Complements erdos_835 with the k = 2 uniqueness statement and documents the answer as string constants for the gallery."
     }
   ],
   "conclusion": {

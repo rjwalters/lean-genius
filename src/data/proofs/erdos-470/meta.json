@@ -89,61 +89,100 @@
   },
   "sections": [
     {
+      "id": "header",
+      "title": "Problem Statement and Background",
+      "startLine": 1,
+      "endLine": 38,
+      "summary": "Module docstring for Erdős #470 on weird numbers (abundant but not pseudoperfect), stating the two open questions — do odd weird numbers exist, and are there infinitely many primitive weird numbers — followed by imports and setup.",
+      "mathContext": "Weird $=$ abundant $\\wedge\\ \\neg$pseudoperfect."
+    },
+    {
       "id": "definitions",
-      "title": "Core Definitions and Decidability",
-      "startLine": 45,
-      "endLine": 78,
-      "summary": "Definitions of $\\sigma(n)$, IsAbundant, IsPseudoperfect, IsWeird, plus Decidable instances enabling computational verification via native_decide.",
-      "mathContext": "$\\sigma(n) = \\sum_{d \\mid n} d$. Decidability of IsPseudoperfect: enumerate all subsets of $n.\\text{properDivisors}$ via powerset."
+      "title": "Background and Core Definitions",
+      "startLine": 39,
+      "endLine": 90,
+      "summary": "Background on weird numbers and the core definitions: `sigma` (σ), `IsAbundant` (σ(n)>2n), `IsPseudoperfect` (some subset of proper divisors sums to n), `IsWeird` (abundant ∧ ¬pseudoperfect), with the decidability instances.",
+      "mathContext": "Weird $n$: $\\sigma(n)>2n$ and no proper-divisor subset sums to $n$."
     },
     {
       "id": "smallest-weird",
       "title": "The Smallest Weird Number: 70",
-      "startLine": 80,
-      "endLine": 116,
+      "startLine": 91,
+      "endLine": 128,
       "summary": "Proves 70 is abundant (native_decide), not pseudoperfect (powerset exhaustion), and no number below 70 is weird (exhaustive computation). Formerly axiomatized, now fully proved.",
       "mathContext": "$\\sigma(70) = 144 > 140 = 2 \\times 70$. No subset of $\\{1,2,5,7,10,14,35\\}$ sums to 70."
     },
     {
+      "id": "second-weird",
+      "title": "The Second Weird Number: 836",
+      "startLine": 129,
+      "endLine": 145,
+      "summary": "`weird_836`: 836 is the second weird number (after 70), verified by `decide`.",
+      "mathContext": "$836$ is weird."
+    },
+    {
       "id": "odd-weird",
       "title": "Open Question 1: Odd Weird Numbers",
-      "startLine": 127,
-      "endLine": 401,
-      "summary": "Formal statement of the odd weird question. Systematically proves that each of the first 5 odd abundant numbers (945, 1575, 2205, 2835, 3465) is semiperfect, with no odd abundant in each gap, establishing that any odd weird > 3465. Axiomatizes Liddy-Riedl's 6-prime-divisor bound.",
-      "mathContext": "Odd abundant numbers up to 3465: $945 = 3^3 \\times 5 \\times 7$, $1575 = 3^2 \\times 5^2 \\times 7$, $2205 = 3^2 \\times 5 \\times 7^2$, $2835 = 3^4 \\times 5 \\times 7$, $3465 = 3^2 \\times 5 \\times 7 \\times 11$. All semiperfect. Any odd weird $n > 3465$."
+      "startLine": 146,
+      "endLine": 208,
+      "summary": "Open Question 1 — do odd weird numbers exist? `OddWeird`/`erdos_470_part1` state it; 945 is shown odd and abundant but pseudoperfect (`nine45_not_weird`), and `odd_weird_gt_945` certifies that any odd weird number exceeds 945.",
+      "mathContext": "OQ1: does an odd weird number exist? Any such $>945$."
+    },
+    {
+      "id": "extending-odd-bound",
+      "title": "Extending the Odd Weird Lower Bound",
+      "startLine": 209,
+      "endLine": 454,
+      "summary": "Pushes the certified lower bound on any odd weird number upward by an explicit ladder: for each threshold (1575, 2205, 2835, 3465, 4095, 4725, 5355, 5775, 5985) a `*_semiperfect` witness together with a `no_odd_abundant_*` range check yields the corresponding `odd_weird_gt_*`, so any odd weird number is certified to exceed 5985.",
+      "mathContext": "Certified ladder: any odd weird number $>5985$."
+    },
+    {
+      "id": "computational-bounds",
+      "title": "Computational Bounds on Odd Weird Numbers",
+      "startLine": 455,
+      "endLine": 475,
+      "summary": "`numPrimeDivisors` and the computational framework for bounding the number of distinct prime divisors of a hypothetical odd weird number.",
+      "mathContext": "Bounds on the prime-divisor count of odd weird candidates."
     },
     {
       "id": "primitive-weird",
       "title": "Primitive Weird Numbers",
-      "startLine": 426,
-      "endLine": 467,
+      "startLine": 476,
+      "endLine": 502,
       "summary": "Definition of IsPrimitiveWeird, Open Question 2 (infinitely many?), and proof that 70 is primitive weird.",
       "mathContext": "70 is primitive weird: it is weird and every proper divisor $d < 70$ is not weird."
     },
     {
+      "id": "oq2-primitive-infinite",
+      "title": "Open Question 2: Infinitely Many Primitive Weird Numbers",
+      "startLine": 503,
+      "endLine": 517,
+      "summary": "Open Question 2: `PrimitiveWeirdSet` and `erdos_470_part2` state the conjecture that there are infinitely many primitive weird numbers.",
+      "mathContext": "OQ2: `PrimitiveWeirdSet.Infinite`."
+    },
+    {
       "id": "conditional-results",
-      "title": "Conditional Results and Density",
-      "startLine": 469,
-      "endLine": 524,
-      "summary": "Melfi's conditional infinitude of primitive weirds (from prime gap hypothesis) and Benkoski-Erdős positive density theorem.",
-      "mathContext": "If $p_{n+1} - p_n < \\sqrt{p_n}/10$ eventually, then PrimitiveWeirdSet is infinite. Weird numbers have positive asymptotic density."
+      "title": "Conditional Result: Prime Gaps",
+      "startLine": 518,
+      "endLine": 554,
+      "summary": "The prime-gap machinery behind the conditional results: `nthPrime`, `nthPrime_prime`, and `primeGap`, used to phrase the conditional existence/density statements for weird numbers.",
+      "mathContext": "$\\text{primeGap}(n)=p_{n+1}-p_n$."
+    },
+    {
+      "id": "positive-density",
+      "title": "Positive Density of Weird Numbers",
+      "startLine": 555,
+      "endLine": 576,
+      "summary": "`WeirdSet` and `abundancyIndex` (σ(n)/n): the setup for the conditional positive-density statements for weird numbers.",
+      "mathContext": "$\\text{abundancyIndex}(n)=\\sigma(n)/n$."
     },
     {
       "id": "summary",
       "title": "Summary",
-      "startLine": 538,
-      "endLine": 566,
+      "startLine": 577,
+      "endLine": 603,
       "summary": "The erdos_470 summary theorem combining: 70 is smallest weird, 70 is primitive weird, odd weird > 3465, positive density, Melfi conditional.",
       "mathContext": "Combined theorem asserting all key established results about Erdős Problem #470."
-    },
-    {
-      "id": "density-axiom-main-theorem",
-      "title": "Density Axiom and Main Theorem",
-      "startLine": 567,
-      "endLine": 603,
-      "significance": "key",
-      "summary": "axiom benkoski_erdos_density (a positive density of integers n with the relevant abundancy behaviour), the abundancyIndex σ(n)/n definition, and the capstone theorem erdos_470 assembling the conditional density results into the answer.",
-      "mathContext": "$\\mathrm{abundancyIndex}(n)=\\sigma(n)/n$; erdos_470 packages the Benkoski–Erdős density statement with the conditional results proved above."
     }
   ],
   "conclusion": {
