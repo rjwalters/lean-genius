@@ -87,76 +87,84 @@
   },
   "sections": [
     {
+      "id": "header",
+      "title": "Module Docstring and Imports",
+      "summary": "The module `/- … -/` docstring (lines 1-31) stating Erdős #1080 and its resolution, the Mathlib imports (SimpleGraph, WalkCounting, real analysis), and `open SimpleGraph Set` / `namespace Erdos1080`.",
+      "startLine": 1,
+      "endLine": 46,
+      "mathContext": "Erdős #1080 asks whether every $C_4,C_6$-free bipartite graph on $n+m$ vertices has $o(\\text{something})$ edges; the file's headline is that Erdős's conjectured bound is FALSE, disproved via the Lazebnik–Ustimenko–Woldar superlinear construction."
+    },
+    {
       "id": "bipartite-graphs",
-      "title": "Bipartite Graphs and Bipartitions",
-      "summary": "IsBipartition, bipartition_edges_between, IsBipartite definitions",
+      "title": "Part I: Bipartite Graphs and Bipartitions",
+      "summary": "`IsBipartition`, `bipartition_edges_between`, and `IsBipartite` definitions, plus the structural theorems `bipartition_no_edge_within_X`/`_Y` and `mem_left_iff_not_right`/`mem_right_iff_not_left`.",
       "startLine": 47,
-      "endLine": 108,
-      "mathContext": "Formal definition: IsBipartition, bipartition_edges_between, IsBipartite definitions"
+      "endLine": 143,
+      "mathContext": "A bipartition $(X,Y)$ places every edge between $X$ and $Y$; membership is exclusive ($v \\in X \\iff v \\notin Y$) and no edge lies within a side."
     },
     {
       "id": "cycles",
-      "title": "Cycles in Graphs",
-      "summary": "HasCycleOfLength, C4Free, C6Free, C4C6Free predicates",
-      "startLine": 110,
-      "endLine": 137,
-      "mathContext": "Mathematical content: HasCycleOfLength, C4Free, C6Free, C4C6Free predicates"
+      "title": "Part II: Cycles in Graphs",
+      "summary": "`HasCycleOfLength`, and the derived predicates `C4Free`, `C6Free`, `C4C6Free`.",
+      "startLine": 144,
+      "endLine": 172,
+      "mathContext": "$C_4$-free $\\wedge$ $C_6$-free is the forbidden-configuration hypothesis whose extremal edge count Erdős #1080 concerns."
     },
     {
       "id": "extremal-function",
-      "title": "The Extremal Function f(n,m)",
-      "summary": "maxC4C6FreeEdges definition (lines 152-154); lines 156-158 contain an orphaned achievability docstring with no corresponding Lean declaration",
-      "startLine": 139,
-      "endLine": 158,
-      "mathContext": "Formal definition: maxC4C6FreeEdges (sSup-based def, lines 152-154). Lines 156-158: orphaned '/-- f(n,m) is achieved by some bipartite graph. -/' docstring — no formal axiom declaration follows."
+      "title": "Part III: The Extremal Function f(n,m)",
+      "summary": "`noncomputable def maxC4C6FreeEdges` (an sSup-based extremal function counting the maximum edges of a C₄,C₆-free bipartite graph), preceded by its explanatory docstring.",
+      "startLine": 173,
+      "endLine": 192,
+      "mathContext": "$f(n,m) = \\max$ edges over $C_4,C_6$-free bipartite graphs with parts of size $n,m$; defined via `sSup` over the set of achievable edge counts."
     },
     {
       "id": "decaen-szekely",
-      "title": "De Caen-Székely Bounds (1992)",
-      "summary": "Upper and lower bounds, Faudree-Simonovits general bound — discussed in source comments; no formal axiom for deCaen-Székely bounds in the kernel",
-      "startLine": 159,
-      "endLine": 181,
-      "mathContext": "Discussion only: De Caen-Székely upper/lower bounds and Faudree-Simonovits general bound referenced in docstrings at lines 165-181; no formal declaration follows"
+      "title": "Part IV: De Caen-Székely Bounds (1992)",
+      "summary": "Docstring discussion of the De Caen–Székely upper and lower bounds and the Faudree–Simonovits general bound; these are recorded as commentary, with no formal declaration in the kernel.",
+      "startLine": 193,
+      "endLine": 215,
+      "mathContext": "De Caen–Székely (1992) bounded $f(n,m)$; their bound is the benchmark that the LUW construction later beats, disproving Erdős's conjectured order."
     },
     {
       "id": "lazebnik-improvement",
-      "title": "Lazebnik-Ustimenko-Woldar Improvement (1994)",
-      "summary": "Axiom `luw_superlinear`: LUW superlinear construction formally axiomatized",
-      "startLine": 182,
-      "endLine": 213,
-      "mathContext": "Axiomatized: `luw_superlinear` — the sole LUW result formally in the kernel; other LUW discussion in surrounding docstrings"
+      "title": "Part V: Lazebnik-Ustimenko-Woldar Improvement (1994)",
+      "summary": "The LUW improvement, including Part V.b which formalizes the construction as the `axiom luw_superlinear` (the superlinear edge-count lower bound is imported as a literature result, not reproved here).",
+      "startLine": 216,
+      "endLine": 248,
+      "mathContext": "Lazebnik–Ustimenko–Woldar (1994) built C₄,C₆-free bipartite graphs with superlinearly many edges; `luw_superlinear` is the sole LUW result placed in the kernel as an axiom."
     },
     {
       "id": "disproof",
-      "title": "Disproof of Erdős's Conjecture",
-      "summary": "erdos_conjecture_false and erdos_1080 main theorems",
-      "startLine": 215,
-      "endLine": 267,
-      "mathContext": "Verified: erdos_conjecture_false and erdos_1080 main theorems"
+      "title": "Part VI: Disproof of Erdős's Conjecture",
+      "summary": "`erdos_conjecture_false` and the main theorem `erdos_1080`: the LUW construction exceeds Erdős's conjectured bound, so the conjecture is false.",
+      "startLine": 249,
+      "endLine": 302,
+      "mathContext": "Combining `luw_superlinear` with the extremal-function definition shows $f(n,m)$ grows faster than Erdős conjectured — a formal disproof."
     },
     {
       "id": "c8-observation",
-      "title": "The C_8 Observation",
-      "summary": "Axiom `erdos_c8_observation`: Erdős's observation that C_8 is guaranteed by cn edges",
-      "startLine": 269,
-      "endLine": 284,
-      "mathContext": "Axiomatized: `erdos_c8_observation` — C₈ is forced by linear edge count"
+      "title": "Part VII: The C_8 Observation",
+      "summary": "`axiom erdos_c8_observation`: Erdős's observation that a linear number $cn$ of edges already forces a copy of $C_8$.",
+      "startLine": 303,
+      "endLine": 319,
+      "mathContext": "Axiomatized: $cn$ edges force $C_8$ — a companion extremal fact recorded alongside the main disproof."
     },
     {
       "id": "related-results",
-      "title": "Related Extremal Results",
-      "summary": "C_4-free characterization (`c4_free_iff_no_K22`, 1 sorry) and Kővári-Sós-Turán commentary",
-      "startLine": 286,
-      "endLine": 306,
-      "mathContext": "Contains `c4_free_iff_no_K22` (1 sorry) and Kővári-Sós-Turán docstrings; no formal kovari_sos_turan theorem"
+      "title": "Part VIII: Related Extremal Results",
+      "summary": "The K_{2,2}/C_4 correspondence theorems `hasCycleOfLength_four_of_K22` and `c4_free_iff_no_K22` (a graph is C₄-free iff it contains no K_{2,2} between the parts), both fully proved (0 sorries), with Kővári–Sós–Turán commentary in the docstrings.",
+      "startLine": 320,
+      "endLine": 443,
+      "mathContext": "$C_4 \\cong K_{2,2}$ in a bipartite graph, so C₄-freeness is exactly the absence of a $K_{2,2}$; `c4_free_iff_no_K22` proves this equivalence."
     },
     {
       "id": "summary",
-      "title": "Summary",
-      "summary": "erdos_1080_summary combining main results",
-      "startLine": 308,
-      "endLine": 333,
-      "mathContext": "Verified: erdos_1080_summary combining main results"
+      "title": "Part IX: Summary",
+      "summary": "`erdos_1080_summary` combining the main results (the conjecture is false, via the superlinear LUW construction).",
+      "startLine": 444,
+      "endLine": 470,
+      "mathContext": "Verified: `erdos_1080_summary` packages the disproof of Erdős's conjectured extremal bound."
     }
   ],
   "conclusion": {
