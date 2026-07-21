@@ -77,10 +77,18 @@
   },
   "sections": [
     {
+      "id": "header",
+      "title": "Open Question Origin, Answer, and Imports",
+      "startLine": 1,
+      "endLine": 41,
+      "summary": "Module docstring recording the parent's open question 3 — can the O(log min(a,b)) complexity of the constructive extGcd be formalized in Lean? — and its answer (yes, and tightly, as a Θ(log) bound). Imports the Nat GCD, Fibonacci, and logarithm APIs plus Mathlib.Tactic, then opens namespace BezoutIdentityOQ02OQ02OQ01OQ03.",
+      "mathContext": "Sets up the formalization of Lamé's 1844 theorem — historically the first complexity bound proved for any algorithm — as a two-sided characterization rather than a one-sided estimate."
+    },
+    {
       "id": "step-counter",
       "title": "Step Counter for the Extended Euclidean Algorithm",
       "startLine": 42,
-      "endLine": 66,
+      "endLine": 67,
       "summary": "Defines `steps : ℕ → ℕ → ℕ` mirroring extGcd's recursion (a, b+1) ↦ (b+1, a % (b+1)), with steps_zero, steps_succ, and a uniform one-step unfolding steps_pos for any positive second argument.",
       "mathContext": "steps a b counts the recursive calls (integer divisions) extGcd a b performs; it terminates because a % (b+1) < b+1."
     },
@@ -88,7 +96,7 @@
       "id": "halving",
       "title": "The Halving Lemma",
       "startLine": 68,
-      "endLine": 84,
+      "endLine": 85,
       "summary": "two_mul_mod_lt: if 0 < b ≤ a then 2·(a % b) < a — the remainder drops below half of a in a single step. Proved by splitting on whether 2b ≤ a.",
       "mathContext": "Either b ≤ a/2 (so a%b < b ≤ a/2) or a/2 < b ≤ a (quotient 1, a%b = a−b < a/2)."
     },
@@ -96,7 +104,7 @@
       "id": "upper-bound",
       "title": "Logarithmic Upper Bound (Lamé, O direction)",
       "startLine": 86,
-      "endLine": 126,
+      "endLine": 127,
       "summary": "steps_le_log: for b > 0, steps a b ≤ 2·⌊log₂ b⌋ + 2, by strong induction on b. steps_le_log_min restates it as O(log min(a,b)) when b ≤ a.",
       "mathContext": "After two recursive calls the controlling argument has more than halved, so its log drops by at least 1 and the step count rises by at most 2."
     },
@@ -104,7 +112,7 @@
       "id": "worst-case",
       "title": "Fibonacci Worst Case (Ω direction)",
       "startLine": 128,
-      "endLine": 155,
+      "endLine": 156,
       "summary": "steps_fib: steps (fib (n+2)) (fib (n+1)) = n exactly, by induction, since each Euclidean step reduces a consecutive Fibonacci pair to the previous one.",
       "mathContext": "fib (n+3) % fib (n+2) = fib (n+1) because fib (n+3) = fib (n+1) + fib (n+2) and fib (n+1) < fib (n+2)."
     },
@@ -112,9 +120,17 @@
       "id": "tightness",
       "title": "Tightness: the Θ(log) Characterization",
       "startLine": 157,
-      "endLine": 209,
+      "endLine": 210,
       "summary": "fib_succ_le_two_pow (fib (n+1) ≤ 2ⁿ, two-step induction) yields log_le_steps_fib (⌊log₂ (fib (n+1))⌋ ≤ steps), and steps_fib_theta packages the two-sided sandwich ⌊log₂ b⌋ ≤ steps ≤ 2⌊log₂ b⌋ + 2.",
       "mathContext": "Nat.log 2 (fib (n+1)) ≤ Nat.log 2 (2ⁿ) = n = steps, so the O(log) upper bound is order-optimal."
+    },
+    {
+      "id": "sharp-lame",
+      "title": "Part VI: The Sharp Lamé Bound — Fibonacci Inputs Are the Smallest",
+      "startLine": 211,
+      "endLine": 300,
+      "summary": "Sharpens the Θ(log) bound from the input side. fib_succ_le: fib (steps a b + 1) ≤ b for b > 0, proved by a two-step Euclidean descent (r + s ≤ b mirroring fib (j+3) = fib (j+2) + fib (j+1)). Its contrapositive steps_lt_of_lt_fib: b < fib (n+1) forces steps a b < n. Capstone fib_isLeast_input: fib (n+1) is the exact least input b > 0 attaining n steps — attained by steps_fib, minimal by fib_succ_le.",
+      "mathContext": "Upgrades tightness from 'up to a factor 2' to exact: consecutive Fibonacci numbers are the smallest inputs forcing a given step count, so `steps (fib (n+2)) (fib (n+1)) = n` is the genuine worst case, not merely a witness within a constant factor."
     }
   ],
   "conclusion": {
