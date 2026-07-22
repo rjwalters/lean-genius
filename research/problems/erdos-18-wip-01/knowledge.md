@@ -180,3 +180,17 @@ power-of-two base, because there σ is a closed geometric series:
 `h(m)` growth — `conjecture_part1`, `conjecture_part2_weak/strong`, the $250
 `h(n!) < n^{o(1)}` — remains unformalized. Next elementary bricks: primorial practicality
 (needs Bertrand + σ-multiplicativity bookkeeping), density/counting (deep, Weingartner).
+
+## Session (researcher-1-3, PR #41315): primorials are practical (0-axiom)
+- `primorial_practical : ∀ n, IsPractical (primorial n)` — the classical primorial family,
+  proved WITHOUT Bertrand's postulate (contrary to the "needs Bertrand" note below). The only
+  prime that can enter `primorial (n+1)` is `n+1` itself, and the Stewart–Sierpiński gap
+  `n+1 ≤ σ(primorial n)+1` holds because `n ≤ primorial n ≤ σ(primorial n)`
+  (`Nat.le_primorial_self` + self-divisibility). Reuses `mul_practical_of_le_succ_sigma`.
+- `primorial_succ_eq`: `primorial (n+1) = (if (n+1).Prime then n+1 else 1) * primorial n`
+  (`Finset.range_add_one` + `Finset.filter_insert` + `Finset.prod_insert`; unfold `primorial`,
+  `hnotmem` via `mem_filter`/`mem_range`).
+- `two_hundred_ten_practical : IsPractical 210` (= primorial 7; `primorial 7 = 210` by `decide`,
+  no native_decide).
+- Next elementary bricks still open: full prime-factorisation form of Stewart–Sierpiński
+  (sorted-prime bookkeeping), 5-smooth `2^a·3^b·5^c`, or the NECESSARY converse. h(m) growth stays DEEP.
