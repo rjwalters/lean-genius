@@ -2,7 +2,7 @@
   {
     "id": "ann-header",
     "proofId": "hilbert-10-oq-04-oq-03-oq-01",
-    "range": { "startLine": 1, "endLine": 29 },
+    "range": { "startLine": 1, "endLine": 33 },
     "type": "concept",
     "title": "Overview: From a Decision Procedure to a Constructive Solver",
     "content": "The header states the upgrade this file performs. The parent (Hilbert10OQ04) records the *decidability* of linear Diophantine solvability — a₁x₁+…+aₙxₙ = c has an integer solution iff gcd(a₁,…,aₙ) ∣ c — but only existentially, via the principal coefficient ideal and an abstractly chosen generator (Classical.choice). This entry replaces 'a solution exists' with 'here is the solution': it produces an explicit, computable witness x : Fin n → ℤ whenever the gcd divides c. The mechanism is the classical extended Euclidean algorithm folded over the coefficient vector — read Bézout cofactors in the two-variable case, then recurse on the number of variables. The headline results are therefore theorems, not axioms, and the witness is genuinely computable.",
