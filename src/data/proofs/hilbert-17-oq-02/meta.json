@@ -199,23 +199,37 @@
   ],
   "sections": [
     {
-      "id": "form-and-certificate",
-      "title": "The Choi–Lam Form and the Degree-2 Multiplier Certificate",
+      "id": "choilam-definition",
+      "title": "The Choi–Lam Family as a Real Three-Variable Function",
       "startLine": 49,
-      "endLine": 80,
-      "summary": "Defines choiLam c x y z = x⁴y² + y⁴z² + z⁴x² − c·x²y²z² and proves the centerpiece multiplier_sos_identity: (x²+y²+z²)·choiLam 3 equals an explicit sum of six squares (proved by ring), hence multiplier_mul_nonneg: the product is non-negative (positivity). This is the explicit, minimal-degree denominator certificate quantifying the gap."
+      "endLine": 56,
+      "summary": "Defines choiLam c x y z = x⁴y² + y⁴z² + z⁴x² − c·x²y²z², the cyclic homogeneous family whose boundary member c = 3 is the classical Choi–Lam form."
     },
     {
-      "id": "psd-and-threshold",
-      "title": "Positive-Semidefiniteness and the Sharp Threshold",
+      "id": "multiplier-certificate",
+      "title": "The Explicit Degree-2 Multiplier SOS Certificate",
+      "startLine": 57,
+      "endLine": 80,
+      "summary": "Proves the centerpiece multiplier_sos_identity: (x²+y²+z²)·choiLam 3 equals an explicit sum of six squares (by ring), hence multiplier_mul_nonneg: the product is non-negative (positivity). This is the explicit, minimal-degree denominator certificate quantifying the gap."
+    },
+    {
+      "id": "psd-nonneg",
+      "title": "Positive-Semidefiniteness of the Choi–Lam Form",
       "startLine": 81,
-      "endLine": 161,
-      "summary": "choiLam_three_nonneg (CL is PSD on ℝ³, by dividing the identity by x²+y²+z² off the origin and handling the origin), choiLam_nonneg_of_le (c ≤ 3 ⟹ PSD via the deficit (3−c)·x²y²z² ≥ 0), choiLam_neg_of_gt (c > 3 ⟹ value 3 − c < 0 at (1,1,1)), the equivalence choiLam_psd_iff (PSD on ℝ³ ⟺ c ≤ 3), and three_is_sharp."
+      "endLine": 111,
+      "summary": "choiLam_three_nonneg: CL is PSD on all of ℝ³, by dividing the SOS-identity product by the strictly-positive multiplier x²+y²+z² off the origin, and handling the origin case (x = y = z = 0) directly."
+    },
+    {
+      "id": "sharp-threshold",
+      "title": "The Sharp PSD Threshold c ≤ 3",
+      "startLine": 112,
+      "endLine": 150,
+      "summary": "choiLam_nonneg_of_le (c ≤ 3 ⟹ PSD via the deficit (3−c)·x²y²z² ≥ 0), choiLam_neg_of_gt (c > 3 ⟹ value 3 − c < 0 at (1,1,1)), the equivalence choiLam_psd_iff (PSD on ℝ³ ⟺ c ≤ 3), and three_is_sharp (3 is the largest PSD coefficient)."
     },
     {
       "id": "polynomial-form",
       "title": "The Family as a Genuine MvPolynomial (Fin 3) ℝ",
-      "startLine": 163,
+      "startLine": 152,
       "endLine": 195,
       "summary": "Defines choiLamPoly c : MvPolynomial (Fin 3) ℝ and the PSD predicate IsPSDMv (matching the parent's IsPositiveSemidefiniteMv), proves eval_choiLamPoly bridging the polynomial to choiLam, and transports the threshold: choiLamPoly_psd_iff (IsPSDMv (choiLamPoly c) ⟺ c ≤ 3) and choiLamPoly_three_psd (the Choi–Lam form is PSD)."
     }
