@@ -136,7 +136,9 @@ def erdosCovering : List (ℕ × ℕ) :=
 More precise bounds on the density of the exceptional set.
 -/
 
-/-  The exceptional set has positive lower density. -/
+/-  The exceptional set has positive lower density: proved quantitatively at the end of
+    this file (`exceptionalSet_density_ge`, `lowerDensity_exceptionalSet_pos`,
+    `liminf_density_exceptionalSet_pos`) with the explicit constant `2^{-27}`. -/
 
 /-
 ## Related Problems
@@ -610,6 +612,157 @@ theorem exceptionalSet_infinite : ExceptionalSet.Infinite := by
   obtain ⟨n, hn, hmem⟩ := exists_exceptional_gt B
   exact absurd (hB hmem) (by omega)
 
+/-!
+## Erdős (1950), quantitative form: the exceptional set has positive density
+
+`exceptionalSet_infinite` extracted *one* progression member per dyadic window.  In fact the
+window `[2^m + 242, 2^(m+1))` contains about `2^m / 11184810` members of the covering
+progression `n ≡ 7629217 (mod 11184810)`, and window confinement makes every one of them
+exceptional.  Counting them yields an explicit *eventual* density bound: for every
+`M ≥ 2^28`,
+
+  `density ExceptionalSet M ≥ 1 / 2^27`.
+
+Because the bound holds for **all** sufficiently large `M` (not merely infinitely many), it
+lower-bounds every standard asymptotic density notion at once.  In particular the file's
+functional `lowerDensity` — note its inf-sup shape `⨅ N, ⨆ M ≥ N, density A M`, the
+`limsup`-type variant — is strictly positive on `ExceptionalSet`
+(`lowerDensity_exceptionalSet_pos`), and the genuinely stronger `liminf`-form statement
+holds as well (`liminf_density_exceptionalSet_pos`).  This is the full quantitative strength
+of the covering-congruence construction: a single arithmetic progression already forces an
+explicit positive proportion (`≥ 2^{-27}`; far from the true `≈ 0.09`, but machine-checked)
+of integers into the exceptional set. -/
+
+/-- **Window confinement, membership form.**  Every member of the covering progression
+`n ≡ 7629217 (mod 11184810)` lying in the dyadic window `[2^m + 242, 2^(m+1))` is
+exceptional: the six covering congruences and oddness follow from the single congruence
+mod `2M = 11184810`, and the size condition holds because every exponent `k` with
+`2^k < n` has `2^k ≤ 2^m ≤ n - 242`. -/
+theorem window_progression_mem_exceptionalSet {m n : ℕ}
+    (hmod : n % 11184810 = 7629217)
+    (hL : 2 ^ m + 242 ≤ n) (hU : n < 2 ^ (m + 1)) :
+    n ∈ ExceptionalSet := by
+  obtain ⟨q, rfl⟩ : ∃ q, n = 7629217 + q * 11184810 := ⟨n / 11184810, by omega⟩
+  have hpow : (2 : ℕ) ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ]; ring
+  refine covering_progression_mem_exceptionalSet (Nat.odd_iff.mpr (by omega))
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) ?_
+  intro k _ hkn
+  have hk2 : 2 ^ k < 2 ^ (m + 1) := by omega
+  have hkm : k ≤ m := by
+    by_contra hc
+    exact absurd hk2 (not_lt.mpr (Nat.pow_le_pow_right (by norm_num) (not_le.mp hc)))
+  have hle : 2 ^ k ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hkm
+  omega
+
+/-- **Window counting.**  For `27 ≤ m`, once the dyadic window `[2^m + 242, 2^(m+1))` fits
+below `M` (i.e. `2^(m+1) ≤ M + 1`), it contributes at least
+`(2^m - 242 - 11184810) / 11184810` exceptional integers `≤ M`: the members of the covering
+progression inside the window, enumerated injectively by
+`i ↦ 7629217 + (q₀ + i) · 11184810` starting from the first member `≥ 2^m + 242`. -/
+theorem exceptional_count_in_window {m M : ℕ} (hm : 27 ≤ m) (hMw : 2 ^ (m + 1) ≤ M + 1) :
+    (2 ^ m - 242 - 11184810) / 11184810 ≤
+      (Finset.filter (fun x => @Decidable.decide (x ∈ ExceptionalSet) (Classical.dec _))
+        (Finset.range (M + 1))).card := by
+  have hpow : (2 : ℕ) ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ]; ring
+  have hP27 : 134217728 ≤ 2 ^ m := by
+    calc (134217728 : ℕ) = 2 ^ 27 := by norm_num
+      _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm
+  -- The first progression member `≥ 2^m + 242` sits within `11184810` of the window edge.
+  obtain ⟨q₀, hq₀L, hq₀U⟩ :
+      ∃ q, 2 ^ m + 242 ≤ 7629217 + q * 11184810 ∧
+        7629217 + q * 11184810 < 2 ^ m + 242 + 11184810 :=
+    ⟨(2 ^ m + 242 - 7629217 + 11184810 - 1) / 11184810, by omega, by omega⟩
+  have hmaps : ∀ i ∈ Finset.range ((2 ^ m - 242 - 11184810) / 11184810),
+      7629217 + (q₀ + i) * 11184810 ∈
+        Finset.filter (fun x => @Decidable.decide (x ∈ ExceptionalSet) (Classical.dec _))
+          (Finset.range (M + 1)) := by
+    intro i hi
+    have hiT : i < (2 ^ m - 242 - 11184810) / 11184810 := Finset.mem_range.mp hi
+    have hupper : 7629217 + (q₀ + i) * 11184810 < 2 ^ (m + 1) := by omega
+    have hlower : 2 ^ m + 242 ≤ 7629217 + (q₀ + i) * 11184810 := by omega
+    refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ?_⟩
+    simp only [decide_eq_true_eq]
+    exact window_progression_mem_exceptionalSet (by omega) hlower hupper
+  calc (2 ^ m - 242 - 11184810) / 11184810
+      = (Finset.range ((2 ^ m - 242 - 11184810) / 11184810)).card :=
+        (Finset.card_range _).symm
+    _ ≤ _ := Finset.card_le_card_of_injOn (fun i => 7629217 + (q₀ + i) * 11184810)
+        (fun i hi => hmaps i hi) (fun i _ j _ h => by omega)
+
+/-- **Eventual density bound (Erdős 1950, quantitative).**  For every `M ≥ 2^28` the density
+of the exceptional set up to `M` is at least `2^{-27} = 1/134217728`: with
+`m + 1 := Nat.log 2 M`, the window `[2^m + 242, 2^(m+1))` fits below `M` and contributes
+at least `(2^m - 242 - 11184810)/11184810` exceptional integers, while `M + 1 ≤ 2^(m+2)`. -/
+theorem exceptionalSet_density_ge {M : ℕ} (hM : 2 ^ 28 ≤ M) :
+    1 / 134217728 ≤ density ExceptionalSet M := by
+  have hM' : 268435456 ≤ M := by
+    calc (268435456 : ℕ) = 2 ^ 28 := by norm_num
+      _ ≤ M := hM
+  have hM0 : M ≠ 0 := by omega
+  have hglog : 28 ≤ Nat.log 2 M := (Nat.le_log_iff_pow_le (by norm_num) hM0).mpr hM
+  obtain ⟨m, hgm⟩ : ∃ m, Nat.log 2 M = m + 1 := ⟨Nat.log 2 M - 1, by omega⟩
+  have hm : 27 ≤ m := by omega
+  have hpow : (2 : ℕ) ^ (m + 1) = 2 * 2 ^ m := by rw [pow_succ]; ring
+  have hP27 : 134217728 ≤ 2 ^ m := by
+    calc (134217728 : ℕ) = 2 ^ 27 := by norm_num
+      _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm
+  have hMw : 2 ^ (m + 1) ≤ M + 1 := by
+    have hlow := Nat.pow_log_le_self 2 hM0
+    rw [hgm] at hlow
+    omega
+  have hup : M + 1 ≤ 2 * 2 ^ (m + 1) := by
+    have h := Nat.lt_pow_succ_log_self (b := 2) (by norm_num) M
+    rw [hgm] at h
+    calc M + 1 ≤ 2 ^ ((m + 1) + 1) := h
+      _ = 2 * 2 ^ (m + 1) := by rw [pow_succ]; ring
+  have hcard := exceptional_count_in_window hm hMw
+  -- `≥ 3/4` of the window survives the edge corrections, and `12 · 11184810 ≤ 2^27`,
+  -- so the count times `2^27` dominates `4 · 2^m ≥ M + 1`.  Pure linear arithmetic.
+  have hfinal : M + 1 ≤
+      (Finset.filter (fun x => @Decidable.decide (x ∈ ExceptionalSet) (Classical.dec _))
+        (Finset.range (M + 1))).card * 134217728 := by omega
+  unfold density
+  rw [div_le_div_iff₀ (by norm_num) (by positivity), one_mul]
+  exact_mod_cast hfinal
+
+/-- **Erdős (1950): the exceptional set has positive density**, stated for the file's
+density functional `lowerDensity` (which has the inf-sup, i.e. `limsup`-type, shape
+`⨅ N, ⨆ M ≥ N, density A M`).  The eventual bound `exceptionalSet_density_ge` puts every
+tail-supremum at or above `2^{-27}`, hence also the infimum over tails. -/
+theorem lowerDensity_exceptionalSet_pos : 0 < lowerDensity ExceptionalSet := by
+  have hc : (0 : ℝ) < 1 / 134217728 := by norm_num
+  refine lt_of_lt_of_le hc ?_
+  unfold lowerDensity
+  refine le_ciInf fun N => ?_
+  have hbdd : BddAbove (Set.range fun M => ⨆ (_ : M ≥ N), density ExceptionalSet M) := by
+    refine ⟨1, ?_⟩
+    rintro x ⟨M, rfl⟩
+    by_cases h : M ≥ N
+    · rw [ciSup_pos h]
+      exact density_le_one _ _
+    · haveI : IsEmpty (M ≥ N) := ⟨h⟩
+      rw [Real.iSup_of_isEmpty]
+      norm_num
+  refine le_trans ?_ (le_ciSup hbdd (max N (2 ^ 28)))
+  rw [ciSup_pos (le_max_left N (2 ^ 28) : max N (2 ^ 28) ≥ N)]
+  exact exceptionalSet_density_ge (le_max_right _ _)
+
+/-- **Positive lower density in the `liminf` sense.**  The bound
+`exceptionalSet_density_ge` is *eventual* — it holds for all `M ≥ 2^28` — so the limit
+inferior of `density ExceptionalSet` along `atTop`, the standard lower asymptotic density,
+is also at least `2^{-27}`.  (The functional `lowerDensity` of this file is the inf-sup,
+`limsup`-type, variant; this lemma records that the stronger `liminf` statement holds
+as well.) -/
+theorem liminf_density_exceptionalSet_pos :
+    0 < Filter.liminf (fun M => density ExceptionalSet M) Filter.atTop := by
+  have hbd : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+      (fun M => density ExceptionalSet M) :=
+    Filter.isBoundedUnder_of ⟨1, fun M => density_le_one _ _⟩
+  have hev : ∀ᶠ M in Filter.atTop, 1 / 134217728 ≤ density ExceptionalSet M :=
+    Filter.eventually_atTop.mpr ⟨2 ^ 28, fun _ hM => exceptionalSet_density_ge hM⟩
+  calc (0 : ℝ) < 1 / 134217728 := by norm_num
+    _ ≤ _ := Filter.le_liminf_of_le hbd.isCoboundedUnder_ge hev
+
 /-
 ## Summary
 
@@ -624,6 +777,13 @@ as 2^k + p (exceptional set) is an arithmetic progression plus density-0 set.
 - Romanoff (1934): Positive density of odd integers ARE of this form
 - Erdős (1950): Exceptional set CONTAINS an arithmetic progression
 - Chen (2023): Exceptional set is NOT just one progression + noise
+
+**Machine-checked in this file** (axiom-free):
+- `exceptionalSet_infinite`: Erdős (1950), the exceptional set is infinite
+- `exceptionalSet_density_ge`: quantitative Erdős (1950) — for all M ≥ 2^28,
+  density ExceptionalSet M ≥ 2^{-27}
+- `lowerDensity_exceptionalSet_pos`, `liminf_density_exceptionalSet_pos`:
+  the exceptional set has positive density (both limsup- and liminf-form)
 
 **The exceptional set**:
 - Has positive but small density (~0.09)
