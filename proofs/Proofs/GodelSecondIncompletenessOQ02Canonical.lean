@@ -353,3 +353,5 @@ theorem GL_iff_valid (φ : GLFormula) : GL_proves φ ↔ Valid φ :=
 #check @GL_iff_valid
 
 end GodelSecondCanonical
+
+#print axioms GodelSecondCanonical.GL_iff_valid
