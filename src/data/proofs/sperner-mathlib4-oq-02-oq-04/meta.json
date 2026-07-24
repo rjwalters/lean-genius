@@ -42,17 +42,26 @@
       "The oriented boundary seed the whole n ≥ 2 program was missing is the hemisphere SIGN-degree: push the {±1,±2} labelling through the magnitude-collapsing sign map sgn : Fin 4 → ZMod 2 and count sign flips along an antipodal-boundary arc. This is the first POSITIVE odd boundary seed on the hexagon — every prior boundary result (even ring, non-invariant half-ring) was negative.",
       "The sign map is the ZMod 2 reduction of the antipodal action (sgn (negL x) = sgn x + 1), so a hemisphere arc v₀ → ⋯ → v₃ = −v₀ has sign-distinct endpoints — exactly the boundary condition of the verified one-dimensional Tucker lemma. The odd hemisphere sign-degree is therefore n = 1 Tucker applied to the sign-reduced labelling, connecting the n = 2 boundary directly to the already-verified base case.",
       "The seed lives on the antipodal fundamental domain, not the whole circle: the full-ring sign-change count is EVEN (the loop returns to its starting sign), so the oddness is read off half the loop — the discrete analogue of reading a degree off a fundamental domain. This is why the sibling entries' full-ring and symmetric counts had to be even.",
-      "A sign flip is a genuinely weaker event than a complementary edge: a boundary edge can have opposite signs (e.g. +2 then −1) yet not be complementary (λ(v_{i+1}) ≠ −λ(v_i)). The complementary-edge count misses exactly these edges, which is precisely why it is even / non-parity-invariant while the sign-degree is odd. Bridging the odd sign flips to an interior complementary simplex is the remaining 2-D path-following."
+      "A sign flip is a genuinely weaker event than a complementary edge: a boundary edge can have opposite signs (e.g. +2 then −1) yet not be complementary (λ(v_{i+1}) ≠ −λ(v_i)). The complementary-edge count misses exactly these edges, which is precisely why it is even / non-parity-invariant while the sign-degree is odd. Bridging the odd sign flips to an interior complementary simplex is the remaining 2-D path-following.",
+      "This closes a gap with the constructive literature rather than opening a new technique: Freund–Todd's path-following and Prescott–Su's Ky Fan generalization both require an *oriented* boundary condition, not a raw complementary-edge parity. The hemisphere sign-degree verified here is the finite, decidable realization of exactly that oriented input for the n = 2 hexagon — the first point in this formalization program where the abstract requirement of the classical constructive proofs is met by an actual verified count, rather than by conjecture."
     ]
   },
   "sections": [
     {
       "id": "sec-overview",
-      "title": "Overview: The Oriented Sign-Degree Boundary Seed",
+      "title": "Overview: Closing the Gap Left by Two Negative Results",
       "startLine": 1,
-      "endLine": 81,
-      "summary": "The docstring situates this file in the door-counting program for Tucker (parent sperner-mathlib4-oq-02). The n ≥ 2 program needs an odd boundary seed for the path-following engine, and two prior negative results showed no unsigned complementary-edge count on the hexagon triangulation of B² supplies it (the boundary count is even, and the half-ring parity is not invariant). This file constructs the correct oriented object: pushing the Fin 4 labelling through the sign map sgn : Fin 4 → ZMod 2 (which is antipodal, sgn(negL x) = sgn x + 1), the hemisphere sign-degree is odd for every antipodal labelling — the first positive odd boundary seed — while the full-ring count is even. All results are by kernel decide (0 axioms; explicitly no native_decide / Lean.ofReduceBool). Imports ZMod/Fin/Even; sets up namespace SpernerTuckerHexagonSignDegree with open Finset.",
+      "endLine": 49,
+      "summary": "The docstring situates this file in the door-counting program for Tucker (parent sperner-mathlib4-oq-02). The n ≥ 2 program needs an odd boundary seed for the path-following engine, and two prior negative results showed no unsigned complementary-edge count on the hexagon triangulation of B² supplies it (the boundary count is even, and the half-ring parity is not invariant). Those sessions concluded, but did not construct, that the missing input must be an oriented / antipodally-signed count. This file constructs it: pushing the Fin 4 labelling through the sign map sgn : Fin 4 → ZMod 2 (which is antipodal, sgn(negL x) = sgn x + 1), the hemisphere sign-degree is odd for every antipodal labelling — the first positive odd boundary seed — while the full-ring count is even.",
       "mathContext": "$\\mathrm{sgn}(\\mathrm{negL}\\,x) = \\mathrm{sgn}\\,x + 1$ in $\\mathbb{Z}/2$; the hemisphere-arc sign-change count is odd, the full-ring count even — a discrete Borsuk–Ulam degree read off half the loop."
+    },
+    {
+      "id": "sec-honest-status",
+      "title": "Why the Sign-Degree, Not the Complementary Count — and Honest Status",
+      "startLine": 51,
+      "endLine": 81,
+      "summary": "The remainder of the docstring explains why the sign-degree and the complementary-edge count genuinely differ (a sign flip need not be a complementary edge), then states the honest status: a positive scoping result that constructs the odd oriented boundary seed the two prior negative results only pointed at, connecting the n = 2 boundary directly to the verified n = 1 Tucker lemma via the sign-reduction map — but not a full proof of n = 2 Tucker, since bridging the odd sign flips to an interior complementary simplex is the remaining 2-D path-following. Self-contained, 0 sorries, 0 axioms (propext / Classical.choice / Quot.sound only, no Lean.ofReduceBool). Imports ZMod/Fin/Even; sets up namespace SpernerTuckerHexagonSignDegree with open Finset.",
+      "mathContext": "The honesty discipline: kernel `decide` (not `native_decide`) keeps the certificate free of `Lean.ofReduceBool`, so `axiomCount = 0` is literally true, not merely disclosed."
     },
     {
       "id": "labelling-and-sign-map",
