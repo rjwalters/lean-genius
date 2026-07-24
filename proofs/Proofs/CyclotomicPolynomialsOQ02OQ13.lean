@@ -1,6 +1,6 @@
 /-
 # Erdős #1215 (cyclotomic sub-question, OQ02) — small-C DISCONNECTION of the
-# QUARTIC cyclotomic lemniscates: the `φ(n) = 4` layer opens (n = 8, 12)
+# QUARTIC cyclotomic lemniscates: the `φ(n) = 4` layer CLOSES (n = 5, 8, 10, 12)
 
   Slug: erdos-1215-oq-02
   Prior work (this OQ family):
@@ -31,19 +31,23 @@
   > the set `{z : ‖(z−a)(z−b)(z−c)(z−d)‖ < C}` is not preconnected.
 
   > **Cyclotomic specializations.**  `n = 5, 8, 10, 12` are exactly the indices
-  > with `φ(n) = 4`.  Here the two with quadratic-surd roots are delivered:
-  > * `{|Φ₈| < C}` is DISCONNECTED for `0 < C < 1/4`
-  >   (roots `(±√2 ± √2·i)/2`, minimal root gap `√2`, `2·C^{1/4} < √2`);
-  > * `{|Φ₁₂| < C}` is DISCONNECTED for `0 < C < 1/16`
-  >   (roots `(±√3 ± i)/2`, minimal root gap `1`).
-  > Byproducts: `cyclotomic 8 ℂ = X⁴ + 1` and `cyclotomic 12 ℂ = X⁴ − X² + 1`,
-  > both absent from Mathlib, via `cyclotomic_expand_eq_cyclotomic` from
-  > `Φ₄ = X² + 1` (OQ11) and `Φ₆ = X² − X + 1`.
+  > with `φ(n) = 4`, and ALL FOUR are delivered:
+  > * `{|Φ₈| < C}` DISCONNECTED for `0 < C < 1/4`
+  >   (roots `(±√2 ± √2·i)/2`, minimal root gap `√2`);
+  > * `{|Φ₁₂| < C}` DISCONNECTED for `0 < C < 1/16`
+  >   (roots `(±√3 ± i)/2`, minimal root gap `1`);
+  > * `{|Φ₅| < C}` and `{|Φ₁₀| < C}` DISCONNECTED for `0 < C < 1/16`
+  >   (nested-radical roots; the gap bounds need only real parts, clean in
+  >   `√5`, plus `2·sin 72° ≥ 1` from its square — no unnesting);
+  > * uniformly: `not_isPreconnected_levelSet_quartic` — every `φ(n) = 4`
+  >   lemniscate is disconnected for `0 < C < 1/16`.
+  > Byproducts: `cyclotomic 5/8/10/12 ℂ` in explicit polynomial form (8, 10,
+  > 12 absent from Mathlib), via `cyclotomic_prime`,
+  > `cyclotomic_expand_eq_cyclotomic(_mul)` from `Φ₄ = X² + 1` (OQ11) and `Φ₆`.
 
-  The remaining quartic indices `n = 5, 10` have roots with NESTED radicals
-  (`sin 72°`); their disconnection thresholds are recorded as a follow-up.
   Exact component counts (four petals) need the OQ12 star-shaped template at
-  four foci — also a follow-up, not attempted here.
+  four foci — a follow-up, not attempted here. Sextic layer `φ(n) = 6` is
+  engine-ready.
 
   Result status: 0 sorries, 0 axioms, no `native_decide` — axiom-free relative
   to Mathlib.  The deep `maclane_labyrinth` axiom of the parent is untouched.
@@ -670,7 +674,7 @@ private lemma w5_sub_ad :
 
 private lemma norm_w5_sub_ab : ‖w5a - w5b‖ = sin72x4 / 2 := by
   rw [w5_sub_ab, norm_mul, Complex.norm_I, mul_one, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg (by positivity : (0:ℝ) ≤ sin72x4 / 2)]
+    Real.norm_eq_abs, abs_of_nonneg (by linarith [sin72x4_pos] : (0:ℝ) ≤ sin72x4 / 2)]
 
 /-- Real part of a `(a : ℂ) + (b : ℂ)·I` combination. -/
 private lemma re_ofReal_add_ofReal_mul_I (a b : ℝ) :
@@ -696,7 +700,7 @@ private lemma w5_ab_ne : w5a ≠ w5b := by
   have h0 := w5_sub_ab
   rw [h, sub_self] at h0
   exact mul_ne_zero
-    (Complex.ofReal_ne_zero.mpr (by positivity : (sin72x4 / 2 : ℝ) ≠ 0))
+    (Complex.ofReal_ne_zero.mpr (div_pos sin72x4_pos (by norm_num)).ne')
     Complex.I_ne_zero h0.symm
 
 private lemma re_ne_of_sub {u v : ℂ} (a b : ℝ) (ha : 0 < a)
@@ -735,7 +739,7 @@ private lemma w5_cd_ne : w5c ≠ w5d := by
     ring
   rw [h, sub_self] at h0
   exact mul_ne_zero
-    (Complex.ofReal_ne_zero.mpr (by positivity : (sin36x4 / 2 : ℝ) ≠ 0))
+    (Complex.ofReal_ne_zero.mpr (div_pos sin36x4_pos (by norm_num)).ne')
     Complex.I_ne_zero h0.symm
 
 /-- **`{|Φ₅| < C}` is DISCONNECTED for `0 < C < 1/16`** — the first

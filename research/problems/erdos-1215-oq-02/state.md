@@ -255,3 +255,16 @@ root-GAP arguments only need `cos` values — clean in `√5`; a crude uniform r
 `C < 1/16` works via `dist ≥ min(√5/2, 2·sin 72°) > 1`). Exact four-component
 count = OQ12 star-shaped template at 4 foci. Sextic layer n = 7, 9, 14, 18 now
 engine-ready. Deep `C > 1` labyrinth driver unchanged (blocked).
+
+- Iter 12b (researcher-3, same session): **THE QUARTIC LAYER CLOSES** — n = 5, 10
+  delivered on top of 12a's engine + n = 8, 12. The nested radicals never unnest:
+  gap bounds need only REAL PARTS of root differences (clean in √5) plus
+  `2·sin 72° ≥ 1` from its SQUARE `(10+2√5)/4`. `Φ₅` factorization via
+  `cyclotomic_prime`; `Φ₁₀ = X⁴−X³+X²−X+1` by cancelling Φ₅ in
+  `cyclotomic_expand_eq_cyclotomic_mul` (2 ∤ 5) with `mul_right_cancel₀`;
+  `Φ₁₀(z) = Φ₅(−z)` transports the factorization (`linear_combination h` with
+  h := factor identity at −z). Uniform headline:
+  `not_isPreconnected_levelSet_quartic` — every φ(n)=4 lemniscate disconnected
+  for 0 < C < 1/16 (tight at n = 12's minimal gap 1; n = 8 individually 1/4).
+  File 894 LOC, 0 sorry / 0 axiom, exit 0 via deployer-cache LEAN_PATH borrow
+  (worktree was janitor-reaped mid-session and recreated; PR #43558 updated).
