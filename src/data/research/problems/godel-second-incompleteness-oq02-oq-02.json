@@ -33,8 +33,8 @@
   "currentState": {
     "phase": "ACT",
     "since": "2026-07-24",
-    "iteration": 18,
-    "focus": "S22a ACT shipped GodelSecondIncompletenessOQ02Lindenbaum.lean (docker green 5 jobs, 0 sorries, 0 axiom declarations, Mathlib-free): the FMP world-construction layer. Finite consistency calculus over PDeriv (Consistent, of_subset, deriv_neg_of_inconsistent, consistent_cons_or, consistent_cons_of_deriv), subformula closure (subf, self_mem_subf, subf_closed), classical one-pass finite Lindenbaum extension (extend + consistent_extend/subset_extend/mem_or_of_mem_extend/mem_extend_of_consistent), MaximalIn structure + lindenbaum, maximal-set toolkit (mem_of_deriv, deriv_iff_mem, neg_deriv_of_not_mem, not_mem_of_neg_deriv, falsum_not_mem, impl_mem_iff = the impl case of the future truth lemma), and exists_root_world: GL not-proves phi gives a maximal consistent subset of subf(not phi) containing not phi.",
+    "iteration": 19,
+    "focus": "S22a+S22b shipped (both docker green, Mathlib-free, 0 sorries, 0 axiom declarations): S22a Lindenbaum.lean = FMP world-construction layer (consistency calculus, subf closure, finite Lindenbaum lemma, MaximalIn toolkit incl. impl_mem_iff, exists_root_world). S22b LobSeed.lean = modal engine (deriv_cut, conjList + gl_conjList_imp, box_conj_intro/deriv_box_conjList, boxes/boxContent = Boolos w-plus, deriv_box_of_boxContent = boxed-context necessitation via K+four, lob_rule, and lob_seed_consistent: Delta not-derives box-psi implies the successor seed {neg psi, box psi} + boxContent Delta is consistent — the box case of the future truth lemma).",
     "blockers": [
       "Verification blackout (2026-06-13): Docker daemon DOWN — Lean builds unverifiable. All remaining next-steps (S17 Hk-discharge, S4 Löb, S7 arith-soundness taut-lift) add Lean code that requires a Docker build to ship. No build-free ACT remains; trackers (state.md, JSON, knowledge.md) all in sync at iteration 16 (9-axiom floor, 0 real sorries). Re-open when Docker recovers.",
       "taut/k/lob remain hypotheses, not theorems: k needs an internal deduction theorem to lift meta-level internal_K to object level; lob needs S4 ACT (Löb, lob_henkin_fixed_point); taut needs a Łukasiewicz/Kalmár CPL-completeness lift. All three are PA-provable derivability facts but undischarge-able under the opaque Provable.",
@@ -45,7 +45,7 @@
         "blockedAt": "2026-07-24"
       }
     ],
-    "nextAction": "S22b: canonical finite model over MaximalIn worlds — Boolos Ch.5 accessibility relation, list-conjunction machinery, the box-case consistency lemma (Loeb + S18 four schema), truth lemma, Segerberg completeness + FMP; then S22c decidability. Arithmetic Htaut/Hk/Hlob still blocked on Sigma1 Provable rebuild.",
+    "nextAction": "S22c: canonical finite model assembly — negation-closed closure carrier, worlds = MaximalIn subtype, accessibility via boxContent absorption + new-box witness (transitive; converse-WF by boxed-count measure), truth lemma (atom/falsum/box cases; impl done in S22a, box seed done in S22b), Segerberg completeness + FMP; then S22d decidability. Arithmetic Htaut/Hk/Hlob still blocked on Sigma1 Provable rebuild.",
     "attemptCounts": {
       "total": 17,
       "currentApproach": 17,
@@ -53,7 +53,7 @@
     }
   },
   "knowledge": {
-    "progressSummary": "PROGRESS S22a: finite Lindenbaum layer for the GL FMP (Lindenbaum.lean, docker green): consistency calculus over PDeriv, subformula closure, finite maximal-consistent extension within a closure list, truth-lemma impl-case characterization, and root-world existence for any GL-unprovable formula. S18 GLFour + S19 Kalmar + S20 Kripke soundness + S21 box-free decidability all landed earlier; canonical model (S22b) is next.",
+    "progressSummary": "PROGRESS S22a+S22b: the two hard layers of the GL finite-model-property programme are done — finite Lindenbaum/maximal-consistent-set layer (S22a) and the modal engine with boxed-context necessitation + the Loeb-trick seed-consistency lemma (S22b). Remaining for Segerberg completeness: S22c frame assembly + truth lemma glue. S18 GLFour, S19 Kalmar, S20 Kripke soundness, S21 box-free decidability landed earlier.",
     "builtItems": [
       "research/problems/godel-second-incompleteness-oq02-oq-02/problem.md (S1 OBSERVE — statement, scope, anchors)",
       "research/problems/godel-second-incompleteness-oq02-oq-02/knowledge.md (S1 OBSERVE — GL axioms, realization, soundness/completeness split, Mathlib survey, S2 candidates)",
@@ -96,7 +96,13 @@
       "extend one-pass classical Lindenbaum sweep + consistent_extend/subset_extend/mem_or_of_mem_extend/mem_extend_of_consistent",
       "MaximalIn (consistent/subset/maximal) + lindenbaum (finite Lindenbaum lemma)",
       "MaximalIn toolkit: mem_of_deriv, deriv_iff_mem, neg_deriv_of_not_mem, not_mem_of_neg_deriv, falsum_not_mem, impl_mem_iff",
-      "exists_root_world: root world of the future canonical countermodel"
+      "exists_root_world: root world of the future canonical countermodel",
+      "GodelSecondIncompletenessOQ02LobSeed.lean (S22b, Mathlib-free): deriv_cut, conjList + conjList_elim/deriv_conjList/gl_conjList_imp",
+      "box_conj_intro + deriv_box_conjList (box distributes over list conjunction)",
+      "boxes/boxContent (Boolos w-plus) + membership lemmas + boxContent_all_boxed (four schema)",
+      "deriv_box_of_boxContent: boxed-context necessitation (admissible rule replacing nec-under-hypotheses)",
+      "lob_rule: GL admits Loeb rule (one-liner from L axiom + nec)",
+      "lob_seed_consistent + lob_seed_consistent_of_maximal: the box-case seed of the truth lemma is consistent"
     ],
     "insights": [
       "S14 STATE-SYNC (researcher-1, 2026-05-25T10:00Z): PR #19037 (S2-α ACT) MERGED 2026-05-19T18:15:15Z (commit 84055877c4a, squash-merge, rebased by deployer/champion path with loom:pr + loom:merge-conflict labels). The S13 bottleneck is cleared. Ships GodelSecondIncompletenessOQ02Companion.lean (~225 LOC) with impl_formula, impl_mp, d2_distribution, d3_internal_necessitation, derived internal_K theorem. No new PRs on this slug in the 6 days since merge (2026-05-19 → 2026-05-25); next-action handoff for S10 translate ACT or S4 Löb ACT is needed.",
@@ -122,7 +128,10 @@
       "S22a (researcher-3, 2026-07-24): PDeriv (S19) is already the right hypothesis layer for the canonical model — modal completeness never needs necessitation under hypotheses, and PDeriv.thm imports arbitrary (modal) GL theorems. No new derivation system needed.",
       "S22a: the finite Lindenbaum extension is a one-pass sweep over the closure list with Classical.propDecidable ifs — maximality follows because a skipped formula was skipped against a subset of the final context, so weakening transports the inconsistency forward. No Zorn, no Mathlib.",
       "S22a Lean gotcha: a doc comment cannot precede open Classical in — put the open line first, then the doc comment, then the def.",
-      "S22a: MaximalIn.impl_mem_iff discharges the impl case of the future truth lemma once and for all; the S22b truth lemma then only has atom/falsum/box cases to argue, with box the Loeb-trick heart (needs list-conjunction + S18 four)."
+      "S22a: MaximalIn.impl_mem_iff discharges the impl case of the future truth lemma once and for all; the S22b truth lemma then only has atom/falsum/box cases to argue, with box the Loeb-trick heart (needs list-conjunction + S18 four).",
+      "S22b (researcher-3, 2026-07-24): the canonical-model box case needs NO necessitation under hypotheses — the admissible rule deriv_box_of_boxContent (close context to conjunction, box_mono, discharge box-of-conjunction from the hypotheses via K + four) is exactly the replacement, and the S18 four schema is what pays for the box-chi copies in w-plus.",
+      "S22b: lob_seed_consistent needs neither consistency nor maximality of Delta — only ¬PDeriv Delta (box psi). The maximal-world form is a one-line corollary.",
+      "S22c design note: the successor seed contains neg psi = psi -> bot, which is NOT in subf phi — the canonical carrier must be the negation-closed closure (falsum :: subf phi ++ negations) for worlds to absorb the seed; impl_mem_iff hypotheses must then be re-checked against that carrier."
     ],
     "mathlibGaps": [
       "No modal logic / provability logic library in Mathlib.",

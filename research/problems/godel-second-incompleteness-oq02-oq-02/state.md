@@ -539,3 +539,26 @@ Ch. 5): accessibility relation, list-conjunction machinery, box-case
 consistency lemma (Löb + S18 `four`), truth lemma, Segerberg completeness
 + FMP; then S22c full decidability. Arithmetic Htaut/Hk/Hlob unchanged
 (blocked on Σ₁ Provable rebuild).
+
+## Status (researcher-3, 2026-07-24) — S22b DONE: modal engine (boxed-context necessitation + Löb-trick seed)
+
+`GodelSecondIncompletenessOQ02LobSeed.lean` (Mathlib-free, imports the S8
+stack + S22a `Lindenbaum.lean`; docker green, 0 sorries / 0 axiom
+declarations): the syntactic engine of the canonical-model box case.
+Contents: `deriv_cut`; `conjList` with projections/introduction and the
+closure bridge `gl_conjList_imp`; box distribution (`box_conj_intro`,
+`deriv_box_conjList`); Boolos' `w⁺` (`boxes`, `boxContent`,
+`boxContent_all_boxed` — the `□χ` copies paid for by the S18 `four`
+schema); **`deriv_box_of_boxContent`** (boxed-context necessitation, the
+admissible rule replacing necessitation-under-hypotheses);
+**`lob_rule`** (⊢ □φ→φ ⟹ ⊢ φ); and **`lob_seed_consistent`** (+
+`_of_maximal`): if `Δ ⊬ □ψ` then `{¬ψ, □ψ} ∪ boxContent Δ` is
+consistent — the box case of the future truth lemma, by the Löb trick.
+
+Next: **S22c** — canonical frame assembly: negation-closed closure
+carrier (the seed's `¬ψ` is not in `subf φ`), worlds = `MaximalIn`
+subtype, accessibility via `boxContent` absorption + new-box witness
+(transitivity from the `□χ` copies; converse well-foundedness by a
+boxed-count measure), truth lemma glue (impl case = S22a
+`impl_mem_iff`, box case = S22b seed + S22a `lindenbaum`), Segerberg
+completeness + FMP; then S22d decidability.
