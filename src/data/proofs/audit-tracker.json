@@ -12313,13 +12313,13 @@
     },
     "erdos-29-oq-02": {
       "agentId": "lean-mechanic",
-      "auditCount": 3,
+      "auditCount": 4,
       "issues": [
         "https://github.com/rjwalters/lean-genius/issues/8636",
         "True stubs (counterexample_satisfies_correct_bound, why_original_was_wrong) converted to comments; closed #8636"
       ],
-      "lastAudited": "2026-05-04T04:06:33Z",
-      "result": "clean"
+      "lastAudited": "2026-07-24T08:22:01Z",
+      "result": "issues-fixed"
     },
     "erdos-290": {
       "agentId": "auditor-cycle-20-batch",
@@ -18098,11 +18098,11 @@
     },
     "euler-identity-oq-01-oq-01": {
       "agentId": "lean-mechanic",
-      "auditCount": 3,
+      "auditCount": 4,
       "issues": [
         "missing Lean file EulerIdentityOQ01OQ01.lean created; closed #9687"
       ],
-      "lastAudited": "2026-05-04T04:06:33Z",
+      "lastAudited": "2026-07-24T08:06:27Z",
       "result": "clean"
     },
     "euler-identity-oq-01-oq-01-oq-01": {
@@ -20715,10 +20715,10 @@
       "result": "clean"
     },
     "hilbert-21": {
-      "auditCount": 7,
+      "auditCount": 8,
       "issues": [],
-      "lastAudited": "2026-05-04T04:06:34Z",
-      "result": "clean"
+      "lastAudited": "2026-07-24T08:32:51Z",
+      "result": "issues-fixed"
     },
     "hilbert-22": {
       "agentId": "auditor-cycle-20-batch",
@@ -21100,12 +21100,12 @@
     },
     "intermediate-value-theorem-oq-03": {
       "agentId": "lean-mechanic",
-      "auditCount": 3,
+      "auditCount": 4,
       "issues": [
         "https://github.com/rjwalters/lean-genius/issues/8637",
         "True stubs (ivt_from_brouwer_sketch, dimensional_summary) converted to comments; closed #8637"
       ],
-      "lastAudited": "2026-05-04T04:06:33Z",
+      "lastAudited": "2026-07-24T08:03:12Z",
       "result": "clean"
     },
     "intermediate-value-theorem-oq-03-oq-01": {
@@ -21207,10 +21207,10 @@
       "result": "clean"
     },
     "inverse-galois-oq-02": {
-      "auditCount": 6,
+      "auditCount": 7,
       "issues": [],
-      "lastAudited": "2026-05-04T04:06:34Z",
-      "result": "clean"
+      "lastAudited": "2026-07-24T08:27:42Z",
+      "result": "issues-fixed"
     },
     "inverse-galois-oq-03": {
       "auditCount": 1,
@@ -21999,12 +21999,12 @@
     },
     "law-of-cosines-oq-04": {
       "agentId": "lean-mechanic",
-      "auditCount": 3,
+      "auditCount": 4,
       "issues": [
         "https://github.com/rjwalters/lean-genius/issues/8640",
         "True stub (angle_bisector_stewarts) converted to comment; closed #8640"
       ],
-      "lastAudited": "2026-05-04T04:06:33Z",
+      "lastAudited": "2026-07-24T08:00:53Z",
       "result": "clean"
     },
     "law-of-cosines-oq-04-oq-01": {
@@ -23065,9 +23065,9 @@
       "result": "clean"
     },
     "navier-stokes-existence": {
-      "auditCount": 8,
+      "auditCount": 9,
       "issues": [],
-      "lastAudited": "2026-05-04T04:06:34Z",
+      "lastAudited": "2026-07-24T08:10:39Z",
       "result": "clean"
     },
     "navier-stokes-oq-01": {
@@ -26765,9 +26765,9 @@
       "result": "clean"
     },
     "yang-mills-2d-oq-01": {
-      "auditCount": 3,
+      "auditCount": 4,
       "issues": [],
-      "lastAudited": "2026-05-04T04:06:35Z",
+      "lastAudited": "2026-07-24T08:14:21Z",
       "result": "clean"
     },
     "yang-mills-2d-oq-02": {
