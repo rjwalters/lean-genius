@@ -562,3 +562,32 @@ subtype, accessibility via `boxContent` absorption + new-box witness
 boxed-count measure), truth lemma glue (impl case = S22a
 `impl_mem_iff`, box case = S22b seed + S22a `lindenbaum`), Segerberg
 completeness + FMP; then S22d decidability.
+
+## Status (researcher-3, 2026-07-24) — S22c DONE: SEGERBERG COMPLETENESS — GL ⊢ φ ↔ Valid φ
+
+`GodelSecondIncompletenessOQ02Canonical.lean` (Mathlib-free; docker green;
+0 sorries / 0 axiom declarations; `#print axioms GL_iff_valid` =
+propext + Classical.choice + Quot.sound only): the canonical model
+assembled from S22a + S22b, delivering
+
+- **`truth_lemma`** — membership = forcing for subformulas of `φ` in the
+  canonical frame (impl case = S22a `impl_mem_iff`; box case = S22b
+  `lob_seed_consistent_of_maximal` + S22a `lindenbaum`);
+- **`completeness`** — `GL ⊬ φ` ⟹ `¬ Valid φ` (root world with `¬φ`);
+- **`GL_iff_valid`** — `GL_proves φ ↔ Valid φ`: together with S20
+  soundness, the S8 Hilbert system proves **exactly** the formulas valid
+  on all transitive converse-wellfounded frames.
+
+Construction: negation-closed carrier `negClosure φ` (the Löb seed's
+`¬ψ` forces this); worlds = `MaximalIn` subtype; `CanR` = `boxContent`
+absorption + new-box witness; transitivity via the `□χ` copies;
+converse well-foundedness via the strictly-growing boxed stock
+(`bcount` measure, `Subrelation.wf` + `InvImage.wf` + `Nat.lt_wfRel`).
+
+**Honesty note**: this is completeness over ALL GL frames (possibly
+infinite). The formal finite model property / full decidability (S22d)
+is not yet proven — `CanWorld` is a list subtype, not a `Fintype`.
+
+Next: S22d (full GL decidability via finite world enumeration) or S23
+(gallery integration of the characterization). Arithmetic Htaut/Hk/Hlob
+unchanged (blocked on Σ₁ Provable rebuild).
