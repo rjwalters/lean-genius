@@ -12280,3 +12280,70 @@ the `01` union flags must control the residual distribution of the physical
 port points.  This rules out both an untagged homology argument and a cyclic
 displacement argument, and reduces the live joint-capacity theorem to those
 two explicitly retained channels.
+
+## 243. Every blue owner-run pair has an exact active-word filling
+
+The blue involution `mu_Z` from (736) supplies the comparison of physical
+port points that (739) leaves open.  If `y' = mu_Z(y)`, the two factor edges
+`N_e(y)` and `N_e(y')` are the boundary edges surrounding one maximal
+nonempty run of vertices of `Z` in a cycle of `F_a[e]`.  Let
+
+```text
+B_(y,y') in C_1(F_a[e];F_2)
+```
+
+be the chain of factor edges internal to that run.  Its boundary is the sum
+of the two inside endpoints of the surrounding cut edges.  Those endpoints
+are exactly the unique physical target ports `p_y,p_(y')`, so
+
+```text
+partial B_(y,y')=[p_y]+[p_(y')].                    (741)
+```
+
+For a singleton run the two inside endpoints coincide and `B_(y,y')=0`, so
+(741) still holds.  No orientation or choice of an outside route is used.
+
+Regard the H cycle on `Z` and the restriction of the owner factor `F_a[e]`
+to `Z` as two edge colors in one port-vertex chain complex.  Adding the two
+instances of (739) and applying (741) gives the exact zero-chain identity
+
+```text
+Q_y+Q_(y')
+ =partial (A_y+A_(y')+B_(y,y')).                    (742)
+```
+
+Thus the scalar equality between the `11` and `01` active populations in
+(734) has an occurrence-level refinement: each blue owner-run pair fills
+its two complete `q` words by the actual H-root chains and the actual
+owner-factor run between their physical port points.
+
+This filling also respects every component of the alternating graph
+`P_a(C,Z)`.  In an alternating cycle, all vertices lie in sector `11` and
+are partitioned by its blue edges.  In a same-sector `01--01` path, and in a
+mixed `10--01` path, every active vertex (`t=1`) is likewise incident to
+exactly one blue edge of that same component.  Consequently, for every
+component `K` of `P_a(C,Z)`, one has
+
+```text
+sum_(y in K:t_y=1) Q_y
+ =partial sum_({y,y'} blue in K)
+     (A_y+A_(y')+B_(y,y')).                         (743)
+```
+
+For a `10--10` path the active vertices are again paired by its internal
+blue edges; an isolated red edge has an empty sum.  In particular every
+mixed path counted by (738) carries an odd number of exported `11` labels
+and one terminal `01` label, and (743) fills their **combined** active word
+exactly.  The port-only endpoint is therefore not merely a scalar payment:
+it is the endpoint required to close the active word along the blue
+owner-factor runs.
+
+Equation (743) eliminates an independent active-`q` homology obstruction on
+each alternating owner-route component.  It does not yet prove the full
+private capacity theorem.  The filling sums the private words across a blue
+pair, while the `01` union carrier retains an unordered residual-label pair;
+and the root-only `10` endpoint has `t=0`, so it contributes no `Q_y` word.
+The remaining joint statement is now narrower: match the label pair carried
+by each blue filling with the `01` union flag, and match the red endpoint and
+the displayed H-root boundaries with the complementary coboundary terms of
+(704) and (707).  No additional port-point or active-word invariant remains.
