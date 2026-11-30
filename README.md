@@ -7,6 +7,8 @@ An interactive gallery of formal mathematics — annotated Lean 4 proofs with li
 
 **Live site**: [leangenius.org](https://leangenius.org)
 
+**New here?** Start at [leangenius.org/learn](https://leangenius.org/learn).
+
 ## Goals
 
 - Be a learning and teaching resource: annotated Lean 4 proofs a newcomer can read and learn from
