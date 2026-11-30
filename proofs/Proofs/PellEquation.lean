@@ -283,9 +283,9 @@ give solutions: pₙ² - d·qₙ² = ±1.
 Pell solutions give the best rational approximations to √d:
 |√d - x/y| < 1/(2y²)
 
-### Cryptography
-Pell equations appear in some lattice-based cryptographic schemes
-and in the NTRU cryptosystem.
+### Computational Complexity
+No polynomial-time classical algorithm is known for computing the regulator
+of Pell's equation; Hallgren (2002) gave a polynomial-time quantum algorithm.
 -/
 
 #check pell_has_nontrivial_solution_int
