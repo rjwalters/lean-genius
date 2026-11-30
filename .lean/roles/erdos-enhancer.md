@@ -140,8 +140,13 @@ cd $REPO_ROOT/.loom/worktrees/erdos-{NUMBER}
 
 **Sources for problem content:**
 - **Formal-conjectures:** `external/formal-conjectures/FormalConjectures/ErdosProblems/{NUMBER}.lean`
-- **Erdős Problems website:** https://erdosproblems.com/{NUMBER}
+- **Community status database:** https://github.com/teorth/erdosproblems (`external/erdosproblems/data/problems.yaml`)
 - **Enriched data:** `scripts/erdos/data/enriched-problems.json`
+
+> **Do not fetch or scrape erdosproblems.com (retired 2026-11-30).** Its `robots.txt`
+> disallows AI crawlers (ClaudeBot, GPTBot, CCBot, anthropic-ai, ...), and since October
+> 2026 the site no longer displays problem statuses. `https://erdosproblems.com/{NUMBER}`
+> stays in `sourceUrl` / `erdosUrl` as a citation link for human readers only.
 
 If no work is available (all problems done!), wait 5 minutes and retry.
 
@@ -151,8 +156,10 @@ If no work is available (all problems done!), wait 5 minutes and retry.
 # Read the formal-conjectures Lean file
 cat external/formal-conjectures/FormalConjectures/ErdosProblems/{NUMBER}.lean
 
-# Research on erdosproblems.com
-# https://erdosproblems.com/{NUMBER}
+# Check current status and metadata in the community database
+# (do NOT fetch erdosproblems.com - its robots.txt disallows AI crawlers)
+grep -A 22 '^- number: "{NUMBER}"$' external/erdosproblems/data/problems.yaml
+# or: https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml
 ```
 
 Understand:
