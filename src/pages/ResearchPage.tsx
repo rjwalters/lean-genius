@@ -6,7 +6,7 @@ import { getResearchListings, getResearchSearchIndex } from '@/data/research'
 import { UserMenu } from '@/components/auth/UserMenu'
 import { Footer } from '@/components/Footer'
 import { LoadingScreen } from '@/components/LoadingScreen'
-import { ResearchCard, ContributeSection, RelatedToolsSection } from '@/components/research'
+import { ResearchCard, ResearchPausedNotice } from '@/components/research'
 import { PHASE_INFO, TIER_INFO } from '@/types/research'
 import { useDebouncedUrlState, useUrlState, serializers, useFetchedData, useLazyFetchedData, useIncrementalList, useScrollRestoration } from '@/hooks'
 import { LoadMore } from '@/components/ui/load-more'
@@ -266,14 +266,19 @@ export function ResearchPage() {
           </div>
           <div>
             <h1 className="text-4xl md:text-5xl font-bold">
-              Research in{' '}
-              <span className="text-annotation">Progress</span>
+              Research{' '}
+              <span className="text-annotation">Archive</span>
             </h1>
             <p className="text-xl text-muted-foreground mt-2 max-w-2xl">
-              Explore our AI-driven mathematical research process. Watch problems evolve
-              from hypothesis to breakthrough—including the failed attempts along the way.
+              A record of an experiment in AI-driven mathematical research, paused in
+              November 2026. Everything is kept as it was, including the failed attempts.
             </p>
           </div>
+        </div>
+
+        {/* Why this page is an archive */}
+        <div className="mt-8">
+          <ResearchPausedNotice />
         </div>
 
         {/* Stats */}
@@ -283,14 +288,14 @@ export function ResearchPage() {
               <Activity className="h-4 w-4" />
               <span className="text-2xl font-bold">{activeCount}</span>
             </div>
-            <p className="text-xs text-muted-foreground">Active</p>
+            <p className="text-xs text-muted-foreground">Open at pause</p>
           </div>
           <div className="bg-card border border-border rounded-lg p-4 text-center">
             <div className="flex items-center justify-center gap-2 text-yellow-400 mb-1">
               <Sparkles className="h-4 w-4" />
               <span className="text-2xl font-bold">{successCount}</span>
             </div>
-            <p className="text-xs text-muted-foreground">Successes</p>
+            <p className="text-xs text-muted-foreground">Completed</p>
           </div>
           <div className="bg-card border border-border rounded-lg p-4 text-center">
             <div className="flex items-center justify-center gap-2 text-blue-400 mb-1">
@@ -301,22 +306,13 @@ export function ResearchPage() {
           </div>
         </div>
 
-        {/* Contribute Section */}
-        <div className="mt-8">
-          <ContributeSection />
-        </div>
-
-        {/* Related Tools Section */}
-        <div className="mt-4">
-          <RelatedToolsSection />
-        </div>
       </section>
 
       {/* Research Cards */}
       <section className="max-w-6xl mx-auto px-6 pb-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Research Problems ({problems.length})
+            Archived Research Problems ({problems.length})
           </h2>
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             {/* Search Box */}
