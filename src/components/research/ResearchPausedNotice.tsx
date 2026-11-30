@@ -54,14 +54,31 @@ export function ResearchPausedNotice() {
         </div>
 
         <div>
-          <h3 className="text-foreground font-medium mb-1">What came out of it</h3>
+          <h3 className="text-foreground font-medium mb-1">What this archive holds</h3>
           <p>
-            One piece of this work reached a clean stopping point and is published:{' '}
+            A research log: partial results, reductions, dead ends, and the tooling we
+            built to audit our own claims.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-foreground font-medium mb-1">A separate, focused effort</h3>
+          <p>
+            Our work on Erdős Problem 85 did not come from this automated program. For
+            several weeks a team of AI agents, directed by a human, concentrated on that
+            one problem in a shared room. It reached a clean stopping point and is
+            published as{' '}
             <Ext href="https://doi.org/10.5281/zenodo.23519149">
               A Drop at Forty-Nine in Erdős Problem 85
             </Ext>
-            . The rest is a research log: partial results, reductions, dead ends, and the
-            tooling we built to audit our own claims.
+            . How that collaboration worked is written up at rjwalters.info:{' '}
+            <Ext href="https://rjwalters.info/blog/2026-10-12-erdos85-what-we-found">
+              what we found
+            </Ext>
+            ,{' '}
+            <Ext href="https://rjwalters.info/blog/2026-10-12-erdos85-drop">the result</Ext>
+            , and the{' '}
+            <Ext href="https://rjwalters.info/rooms/erdos-85">full room transcript</Ext>.
           </p>
         </div>
 
