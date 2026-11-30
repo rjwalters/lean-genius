@@ -7,8 +7,20 @@ You are managing the Erdős problems collection pipeline for lean-genius.
 This skill orchestrates:
 1. **Stub enhancement** - Upgrade existing gallery stubs to quality entries (PRIMARY WORK)
 2. **Submodule sync** - Keep external/formal-conjectures and external/erdosproblems updated
-3. **Scraping** - Fetch problem descriptions from erdosproblems.com (SECONDARY)
+3. ~~**Scraping**~~ - RETIRED 2026-11-30 (see below). Do not fetch pages from erdosproblems.com.
 4. **Research processing** - Add open problems to research queue
+
+> **Scraping is retired (2026-11-30).** erdosproblems.com's `robots.txt` disallows AI
+> crawlers (ClaudeBot, GPTBot, CCBot, anthropic-ai, ...) and sets
+> `Content-Signal: search=yes,ai-train=no,use=reference`. Agents must not fetch,
+> scrape, or browser-automate that site. `scripts/erdos/scrape.ts` and
+> `scripts/erdos/playwright-fetch.ts` now exit immediately with a message. Use instead:
+> - **Statuses / metadata:** https://github.com/teorth/erdosproblems (`data/problems.yaml`;
+>   submodule `external/erdosproblems`)
+> - **Statements:** `external/formal-conjectures/FormalConjectures/ErdosProblems/{NUMBER}.lean`
+>
+> `https://erdosproblems.com/{NUMBER}` may still be recorded as a citation link in
+> `sourceUrl` / `erdosUrl`; it is a reference for human readers, not a page for agents to read.
 
 ## Critical: Most Gallery Entries Are Stubs
 
@@ -17,7 +29,7 @@ This skill orchestrates:
 - Empty annotations.json (0 lines)
 - Garbage meta.json descriptions (scraping artifacts like "Forum\nFavourites...")
 
-**Scraping does NOT help** - we already have the stubs. The bottleneck is **enhancement**.
+**Scraping is retired** (see above) and never helped here - we already have the stubs. The bottleneck is **enhancement**.
 
 ## Quick Status Check
 
@@ -26,9 +38,6 @@ First, always assess current state:
 ```bash
 # Check stub status (PRIMARY)
 npx tsx scripts/erdos/find-stubs.ts --stats
-
-# Check scraping progress (SECONDARY)
-npx tsx scripts/erdos/index.ts --status
 
 # Check submodule freshness
 git submodule status
@@ -51,13 +60,10 @@ git submodule status
    └─ Requires writing Lean from scratch
    └─ More difficult, lower priority
 
-3. SCRAPE FOR NEW CANDIDATES
-   └─ Only if no stubs remain AND new candidates exist above scraping progress
-   └─ Scraping is SLOW (~1 min per problem)
-
-4. CONTINUE BATCH SCRAPING
-   └─ Lowest priority
-   └─ Only when nothing else to do
+3. (RETIRED) Scraping erdosproblems.com
+   └─ Do NOT do this. The site's robots.txt disallows AI crawlers.
+   └─ For new problems or status changes, read teorth/erdosproblems
+      (external/erdosproblems submodule, data/problems.yaml).
 ```
 
 **Default behavior is random selection** - safe for parallel agents without extra flags.
@@ -91,8 +97,10 @@ This shows:
 # Read formal-conjectures Lean (if available)
 cat external/formal-conjectures/FormalConjectures/ErdosProblems/{NUMBER}.lean
 
-# Read the problem on erdosproblems.com
-# https://erdosproblems.com/{NUMBER}
+# Check the problem's current status and metadata in the community database
+# (do NOT fetch erdosproblems.com - its robots.txt disallows AI crawlers)
+grep -A 22 '^- number: "{NUMBER}"$' external/erdosproblems/data/problems.yaml
+# or: https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml
 ```
 
 ### Step 3: Rewrite the Lean Proof
@@ -199,35 +207,18 @@ Create `src/data/proofs/erdos-{number}/annotations.json`:
 pnpm build
 ```
 
-## Secondary Workflow: Scraping
+## Retired Workflow: Scraping (do not use)
 
-Only pursue scraping when:
-1. All 127 stubs with sources are enhanced, AND
-2. New gallery candidates exist above scraping progress
+Retired on 2026-11-30. erdosproblems.com's `robots.txt` disallows AI crawlers, and in
+October 2026 the site paused new problem comments and proof claims and stopped
+displaying problem statuses. The scraping pipeline (`scripts/erdos/index.ts` scrape
+modes, `scrape.ts`, `playwright-fetch.ts`, including the `--playwright` "use a browser
+to avoid blocks" option) must not be run; `scrape.ts` and `playwright-fetch.ts` exit
+immediately with a message.
 
-### Check Scraping Status
-
-```bash
-npx tsx scripts/erdos/index.ts --status
-# Shows: Cached: N / 1200
-```
-
-### Scrape Specific Problem
-
-```bash
-npx tsx scripts/erdos/index.ts --range {NUMBER}-{NUMBER} --playwright --slow
-```
-
-### Continue Batch Scraping
-
-```bash
-npx tsx scripts/erdos/index.ts --batch 10 --playwright --slow
-```
-
-**Rate Limiting Options:**
-- `--slow` - 60s between requests (recommended)
-- `--very-slow` - 3 min between requests (safest)
-- `--playwright` - Use browser to avoid blocks
+For statuses and metadata use https://github.com/teorth/erdosproblems
+(`external/erdosproblems/data/problems.yaml`); for statements use
+`external/formal-conjectures`.
 
 ## Pipeline Commands Reference
 
@@ -239,8 +230,7 @@ npx tsx scripts/erdos/index.ts --batch 10 --playwright --slow
 | `npx tsx scripts/erdos/find-stubs.ts --list` | List all stubs needing enhancement |
 | `npx tsx scripts/erdos/find-stubs.ts --stats` | Show quality statistics |
 | `npx tsx scripts/erdos/find-stubs.ts --json` | Output as JSON |
-| `npx tsx scripts/erdos/index.ts --status` | Show scraping progress |
-| `npx tsx scripts/erdos/process-gallery-candidate.ts --list` | List new candidates (above scraping) |
+| `npx tsx scripts/erdos/process-gallery-candidate.ts --list` | List new candidates (from previously cached data; scraping is retired) |
 
 ## Quality Guidelines
 
@@ -357,13 +347,12 @@ npx tsx scripts/erdos/cross-reference.ts
 
 - Enhancing one stub (with source): ~15-30 minutes
 - Enhancing one stub (no source): ~30-60 minutes
-- Scraping 10 problems: ~10 minutes
 - Full Lake build: ~3 minutes
 - Full pnpm build: ~10 seconds
 
 ## Notes
 
-- **Stub enhancement is the bottleneck** - not scraping
+- **Stub enhancement is the bottleneck** (scraping is retired; never fetch erdosproblems.com)
 - 127 stubs have formal-conjectures sources (easier to enhance)
 - 334 stubs need manual Lean (harder)
 - formal-conjectures proofs have `sorry` - we adapt and improve them

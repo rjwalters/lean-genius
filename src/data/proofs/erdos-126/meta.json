@@ -2,7 +2,7 @@
   "id": "erdos-126",
   "title": "Erdős Problem #126: Distinct Prime Factors of Pairwise Sums",
   "slug": "erdos-126",
-  "description": "Is it true that f(n)/log(n) → ∞, where f(n) is the maximum number of distinct prime factors guaranteed in the product of all pairwise sums of an n-element set? OPEN ($250 prize).",
+  "description": "Is it true that f(n)/log(n) → ∞, where f(n) is the maximum number of distinct prime factors guaranteed in the product of all pairwise sums of an n-element set? Erdős offered $250. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #126 as \"proved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports Lean-verified proofs found by a pre-release GPT-6 Astra, in the strong form that the pairwise sums of any n-element set have ≫ n^{1/2} distinct prime factors in total, which implies f(n)/log(n) → ∞. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
   "meta": {
     "author": "Erdős (1934 problem, with Turán)",
     "sourceUrl": "https://erdosproblems.com/126",
@@ -13,14 +13,13 @@
       "number-theory",
       "prime-factors",
       "extremal-problems",
-      "asymptotics",
-      "open-problem"
+      "asymptotics"
     ],
     "badge": "axiom",
     "sorries": 0,
     "erdosNumber": 126,
     "erdosUrl": "https://erdosproblems.com/126",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
       {
@@ -73,16 +72,16 @@
     "definitionCount": 2
   },
   "overview": {
-    "historicalContext": "**Origins and Early Work**\n\nErdős Problem #126 originates from the first joint paper of Paul Erdős and Pál Turán, published in 1934 in the American Mathematical Monthly. The investigation was prompted by questions from László Lázár and Tibor Grünwald (later Gallai). The paper studied the arithmetic structure of pairwise sums from finite subsets of the natural numbers.\n\n**The Extremal Function and Known Bounds**\n\nThe central object is the function f(n): the maximum value such that for any n-element subset A ⊆ ℕ, the product ∏_{a≠b∈A}(a+b) has at least f(n) distinct prime factors. Erdős and Turán established the bounds log(n) ≪ f(n) ≪ n/log(n). The upper bound is obtained trivially by taking A = {1, 2, …, n}, where all pairwise sums are at most 2n−1, so there are at most π(2n−1) ∼ 2n/log(n) possible prime factors by the prime number theorem.\n\n**Current Status and Prize**\n\nThe conjecture that f(n)/log(n) → ∞ remains open and carries a $250 Erdős prize. Erdős also noted that even the weaker statement f(n) = o(n/log(n)) — showing the upper bound is not tight — has \"never been seriously attacked.\" No significant progress has been made on narrowing the gap between log(n) and n/log(n) since the original 1934 paper. References: [ErTu34], [Er95c], [Er97], [Er97e].",
-    "problemStatement": "**Problem Statement (OPEN)**\n\nLet $f(n)$ be the maximum value such that for any $A \\subseteq \\mathbb{N}$ with $|A| = n$, the product $\\prod_{a \\neq b \\in A}(a+b)$ has at least $f(n)$ distinct prime factors.\n\n**Conjecture:** $\\frac{f(n)}{\\log n} \\to \\infty$ as $n \\to \\infty$.\n\n**Known:** $\\log n \\ll f(n) \\ll \\frac{n}{\\log n}$ (Erdős–Turán, 1934).\n\n**Prize:** $250 for resolution.",
-    "text": "Is it true that f(n)/log(n) → ∞, where f(n) is the maximum number of distinct prime factors guaranteed in the product of all pairwise sums of an n-element set? OPEN ($250 prize).",
+    "historicalContext": "**Origins and Early Work**\n\nErdős Problem #126 originates from the first joint paper of Paul Erdős and Pál Turán, published in 1934 in the American Mathematical Monthly. The investigation was prompted by questions from László Lázár and Tibor Grünwald (later Gallai). The paper studied the arithmetic structure of pairwise sums from finite subsets of the natural numbers.\n\n**The Extremal Function and Known Bounds**\n\nThe central object is the function f(n): the maximum value such that for any n-element subset A ⊆ ℕ, the product ∏_{a≠b∈A}(a+b) has at least f(n) distinct prime factors. Erdős and Turán established the bounds log(n) ≪ f(n) ≪ n/log(n). The upper bound is obtained trivially by taking A = {1, 2, …, n}, where all pairwise sums are at most 2n−1, so there are at most π(2n−1) ∼ 2n/log(n) possible prime factors by the prime number theorem.\n\n**Current Status and Prize**\n\nWhen this entry was written, the conjecture that f(n)/log(n) → ∞ was open and carried a $250 Erdős prize; it was reported proved in 2026 (see the status update in the description). Erdős also noted that even the weaker statement f(n) = o(n/log(n)) — showing the upper bound is not tight — has \"never been seriously attacked.\" When this entry was written, no significant progress had been made on narrowing the gap between log(n) and n/log(n) since the original 1934 paper. References: [ErTu34], [Er95c], [Er97], [Er97e].",
+    "problemStatement": "**Problem Statement (open when this entry was written; reported proved in 2026 — see the status update in the description)**\n\nLet $f(n)$ be the maximum value such that for any $A \\subseteq \\mathbb{N}$ with $|A| = n$, the product $\\prod_{a \\neq b \\in A}(a+b)$ has at least $f(n)$ distinct prime factors.\n\n**Conjecture:** $\\frac{f(n)}{\\log n} \\to \\infty$ as $n \\to \\infty$.\n\n**Known:** $\\log n \\ll f(n) \\ll \\frac{n}{\\log n}$ (Erdős–Turán, 1934).\n\n**Prize:** $250 for resolution.",
+    "text": "Is it true that f(n)/log(n) → ∞, where f(n) is the maximum number of distinct prime factors guaranteed in the product of all pairwise sums of an n-element set? Erdős offered $250. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #126 as \"proved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports Lean-verified proofs found by a pre-release GPT-6 Astra, in the strong form that the pairwise sums of any n-element set have ≫ n^{1/2} distinct prime factors in total, which implies f(n)/log(n) → ∞. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
     "proofStrategy": "**Formalization Approach**\n\n1. **Extremal function:** `IsMaximalAddFactorsCard` defines f(n) using `Finset.offDiag` for ordered pairs and `Nat.primeFactors` for distinct prime divisors.\n\n2. **Main conjecture:** `ErdosConjecture126` formalizes f(n)/log(n) → ∞ using `Filter.Tendsto` with `atTop`.\n\n3. **Asymptotic bounds:** The Erdős–Turán bounds are stated as axioms using Mathlib's `IsBigO` notation, and combined into `erdos_turan_bounds` (proved).\n\n4. **Secondary question:** The little-o question f(n) = o(n/log(n)) is discussed in a docstring; no Lean declaration is added for this open sub-question.\n\n5. **Structural properties:** Monotonicity of f and the conjecture's implications are discussed in docstrings; no corresponding Lean declarations are added.\n\nOnly the two Erdős–Turán bounds are axiomatized. The remaining sections discuss open questions and structural observations in docstrings only.",
     "keyInsights": [
       "**Extremal function f(n)**: Counts the minimum number of distinct prime factors guaranteed in products of pairwise sums of any n-element subset of ℕ",
-      "**Erdős–Turán bounds (1934)**: The only known bounds are log(n) ≪ f(n) ≪ n/log(n), established 90+ years ago with no improvement since",
+      "**Erdős–Turán bounds (1934)**: When this entry was written the only known bounds were log(n) ≪ f(n) ≪ n/log(n), established 90+ years earlier with no improvement since (a stronger lower bound was reported in 2026 — see the status update in the description)",
       "**Trivial upper bound**: Taking A = {1,…,n} shows all prime factors are ≤ 2n−1, giving f(n) ≤ π(2n−1) ∼ 2n/log(n) by the prime number theorem",
-      "**Two open questions**: Both f(n)/log(n) → ∞ (the main conjecture) and f(n) = o(n/log(n)) (tightness of upper bound) remain unresolved",
-      "**Gap magnitude**: The gap between log(n) and n/log(n) is enormous — roughly a factor of n/log²(n) — making this one of the widest open gaps in extremal number theory"
+      "**Two questions, open when this entry was written**: f(n)/log(n) → ∞ (the main conjecture, reported proved in 2026) and f(n) = o(n/log(n)) (tightness of upper bound)",
+      "**Gap magnitude**: The gap between log(n) and n/log(n) is enormous — roughly a factor of n/log²(n) — which made this one of the widest open gaps in extremal number theory when this entry was written"
     ],
     "prerequisites": [
       "Combinatorics and number theory",
@@ -102,7 +101,7 @@
       "title": "Part II: The Main Conjecture",
       "startLine": 50,
       "endLine": 67,
-      "summary": "Defines ErdosConjecture126 (f(n)/log(n) → ∞ via Tendsto). The conjecture itself is not asserted as a Lean axiom — it is named only via the definition; the file's docstring describes the open status."
+      "summary": "Defines ErdosConjecture126 (f(n)/log(n) → ∞ via Tendsto). The conjecture itself is not asserted as a Lean axiom — it is named only via the definition; the file's docstring describes the status as open, as it was when the file was written."
     },
     {
       "id": "known-bounds",
@@ -141,13 +140,13 @@
     }
   ],
   "conclusion": {
-    "summary": "Erdős Problem #126 asks whether f(n)/log(n) → ∞, where f(n) counts the minimum distinct prime factors guaranteed in pairwise sum products of n-element sets. The formalization captures the extremal function, the Erdős–Turán bounds log(n) ≪ f(n) ≪ n/log(n), the main conjecture, the secondary little-o question, and structural properties including monotonicity.",
+    "summary": "Erdős Problem #126 asks whether f(n)/log(n) → ∞, where f(n) counts the minimum distinct prime factors guaranteed in pairwise sum products of n-element sets. The formalization captures the extremal function, the Erdős–Turán bounds log(n) ≪ f(n) ≪ n/log(n), the main conjecture, the secondary little-o question, and structural properties including monotonicity. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #126 as \"proved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports Lean-verified proofs found by a pre-release GPT-6 Astra, in the strong form that the pairwise sums of any n-element set have ≫ n^{1/2} distinct prime factors in total, which implies f(n)/log(n) → ∞. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
     "implications": "**Theoretical Significance**: Resolution would reveal the arithmetic complexity of pairwise sums in finite subsets of ℕ.\n\nA positive answer would show that large sets force rich prime structure in their pairwise sums, while a negative answer would mean sets can be constructed whose pairwise sums have surprisingly few distinct prime factors relative to set size. The problem connects to sieve methods, the prime number theorem, and extremal combinatorics.",
     "openQuestions": [
-      "Is f(n)/log(n) → ∞? ($250 Erdős prize)",
+      "Is f(n)/log(n) → ∞? ($250 Erdős prize; open when this entry was written, reported proved in 2026 — see the status update in the summary)",
       "Is f(n) = o(n/log(n))? (tightness of the upper bound)",
       "What is the true order of growth of f(n)?",
-      "Can the Erdős–Turán lower bound log(n) ≪ f(n) be improved?",
+      "Can the Erdős–Turán lower bound log(n) ≪ f(n) be improved? (An improvement was reported in 2026 — see the status update in the summary.)",
       "Are there structural characterizations of extremal sets achieving f(n)?"
     ]
   },

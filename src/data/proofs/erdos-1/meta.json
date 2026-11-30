@@ -2,7 +2,7 @@
   "id": "erdos-1",
   "title": "Erdős Problem #1: Distinct Subset Sums",
   "slug": "erdos-1",
-  "description": "If A is a subset of {1,...,N} with n elements and all 2^n subset sums are distinct, then N >> 2^n. Erdős's 'first serious problem' (1931). OPEN with $500 prize.",
+  "description": "If A is a subset of {1,...,N} with n elements and all 2^n subset sums are distinct, then N >> 2^n. Erdős's 'first serious problem' (1931). Erdős offered $500. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #1 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified counterexample found by a pre-release GPT-6 Astra: for every ε > 0 there are arbitrarily large n and sets A ⊆ {1,...,N} of size n with distinct subset sums and N ≤ ε·2^n. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
   "meta": {
     "author": "Erdős (1931)",
     "sourceUrl": "https://erdosproblems.com/1",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 1,
     "erdosUrl": "https://erdosproblems.com/1",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "erdosPrizeValue": "$500",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
@@ -46,7 +46,7 @@
       "Formal statement of the $500 conjecture"
     ],
     "axiomCount": 0,
-    "assumptions": "None. 0 axioms, 0 sorries. Previous Aristotle proofs were vacuously true due to broken definition. Corrected version proves the weaker but correct counting bound. Open conjecture; supporting lemmas fully verified.",
+    "assumptions": "None. 0 axioms, 0 sorries. Previous Aristotle proofs were vacuously true due to broken definition. Corrected version proves the weaker but correct counting bound. The conjecture itself is only stated, not proved (it was open when this entry was written and was reported disproved in 2026 — see the status update in the description); supporting lemmas fully verified.",
     "lineCount": 149,
     "prerequisites": [
       "Finite set theory (Finset operations, powerset, filter)",
@@ -62,16 +62,16 @@
     ]
   },
   "overview": {
-    "historicalContext": "Erdős called this 'perhaps my first serious problem,' posing it in 1931 at age 18. A set $A \\subseteq \\{1, \\ldots, N\\}$ has distinct subset sums if the map $S \\mapsto \\sum_{a \\in S} a$ is injective on subsets of $A$. The powers of 2, $\\{1, 2, 4, \\ldots, 2^{n-1}\\}$, trivially satisfy this with $N = 2^{n-1}$, and Erdős conjectured this is essentially optimal: $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$. He offered \\$500 for a proof or disproof. The basic lower bound $N \\geq 2^{n-1}$ was known early via a counting/pigeonhole argument. Conway and Guy (1968) constructed sets with $N < 0.22002 \\cdot 2^n$, showing the constant $c$ (if it exists) is at most $0.22$. Lunnon (1988) computed optimal sets for small $n$. The best lower bound is due to Dubroff, Fox, and Xu (2021): $N \\geq \\sqrt{2/\\pi} \\cdot 2^n / \\sqrt{n}$, which still has a $1/\\sqrt{n}$ gap from the conjectured $c \\cdot 2^n$. The problem connects to Sidon sets ($B_2$ sequences), uniquely decodable codes in information theory, and the knapsack problem in computational complexity.",
-    "problemStatement": "Let $A \\subseteq \\{1, 2, \\ldots, N\\}$ with $|A| = n$. If all $2^n$ subset sums $\\{\\sum_{a \\in S} a : S \\subseteq A\\}$ are distinct, must $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$? The counting bound $N \\geq (2^n - 1)/n$ is proved here; the full conjecture remains open with a \\$500 prize.",
-    "text": "If A is a subset of {1,...,N} with n elements and all 2^n subset sums are distinct, then N >> 2^n. Erdős's 'first serious problem' (1931). OPEN with $500 prize.",
+    "historicalContext": "Erdős called this 'perhaps my first serious problem,' posing it in 1931 at age 18. A set $A \\subseteq \\{1, \\ldots, N\\}$ has distinct subset sums if the map $S \\mapsto \\sum_{a \\in S} a$ is injective on subsets of $A$. The powers of 2, $\\{1, 2, 4, \\ldots, 2^{n-1}\\}$, trivially satisfy this with $N = 2^{n-1}$, and Erdős conjectured this is essentially optimal: $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$. He offered \\$500 for a proof or disproof. The basic counting bound $N \\geq (2^n - 1)/n$ follows from a pigeonhole argument (the stronger-looking $N \\geq 2^{n-1}$ is false; see the key insights). Conway and Guy (1967) gave a sequence of sets whose 40th member yields $N < 0.23513 \\cdot 2^n$ for $n \\geq 40$. Lunnon (1988) computed optimal sets for small $n$ and found sequences that beat Conway-Guy, giving $N < 0.22096 \\cdot 2^n$ for $n \\geq 67$; Bohman (1998) improved this to $N < 0.22002 \\cdot 2^n$ for large $n$, so the constant $c$ (if it existed) would be at most about $0.22$. The best lower bound when this entry was written is due to Dubroff, Fox, and Xu (2021): $N \\geq \\sqrt{2/\\pi} \\cdot 2^n / \\sqrt{n}$, a factor $1/\\sqrt{n}$ short of the conjectured $c \\cdot 2^n$ (for the counterexample reported in 2026, see the status update in the description). The problem connects to Sidon sets ($B_2$ sequences), uniquely decodable codes in information theory, and the knapsack problem in computational complexity.",
+    "problemStatement": "Let $A \\subseteq \\{1, 2, \\ldots, N\\}$ with $|A| = n$. If all $2^n$ subset sums $\\{\\sum_{a \\in S} a : S \\subseteq A\\}$ are distinct, must $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$? The counting bound $N \\geq (2^n - 1)/n$ is proved here; the full conjecture (\\$500 prize) was open when this entry was written and was reported disproved in 2026 — see the status update in the description.",
+    "text": "If A is a subset of {1,...,N} with n elements and all 2^n subset sums are distinct, then N >> 2^n. Erdős's 'first serious problem' (1931). Erdős offered $500. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #1 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified counterexample found by a pre-release GPT-6 Astra: for every ε > 0 there are arbitrarily large n and sets A ⊆ {1,...,N} of size n with distinct subset sums and N ≤ ε·2^n. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
     "proofStrategy": "The formalization defines `hasDistinctSubsetSums A` as: any two subsets $S, T \\subseteq A$ with $\\sum S = \\sum T$ are equal. Three theorems are proved: (1) `erdos_1_counting_bound`: $2^{|A|} \\leq |A| \\cdot N + 1$ — the $2^{|A|}$ subset sums are distinct values in $[0, |A| \\cdot N]$, so by injectivity of the sum map on the powerset (pigeonhole) they fit into $|A| \\cdot N + 1$ slots; (2) `erdos_1_lower_bound`: $N \\geq (2^{|A|} - 1)/|A|$ for $|A| \\geq 1$, a corollary of the counting bound; (3) `subset_sums_spacing`: distinct subsets $S \\neq T$ of $A$ have $\\sum S \\neq \\sum T$, extracted from the definition. The Erdős conjecture itself is only stated (as `erdos_1_conjecture : Prop`), not proved.",
     "keyInsights": [
-      "**Powers of 2 are extremal**: $\\{1, 2, 4, \\ldots, 2^{n-1}\\}$ has distinct subset sums with $N = 2^{n-1}$. Each subset sum is a distinct binary representation, so the $2^n$ sums are $0, 1, 2, \\ldots, 2^n - 1$.",
-      "**Counting argument (what is proved here)**: $2^n$ distinct subset sums lie in $[0, nN]$, so by pigeonhole $2^n \\leq nN + 1$ (`erdos_1_counting_bound`), giving $N \\geq (2^n - 1)/n$ (`erdos_1_lower_bound`). This trivial counting bound is what the Lean file establishes; the conjectured exponential bound $N \\geq c \\cdot 2^n$ is much stronger and remains open.",
+      "**Powers of 2 give $N = 2^{n-1}$**: $\\{1, 2, 4, \\ldots, 2^{n-1}\\}$ has distinct subset sums with $N = 2^{n-1}$. Each subset sum is a distinct binary representation, so the $2^n$ sums are $0, 1, 2, \\ldots, 2^n - 1$. This is not the smallest possible $N$ (see below).",
+      "**Counting argument (what is proved here)**: $2^n$ distinct subset sums lie in $[0, nN]$, so by pigeonhole $2^n \\leq nN + 1$ (`erdos_1_counting_bound`), giving $N \\geq (2^n - 1)/n$ (`erdos_1_lower_bound`). This trivial counting bound is what the Lean file establishes; the conjectured exponential bound $N \\geq c \\cdot 2^n$ is much stronger; it was open when this entry was written and was reported disproved in 2026 (see the status update in the description).",
       "**The naive $N \\geq 2^{n-1}$ bound is FALSE**: An earlier version of this entry claimed $N \\geq 2^{n-1}$, but this fails for $n \\geq 4$ — the set $\\{3,5,6,7\\}$ has $4$ elements, $16$ distinct subset sums, and $\\max = 7 < 8 = 2^3$ (OEIS A005318, $f(4)=7$). Only the weaker counting bound $N \\geq (2^n-1)/n$ holds unconditionally.",
-      "**Dubroff-Fox-Xu (2021)**: The best known lower bound is $N \\geq \\sqrt{2/\\pi} \\cdot 2^n / \\sqrt{n}$, using probabilistic and entropy methods. The $1/\\sqrt{n}$ gap to $c \\cdot 2^n$ remains.",
-      "**Conway-Guy construction**: The upper bound $N < 0.22002 \\cdot 2^n$ uses a greedy algorithm with a specific recursion. The Conway-Guy conjecture (that their construction is optimal) is also open."
+      "**Dubroff-Fox-Xu (2021)**: The best lower bound known when this entry was written is $N \\geq \\sqrt{2/\\pi} \\cdot 2^n / \\sqrt{n}$, using probabilistic and entropy methods. This left a $1/\\sqrt{n}$ gap to the conjectured $c \\cdot 2^n$ when this entry was written; the counterexample reported in 2026 ($N \\leq \\varepsilon \\cdot 2^n$ for arbitrarily large $n$) says, if it stands, that $c \\cdot 2^n$ is not the true order, and how far below it $N$ can go is not determined by that result.",
+      "**Conway-Guy construction and later improvements**: Conway and Guy's recursively defined sequence gives $N < 0.23513 \\cdot 2^n$ for $n \\geq 40$; Bohman (1996) proved every set in it has distinct subset sums. It is not optimal in general: Lunnon (1988) found sets with $N < 0.22096 \\cdot 2^n$ for $n \\geq 67$ and Bohman (1998) reached $N < 0.22002 \\cdot 2^n$, the best upper bound before 2026. The counterexample reported in 2026 ($N \\leq \\varepsilon \\cdot 2^n$ for arbitrarily large $n$) would, if it stands, beat every construction of the form $c \\cdot 2^n$ for those $n$. The exact minimum is known only for small $n$ (OEIS A276661)."
     ],
     "prerequisites": [
       "Finite set theory (Finset operations, powerset, filter)",
@@ -86,7 +86,7 @@
       "title": "Header and Problem Statement",
       "startLine": 1,
       "endLine": 34,
-      "summary": "States Erdős Problem #1 (distinct subset sums, $500 prize, OPEN): if $A\\subseteq\\{1,\\dots,N\\}$ with $|A|=n$ has all $2^n$ subset sums distinct, must $N\\geq c\\cdot2^n$? Counting bound gives $N\\geq(2^n-1)/n$; best lower bound $\\Omega(2^n/\\sqrt n)$ (DFX 2021), upper $0.22\\cdot2^n$ (Conway–Guy). Documents two bugs fixed from a prior Aristotle version (vacuous definition, false $N\\geq2^{n-1}$ claim).",
+      "summary": "States Erdős Problem #1 (distinct subset sums, $500 prize; open when this entry was written, reported disproved in 2026): if $A\\subseteq\\{1,\\dots,N\\}$ with $|A|=n$ has all $2^n$ subset sums distinct, must $N\\geq c\\cdot2^n$? Counting bound gives $N\\geq(2^n-1)/n$; bounds known when this entry was written: lower $\\Omega(2^n/\\sqrt n)$ (DFX 2021), upper $0.22002\\cdot2^n$ (Bohman 1998). Documents two bugs fixed from a prior Aristotle version (vacuous definition, false $N\\geq2^{n-1}$ claim).",
       "mathContext": "Distinct subset sums: $N\\geq c\\cdot2^n$? Counting $N\\geq(2^n-1)/n$; DFX lower $\\Omega(2^n/\\sqrt n)$."
     },
     {
@@ -115,10 +115,10 @@
     },
     {
       "id": "conjecture",
-      "title": "The Erdős Conjecture (OPEN)",
+      "title": "The Erdős Conjecture (stated, not proved)",
       "startLine": 100,
       "endLine": 112,
-      "summary": "Defines `erdos_1_conjecture`: $\\exists c>0,\\ \\forall A$ with distinct subset sums, $\\max A\\geq c\\cdot2^{|A|}$ — the $500 conjecture, OPEN.",
+      "summary": "Defines `erdos_1_conjecture`: $\\exists c>0,\\ \\forall A$ with distinct subset sums, $\\max A\\geq c\\cdot2^{|A|}$ — the $500 conjecture (open when this entry was written; reported disproved in 2026).",
       "mathContext": "Conjecture ($500): $\\exists c>0,\\ N\\geq c\\cdot2^{|A|}$ for distinct-subset-sum sets."
     },
     {
@@ -126,17 +126,17 @@
       "title": "Summary",
       "startLine": 113,
       "endLine": 149,
-      "summary": "Closing docstring recapping the OPEN status, the three proved theorems (counting bound, lower bound, spacing), the 2 definitions, the prior-version bug fixes (vacuous definition, false $N\\geq2^{n-1}$ claim with counterexample $\\{3,5,6,7\\}$), and references.",
+      "summary": "Closing docstring recapping the status as the file records it (OPEN when written; reported disproved in 2026), the three proved theorems (counting bound, lower bound, spacing), the 2 definitions, the prior-version bug fixes (vacuous definition, false $N\\geq2^{n-1}$ claim with counterexample $\\{3,5,6,7\\}$), and references.",
       "mathContext": "Recap: 3 theorems, 2 defs, 0 ax, 0 sorry; fixed prior vacuous-definition and false $N\\geq2^{n-1}$ bugs."
     }
   ],
   "conclusion": {
-    "summary": "Erdős Problem #1 formalizes the basic theory of distinct subset sums. Three supporting theorems are fully proved (no axioms or sorries): the pigeonhole counting bound $2^n \\leq nN + 1$ (`erdos_1_counting_bound`), the corollary $N \\geq (2^n - 1)/n$ (`erdos_1_lower_bound`), and the Sidon-like spacing property (`subset_sums_spacing`). The Erdős conjecture $N \\geq c \\cdot 2^n$ is only stated as a `Prop` (`erdos_1_conjecture`), not proved — it remains open with a \\$500 Erdős prize. (The naive $N \\geq 2^{n-1}$ bound asserted in a prior version is false for $n \\geq 4$, e.g. $\\{3,5,6,7\\}$.)",
-    "implications": "This problem is foundational in additive combinatorics and connects to Sidon sets ($B_2$ sequences where all pairwise sums are distinct), uniquely decodable codes in information theory, and the knapsack problem in computational complexity. The gap between the best lower bound $\\Omega(2^n / \\sqrt{n})$ and the Conway-Guy upper bound $O(0.22 \\cdot 2^n)$ suggests deep structural constraints on extremal sets.",
+    "summary": "Erdős Problem #1 formalizes the basic theory of distinct subset sums. Three supporting theorems are fully proved (no axioms or sorries): the pigeonhole counting bound $2^n \\leq nN + 1$ (`erdos_1_counting_bound`), the corollary $N \\geq (2^n - 1)/n$ (`erdos_1_lower_bound`), and the Sidon-like spacing property (`subset_sums_spacing`). The Erdős conjecture $N \\geq c \\cdot 2^n$ is only stated as a `Prop` (`erdos_1_conjecture`), not proved — it was open, with a \\$500 Erdős prize, when this entry was written. (The naive $N \\geq 2^{n-1}$ bound asserted in a prior version is false for $n \\geq 4$, e.g. $\\{3,5,6,7\\}$.) Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #1 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified counterexample found by a pre-release GPT-6 Astra: for every ε > 0 there are arbitrarily large n and sets A ⊆ {1,...,N} of size n with distinct subset sums and N ≤ ε·2^n. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
+    "implications": "This problem is foundational in additive combinatorics and connects to Sidon sets ($B_2$ sequences where all pairwise sums are distinct), uniquely decodable codes in information theory, and the knapsack problem in computational complexity. When this entry was written, the known bounds were the lower bound $\\Omega(2^n / \\sqrt{n})$ and Bohman's upper bound $N < 0.22002 \\cdot 2^n$; the counterexample reported in 2026 (see the status update in the summary) lowers the upper bound to $\\varepsilon \\cdot 2^n$ for arbitrarily large $n$, and the true order of the minimum $N$ between these is not determined by it.",
     "openQuestions": [
-      "Prove or disprove $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$ (the \\$500 problem).",
+      "Prove or disprove $N \\geq c \\cdot 2^n$ for some absolute constant $c > 0$ (the \\$500 problem; open when this entry was written, reported disproved in 2026 — see the status update in the summary).",
       "Improve the Dubroff-Fox-Xu lower bound $N \\geq \\sqrt{2/\\pi} \\cdot 2^n / \\sqrt{n}$.",
-      "Is the Conway-Guy construction optimal among all distinct-subset-sum sets?",
+      "Is the Conway-Guy construction optimal among all distinct-subset-sum sets? (Answered in the negative: Lunnon (1988) found smaller sets for $n = 67$, and the counterexample reported in 2026, if it stands, gives $N \\leq \\varepsilon \\cdot 2^n$ for arbitrarily large $n$, below any construction of order $c \\cdot 2^n$. What the exact minimum is for general $n$ is not settled by either.)",
       "Characterize the structure of extremal sets achieving the minimum $N$."
     ]
   },
@@ -195,14 +195,14 @@
       "title": "Sets of natural numbers with no subset having a given sum",
       "year": "1968",
       "venue": "Notices of the American Mathematical Society, vol. 15, p. 345",
-      "note": "Constructed sets with distinct subset sums achieving N < 0.22009 · 2^n, providing the best known upper bound for the constant c"
+      "note": "Constructed sets with distinct subset sums (the Conway-Guy sequence), whose 40th set gives N < 0.23513 · 2^n for n ≥ 40; later improved by Lunnon (1988) and by Bohman (1998, N < 0.22002 · 2^n)"
     },
     {
       "authors": "Lunnon, W. F.",
       "title": "Integer sets with distinct subset-sums",
       "year": "1988",
       "venue": "Mathematics of Computation, vol. 50, no. 181, pp. 297–320",
-      "note": "Computed optimal distinct-subset-sum sets for small n by exhaustive search, confirming the Conway-Guy construction is optimal up to n = 12"
+      "note": "Computed optimal distinct-subset-sum sets for small n by exhaustive search, finding the Conway-Guy sets optimal for the small n searched (n ≤ 8), and found sequences beating Conway-Guy from n = 67 (N < 0.22096 · 2^n)"
     },
     {
       "authors": "Dubroff, Quentin; Fox, Jacob; Xu, Max Wenqiang",
@@ -223,7 +223,7 @@
       "title": "Sets of integers whose subsets have distinct sums",
       "year": "1982",
       "venue": "Annals of Discrete Mathematics, vol. 12, pp. 141–154",
-      "note": "Survey of the distinct subset sums problem including the Conway-Guy conjecture that their construction is optimal"
+      "note": "Survey of the distinct subset sums problem including the Conway-Guy sequence and the question of its optimality (later answered in the negative by Lunnon, 1988)"
     }
   ],
   "leanFile": {

@@ -18,17 +18,12 @@ import type { ProofBadge as ProofBadgeType, ProofListing } from '@/types/proof'
 type SortOption = 'problem-number' | 'newest' | 'updated' | 'alphabetical'
 
 // AI Milestones - hardcoded historic events
+// (The former "Erdős #124 ... solved by Aristotle" entry was removed on 2026-11-30:
+// the teorth/erdosproblems database lists #124 as open.)
 const AI_MILESTONES = [
   {
-    date: 'November 2025',
-    title: 'Erdős #124: Prime Gaps Conjecture',
-    description: 'First Erdős problem solved by Aristotle proof search system',
-    proofSlug: 'erdos-124',
-    solver: 'Aristotle',
-  },
-  {
     date: 'January 2026',
-    title: 'Erdős #728: Descending GPF Sequences',
+    title: 'Erdős #728: Factorial Divisibility with Logarithmic Gap',
     description: 'Solved by GPT-5.2 with Aristotle formalization (1,416 lines of proof)',
     proofSlug: 'erdos-728',
     solver: 'GPT-5.2 + Aristotle',
@@ -478,12 +473,12 @@ export function ErdosPage() {
           <ExternalLinkCard
             href="https://www.erdosproblems.com/"
             title="Erdős Problems"
-            description="The canonical database of Erdős problems"
+            description="Problem statements, references and history (Thomas Bloom)"
           />
           <ExternalLinkCard
-            href="https://www.erdosproblems.com/forum"
-            title="Discussion Forum"
-            description="Community discussions on open problems"
+            href="https://github.com/teorth/erdosproblems"
+            title="Erdős Problem Database"
+            description="Community-maintained status and formalization data (teorth/erdosproblems)"
           />
           <ExternalLinkCard
             href="https://github.com/google-deepmind/formal-conjectures"
@@ -496,6 +491,11 @@ export function ErdosPage() {
             description="Commentary on mathematics and Erdős problems"
           />
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">
+          Note: erdosproblems.com paused new problem comments and proof claims and stopped
+          displaying problem statuses in October 2026. For current statuses, see the
+          community database at github.com/teorth/erdosproblems.
+        </p>
       </section>
 
       <Footer />

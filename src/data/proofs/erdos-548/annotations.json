@@ -363,12 +363,11 @@
       "endLine": 286
     },
     "type": "insight",
-    "title": "Open Status and Summary",
-    "content": "The conjecture remains open after 60+ years. `erdos_548_open` is a tautology ($P \\lor \\neg P$), reflecting that neither proof nor counterexample is known. The problem is marked 'falsifiable' because a single finite counterexample (specific $G$, $T$, $k$, $n$) would disprove it. Extensive computational searches have found no counterexample, and partial results for girth conditions, $C_4$-free graphs, and large $k$ provide strong evidence.",
+    "title": "Status and Summary",
+    "content": "When this entry was written the conjecture had been open for 60+ years; a proof was reported in 2026 (see the status update in the entry description). `erdos_548_open` is a tautology ($P \\lor \\neg P$), reflecting that neither proof nor counterexample was known at the time. The problem was marked 'falsifiable' because a single finite counterexample (specific $G$, $T$, $k$, $n$) would have disproved it. Extensive computational searches had found no counterexample, and partial results for girth conditions, $C_4$-free graphs, and large $k$ provided strong evidence.",
     "mathContext": "$\\text{ErdosSosConjecture} \\lor \\neg\\text{ErdosSosConjecture}$",
     "significance": "key",
     "relatedConcepts": [
-      "open problems",
       "falsifiability",
       "computational evidence"
     ],

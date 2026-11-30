@@ -5,7 +5,24 @@
  * Simulates human-like browsing behavior with random delays.
  */
 
-import { chromium, type Browser, type BrowserContext, type Page } from 'playwright'
+import type { Browser, BrowserContext, Page } from 'playwright'
+
+// RETIRED 2026-11-30: erdosproblems.com's robots.txt disallows AI crawlers
+// (ClaudeBot, GPTBot, CCBot, anthropic-ai, ...) and sets
+// `Content-Signal: search=yes,ai-train=no,use=reference`. Driving a real browser
+// to get around rate limiting is exactly what the site asks automated agents not
+// to do. Loading this module exits immediately. The code below is kept for
+// reference only.
+console.error(
+  [
+    'scripts/erdos/playwright-fetch.ts is retired: this project no longer scrapes erdosproblems.com',
+    "(the site's robots.txt disallows AI crawlers; checked 2026-11-30).",
+    'Use the community data repository instead:',
+    '  https://github.com/teorth/erdosproblems  (data/problems.yaml; also the external/erdosproblems submodule)',
+    'Problem statements: https://github.com/google-deepmind/formal-conjectures',
+  ].join('\n')
+)
+process.exit(1)
 
 let browser: Browser | null = null
 let context: BrowserContext | null = null
@@ -41,6 +58,7 @@ function randomDelay(min: number, max: number): Promise<void> {
 async function ensureBrowser(): Promise<Page> {
   if (!browser) {
     console.log('  Launching browser...')
+    const { chromium } = await import('playwright')
     browser = await chromium.launch({
       headless: true,
     })

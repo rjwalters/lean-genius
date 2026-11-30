@@ -2,7 +2,7 @@
   "id": "erdos-74",
   "title": "Erdős Problem #74: Almost Bipartite Graphs with High Chromatic Number",
   "slug": "erdos-74",
-  "description": "For f(n) → ∞, is there a graph with infinite chromatic number where every n-vertex subgraph can be made bipartite by deleting ≤ f(n) edges?",
+  "description": "For f(n) → ∞, is there a graph with infinite chromatic number where every n-vertex subgraph can be made bipartite by deleting ≤ f(n) edges? Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #74 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified negative answer found by a pre-release GPT-6 Astra: there is a function f(n) → ∞ such that every graph whose n-vertex subgraphs can all be made bipartite by deleting at most f(n) edges has chromatic number at most 3, so no such graph of infinite chromatic number exists once f grows slowly enough. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
   "meta": {
     "author": "Erdős, Hajnal, Szemerédi (1982); partial results by Rödl (1982)",
     "sourceUrl": "https://erdosproblems.com/74",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 74,
     "erdosUrl": "https://erdosproblems.com/74",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "erdosPrizeValue": "$500",
     "dateAdded": "2026-01-13",
     "mathlib_version": "4.31.0",
@@ -62,16 +62,16 @@
     "definitionCount": 6
   },
   "overview": {
-    "historicalContext": "This problem explores the tension between global complexity (chromatic number) and local structure (almost-bipartiteness). A bipartite graph has chromatic number ≤ 2, so to have infinite chromatic number, a graph must have non-bipartite subgraphs.\n\nErdős, Hajnal, and Szemerédi asked: can we have infinite chromatic number while keeping subgraphs 'almost' bipartite—requiring only few edge deletions to become bipartite?\n\nRödl (1982) proved this is possible when f(n) = εn (linear in n), but the question remains open for slower-growing f like √n. Surprisingly, the problem FAILS if we require uncountable chromatic number (≥ ℵ₁), revealing set-theoretic subtleties.",
-    "problemStatement": "**Erdős Problem #74 (OPEN)**\n\nLet $f(n) \\to \\infty$ (possibly very slowly). Does there exist a graph $G$ such that:\n1. $G$ has infinite chromatic number\n2. Every $n$-vertex subgraph can be made bipartite by deleting $\\leq f(n)$ edges\n\n**Known Results**:\n- TRUE for $f(n) = \\varepsilon n$ (Rödl 1982)\n- OPEN for $f(n) = \\sqrt{n}$\n- FALSE if chromatic number is $\\aleph_1$\n\n**Prize**: $500 for proof, $250 for counterexample",
-    "text": "For f(n) → ∞, is there a graph with infinite chromatic number where every n-vertex subgraph can be made bipartite by deleting ≤ f(n) edges?",
-    "proofStrategy": "We formalize the key concepts and partial results:\n\n1. **edgeDistToBipartite**: Minimum edges to delete for bipartiteness\n\n2. **maxEdgeDistToBipartite**: Worst case over n-vertex subgraphs\n\n3. **Erdos74Question**: The main open question\n\n4. Rödl's result for f(n) = εn — described in a comment, not formalized as a Lean declaration\n\n5. **SqrtNQuestion**: The open √n case\n\n6. Failure for uncountable chromatic number — described in a comment, not formalized as a Lean declaration",
+    "historicalContext": "This problem explores the tension between global complexity (chromatic number) and local structure (almost-bipartiteness). A bipartite graph has chromatic number ≤ 2, so to have infinite chromatic number, a graph must have non-bipartite subgraphs.\n\nErdős, Hajnal, and Szemerédi asked: can we have infinite chromatic number while keeping subgraphs 'almost' bipartite—requiring only few edge deletions to become bipartite?\n\nRödl (1982) proved this is possible when f(n) = εn (linear in n), but the question was open for slower-growing f like √n when this entry was written (in 2026 a negative answer was reported for some slowly growing f — see the status update in the description). Surprisingly, the problem FAILS if we require uncountable chromatic number (≥ ℵ₁), revealing set-theoretic subtleties.",
+    "problemStatement": "**Erdős Problem #74 (open when this entry was written; reported answered in the negative in 2026 — see the status update in the description)**\n\nLet $f(n) \\to \\infty$ (possibly very slowly). Does there exist a graph $G$ such that:\n1. $G$ has infinite chromatic number\n2. Every $n$-vertex subgraph can be made bipartite by deleting $\\leq f(n)$ edges\n\n**Known Results**:\n- TRUE for $f(n) = \\varepsilon n$ (Rödl 1982)\n- $f(n) = \\sqrt{n}$: open when this entry was written (the result reported in 2026 concerns some slowly growing $f$ and does not by itself decide this case)\n- FALSE if chromatic number is $\\aleph_1$\n\n**Prize**: $500 for proof, $250 for counterexample",
+    "text": "For f(n) → ∞, is there a graph with infinite chromatic number where every n-vertex subgraph can be made bipartite by deleting ≤ f(n) edges? Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #74 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified negative answer found by a pre-release GPT-6 Astra: there is a function f(n) → ∞ such that every graph whose n-vertex subgraphs can all be made bipartite by deleting at most f(n) edges has chromatic number at most 3, so no such graph of infinite chromatic number exists once f grows slowly enough. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
+    "proofStrategy": "We formalize the key concepts and partial results:\n\n1. **edgeDistToBipartite**: Minimum edges to delete for bipartiteness\n\n2. **maxEdgeDistToBipartite**: Worst case over n-vertex subgraphs\n\n3. **Erdos74Question**: The main question (open when this entry was written)\n\n4. Rödl's result for f(n) = εn — described in a comment, not formalized as a Lean declaration\n\n5. **SqrtNQuestion**: The √n case (open when this entry was written)\n\n6. Failure for uncountable chromatic number — described in a comment, not formalized as a Lean declaration",
     "keyInsights": [
       "**Bipartite = 2-colorable**: Bipartite graphs have chromatic number ≤ 2, so infinite chromatic number requires non-bipartite subgraphs.",
       "**Almost bipartite**: A graph is 'almost bipartite' if few edge deletions make it bipartite. This measures distance to the bipartite world.",
       "**Rödl's linear case**: For f(n) = εn, such graphs exist. The construction uses probabilistic methods.",
-      "**The √n barrier**: It's unknown whether f(n) = √n works. This is a key special case.",
-      "**Countable vs uncountable**: The problem has different answers for χ = ℵ₀ (unknown) vs χ = ℵ₁ (impossible)."
+      "**The √n barrier**: When this entry was written it was unknown whether f(n) = √n works. This is a key special case.",
+      "**Countable vs uncountable**: The problem has different answers for χ = ℵ₀ (unknown when this entry was written; reported impossible in 2026 for some slowly growing f) vs χ = ℵ₁ (impossible)."
     ],
     "prerequisites": [
       "Combinatorics and number theory",
@@ -123,13 +123,13 @@
     }
   ],
   "conclusion": {
-    "summary": "We formalize Erdős Problem #74, which asks whether graphs can have infinite chromatic number while having 'almost bipartite' subgraphs. Rödl proved this is possible for linear f(n) = εn, but the question remains open for slower-growing functions like √n. The problem fails for uncountable chromatic numbers.",
+    "summary": "We formalize Erdős Problem #74, which asks whether graphs can have infinite chromatic number while having 'almost bipartite' subgraphs. Rödl proved this is possible for linear f(n) = εn, but the question was open for slower-growing functions like √n when this entry was written. The problem fails for uncountable chromatic numbers. Status update (as of 30 November 2026): the community database teorth/erdosproblems (data/problems.yaml, read 30 November 2026) lists #74 as \"disproved (Lean)\" (status dated 2026-09-03). Adamczewski and Bloom, \"FrontierMath Erdős\", arXiv:2609.25050 (6 September 2026) reports a Lean-verified negative answer found by a pre-release GPT-6 Astra: there is a function f(n) → ∞ such that every graph whose n-vertex subgraphs can all be made bipartite by deleting at most f(n) edges has chromatic number at most 3, so no such graph of infinite chromatic number exists once f grows slowly enough. That paper says the Lean formalisation gives confidence the argument is correct but that it has not yet been 'digested' into a traditional paper by human experts. This gallery entry's own Lean file is unchanged and does not contain that result.",
     "implications": "This problem reveals the delicate relationship between global chromatic complexity and local structure. The distinction between countable and uncountable chromatic numbers suggests set-theoretic aspects are fundamental to the problem.",
     "openQuestions": [
-      "Does the conjecture hold for f(n) = √n?",
+      "Does the conjecture hold for f(n) = √n? (Open when this entry was written; the result reported in 2026 concerns some slowly growing f and does not by itself decide this case.)",
       "What is the slowest-growing f for which the conjecture is true?",
       "Can the Rödl construction be made explicit?",
-      "What happens for chromatic number exactly ℵ₀?"
+      "What happens for chromatic number exactly ℵ₀? (For some slowly growing f a negative answer was reported in 2026 — see the status update in the summary.)"
     ]
   },
   "leanFile": {

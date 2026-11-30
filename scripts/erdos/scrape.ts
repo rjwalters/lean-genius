@@ -22,6 +22,22 @@ import {
 
 const BASE_URL = 'https://erdosproblems.com'
 
+// RETIRED 2026-11-30: erdosproblems.com's robots.txt disallows AI crawlers
+// (ClaudeBot, GPTBot, CCBot, anthropic-ai, ...) and sets
+// `Content-Signal: search=yes,ai-train=no,use=reference`. This project is an
+// AI-agent pipeline, so we no longer fetch pages from that site. Loading this
+// module exits immediately. The code below is kept for reference only.
+console.error(
+  [
+    'scripts/erdos/scrape.ts is retired: this project no longer scrapes erdosproblems.com',
+    "(the site's robots.txt disallows AI crawlers; checked 2026-11-30).",
+    'Use the community data repository instead:',
+    '  https://github.com/teorth/erdosproblems  (data/problems.yaml; also the external/erdosproblems submodule)',
+    'Problem statements: https://github.com/google-deepmind/formal-conjectures',
+  ].join('\n')
+)
+process.exit(1)
+
 export interface ScrapeOptions {
   config?: CacheConfig
   useCache?: boolean

@@ -114,7 +114,9 @@ function printHelp(): void {
   console.log(`
 Erdős Problems Collection Pipeline
 
-Scrapes erdosproblems.com and generates gallery/research entries.
+RETIRED 2026-11-30: scraping erdosproblems.com is disabled (its robots.txt
+disallows AI crawlers). Only --status and --help still run; every scrape
+option below exits with a message. Use github.com/teorth/erdosproblems.
 
 Usage:
   npx tsx scripts/erdos/index.ts [options]
@@ -188,10 +190,8 @@ function showStatus(): void {
   // Deduplication status
   printDedupeReport()
 
-  console.log('\nNext steps:')
-  console.log('  npx tsx scripts/erdos/index.ts --continue     # Process next 10')
-  console.log('  npx tsx scripts/erdos/index.ts --batch 20     # Process next 20')
-  console.log('  npx tsx scripts/erdos/index.ts --dry-run      # Preview only')
+  console.log('\nScraping is retired (2026-11-30); the counts above describe the existing cache only.')
+  console.log('Current statuses: https://github.com/teorth/erdosproblems (data/problems.yaml)')
 }
 
 /**
@@ -210,6 +210,18 @@ async function runPipeline(options: CliOptions): Promise<PipelineStats> {
     aristotleCandidates: 0,
     errors: 0,
   }
+
+  // RETIRED 2026-11-30: the scrape pipeline no longer runs (see scrape.ts).
+  // Stop here, before any banner or cache directory is created. `--status`
+  // and `--help` do not reach this function and still work.
+  console.error(
+    [
+      'The Erdős scrape pipeline is retired: this project no longer scrapes erdosproblems.com',
+      "(the site's robots.txt disallows AI crawlers; checked 2026-11-30).",
+      'Use https://github.com/teorth/erdosproblems (data/problems.yaml; also the external/erdosproblems submodule).',
+    ].join('\n')
+  )
+  process.exit(1)
 
   console.log('=== Erdős Problems Collection Pipeline ===\n')
 
