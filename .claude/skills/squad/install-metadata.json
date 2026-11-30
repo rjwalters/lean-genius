@@ -1,25 +1,25 @@
 {
   "package": "@rjwalters/squad",
-  "version": "0.19.32",
-  "commit": "11704fc",
+  "version": "0.19.43",
+  "commit": "5704dcb",
   "layout_version": 2,
   "artifacts": {
-    ".claude/skills/squad/SKILL.md": "523c2e4bc150f7beba46c0ad948dde6a344a8e476da95a9cf59ed04ae08dd73c",
+    ".claude/skills/squad/SKILL.md": "ba5e2c65f7ed21f35219a7a96a53b32b5bde74c74fe2231a9b5614c8a5337b6e",
     ".claude/skills/squad/references/card.md": "5867b93f1331a33177f3e79ad989417aafb178be2b66f0fb0d7182275c32ae0e",
     ".claude/skills/squad/references/clear.md": "46895b138c2031ee56a833f4c8fc8d61863feb01f85f26480e45371f6da8e31c",
-    ".claude/skills/squad/references/conventions.md": "dadd90e40a025e6fad593225fb0ae59824d145372243689d943dbf58553a7302",
+    ".claude/skills/squad/references/conventions.md": "59dbbc3d9650932ca243bd3a803786dfd3140861229a7bc97f421947633b144c",
     ".claude/skills/squad/references/fanout.md": "3b4472d2a0320feaaf3a58a0baf2843a646647e5f3cc17ff909e0baa89297bf1",
     ".claude/skills/squad/references/goals.md": "59427f524c5b085fc295ac410858679e1900f97cd0a4bbfc5e617189a7d4387b",
-    ".claude/skills/squad/references/join.md": "120f019bc50ab7fd8ed661a9925ced14128546589634e8d6707ccb831334f2bc",
+    ".claude/skills/squad/references/join.md": "422df47fef714e8c54980cf74929673a8de2f6540c35a7880f4bc7df5f08b645",
     ".claude/skills/squad/references/steward.md": "5a6dc3436186d51d059b0cf3deeb62fa3a1f804d268384dad4f82fc5e7fea434",
     ".claude/skills/squad/references/wait.md": "babcfc68883d0d87ee7d79f9b54269b7576b437535908e2d0af6f61cb12a9aa1",
-    ".agents/skills/squad/SKILL.md": "523c2e4bc150f7beba46c0ad948dde6a344a8e476da95a9cf59ed04ae08dd73c",
+    ".agents/skills/squad/SKILL.md": "ba5e2c65f7ed21f35219a7a96a53b32b5bde74c74fe2231a9b5614c8a5337b6e",
     ".agents/skills/squad/references/card.md": "5867b93f1331a33177f3e79ad989417aafb178be2b66f0fb0d7182275c32ae0e",
     ".agents/skills/squad/references/clear.md": "46895b138c2031ee56a833f4c8fc8d61863feb01f85f26480e45371f6da8e31c",
-    ".agents/skills/squad/references/conventions.md": "dadd90e40a025e6fad593225fb0ae59824d145372243689d943dbf58553a7302",
+    ".agents/skills/squad/references/conventions.md": "59dbbc3d9650932ca243bd3a803786dfd3140861229a7bc97f421947633b144c",
     ".agents/skills/squad/references/fanout.md": "3b4472d2a0320feaaf3a58a0baf2843a646647e5f3cc17ff909e0baa89297bf1",
     ".agents/skills/squad/references/goals.md": "59427f524c5b085fc295ac410858679e1900f97cd0a4bbfc5e617189a7d4387b",
-    ".agents/skills/squad/references/join.md": "120f019bc50ab7fd8ed661a9925ced14128546589634e8d6707ccb831334f2bc",
+    ".agents/skills/squad/references/join.md": "422df47fef714e8c54980cf74929673a8de2f6540c35a7880f4bc7df5f08b645",
     ".agents/skills/squad/references/steward.md": "5a6dc3436186d51d059b0cf3deeb62fa3a1f804d268384dad4f82fc5e7fea434",
     ".agents/skills/squad/references/wait.md": "babcfc68883d0d87ee7d79f9b54269b7576b437535908e2d0af6f61cb12a9aa1",
     ".claude/commands/squad/join.md": "ced5575296c980b78e5435b5b2f0fe576f7523b5e822b6c7c3e27382329438a1",
@@ -36,6 +36,6 @@
     ".opencode/commands/squad-clear.md": "969c41c923c020984ba1d12951a8c3b99280a350100a21e815cb748a8ec5e3c2",
     ".opencode/commands/squad-fanout.md": "f2d1e88085ffaee6c3e0811b900a36080024b7dd858581d59606fe2716b31274",
     ".opencode/commands/squad-steward.md": "48712f851fdf696a627c6680d523c93121bbfd2f7bc4a8d1f6bb5ee959069a8e",
-    ".claude/hooks/squad-mcp.mjs": "38518819280ca7c790d77cea6dc0ef33f9ede0714feed24c9cafb4327b4a204b"
+    ".claude/hooks/squad-mcp.mjs": "2e1e71e17c0002742ce41ed688faab125fd6f1743dc0ab80025059f947ce8fa4"
   }
 }
