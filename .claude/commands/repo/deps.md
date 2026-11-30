@@ -24,7 +24,7 @@ local source clone; there is no source clone to diff for Dependabot, and
 package." Keeping them separate keeps `update-tools`' comparison model intact.
 
 Everything here either writes repo config, flips a repository setting, or
-merges a PR — so like `release`, `remote`, `followups`, and `update-tools`,
+merges a PR — so like `release`, `followups`, and `update-tools`,
 this command requires authorization for writes and merges. Apply existing
 authorization when it covers the concrete changes; otherwise show the changes
 and confirm first. `--check` is always report-only.
@@ -61,7 +61,7 @@ gh auth status
 
 Read root `repo-policy.json` from `OWNER/.github` on its default branch, if
 accessible. This is the deployed organization policy. It records the canonical
-source in **rjwalters/repo/policies/**, its revision, desired provider/settings,
+source in **2AMLogic/repo/policies/**, its revision, desired provider/settings,
 and `dependencies.renovatePreset`. [[org-policy]] compares that installed copy
 with the canonical source and prepares organization updates. Do not invent a
 second organization preference file in a client or change an installed org copy
@@ -582,7 +582,7 @@ That object is an unreliable source for either one, for two different reasons:
 - `security_and_analysis.dependabot_alerts` is simply **absent** on many repos
   even when the object is otherwise fully populated, so a `// "UNKNOWN"`
   fallback on it reports "can't tell" for a repo you can read perfectly well.
-  (Verified against `rjwalters/repo`: `security_and_analysis` returns
+  (Verified against `2AMLogic/repo`: `security_and_analysis` returns
   `dependabot_security_updates` and the `secret_scanning*` keys with no
   `dependabot_alerts` among them.)
 - On a **private repo without GitHub Advanced Security**, GitHub omits the
@@ -1108,13 +1108,8 @@ workflows actually build/run that ecosystem's artifact (`grep` the
 `terraform plan`, …). If they don't, report the PR's CI as **green but
 unverifiable by this repo's checks** rather than plain "green" — e.g. a
 `docker`-ecosystem PR when no workflow runs `docker build` against the
-Dockerfile it touches. (As of this writing this repo's own `docker` entry —
-the root `Dockerfile` — is covered: `.github/workflows/docker-build.yml` runs
-`docker build .` on any PR/push touching it, `paths:`-filtered off unrelated
-PRs — added in response to issue #231, after the first docker Dependabot PR
-merged on a green check that had built nothing. Re-check this note against
-the workflow files each run rather than trusting this parenthetical, since
-either side of it can drift.)
+Dockerfile it touches. (This repo has no `Dockerfile` of its own, so its
+`docker` entry is inert here; the rule matters for consumer repos.)
 
 #### CI `none` — the repo has no workflows at all
 

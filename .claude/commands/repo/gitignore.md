@@ -4,6 +4,7 @@ description: "Audit gitignore rules — find over-ignored files and under-ignore
 domain: repo
 type: command
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # /repo:gitignore — Gitignore Audit
@@ -202,11 +203,11 @@ S=$(mktemp -d)
 # removal that really did un-ignore it.
 ipaths() {
   git -c core.excludesFile=/dev/null \
-    ls-files --others --ignored --exclude-standard -z -- "$1" \
+    ls-files --others --ignored --exclude-standard -z -- "${1}" \
     | tr '\0' '\n' | sed '/^$/d' | sort
 }
 # Which rule covers each path, in `<file>:<line>:<pattern>\t<path>` form.
-attrib() { ipaths "$1" | git -c core.excludesFile=/dev/null check-ignore -v --stdin; }
+attrib() { ipaths "${1}" | git -c core.excludesFile=/dev/null check-ignore -v --stdin; }
 
 ipaths proofs/ > "$S/paths.before"
 attrib proofs/ > "$S/attrib.before"
@@ -309,7 +310,7 @@ is branch-blind.
 fixes where a sweep cannot take them".** Follow it exactly as written — the
 `loom_managed` detection, the four destinations in order (dedicated issue
 worktree / `chore/repo-hygiene-<date>` branch + PR in a worktree off
-`origin/<default>` when the default branch is PR-protected or the operator asks
+`origin/<default>` when the default branch is PR-protected (or the repo is Loom-managed) or the operator asks
 / commit on an otherwise-clean current branch / uncommitted plus a warning), the
 `.loom-managed`-sentinel rule for the hygiene worktree, and the quarantine
 recovery path. It is not restated here so the two copies cannot drift apart.
