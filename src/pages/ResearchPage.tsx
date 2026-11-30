@@ -234,12 +234,18 @@ export function ResearchPage() {
           <Link to="/" className="text-2xl font-bold tracking-tight">
             Lean<span className="text-annotation">Genius</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <Link
               to="/"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               Proofs
+            </Link>
+            <Link
+              to="/learn"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Learn
             </Link>
             <span className="text-sm text-annotation font-medium">
               Research
@@ -248,7 +254,7 @@ export function ResearchPage() {
               href="https://github.com/rjwalters/lean-genius"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="hidden sm:block text-muted-foreground hover:text-foreground transition-colors"
               aria-label="View on GitHub"
             >
               <Github className="h-5 w-5" />

@@ -213,7 +213,13 @@ export function ErdosPage() {
           <Link to="/" className="text-2xl font-bold tracking-tight hover:opacity-80 transition-opacity">
             Lean<span className="text-annotation">Genius</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              to="/learn"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Learn
+            </Link>
             <Link
               to="/research"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
