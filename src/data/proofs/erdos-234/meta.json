@@ -114,8 +114,8 @@
       "title": "Partial Results on Gap Distribution",
       "startLine": 378,
       "endLine": 384,
-      "summary": "Axiomatizes the two remaining inputs: (1) large_gaps_exist (FGKT/Maynard: unbounded $g_n/\\log n$, stated as documentation), and (2) average_normalized_gap: $g_n/\\log n \\to 1$ on average by the Prime Number Theorem.",
-      "mathContext": "Axiomatizes the two remaining inputs: (1) large_gaps_exist (FGKT/Maynard: unbounded $g_n/\\log n$), and (2) average_normalized_gap: the Cesàro average of $g_n/\\log n$ tends to $1$ by PNT."
+      "summary": "Documentation only: these lines hold a comment citing the large-gaps results (Rankin, Pintz, Ford–Green–Konyagin–Tao, Maynard: $g_n/\\log n$ is unbounded) from the literature. No axiom or theorem is declared here. The one PNT input, the axiom `average_normalized_gap`, is declared earlier (line 147).",
+      "mathContext": "Large gaps (cited, not formalized): $g_n/\\log n$ is unbounded. The axiom `average_normalized_gap` (line 147) states that the Cesàro average of $g_n/\\log n$ tends to $1$ by PNT; the proved theorems `density_at_infinity` and `small_gaps_exist` are derived from it."
     },
     {
       "id": "small-gaps",
