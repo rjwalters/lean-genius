@@ -1,5 +1,7 @@
 # Start Work Session
 
+> **Paused (2026-11-30).** The automated research program is paused and the project is now a learning and teaching resource. Do not launch the Researcher, Seeker, Aristotle, Erdős Enhancer or Herald agents unless the owner asks; see "Project Direction" in [CLAUDE.md](CLAUDE.md). The recipe below is kept as a record of how the agent team was run.
+
 Recipe for launching the agent team. Run these commands at the start of a work session.
 
 ## 1. Check Current State
