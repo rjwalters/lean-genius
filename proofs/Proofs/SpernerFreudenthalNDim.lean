@@ -414,7 +414,7 @@ theorem finRotate_symm_zero : (finRotate (n + 1)).symm 0 = Fin.last n :=
 theorem finRotate_symm_succ (k : Fin n) :
     (finRotate (n + 1)).symm k.succ = k.castSucc :=
   (finRotate (n + 1)).symm_apply_eq.mpr
-    (by rw [finRotate_succ_apply, Fin.coeSucc_eq_succ])
+    (by rw [finRotate_apply, Fin.coeSucc_eq_succ])
 
 /-- `symm` of a cell permutation post-composed (in position space) with the
 rotation: the rotation's inverse migrates inside. -/
@@ -452,15 +452,20 @@ theorem kuhnVertex_mul_finRotate_last (b : Fin (n + 1) → ℕ)
       = fun j => kuhnVertex b σ (Fin.last (n + 1)) j
           + (if j = σ 0 then 1 else 0) := by
   funext j
-  simp only [kuhnVertex_last, kuhnVertex, Fin.val_one]
+  simp only [kuhnVertex, mul_finRotate_symm_apply, Fin.val_one, Fin.val_last]
   by_cases h : j = σ 0
-  · subst h
-    rw [Equiv.symm_apply_apply, if_pos h, if_pos rfl]
-    · omega
+  · have h0 : σ.symm j = 0 := by rw [h, Equiv.symm_apply_apply]
+    rw [if_pos h, h0, finRotate_symm_zero]
+    simp only [Fin.val_zero, Fin.val_last]
+    split_ifs <;> omega
   · have hm : σ.symm j ≠ 0 := fun hh =>
       h (by rw [← Equiv.apply_symm_apply σ j, hh])
-    have hval : (σ.symm j : ℕ) ≠ 0 := fun hz => hm (Fin.ext (by simp [hz]))
-    rw [if_neg h, if_neg (by omega)]
+    have hval : (σ.symm j : ℕ) ≠ 0 := fun hz => hm (Fin.ext (by simpa using hz))
+    have hlt : ((finRotate (n + 1)).symm (σ.symm j) : ℕ) < n + 1 :=
+      ((finRotate (n + 1)).symm (σ.symm j)).isLt
+    have hlt2 : (σ.symm j : ℕ) < n + 1 := (σ.symm j).isLt
+    rw [if_neg h]
+    split_ifs <;> omega
 
 /-- The pivoted vertex genuinely differs from the dropped base (it exceeds
 it by `2` in column `σ 0`), so the end pivot produces a second cell through
@@ -472,7 +477,7 @@ theorem kuhnVertex_mul_finRotate_last_ne (b : Fin (n + 1) → ℕ)
   intro h
   have hcol := congrFun h (σ 0)
   rw [kuhnVertex_mul_finRotate_last] at hcol
-  simp only [kuhnVertex_last, if_pos rfl] at hcol
+  simp only [kuhnVertex_last] at hcol
   omega
 
 /-- **Validity of the mate.** Given a valid cell, all vertices of its end
