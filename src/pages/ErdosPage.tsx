@@ -23,7 +23,7 @@ type SortOption = 'problem-number' | 'newest' | 'updated' | 'alphabetical'
 const AI_MILESTONES = [
   {
     date: 'January 2026',
-    title: 'Erdős #728: Descending GPF Sequences',
+    title: 'Erdős #728: Factorial Divisibility with Logarithmic Gap',
     description: 'Solved by GPT-5.2 with Aristotle formalization (1,416 lines of proof)',
     proofSlug: 'erdos-728',
     solver: 'GPT-5.2 + Aristotle',
@@ -473,7 +473,7 @@ export function ErdosPage() {
           <ExternalLinkCard
             href="https://www.erdosproblems.com/"
             title="Erdős Problems"
-            description="The canonical database of Erdős problems"
+            description="Problem statements, references and history (Thomas Bloom)"
           />
           <ExternalLinkCard
             href="https://github.com/teorth/erdosproblems"

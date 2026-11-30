@@ -8,7 +8,7 @@
     },
     "type": "concept",
     "title": "Problem Overview",
-    "content": "**Erdős Problem #126** asks about the prime structure of pairwise sums.\n\nGiven any set A of n natural numbers, consider all possible sums a + b where a ≠ b are in A. Multiply all these sums together. How many distinct prime factors must this giant product have?\n\nThe function f(n) captures the worst case: it is the largest m such that *every* n-element set A guarantees at least m distinct primes. The conjecture asks whether f(n) grows much faster than log(n).\n\n**Status:** OPEN with a $250 Erdős prize.",
+    "content": "**Erdős Problem #126** asks about the prime structure of pairwise sums.\n\nGiven any set A of n natural numbers, consider all possible sums a + b where a ≠ b are in A. Multiply all these sums together. How many distinct prime factors must this giant product have?\n\nThe function f(n) captures the worst case: it is the largest m such that *every* n-element set A guarantees at least m distinct primes. The conjecture asks whether f(n) grows much faster than log(n).\n\n**Status:** open, with a $250 Erdős prize, when this entry was written; reported proved in 2026 (see the status update in the entry description).",
     "mathContext": "The problem sits at the intersection of additive combinatorics and multiplicative number theory. The pairwise sum product encodes additive structure of A through multiplicative properties (prime factorization).",
     "significance": "key",
     "relatedConcepts": [
@@ -195,7 +195,7 @@
     },
     "type": "concept",
     "title": "Summary and Logical Consequences",
-    "content": "**conjecture_implies_not_O_log**: If the conjecture holds, then f(n) ≠ O(log(n)).\n\nThis axiom captures the logical content of the conjecture: if f(n)/log(n) → ∞, then f(n) cannot be bounded by a constant multiple of log(n). Combined with the Erdős–Turán lower bound log(n) = O(f(n)), this would mean f(n) is in the range ω(log(n)) and O(n/log(n)).\n\n**Summary of all results:**\n- 1 definition (IsMaximalAddFactorsCard)\n- 1 definition (ErdosConjecture126)\n- 1 proved theorem (erdos_turan_bounds)\n- 6 axioms (main conjecture, lower/upper bounds, little-o, trivial bound, monotonicity, consequence)\n- Status: OPEN ($250 prize)",
+    "content": "**conjecture_implies_not_O_log**: If the conjecture holds, then f(n) ≠ O(log(n)).\n\nThis axiom captures the logical content of the conjecture: if f(n)/log(n) → ∞, then f(n) cannot be bounded by a constant multiple of log(n). Combined with the Erdős–Turán lower bound log(n) = O(f(n)), this would mean f(n) is in the range ω(log(n)) and O(n/log(n)).\n\n**Summary of all results:**\n- 1 definition (IsMaximalAddFactorsCard)\n- 1 definition (ErdosConjecture126)\n- 1 proved theorem (erdos_turan_bounds)\n- 6 axioms (main conjecture, lower/upper bounds, little-o, trivial bound, monotonicity, consequence)\n- Status: open ($250 prize) when this entry was written; reported proved in 2026",
     "mathContext": "The formalization axiomatizes all deep results since they require sieve theory, the prime number theorem, and asymptotic analysis not yet available in Mathlib.",
     "significance": "key",
     "relatedConcepts": [

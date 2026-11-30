@@ -101,7 +101,7 @@
     },
     "type": "definition",
     "title": "The Erdos-Simonovits Conjecture (1984)",
-    "content": "States `erdos_571_conjecture` as a `Prop` (not a theorem): every rational $\\alpha$ with $1 \\le \\alpha < 2$ satisfies `IsTuranExponent \\alpha`. Defined as a `def` rather than a `theorem` because the conjecture is OPEN -- we cannot prove it. This is the correct formalization approach for open problems: state the conjecture as a definition and prove partial results (specific exponent families) as theorems referencing the same `IsTuranExponent` predicate.",
+    "content": "States `erdos_571_conjecture` as a `Prop` (not a theorem): every rational $\\alpha$ with $1 \\le \\alpha < 2$ satisfies `IsTuranExponent \\alpha`. Defined as a `def` rather than a `theorem` because the conjecture was open when the file was written -- no proof was available to formalize (a proof was reported in 2026; see the status update in the entry description). This is the usual formalization approach for open problems: state the conjecture as a definition and prove partial results (specific exponent families) as theorems referencing the same `IsTuranExponent` predicate.",
     "mathContext": "$\\forall \\alpha \\in [1,2) \\cap \\mathbb{Q},\\; \\alpha \\text{ is a Turan exponent}$",
     "significance": "key",
     "relatedConcepts": [
