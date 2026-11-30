@@ -266,22 +266,22 @@ theorem ramseyUpperBound_ge_pred_right (r s : ℕ) (hr : r ≥ 2) (hs : s ≥ 2)
 
 The main open question: What is the order of growth of R(4,k)?
 
-Known bounds:
-- R(4,k) = Ω(k^(5/2) / (log k)^2) (Bohman-Keevash 2010, Mattheus-Verstraëte 2023)
-- R(4,k) = O(k^3 / (log k)^2) (Ajtai-Komlós-Szemerédi, with improvements)
+Known bounds (published, as of November 2026):
+- R(4,k) = Ω(k^3 / (log k)^4) (Mattheus-Verstraëte, Ann. of Math. 2024; earlier
+  Ω(k^(5/2) / (log k)^2) by Bohman 2009 and Bohman-Keevash 2010)
+- R(4,k) = O(k^3 / (log k)^2) (Ajtai-Komlós-Szemerédi 1980)
 
-The gap between k^(5/2) and k^3 (up to log factors) is one of the major
-open problems in Ramsey theory.
+The remaining gap is a factor of order (log k)^2; closing it is open.
 -/
 
-/-- The R(4,k) upper bound: R(4,k) = O(k³ / (log k)²). -/
+/-- An R(4,k) upper bound in the weak form O(k³) (literature: O(k³ / (log k)²)). -/
 axiom r4k_upper_bound :
     ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 4 →
     ramseyUpperBound 4 k ≤ C * k^3
 
-/-- The R(4,k) lower bound (Mattheus-Verstraëte 2023):
-    R(4,k) = Ω(k^(5/2) / polylog).
-    This improved the Bohman-Keevash (2010) bound of k^(5/2) / (log k)^2. -/
+/-- An R(4,k) lower bound in the weak form R(4,k) = Ω(k²) (the statement below).
+    The literature bounds are stronger: Ω(k^(5/2) / (log k)^2) (Bohman 2009;
+    Bohman-Keevash 2010) and Ω(k^3 / (log k)^4) (Mattheus-Verstraëte 2024). -/
 axiom r4k_lower_bound :
     ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 4 →
     ∃ n : ℕ, C * k^2 ≤ n ∧
@@ -572,9 +572,9 @@ axiom spencer_diagonal_lower_bound (k : ℕ) (hk : k ≥ 3) :
 From Spencer's LLL argument and specific constructions, we know:
     R(4,k) ≥ c · k^2 for some constant c > 0
 
-This matches the conjectured order of growth (up to logarithmic factors).
-The best current bound is due to Mattheus-Verstraëte (2023):
-    R(4,k) ≥ c · k^2.5 / (log k)^2
+This is far below the true order of growth, which is k^3 up to logarithmic factors.
+The best published lower bound is due to Mattheus-Verstraëte (Ann. of Math. 2024):
+    R(4,k) ≥ c · k^3 / (log k)^4
 -/
 
 /-- Existence of a red-K₄-free 2-coloring for every `n ≤ k²`.
@@ -985,13 +985,13 @@ This extension file contains:
   previously an axiom, now a proved theorem discharged by the axiom-free
   first-moment formalization `ErdosRamsey.erdos_probabilistic_lower_bound`
 
-**Axioms (6 total - deep probabilistic/asymptotic results):**
+**Axioms (7 total - named after deep probabilistic/asymptotic results):**
 - `aks_r3k_upper_bound`: R(3,k) = O(k²/log k)
 - `kim_r3k_lower_bound`: R(3,k) = Ω(k²/log k)
-- `r4k_upper_bound`: R(4,k) = O(k³/(log k)²)
-- `r4k_lower_bound`: R(4,k) = Ω(k^(5/2)/polylog)
+- `r4k_upper_bound`: R(4,k) = O(k³) (weak form; literature: O(k³/(log k)²))
+- `r4k_lower_bound`: R(4,k) = Ω(k²) (weak form; literature: Ω(k³/(log k)⁴))
 - `spencer_diagonal_lower_bound`: R(k,k) ≥ c·k·2^(k/2)
-- `r4k_quadratic_lower`: R(4,k) ≥ c·k² framework
+- `bohman_keevash_r3t`, `mattheus_verstraete_r4t`: t²/log t and t³/(log t)⁴ lower bounds, stated for the binomial `ramseyUpperBound`
 
 **Mathematical significance:**
 1. R(3,3) = 6 exactly: both upper and lower bounds fully proved
@@ -1019,18 +1019,18 @@ R(k,k) ≤ C(2k-2, k-1) ~ 4^k / √(πk), and no exponential improvement
 had been achieved until this breakthrough.
 -/
 
-/-- The Campos-Griffiths-Morris-Sahasrabudhe upper bound (2023):
-    R(k,k) ≤ (4 - ε)^k for some ε > 0.
-    The proof uses a novel "book algorithm" approach. -/
-axiom cgms_diagonal_upper_bound :
-    ∃ ε > 0, ∃ C > 0, ∀ k : ℕ, k ≥ 2 →
-      ramseyUpperBound k k ≤ C * (4 - ε) ^ k
+/- NOTE (2026-11-30): the CGMS theorem is deliberately NOT axiomatized in this file.
 
-/-- The best known ε is approximately 10⁻¹⁰ (very small but positive).
-    Mattheus and Verstraëte (2024) showed the method can give ε ≈ 0.003. -/
-axiom cgms_epsilon_estimate :
-    ∃ ε : ℝ, 0 < ε ∧ ε < 1/100 ∧
-      ∀ k : ℕ, k ≥ 2 → ramseyUpperBound k k ≤ (4 - ε) ^ k
+   In words: Campos, Griffiths, Morris and Sahasrabudhe (2023) proved that there is
+   an ε > 0 such that the diagonal Ramsey number satisfies R(k,k) ≤ (4 - ε)^k for
+   all sufficiently large k.
+
+   This file has no definition of the Ramsey number itself: `ramseyUpperBound k k`
+   is the Erdős-Szekeres binomial bound C(2k-2, k-1) ~ 4^k / (4·√(πk)). Two former
+   axioms here, `cgms_diagonal_upper_bound` and `cgms_epsilon_estimate`, asserted
+   `ramseyUpperBound k k ≤ C * (4 - ε)^k` for all k ≥ 2. That is false for every
+   ε > 0 (the binomial outgrows (4 - ε)^k), so they were removed. No declaration
+   in the repository used them. -/
 
 /-- The Erdős-Szekeres bound: R(k,k) ≤ C(2k-2, k-1) was the previous best.
     CGMS breaks through this exponentially. -/
@@ -1110,12 +1110,12 @@ theorem aks_is_off_diagonal_s3 :
 
 /-- Bohman-Keevash (2010): R(3,t) ≥ c · (t/log t)² · log t = c · t² / log t.
     This matches AKS up to constants, determining R(3,t) up to constants:
-    R(3,t) = Θ(t² / log t). -/
+    R(3,t) = Θ(t² / log t). NOTE: stated below for the binomial `ramseyUpperBound`. -/
 axiom bohman_keevash_r3t :
     ∃ c > 0, ∀ t : ℕ, t ≥ 3 → ramseyUpperBound 3 t ≥ c * (t : ℝ) ^ 2 / Real.log t
 
 /-- Mattheus-Verstraëte (2024): R(4,t) = Ω(t^3 / (log t)^4).
-    This uses algebraic geometry (Hermitian varieties over F_q). -/
+    This uses algebraic geometry (Hermitian varieties). NOTE: stated below for `ramseyUpperBound`. -/
 axiom mattheus_verstraete_r4t :
     ∃ c > 0, ∀ t : ℕ, t ≥ 4 → ramseyUpperBound 4 t ≥ c * (t : ℝ) ^ 3 / (Real.log t) ^ 4
 
@@ -1274,8 +1274,8 @@ theorem lll_symmetric_condition (p : ℝ) (hp : 0 ≤ p) (d : ℕ)
 -- ═════════════════════════════════════════════════════════════════════════
 
 -- Part X: CGMS Breakthrough
-#check cgms_diagonal_upper_bound
-#check cgms_epsilon_estimate
+-- (`cgms_diagonal_upper_bound` and `cgms_epsilon_estimate` were removed: false as
+--  stated for the binomial `ramseyUpperBound`; see the note in Part X above.)
 #check cgms_improves_erdos_szekeres
 #check book_algorithm_structure
 

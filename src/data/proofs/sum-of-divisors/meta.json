@@ -43,7 +43,7 @@
       "Amicable pairs encode a symmetric relation: (m,n) amicable ↔ σ(m)=σ(n)=m+n; the Pythagorean pair (220,284) and Paganini's pair (1184,1210) are both machine-verified",
       "Minimality via interval_cases: proving 12 is the smallest abundant number uses Lean's `interval_cases` to case-split over all n∈{1,...,11}, verifying each by native_decide",
       "Robin's inequality connects σ to the Riemann Hypothesis: σ(n) < e^γ n ln(ln(n)) for all n > 5040 iff RH holds — the properties formalized here are the starting point for this deep connection",
-      "The Euclid-Euler theorem characterizes even perfect numbers: n is even perfect iff n = 2^(p-1)(2^p-1) where 2^p-1 is prime. The proof uses multiplicativity: σ(2^(p-1)(2^p-1)) = σ(2^(p-1)) · σ(2^p-1) = (2^p-1) · 2^p = 2n. Exactly 51 Mersenne primes are known, giving 51 known perfect numbers — all even. Whether odd perfect numbers exist is 2000+ years unsolved"
+      "The Euclid-Euler theorem characterizes even perfect numbers: n is even perfect iff n = 2^(p-1)(2^p-1) where 2^p-1 is prime. The proof uses multiplicativity: σ(2^(p-1)(2^p-1)) = σ(2^(p-1)) · σ(2^p-1) = (2^p-1) · 2^p = 2n. As of November 2026, 52 Mersenne primes are known (the latest, 2^136279841 − 1, found in October 2024), giving 52 known perfect numbers — all even. Whether odd perfect numbers exist is 2000+ years unsolved"
     ],
     "prerequisites": [
       "Arithmetic functions: multiplicative functions, Dirichlet convolution",
@@ -102,7 +102,7 @@
     {
       "targetId": "infinitude-primes",
       "relationship": "related",
-      "description": "Every prime p is deficient: σ(p) = p+1 < 2p. The infinitude of primes (Euclid, ~300 BCE) implies there are infinitely many deficient numbers via primes alone. Conversely, the density of abundant numbers (positive lower density in the integers) and perfect numbers (exactly 51 known, all even) contrasts sharply with the density of primes via the prime number theorem"
+      "description": "Every prime p is deficient: σ(p) = p+1 < 2p. The infinitude of primes (Euclid, ~300 BCE) implies there are infinitely many deficient numbers via primes alone. Conversely, the density of abundant numbers (positive lower density in the integers) and perfect numbers (52 known as of November 2026, all even) contrasts sharply with the density of primes via the prime number theorem"
     },
     {
       "targetId": "prime-number-theorem",

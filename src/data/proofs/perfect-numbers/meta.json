@@ -67,7 +67,7 @@
       "The multiplicativity of sigma is the key algebraic property enabling the proof",
       "Euler's converse required understanding the divisibility properties of sigma",
       "No odd perfect numbers are known - this 2000+ year old question remains open",
-      "Only 51 Mersenne primes (and thus perfect numbers) are currently known"
+      "Only 52 Mersenne primes (and thus 52 even perfect numbers) are known as of November 2026"
     ],
     "prerequisites": [
       "Number theory (divisors, sigma function, Mersenne primes)",
@@ -114,7 +114,7 @@
       "startLine": 103,
       "endLine": 113,
       "summary": "The Euclid-Euler biconditional: $n$ is an even perfect number $\\iff$ $n = 2^{p-1}(2^p-1)$ for some prime $p$ with $2^p-1$ prime.",
-      "mathContext": "$n$ even perfect $\\iff \\exists p,\\; n = 2^{p-1}(2^p - 1)$ and $2^p - 1$ is prime. This is Wiedijk #70. The known even perfect numbers correspond to the 51 known Mersenne primes (as of 2024): $6, 28, 496, 8128, 33550336, \\ldots$"
+      "mathContext": "$n$ even perfect $\\iff \\exists p,\\; n = 2^{p-1}(2^p - 1)$ and $2^p - 1$ is prime. This is Wiedijk #70. The known even perfect numbers correspond to the 52 known Mersenne primes (as of November 2026; the largest, $2^{136279841}-1$, was found by GIMPS in October 2024): $6, 28, 496, 8128, 33550336, \\ldots$"
     },
     {
       "id": "examples",
@@ -135,7 +135,7 @@
   ],
   "conclusion": {
     "summary": "The Perfect Number Theorem is formalized using Mathlib's number theory infrastructure. We provide both directions of the Euclid-Euler characterization (delegating to Mathlib's verified theorems) along with pedagogical examples demonstrating the first four perfect numbers; those concrete examples verify Mersenne-prime primality via `native_decide` and therefore depend on the `Lean.ofReduceBool` axiom.",
-    "implications": "The theorem has profound implications:\n\n**1. Perfect Number Generation**\nGiven a Mersenne prime, we can immediately compute the corresponding perfect number.\n\n**2. Rarity of Perfection**\nOnly 51 perfect numbers are known (as of 2024), corresponding to the 51 known Mersenne primes.\n\n**3. Connection to GIMPS**\nThe Great Internet Mersenne Prime Search discovers new Mersenne primes, each yielding a new perfect number.\n\n**4. Open Problems**\nThe existence of odd perfect numbers remains unsolved after 2000+ years. If one exists, it must satisfy incredibly restrictive conditions.\n\n**5. Multiplicative Functions**\nThe proof showcases the power of multiplicative arithmetic functions in number theory.",
+    "implications": "The theorem has profound implications:\n\n**1. Perfect Number Generation**\nGiven a Mersenne prime, we can immediately compute the corresponding perfect number.\n\n**2. Rarity of Perfection**\nOnly 52 perfect numbers are known (as of November 2026), corresponding to the 52 known Mersenne primes; the most recent, 2^136279841 − 1, was found by GIMPS in October 2024.\n\n**3. Connection to GIMPS**\nThe Great Internet Mersenne Prime Search discovers new Mersenne primes, each yielding a new perfect number.\n\n**4. Open Problems**\nThe existence of odd perfect numbers remains unsolved after 2000+ years. If one exists, it must satisfy incredibly restrictive conditions.\n\n**5. Multiplicative Functions**\nThe proof showcases the power of multiplicative arithmetic functions in number theory.",
     "openQuestions": [
       "Do odd perfect numbers exist? This is one of the oldest open problems in mathematics.",
       "Are there infinitely many even perfect numbers? Equivalently, are there infinitely many Mersenne primes?",

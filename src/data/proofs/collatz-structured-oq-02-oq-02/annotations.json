@@ -100,7 +100,7 @@
     },
     "type": "insight",
     "title": "Continued-Fraction Near-Misses of log₂3",
-    "content": "The minimal L solving 3^j < 2^L equals ⌈j·log₂3⌉ and jumps at the continued-fraction convergent denominators of log₂3 = [1;1,1,2,2,3,1,5,…], namely 1,2,5,12,17,41,53,…. At a convergent, 2^L − 3^j is small relative to 2^L. The machine-checked near-equalities 2^19<3^12<2^20, 2^26<3^17<2^27, and 2^64<3^41<2^65 (the last with gap only ~1.1% of 2^65) are exactly the small slacks Eliahou amplifies into the 17-billion bound. A minimal-halving table for j=1,2,5,12,17 is also verified by norm_num.",
+    "content": "The minimal L solving 3^j < 2^L equals ⌈j·log₂3⌉ and jumps at the continued-fraction convergent denominators of log₂3 = [1;1,1,2,2,3,1,5,…], namely 1,2,5,12,17,41,53,…. At a convergent, 2^L − 3^j is small relative to 2^L. The machine-checked near-equalities 2^19<3^12<2^20, 2^26<3^17<2^27, and 2^64<3^41<2^65 (the last with gap only ~1.1% of 2^65) are exactly the small slacks Eliahou amplifies into his cycle-length bound (at least 17,087,915, about 17 million). A minimal-halving table for j=1,2,5,12,17 is also verified by norm_num.",
     "mathContext": "$$2^{64} < 3^{41} < 2^{65},\\qquad 2^{65} - 3^{41} \\approx 4.2\\times10^{17}\\ (\\sim 1.1\\%\\text{ of }2^{65})$$",
     "significance": "key",
     "relatedConcepts": [
@@ -123,8 +123,8 @@
     },
     "type": "insight",
     "title": "Locating the Obstacle (Answer to OQ-02)",
-    "content": "oq02_reduction packages the axiom-free conclusion — every non-trivial cycle satisfies 3^n < 2^L and has period N ≥ 2n+1 — as a pure implication, exhibiting the only missing input: a finite verification (Barina's n < 2^68 range check) plus Eliahou's circuit/level counting. This is a finite, decide-infeasible computation, NOT an essentially analytic estimate. Hence the answer to OQ-02: the algebraic core formalizes cleanly and axiom-free; the residual obstacle is computational, not analytic.",
-    "mathContext": "Reduction: $\\text{(non-trivial cycle)} \\Rightarrow 3^n < 2^L \\wedge N \\ge 2n+1$; the gap to $N > 1.7\\times10^{10}$ is a finite range check, not an analytic bound.",
+    "content": "oq02_reduction packages the axiom-free conclusion — every non-trivial cycle satisfies 3^n < 2^L and has period N ≥ 2n+1 — as a pure implication, exhibiting the only missing input: a finite verification (Barina's range check: n < 2^68 in the Lean docstring, since extended to n < 2^71 in 2025) plus Eliahou's circuit/level counting. This is a finite, decide-infeasible computation, NOT an essentially analytic estimate. Hence the answer to OQ-02: the algebraic core formalizes cleanly and axiom-free; the residual obstacle is computational, not analytic.",
+    "mathContext": "Reduction: $\\text{(non-trivial cycle)} \\Rightarrow 3^n < 2^L \\wedge N \\ge 2n+1$; the gap to $N \\ge 17{,}087{,}915$ (about 17 million) is a finite range check, not an analytic bound.",
     "significance": "critical",
     "relatedConcepts": [
       "axiom-free reduction",

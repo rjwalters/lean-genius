@@ -2,7 +2,7 @@
   "id": "ramsey-r4k-extensions",
   "title": "Ramsey R(4,k) Bounds: Probabilistic Method Extensions",
   "slug": "ramsey-r4k-extensions",
-  "description": "Formalizes Ramsey theory bounds for R(4,k) via the probabilistic method. Proves the Erdős 1947 lower bound R(k,k) ≥ 2^(k/2) (now fully axiom-free), explicit small-Ramsey constructions, and the binomial upper bounds. Also formalizes the axiom-free analytic core of the symmetric Lovász Local Lemma — the inequality (1−1/(d+1))^d ≥ 1/e and the symmetric→asymmetric bridge e·p·(d+1) ≤ 1 ⇒ p ≤ (1/(d+1))(1−1/(d+1))^d — the piece Mathlib lacks toward an LLL Ramsey lower bound. 82 theorems, 9 axioms for the deep analytic bounds (AKS/Kim R(3,k), Mattheus-Verstraete R(4,k), Spencer diagonal LLL, CGMS, Bohman-Keevash).",
+  "description": "Formalizes Ramsey theory bounds for R(4,k) via the probabilistic method. Proves the Erdős 1947 lower bound R(k,k) ≥ 2^(k/2) (now fully axiom-free), explicit small-Ramsey constructions, and the binomial upper bounds. Also formalizes the axiom-free analytic core of the symmetric Lovász Local Lemma — the inequality (1−1/(d+1))^d ≥ 1/e and the symmetric→asymmetric bridge e·p·(d+1) ≤ 1 ⇒ p ≤ (1/(d+1))(1−1/(d+1))^d — the piece Mathlib lacks toward an LLL Ramsey lower bound. 82 theorems, 7 axioms named after deep analytic bounds (AKS/Kim R(3,k), R(4,k), Spencer diagonal LLL, Bohman-Keevash, Mattheus-Verstraete); see the assumptions note for what they actually state.",
   "meta": {
     "author": "Lean Genius",
     "date": "2026-04-02",
@@ -18,8 +18,8 @@
     "badge": "axiom",
     "sorries": 0,
     "dateAdded": "2026-04-02",
-    "axiomCount": 9,
-    "assumptions": "9 axioms, each a genuine deep result from the Ramsey-theory literature whose proof needs machinery not in Mathlib: aks_r3k_upper_bound and kim_r3k_lower_bound (R(3,k)=Θ(k²/log k)), r4k_upper_bound and r4k_lower_bound (two-colour R(4,k) bounds), spencer_diagonal_lower_bound (Spencer's LLL improvement), cgms_diagonal_upper_bound and cgms_epsilon_estimate (CGMS (4-ε)^k breakthrough), bohman_keevash_r3t and mattheus_verstraete_r4t. The Erdős first-moment lower bound erdos_probabilistic_lower_bound (R(k,k)≥2^(k/2)) is a proved theorem discharged by ErdosRamsey.erdos_probabilistic_lower_bound (Proofs/ErdosRamseyLowerBound.lean). Five former placeholder axioms were de-axiomatized this session: r4k_quadratic_lower, off_diagonal_ramsey_bounds, book_algorithm_structure, burr_erdos_conjecture and ramsey_multiplicity were all trivially-true propositions (three were literally `True`; r4k_quadratic_lower only forbade a red K₄, so the all-false coloring satisfies it; off_diagonal_ramsey_bounds only asserted two positive constants exist) — they are now proved theorems with honest docstrings noting the stated proposition does NOT encode the deep result its name references. Trust caveat: 35 named theorems are discharged by native_decide (e.g. r3_3_upper, r4_4_upper, paley17_no_red_K4, circulant13_no_blue_K5), which trusts the Lean compiler's kernel reduction and introduces the Lean.ofReduceBool axiom (not reflected in axiomCount, which counts mathematical assumptions). These are finite demonstrations — small diagonal/off-diagonal Ramsey upper bounds and explicit K-free colourings of specific graphs — and do NOT carry the asymptotic R(3,k)/R(4,k) headline bounds, which rest on the literature axioms above and stay kernel-checked.",
+    "axiomCount": 7,
+    "assumptions": "7 axioms, each named after a deep result from the Ramsey-theory literature whose proof needs machinery not in Mathlib (see the modelling caveat at the end of this note): aks_r3k_upper_bound and kim_r3k_lower_bound (R(3,k)=Θ(k²/log k)), r4k_upper_bound and r4k_lower_bound (two-colour R(4,k) bounds), spencer_diagonal_lower_bound (Spencer's LLL improvement), bohman_keevash_r3t and mattheus_verstraete_r4t. The Erdős first-moment lower bound erdos_probabilistic_lower_bound (R(k,k)≥2^(k/2)) is a proved theorem discharged by ErdosRamsey.erdos_probabilistic_lower_bound (Proofs/ErdosRamseyLowerBound.lean). Five former placeholder axioms were de-axiomatized this session: r4k_quadratic_lower, off_diagonal_ramsey_bounds, book_algorithm_structure, burr_erdos_conjecture and ramsey_multiplicity were all trivially-true propositions (three were literally `True`; r4k_quadratic_lower only forbade a red K₄, so the all-false coloring satisfies it; off_diagonal_ramsey_bounds only asserted two positive constants exist) — they are now proved theorems with honest docstrings noting the stated proposition does NOT encode the deep result its name references. Trust caveat: 35 named theorems are discharged by native_decide (e.g. r3_3_upper, r4_4_upper, paley17_no_red_K4, circulant13_no_blue_K5), which trusts the Lean compiler's kernel reduction and introduces the Lean.ofReduceBool axiom (not reflected in axiomCount, which counts mathematical assumptions). These are finite demonstrations — small diagonal/off-diagonal Ramsey upper bounds and explicit K-free colourings of specific graphs — and do NOT carry the asymptotic R(3,k)/R(4,k) headline bounds, which rest on the literature axioms above and stay kernel-checked. Modelling caveat (flagged 30 November 2026): four of the seven axioms — aks_r3k_upper_bound, r4k_upper_bound, bohman_keevash_r3t and mattheus_verstraete_r4t — are stated about the binomial function ramseyUpperBound r s = C(r+s−2, r−1), not about the Ramsey number, so as Lean statements they are elementary facts about binomial coefficients and do not encode the theorems they are named after. Removed axioms (30 November 2026): the file previously had two further axioms, cgms_diagonal_upper_bound and cgms_epsilon_estimate, asserting C(2k−2, k−1) ≤ C·(4−ε)^k for all k ≥ 2. Both were false as stated — the central binomial coefficient C(2k−2, k−1) is at least 4^(k−1)/(2k−1), which outgrows C·(4−ε)^k for every ε > 0 — so the file's axiom set was inconsistent. No other declaration in the repository used them, and both have been deleted. The Campos–Griffiths–Morris–Sahasrabudhe theorem is now described in a comment only, because the file has no definition of the Ramsey number in which to state it.",
     "lineCount": 1294,
     "theoremCount": 82,
     "definitionCount": 13,
@@ -28,23 +28,23 @@
       "ramsey_number_bound: R(r,s) ≤ C(r+s-2, r-1) (Pascal triangle bound, proved)",
       "lower_bound_witness: probabilistic construction via random 2-coloring",
       "r_diagonal_first_moment_bound: E[mono K_k] < 1/2 for n = 2^(k/2) (proved)",
-      "r4k_interval: R(4,k) ∈ [Ω(k²/log k), O(k³/log k)] (stated)",
-      "diagonal_gap: proven gap between Spencer lower and CFS upper bound",
+      "r4k_interval: literature bounds R(4,k) ∈ [Ω(k³/log⁴ k), O(k³/log² k)] (Mattheus–Verstraete 2024; Ajtai–Komlós–Szemerédi 1980), stated in prose only; the Lean axioms r4k_lower_bound and r4k_upper_bound record the weaker forms Ω(k²) and O(k³)",
+      "diagonal_gap: the gap between Spencer's lower bound (order k·2^(k/2)) and the Campos–Griffiths–Morris–Sahasrabudhe upper bound (4−ε)^k is exponential; discussed in prose only (no Lean declaration)",
       "Framework for the probabilistic method: deletion argument, Lovász Local Lemma setup",
       "lll_exp_weight_bound: the elementary analytic inequality e⁻¹ ≤ (1−1/(d+1))^d, proved axiom-free from Real.log_le_sub_one_of_pos — the core estimate underlying the symmetric Lovász Local Lemma (Mathlib has no LLL)",
       "lll_symmetric_condition: the symmetric→asymmetric LLL bridge — e·p·(d+1) ≤ 1 ⇒ p ≤ (1/(d+1))·(1−1/(d+1))^d, showing the uniform weights xᵢ = 1/(d+1) satisfy the general LLL hypothesis; only the probability-space induction of the general LLL remains open"
     ]
   },
   "overview": {
-    "historicalContext": "Ramsey's theorem (1930) guarantees that for any r,s, there exists a finite n such that any 2-coloring of K_n contains a red r-clique or blue s-clique. The Erdős-Szekeres 1935 bound R(r,s) ≤ C(r+s-2,r-1) gives doubly exponential growth. The landmark 1947 Erdős probabilistic lower bound R(k,k) ≥ 2^(k/2) established the probabilistic method as a tool in combinatorics, showing existence without construction. The off-diagonal case R(4,k) attracted intensive study: upper bound O(k³/log k) via Zarankiewicz and lower bound Ω(k²/log k) via Kim (1995). For 30 years this was a factor-k gap. In 2024, Mattheus and Verstraete proved R(4,t) = Θ(t³/log²t) via algebraic constructions over finite fields, one of the biggest recent breakthroughs in Ramsey theory. The diagonal gap R(k,k) between Spencer's 2^(k/2)·√k lower and Conlon-Fox-Sudakov's k^(-c log k)·4^k upper remains exponential and open.",
-    "problemStatement": "Formalize the probabilistic method lower bounds for Ramsey numbers and the current best bounds for R(4,k): lower bound Ω(k²/log k) and upper bound O(k³/log k).",
+    "historicalContext": "Ramsey's theorem (1930) guarantees that for any r,s, there exists a finite n such that any 2-coloring of K_n contains a red r-clique or blue s-clique. The Erdős-Szekeres 1935 bound R(r,s) ≤ C(r+s-2,r-1) gives at most exponential growth (about 4^k on the diagonal). The landmark 1947 Erdős probabilistic lower bound R(k,k) ≥ 2^(k/2) established the probabilistic method as a tool in combinatorics, showing existence without construction. The off-diagonal case R(4,k) attracted intensive study: the upper bound O(k³/log² k) is due to Ajtai, Komlós and Szemerédi (1980), while for years the best lower bound was Ω(k^{5/2}/log² k) from the random K₄-free process (Bohman, 2009; Bohman–Keevash, 2010). Mattheus and Verstraete (arXiv:2306.04007, 2023; Annals of Mathematics, 2024) proved r(4,t) = Ω(t³/log⁴ t) via an algebraic construction over finite fields combined with random sampling, matching the upper bound up to a log² t factor and settling a conjecture of Erdős — one of the biggest recent breakthroughs in Ramsey theory. As of November 2026 this is the best published lower bound and the exact order of r(4,t) is not determined; a preprint of Lin and Zhang (arXiv:2610.17891, October 2026; not yet peer reviewed) claims r(4,t) ≥ t³/(log t)^{2+o(1)}. On the diagonal the gap remains exponential and open: the lower bound is of order k·2^(k/2) (Spencer, 1975, via the Lovász Local Lemma), while the upper bound is (4−ε)^k for a constant ε > 0 and all sufficiently large k (Campos, Griffiths, Morris and Sahasrabudhe, arXiv:2303.09521, 2023), the first exponential improvement on the Erdős–Szekeres bound. Two later preprints claim smaller bases: 3.8^(k+o(k)) (Gupta, Ndiaye, Norin and Wei, arXiv:2407.19026) and 3.69507^k for large k (Lu and Wang, arXiv:2609.14525, September 2026); neither had a journal reference on arXiv as of 30 November 2026.",
+    "problemStatement": "Formalize the probabilistic method lower bounds for Ramsey numbers and bounds for R(4,k). As of November 2026 the best published bounds are the lower bound Ω(k³/log⁴ k) (Mattheus–Verstraete, Annals of Mathematics 2024) and the upper bound O(k³/log² k) (Ajtai–Komlós–Szemerédi, 1980). The axioms r4k_upper_bound and r4k_lower_bound record weaker polynomial forms (O(k³) and Ω(k²)); mattheus_verstraete_r4t has the t³/log⁴ t shape but is stated for the binomial upper-bound function ramseyUpperBound, not for the Ramsey number itself.",
     "text": "The Erdős lower bound R(k,k) ≥ 2^(k/2): color the edges of K_n uniformly at random. The expected number of monochromatic k-cliques is C(n,k)·2·(k choose 2)/2^{-C(k,2)} = C(n,k)·2^{1-C(k,2)}. For n = 2^{k/2-1}, this expectation is < 1, so a coloring with no monochromatic k-clique exists. The first moment method is the archetype of the probabilistic method. R(4,k) bounds require more sophisticated tools (nibble method, Turán-type arguments).",
     "proofStrategy": "The binomial bound R(r,s) ≤ C(r+s-2,r-1) is proved by standard inclusion-exclusion on the Pascal triangle identity. The probabilistic lower bound follows from E[X] = C(n,k)·2^{1-C(k,2)} < 1. The off-diagonal bounds R(4,k) are axiomatized as they require analytic number theory and probabilistic graph theory not in Mathlib.",
     "keyInsights": [
       "First moment method: E[#mono-k-cliques] < 1 → a good coloring exists",
       "For R(k,k) ≥ 2^(k/2): C(n,k)·2^{1-C(k,2)} < 1 for n ~ 2^{k/2}",
-      "Diagonal gap: Spencer's lower bound 2^{k/2}·√k vs CFS upper bound O(k·2^{k/2}) — factor of √k gap remains",
-      "R(4,k) gap: known lower bound k²/log k vs upper bound k³/log k — factor of k gap",
+      "Diagonal gap: Spencer's lower bound of order k·2^{k/2} vs the upper bound (4−ε)^k of Campos–Griffiths–Morris–Sahasrabudhe (2023; 3.8^{k+o(k)} in the Gupta–Ndiaye–Norin–Wei preprint) — the gap is exponential",
+      "R(4,k) gap (published bounds, as of November 2026): lower bound Ω(k³/log⁴ k) (Mattheus–Verstraete 2024) vs upper bound O(k³/log² k) (Ajtai–Komlós–Szemerédi 1980) — a log² k factor",
       "The probabilistic method revolutionized combinatorics: existence proofs without constructions",
       "**ramseyUpperBound algebra is self-contained**: the symmetry, base case R(2,s)=s, and Pascal recursion are all proved from Mathlib's binomial coefficient lemmas without any Ramsey theory beyond the C(r+s-2,r-1) definition — the formalization is purely combinatorial.",
       "**The 3-regular triangle-free K_8 construction for R(3,4)≥9**: the 12 red edges (degree-3 regular, girth≥4, independence number 3) are hardcoded in `r34Color` and both the no-red-K3 and no-blue-K4 properties are verified by native_decide in under a second — a remarkable feat of computational combinatorics.",
@@ -59,18 +59,18 @@
     ]
   },
   "conclusion": {
-    "summary": "Ramsey number bounds are formalized with 9 axioms, each a genuine deep result (AKS/Kim R(3,k), two-colour R(4,k), Spencer's LLL diagonal bound, CGMS, Bohman-Keevash, Mattheus-Verstraete). The Erdős 1947 first-moment lower bound R(k,k)≥2^(k/2), previously axiomatized, is now fully proved (axiom-free). Five former placeholder axioms — all trivially-true propositions that did not actually encode the deep results their names referenced — were de-axiomatized into proved theorems with honest docstrings. The elementary bounds (Pascal triangle, first-moment setup, explicit small colorings) are fully proved. A new Part XII formalizes the axiom-free analytic core of the symmetric Lovász Local Lemma: the inequality (1−1/(d+1))^d ≥ 1/e (`lll_exp_weight_bound`) and the symmetric→asymmetric bridge e·p·(d+1) ≤ 1 ⇒ p ≤ (1/(d+1))(1−1/(d+1))^d (`lll_symmetric_condition`), which Mathlib lacks; only the general LLL's probability-space induction remains open. 82 theorems, ~1290 lines documenting the state of the art in Ramsey theory.",
+    "summary": "Ramsey number bounds are formalized with 7 axioms, each named after a deep literature result (AKS/Kim R(3,k), two-colour R(4,k), Spencer's LLL diagonal bound, Bohman-Keevash, Mattheus-Verstraete); four of them are stated for the binomial upper-bound function rather than the Ramsey number — see the assumptions note for this modelling caveat. Two former axioms named after the Campos–Griffiths–Morris–Sahasrabudhe diagonal bound were false as stated and were removed on 30 November 2026. The Erdős 1947 first-moment lower bound R(k,k)≥2^(k/2), previously axiomatized, is now fully proved (axiom-free). Five former placeholder axioms — all trivially-true propositions that did not actually encode the deep results their names referenced — were de-axiomatized into proved theorems with honest docstrings. The elementary bounds (Pascal triangle, first-moment setup, explicit small colorings) are fully proved. A new Part XII formalizes the axiom-free analytic core of the symmetric Lovász Local Lemma: the inequality (1−1/(d+1))^d ≥ 1/e (`lll_exp_weight_bound`) and the symmetric→asymmetric bridge e·p·(d+1) ≤ 1 ⇒ p ≤ (1/(d+1))(1−1/(d+1))^d (`lll_symmetric_condition`), which Mathlib lacks; only the general LLL's probability-space induction remains open. 82 theorems, ~1290 lines documenting the state of the art in Ramsey theory.",
     "implications": "The probabilistic method established by Erdős is one of the most powerful tools in combinatorics. Formalizing even its setup (IsRamseyColoring, first moment framework) creates infrastructure for future Lean 4 probabilistic combinatorics. The R(4,k) problem remains one of the most actively studied in extremal combinatorics.",
     "openQuestions": [
       "Complete the symmetric Lovász Local Lemma: its analytic core (`lll_exp_weight_bound`, `lll_symmetric_condition`) is now formalized axiom-free; what remains is the probability-space conditional-probability induction (Spencer's argument) that turns the weight inequality into Pr[⋂ᵢ ¬Aᵢ] > 0",
       "Apply the completed LLL to the monochromatic-clique bad events to strengthen the proved bound to R(k,k) ≥ (1+o(1))·(k/e)·2^(k/2), a factor-k improvement over the first-moment bound",
-      "Reduce the R(4,k) gap: closing from [k²/log k, k³/log k] to [k², k²] would be a major breakthrough"
+      "Close the remaining R(4,k) gap: the published bounds Ω(k³/log⁴ k) and O(k³/log² k) differ by a log² k factor. An October 2026 preprint (Lin–Zhang, arXiv:2610.17891; not peer reviewed as of 30 November 2026) claims the lower bound k³/(log k)^{2+o(1)}, which if confirmed would leave only a (log k)^{o(1)} factor"
     ]
   },
   "leanFile": {
     "namespace": "RamseyR4kExtensions",
     "lineCount": 1294,
-    "axiomCount": 9,
+    "axiomCount": 7,
     "theoremCount": 82,
     "definitionCount": 13,
     "path": "Proofs/RamseyR4kExtensions.lean",
@@ -133,7 +133,7 @@
       "startLine": 40,
       "endLine": 62,
       "mathContext": "Erdős 1947: $R(k,k)>2^{k/2}$ by the probabilistic method (random 2-coloring of $K_n$).",
-      "summary": "Part I. The classical Erdős (1947) probabilistic lower bound $R(k,k)\\ge 2^{k/2}$ stated as the axiom `erdos_probabilistic_lower_bound`, the founding result of the probabilistic method in combinatorics."
+      "summary": "Part I. The classical Erdős (1947) probabilistic lower bound $R(k,k)\\ge 2^{k/2}$ proved as the theorem `erdos_probabilistic_lower_bound` (formerly an axiom, now discharged by `ErdosRamsey.erdos_probabilistic_lower_bound`), the founding result of the probabilistic method in combinatorics."
     },
     {
       "id": "off-diagonal-bounds",
@@ -212,7 +212,7 @@
       "title": "Part VIII: R(4,k) Quadratic Lower Bound Framework",
       "startLine": 564,
       "endLine": 606,
-      "mathContext": "Framework for the $R(4,k)=\\Omega(k^{5/2})$-type quadratic-and-beyond lower bounds.",
+      "mathContext": "Framework around a quadratic statement of the shape $R(4,k)\\ge c\\,k^2$. The literature lower bounds are much stronger: $\\Omega(k^{5/2}/\\log^2 k)$ (Bohman 2009; Bohman–Keevash 2010) and $\\Omega(k^3/\\log^4 k)$ (Mattheus–Verstraete 2024).",
       "summary": "Part VIII. The quadratic lower-bound framework for $R(4,k)$. `r4k_quadratic_lower` is now a proved theorem (not an axiom): as literally stated it only forbids a red $K_4$, so it is satisfied by the all-false coloring — its docstring flags that it does NOT encode the genuine two-colour $R(4,k)$ bound (that is the axiom `r4k_lower_bound`). Includes small-graph helper lemmas."
     },
     {
@@ -268,16 +268,16 @@
       "title": "Part IX: Summary of Extensions and Frontier Results",
       "startLine": 963,
       "endLine": 1006,
-      "mathContext": "Inventory of the file's 76 proved theorems (14 native_decide upper bounds, explicit lower-bound constructions R(3,3)=6…R(3,5)≥14, and de-axiomatized results) versus the 6 remaining deep asymptotic axioms (AKS, Kim, R(4,k) bounds, Spencer diagonal, R(4,k) quadratic).",
-      "summary": "Part IX. Summary docstring cataloguing the extension file's contents: 76 proved theorems (0 sorries) — concrete native_decide upper bounds, the C₅/Paley/circulant lower-bound constructions, central-binomial diagonal bounds, and the de-axiomatized Erdős probabilistic lower bound — alongside the 6 remaining deep probabilistic/asymptotic axioms and the mathematical significance of each frontier result."
+      "mathContext": "Inventory of the file's 76 proved theorems (14 native_decide upper bounds, explicit lower-bound constructions R(3,3)=6…R(3,5)≥14, and de-axiomatized results) versus the 7 remaining axioms named after deep asymptotic results (AKS, Kim, the two R(4,k) bounds, Spencer diagonal, Bohman-Keevash, Mattheus-Verstraete).",
+      "summary": "Part IX. Summary docstring cataloguing the extension file's contents: 76 proved theorems (0 sorries) — concrete native_decide upper bounds, the C₅/Paley/circulant lower-bound constructions, central-binomial diagonal bounds, and the de-axiomatized Erdős probabilistic lower bound — alongside the 7 remaining axioms named after deep probabilistic/asymptotic results and the mathematical significance of each frontier result."
     },
     {
       "id": "cgms-breakthrough",
       "title": "Part X: Campos-Griffiths-Morris-Sahasrabudhe Breakthrough (2023)",
       "startLine": 1007,
       "endLine": 1083,
-      "mathContext": "The 2023 CGMS result $R(k,k)\\le(4-\\varepsilon)^k$ (with $\\varepsilon\\approx 2^{-7}$) is the first exponential improvement over Erdős-Szekeres' $4^k$; recorded as axioms with the derived consequence proved.",
-      "summary": "Part X. The Campos-Griffiths-Morris-Sahasrabudhe exponential improvement of the diagonal Ramsey upper bound: axioms cgms_diagonal_upper_bound (R(k,k) ≤ (4-ε)^k) and cgms_epsilon_estimate, with proved consequences cgms_improves_erdos_szekeres, book_algorithm_structure, and cgms_exponentially_better (the bound is strictly below 4^k for all large k)."
+      "mathContext": "Campos, Griffiths, Morris and Sahasrabudhe (2023) proved $R(k,k)\\le(4-\\varepsilon)^k$ for a constant $\\varepsilon>0$ and all sufficiently large $k$, the first exponential improvement over the Erdős-Szekeres bound of about $4^k$. The theorem is described in a comment only; it is not axiomatized, because the file's `ramseyUpperBound` is the binomial bound, not the Ramsey number.",
+      "summary": "Part X. The Campos-Griffiths-Morris-Sahasrabudhe exponential improvement of the diagonal Ramsey upper bound, described in comments. The two former axioms cgms_diagonal_upper_bound and cgms_epsilon_estimate were removed on 30 November 2026 because they were false as stated (they bounded the binomial coefficient C(2k-2,k-1), not the Ramsey number). What remains is proved: cgms_improves_erdos_szekeres and book_algorithm_structure (both trivially-True placeholders) and cgms_exponentially_better (C·(4-ε)^k is strictly below 4^k for all large k)."
     },
     {
       "id": "off-diagonal-graph-ramsey",
@@ -339,7 +339,7 @@
       "title": "The Probabilistic Method",
       "year": 2016,
       "venue": "Wiley, 4th ed.",
-      "note": "Textbook development of the deletion method and alteration bounds underlying the R(4,k) ≥ Ω(k²/log k) lower bound."
+      "note": "Textbook development of the deletion (alteration) method and the Lovász Local Lemma, the classical probabilistic tools behind polynomial lower bounds for off-diagonal Ramsey numbers such as R(4,k)."
     },
     {
       "authors": "The mathlib Community",
