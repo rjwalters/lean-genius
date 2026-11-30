@@ -10,12 +10,12 @@ import Mathlib.RingTheory.Int.Basic
 ## What This Proves
 For n > 2, there are no three positive integers a, b, c such that aⁿ + bⁿ = cⁿ.
 We present the cases n = 3 and n = 4 from Mathlib, and axiomatize the general
-theorem pending the Lean FLT project completion.
+theorem (a complete external Lean 4 proof exists as of 2026-11-30; not imported here).
 
 ## Approach
 - **Foundation (from Mathlib):** Mathlib provides `fermatLastTheoremFour` and
-  `fermatLastTheoremThree`. The general theorem will come from the Imperial
-  College Lean FLT project.
+  `fermatLastTheoremThree`. The general theorem is not proved in this file; a
+  complete Lean 4 proof was released externally in September 2026 (not imported).
 - **Original Contributions:** This file provides pedagogical exposition of
   the proof structure (Frey curves, modularity, Ribet's theorem) and wraps
   the Mathlib theorems. The general case is axiomatized.
@@ -37,7 +37,7 @@ theorem pending the Lean FLT project completion.
 
 Note: 0 sorries. The general theorem is stated as an axiom (`FLT_for_odd_primes`,
 `fermatLastTheorem`); the full proof requires the Modularity Theorem and Ribet's
-theorem, currently being formalized by the Imperial College FLT project.
+theorem. A complete external Lean 4 proof exists (Anthropic, 4 Sep 2026); not imported here.
 
 Historical Note: Fermat claimed a proof in 1637. Andrew Wiles proved it in
 1995 using the modularity of elliptic curves—one of mathematics' greatest
@@ -178,8 +178,8 @@ machinery above for prime exponents, then reduction to primes. -/
 /-- Fermat's Last Theorem (Full Statement).
     For n ≥ 3, the equation xⁿ + yⁿ = zⁿ has no solutions in positive integers.
 
-    Status: Axiomatized pending the Lean FLT project.
-    See: https://github.com/ImperialCollegeLondon/FLT -/
+    Status: Axiomatized here. As of 2026-11-30 a complete Lean 4 proof exists externally
+    (https://github.com/anthropics/fermats-last-theorem); it is not imported here. -/
 axiom fermatLastTheorem :
   ∀ n : ℕ, n ≥ 3 → FermatLastTheoremFor n
 

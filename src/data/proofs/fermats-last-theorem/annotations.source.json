@@ -221,7 +221,7 @@
     "type": "insight",
     "title": "The Full Theorem",
     "content": "Combining n=4 (Fermat), n=3 (Euler), odd primes (Wiles), and reduction to primes, we get the full theorem: for all n \u2265 3, there are no positive integer solutions to $a^n + b^n = c^n$.",
-    "mathContext": "The theorem is currently axiomatized in this formalization. The Lean FLT project at Imperial College London is working on a complete formalization of Wiles' proof.",
+    "mathContext": "The theorem is axiomatized in this formalization. As of 30 November 2026 a complete machine-checked Lean 4 proof exists externally: Anthropic released one on 4 September 2026 (github.com/anthropics/fermats-last-theorem), with portions derived from the Imperial College London Lean FLT project, flt-regular and Mathlib. That proof is machine-verified, not a peer-reviewed publication, and it is not imported here.",
     "significance": "key",
     "prerequisites": [
       "ann-flt-four",
