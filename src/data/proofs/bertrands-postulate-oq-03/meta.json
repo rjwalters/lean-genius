@@ -81,7 +81,7 @@
       "The prime gap exponent θ = 1 (Bertrand) is easy; getting θ < 1 requires deep sieve theory",
       "Baker-Harman-Pintz (2001) achieved θ = 0.525 using Harman's sieve — the current record",
       "Cramér's model predicts the optimal is θ → 0 with gaps O((log p)²) but this is far from proved",
-      "Legendre's conjecture (prime in [n², (n+1)²]) would give θ just above 1/2 — still open after 180 years"
+      "Legendre's conjecture (prime in [n², (n+1)²]) would give θ just above 1/2 — still open after more than two centuries"
     ],
     "prerequisites": [
       "Number theory (prime counting function, Chebyshev bounds)",
@@ -143,7 +143,7 @@
       "title": "Open Conjectures — Cramér and Legendre",
       "startLine": 193,
       "endLine": 227,
-      "summary": "cramer_conjecture (max prime gap O((log p)²)) and legendre_conjecture (prime in [n²,(n+1)²]) — both open since the 19th century.",
+      "summary": "cramer_conjecture (max prime gap O((log p)²)) and legendre_conjecture (prime in [n²,(n+1)²]) — both still open.",
       "mathContext": "Cramér (1936): $p_{n+1} - p_n = O((\\log p_n)^2)$, i.e., maximal prime gaps grow as $(\\log p)^2$. Legendre (c. 1808): $\\forall n \\geq 1, \\exists p \\text{ prime}: n^2 < p < (n+1)^2$. Both imply $\\text{PrimeGapConjecture}(\\theta)$ for $\\theta$ near 0 and $\\theta = 1/2$ respectively."
     },
     {
@@ -160,7 +160,7 @@
     "implications": "Baker-Harman-Pintz (2001) holds the record at θ = 0.525 using sophisticated sieve methods. Cramér's conjecture would push θ to zero with only a (log p)² correction, and Legendre's conjecture asks for primes in every [n², (n+1)²] — both open after more than a century.",
     "openQuestions": [
       "What is the smallest θ for which every sufficiently large interval [x, x+x^θ] contains a prime? (BHP gives θ=0.525; is θ<1/2 achievable?)",
-      "Does every interval [n², (n+1)²] contain a prime? (Legendre's Conjecture — open since 1845)",
+      "Does every interval [n², (n+1)²] contain a prime? (Legendre's Conjecture — open for more than two centuries)",
       "Are prime gaps O((log p)²)? (Cramér's Conjecture — open since 1936)",
       "Can the PNT-based asymptotic π(x+h) - π(x) ~ h/ln(x) be proved for h = x^(1/2+ε) unconditionally?"
     ]

@@ -8,7 +8,7 @@
     },
     "type": "concept",
     "title": "Problem Setup: Density Hierarchy and Historical Context",
-    "content": "The file imports Mathlib's Bertrand machinery (Nat.bertrand, Nat.primeCounting, Nat.log) plus a local helper module PrimeGapBounds. The header block presents a four-row density hierarchy table from longest known (Bertrand: [n, 2n]) to shortest open (Cramér: [x, x+(log x)^2]), contextualizing the open question. Key dates: Bertrand conjecture 1845, Chebyshev proof 1852, Erdős elementary proof 1932 via central binomial coefficients, Legendre conjecture 1845 (still open), Cramér conjecture 1936 (still open), Baker-Harman-Pintz record 2001.",
+    "content": "The file imports Mathlib's Bertrand machinery (Nat.bertrand, Nat.primeCounting, Nat.log) plus a local helper module PrimeGapBounds. The header block presents a four-row density hierarchy table from longest known (Bertrand: [n, 2n]) to shortest open (Cramér: [x, x+(log x)^2]), contextualizing the open question. Key dates: Bertrand conjecture 1845, Chebyshev proof 1852, Erdős elementary proof 1932 via central binomial coefficients, Legendre conjecture c. 1800 (still open), Cramér conjecture 1936 (still open), Baker-Harman-Pintz record 2001.",
     "mathContext": "The central question: what is $\\inf\\{\\theta : \\text{every } [x, x+x^\\theta] \\text{ has a prime for large } x\\}$? Known: $\\leq 0.525$ (BHP). Bertrand gives $\\leq 1$. PNT predicts $h/\\ln x$ primes in $[x, x+h]$ for $h \\gg \\ln x$.",
     "significance": "supporting",
     "relatedConcepts": [
@@ -129,9 +129,9 @@
       "endLine": 226
     },
     "type": "insight",
-    "title": "Open Conjectures: Cramér (1936) and Legendre (1845)",
-    "content": "`cramer_conjecture` formalizes the 1936 conjecture: there exists C > 0 such that every prime gap p_{n+1} - p_n ≤ C·(ln p_n)^2. This captures the probabilistic heuristic that primes behave like random integers of density 1/ln x. Under RH, Cramér proved only the much weaker bound that gaps are O(√p·ln p); the O((ln p)^2) conjecture itself remains open, with or without RH. `legendre_conjecture` states: for every n ≥ 1, there exists a prime p with n^2 < p ≤ (n+1)^2. It has been open since 1845, yet only intervals of length ~ n^(2/3) (Ingham 1937) are proved unconditionally. `bertrand_vs_legendre_comparison` notes that Bertrand doesn't imply Legendre: the two are independent.",
-    "mathContext": "Cramér: $\\limsup_{n\\to\\infty} (p_{n+1}-p_n)/(\\log p_n)^2 \\leq 1$. Legendre: $\\forall n \\geq 1, \\exists p \\text{ prime}, n^2 < p \\leq (n+1)^2$. Best unconditional: Ingham (1937) gives primes in $[n^2, n^2 + n^{2/3+\\varepsilon}]$.",
+    "title": "Open Conjectures: Cramér (1936) and Legendre (c. 1800)",
+    "content": "`cramer_conjecture` formalizes the 1936 conjecture: there exists C > 0 such that every prime gap p_{n+1} - p_n ≤ C·(ln p_n)^2. This captures the probabilistic heuristic that primes behave like random integers of density 1/ln x. Under RH, Cramér proved only the much weaker bound that gaps are O(√p·ln p); the O((ln p)^2) conjecture itself remains open, with or without RH. `legendre_conjecture` states: for every n ≥ 1, there exists a prime p with n^2 < p ≤ (n+1)^2. It has been open for more than two centuries; unconditionally, the best known result (Baker–Harman–Pintz 2001) gives a prime in [n^2, n^2 + n^1.05] for large n, an interval slightly longer than Legendre's (length about 2n). `bertrand_vs_legendre_comparison` notes that Bertrand doesn't imply Legendre: the two are independent.",
+    "mathContext": "Cramér: $p_{n+1}-p_n = O((\\log p_n)^2)$, which is the form the axiom states (the sharper $\\limsup = 1$ version is a heuristic refinement). Legendre: $\\forall n \\geq 1, \\exists p \\text{ prime}, n^2 < p \\leq (n+1)^2$. Best unconditional: Baker–Harman–Pintz (2001) gives primes in $[n^2, n^2 + n^{1.05}]$ for large $n$.",
     "significance": "supporting",
     "relatedConcepts": [
       "Cramér conjecture",

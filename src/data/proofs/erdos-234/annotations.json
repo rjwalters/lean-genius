@@ -5,18 +5,18 @@
     "type": "concept",
     "range": {
       "startLine": 15,
-      "endLine": 30
+      "endLine": 29
     },
     "title": "Library Imports and Namespace",
     "content": "Imports Mathlib for prime enumeration (`Nat.Nth`), finite sets, real analysis (`Log.Basic`, `ExpDeriv`), and topology (`nhds`, `Filter.atTop`). Opens `Nat`, `Filter`, `Real`, `Set` namespaces.",
-    "mathContext": "The formalization uses `Nat.nth Nat.Prime` to enumerate primes, `Real.log` and `Real.exp` for the normalized gap and Cramér prediction, `Filter.Tendsto` with `atTop` for limits $\\lim_{N \\to \\infty}$, and `nhds` for topological convergence. Gallagher's conditional result uses an in-file hypothesis, `UniformHardyLittlewoodKTuples`; the Riemann Hypothesis is neither imported nor used.",
+    "mathContext": "The formalization uses `Nat.nth Nat.Prime` to enumerate primes, `Real.log` and `Real.exp` for the normalized gap and Cramér prediction, `Filter.Tendsto` with `atTop` for limits $\\lim_{N \\to \\infty}$, and `nhds` for topological convergence. Gallagher's conditional result uses an in-file hypothesis, `Erdos234.UniformHardyLittlewoodKTuples`; the Riemann Hypothesis is neither imported nor used.",
     "significance": "supporting",
     "relatedConcepts": [
       "Nat.nth",
       "Filter.Tendsto",
       "Real.log",
       "Real.exp",
-      "UniformHardyLittlewoodKTuples"
+      "Erdos234.UniformHardyLittlewoodKTuples"
     ],
     "prerequisites": [
       "Lean 4 basics",
@@ -29,8 +29,8 @@
     "proofId": "erdos-234",
     "type": "definition",
     "range": {
-      "startLine": 37,
-      "endLine": 44
+      "startLine": 35,
+      "endLine": 43
     },
     "title": "Prime Gaps and Normalized Gaps",
     "content": "Defines `nthPrime` via `Nat.nth Nat.Prime`, `primeGap` as $p_{n+1} - p_n$, and `normalizedGap` as $g_n / \\log n$ (with $0$ for $n \\leq 1$). The normalization by $\\log n$ is motivated by the Prime Number Theorem: the average gap near $p_n$ is approximately $\\log p_n \\approx \\log n$.",
@@ -53,8 +53,8 @@
     "proofId": "erdos-234",
     "type": "definition",
     "range": {
-      "startLine": 51,
-      "endLine": 56
+      "startLine": 49,
+      "endLine": 55
     },
     "title": "Counting Functions for Gap Distribution",
     "content": "Defines `countSmallNormGaps` as $\\#\\{n < N : g_n/\\log n < c\\}$ via `Finset.filter` on `Finset.range N`, and `gapProportion` as this count divided by $N$. These are the finite approximations to the density $f(c)$.",
@@ -76,8 +76,8 @@
     "proofId": "erdos-234",
     "type": "definition",
     "range": {
-      "startLine": 63,
-      "endLine": 76
+      "startLine": 61,
+      "endLine": 75
     },
     "title": "Erdős Problem 234 — The Conjecture",
     "content": "States `ErdosProblem234` as two conditions: (1) for every $c \\geq 0$, the limit $f(c) = \\lim_{N \\to \\infty} \\text{gapProportion}(N, c)$ exists, and (2) there exists a continuous function $f : \\mathbb{R} \\to \\mathbb{R}$ that equals this limit for all $c \\geq 0$. The conjecture is OPEN.",
@@ -100,8 +100,8 @@
     "proofId": "erdos-234",
     "type": "concept",
     "range": {
-      "startLine": 83,
-      "endLine": 141
+      "startLine": 81,
+      "endLine": 148
     },
     "title": "Basic Properties of the Density",
     "content": "Proves in Lean: `normalizedGap_nonneg` ($g_n/\\log n \\geq 0$), `countSmallNormGaps_zero` (no gaps below $0$), `gapProportion_zero` ($f_N(0) = 0$), `density_at_zero` ($f(0) = 0$), `gapProportion_nonneg` ($f_N(c) \\geq 0$), `gapProportion_le_one` ($f_N(c) \\leq 1$), `countSmallNormGaps_mono` and `density_monotone` ($c_1 \\leq c_2 \\implies f_N(c_1) \\leq f_N(c_2)$). Axiomatizes `density_at_infinity` ($f(c) \\to 1$ as $c \\to \\infty$).",
@@ -125,8 +125,8 @@
     "proofId": "erdos-234",
     "type": "definition",
     "range": {
-      "startLine": 153,
-      "endLine": 178
+      "startLine": 269,
+      "endLine": 297
     },
     "title": "Cramér's Exponential Model",
     "content": "Defines `cramerPrediction` as $f(c) = 1 - e^{-c}$ for $c \\geq 0$ (and $0$ for $c < 0$), following **Cramér's 1936 probabilistic model** where each integer $n$ is independently prime with probability $1/\\log n$. Proves `cramer_continuous` (continuity of the piecewise function) and `cramer_in_unit_interval` ($0 \\leq f(c) \\leq 1$ for $c \\geq 0$).",
@@ -149,12 +149,12 @@
     "proofId": "erdos-234",
     "type": "concept",
     "range": {
-      "startLine": 187,
-      "endLine": 202
+      "startLine": 299,
+      "endLine": 376
     },
     "title": "Gallagher's Conditional Result (1976)",
-    "content": "Defines `UniformHardyLittlewoodKTuples`, a uniform form of the Hardy–Littlewood prime $k$-tuples conjecture (the count of $n \\leq x$ with all $n + h$, $h \\in H$, prime is $\\mathfrak{S}(H)\\, x/(\\log x)^k$ up to a uniformly small error for $k$-element $H \\subseteq [0, \\Lambda \\log x]$). Axiomatizes **Gallagher's theorem**: assuming that conjecture, $\\lim_{N \\to \\infty} \\text{gapProportion}(N, c) = 1 - e^{-c}$ for all $c \\geq 0$. Then proves `gallagher_implies_conjecture`: the uniform $k$-tuples conjecture implies `ErdosProblem234`, since Cramér's prediction is continuous and matches the limit. Gallagher's hypothesis is an open conjecture; his result is not known to follow from the Riemann Hypothesis.",
-    "mathContext": "gallagher_conditional: UniformHardyLittlewoodKTuples $\\implies \\forall c \\geq 0, \\text{Tendsto}(\\text{gapProportion}(\\cdot, c), \\text{atTop}, \\text{nhds}(\\text{cramerPrediction}(c)))$. gallagher_implies_conjecture: UniformHardyLittlewoodKTuples $\\implies$ ErdosProblem234. Proof: the first conjunct uses `gallagher_conditional` to witness the limit; the second uses `cramerPrediction` as the continuous function (via `cramer_continuous`).",
+    "content": "Defines `Erdos234.UniformHardyLittlewoodKTuples`, a uniform form of the Hardy–Littlewood prime $k$-tuples conjecture (the count of $n \\leq x$ with all $n + h$, $h \\in H$, prime is $\\mathfrak{S}(H)\\, x/(\\log x)^k$ up to a uniformly small error for $k$-element $H \\subseteq [0, \\Lambda \\log x]$). Axiomatizes **Gallagher's theorem**: assuming that conjecture, $\\lim_{N \\to \\infty} \\text{gapProportion}(N, c) = 1 - e^{-c}$ for all $c \\geq 0$. Then proves `gallagher_implies_conjecture`: the uniform $k$-tuples conjecture implies `ErdosProblem234`, since Cramér's prediction is continuous and matches the limit. Gallagher's hypothesis is an open conjecture; his result is not known to follow from the Riemann Hypothesis.",
+    "mathContext": "gallagher_conditional: Erdos234.UniformHardyLittlewoodKTuples $\\implies \\forall c \\geq 0, \\text{Tendsto}(\\text{gapProportion}(\\cdot, c), \\text{atTop}, \\text{nhds}(\\text{cramerPrediction}(c)))$. gallagher_implies_conjecture: Erdos234.UniformHardyLittlewoodKTuples $\\implies$ ErdosProblem234. Proof: the first conjunct uses `gallagher_conditional` to witness the limit; the second uses `cramerPrediction` as the continuous function (via `cramer_continuous`).",
     "significance": "key",
     "relatedConcepts": [
       "Gallagher 1976",
@@ -173,8 +173,8 @@
     "proofId": "erdos-234",
     "type": "concept",
     "range": {
-      "startLine": 210,
-      "endLine": 220
+      "startLine": 378,
+      "endLine": 486
     },
     "title": "Partial Results: Small Gaps, Large Gaps, Average",
     "content": "Three axiomatized results: (1) `small_gaps_exist`: for any $\\varepsilon > 0$, infinitely many primes have $g_n < (1 + \\varepsilon) \\log p_n$ (Goldston–Pintz–Yıldırım, Maynard–Tao); (2) `large_gaps_exist`: normalized gaps are unbounded (Rankin 1938, improved by Ford–Green–Konyagin–Tao 2016, Maynard 2016); (3) `average_normalized_gap` tends to $1$ by PNT.",
@@ -199,8 +199,8 @@
     "proofId": "erdos-234",
     "type": "concept",
     "range": {
-      "startLine": 227,
-      "endLine": 248
+      "startLine": 491,
+      "endLine": 512
     },
     "title": "Additional Cramér Model Properties",
     "content": "Proves `cramer_at_zero` ($f(0) = 0$, by `simp`), `cramer_nonneg` ($f(c) \\geq 0$), `cramer_le_one` ($f(c) \\leq 1$), and `cramer_monotone` ($c_1 \\leq c_2 \\implies f(c_1) \\leq f(c_2)$, using $e^{-c_2} \\leq e^{-c_1}$ from `exp_le_exp`).",

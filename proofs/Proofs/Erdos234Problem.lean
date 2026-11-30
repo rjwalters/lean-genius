@@ -315,17 +315,17 @@ numbers", arXiv:math/0606408, Lecture 1.
 
 open Classical in
 /-- The number of `n ∈ [1, x]` such that `n + h` is prime for every `h ∈ H`. -/
-noncomputable def primeTupleCount (H : Finset ℕ) (x : ℕ) : ℕ :=
+noncomputable def Erdos234.primeTupleCount (H : Finset ℕ) (x : ℕ) : ℕ :=
   ((Finset.Icc 1 x).filter (fun n => ∀ h ∈ H, Nat.Prime (n + h))).card
 
 /-- `ν_H(p)`: the number of distinct residue classes mod `p` occupied by `H`. -/
-def residueClassCount (H : Finset ℕ) (p : ℕ) : ℕ := (H.image (· % p)).card
+def Erdos234.residueClassCount (H : Finset ℕ) (p : ℕ) : ℕ := (H.image (· % p)).card
 
 /-- The Hardy–Littlewood singular series
 `𝔖(H) = ∏_p (1 - ν_H(p)/p) · (1 - 1/p)^{-|H|}`.
 It vanishes exactly when `H` occupies every residue class modulo some prime
 (i.e. when `H` is not admissible). -/
-noncomputable def singularSeries (H : Finset ℕ) : ℝ :=
+noncomputable def Erdos234.singularSeries (H : Finset ℕ) : ℝ :=
   ∏' p : Nat.Primes,
     (1 - (residueClassCount H (p : ℕ) : ℝ) / ((p : ℕ) : ℝ)) /
       (1 - 1 / ((p : ℕ) : ℝ)) ^ H.card
@@ -337,11 +337,11 @@ For every `k ≥ 1` and every `Λ > 0`, the number of `n ≤ x` with `n + h` pri
 for all `h ∈ H` is `𝔖(H) · x / (log x)^k + o(x / (log x)^k)`, uniformly over all
 `k`-element sets `H ⊆ [0, Λ log x]`.
 
-This is the hypothesis of Gallagher (1976), who assumes the k-tuples asymptotic
-uniformly for shifts up to `h ∼ λ log N`. We state the uniformity with an
-additive error `ε · x / (log x)^k`, which implies Gallagher's relative form
-because `𝔖(H)` is bounded below on admissible `k`-tuples. -/
-def UniformHardyLittlewoodKTuples : Prop :=
+This is a slightly stronger, additive-error form of the hypothesis of Gallagher
+(1976), who assumes the k-tuples asymptotic uniformly for shifts up to
+`h ∼ λ log N`. The additive error `ε · x / (log x)^k` implies Gallagher's relative
+form because `𝔖(H)` is bounded below on admissible `k`-tuples. -/
+def Erdos234.UniformHardyLittlewoodKTuples : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∀ lam : ℝ, 0 < lam → ∀ ε : ℝ, 0 < ε →
     ∃ X : ℕ, ∀ x : ℕ, X ≤ x →
       ∀ H : Finset ℕ, H.card = k → (∀ h ∈ H, (h : ℝ) ≤ lam * Real.log (x : ℝ)) →
@@ -358,12 +358,12 @@ Axiomatized (the derivation — Gallagher's moment computation showing the
 singular series has average 1 — is not formalized here). The hypothesis is an
 open conjecture; it is not the Riemann Hypothesis. -/
 axiom gallagher_conditional :
-    UniformHardyLittlewoodKTuples →
+    Erdos234.UniformHardyLittlewoodKTuples →
     ∀ c ≥ 0, Tendsto (fun N => gapProportion N c) atTop (nhds (cramerPrediction c))
 
 /-- Gallagher's result establishes the conjecture conditional on a uniform
 Hardy–Littlewood prime k-tuples conjecture (not on RH). -/
-theorem gallagher_implies_conjecture (hHL : UniformHardyLittlewoodKTuples) :
+theorem gallagher_implies_conjecture (hHL : Erdos234.UniformHardyLittlewoodKTuples) :
     ErdosProblem234 := by
   constructor
   · intro c hc

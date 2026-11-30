@@ -47,8 +47,8 @@ long intervals. But as the interval shrinks, a fundamental question emerges:
 - 1845: Bertrand conjectured; verified for n ≤ 3,000,000
 - 1852: Chebyshev first proof
 - 1932: Erdős's elementary proof via central binomial coefficients
-- 1845: Legendre conjectured prime in [n², (n+1)²] — still open
-- 1920: Cramér conjectured max gap O((log p)²) — still open
+- c. 1800: Legendre conjectured prime in [n², (n+1)²] — still open
+- 1936: Cramér conjectured max gap O((log p)²) — still open
 - 2001: Baker-Harman-Pintz: x^(0.525) suffices for [x, x+h] to have a prime
 
 ### Key New Result: π(2^m) ≥ m
@@ -174,23 +174,23 @@ axiom bhp_short_interval (x : ℝ) (hx : x ≥ 1) (h : ℝ) (hh : h ≥ x ^ (0.5
 -- ============================================================
 
 /-- **Cramér's Conjecture (1936)** [OPEN]:
-    The maximal prime gap satisfies: limsup (p_{n+1} - p_n) / (log p_n)² ≤ 1.
+    Prime gaps satisfy p_{n+1} - p_n = O((log p_n)²), i.e. ≤ C·(log p_n)² for some C.
 
     Why an axiom? This is an OPEN PROBLEM. Supported by probabilistic heuristics
     (primes behave like random integers of density 1/log x). Under the Riemann
-    Hypothesis, Cramér proved gaps are O((log p)²). Unconditionally, only
-    Bertrand-type bounds are known. -/
+    Hypothesis, Cramér proved only the much weaker bound O(√p · log p); the conjecture
+    itself is open with or without RH. Unconditionally the best is O(p^0.525) (BHP). -/
 axiom cramer_conjecture :
     ∃ C : ℝ, C > 0 ∧
     ∀ n : ℕ, (Nat.nth Nat.Prime (n + 1) : ℝ) - Nat.nth Nat.Prime n ≤
              C * (Real.log (Nat.nth Nat.Prime n)) ^ 2
 
-/-- **Legendre's Conjecture (1845)** [OPEN]:
+/-- **Legendre's Conjecture (c. 1800)** [OPEN]:
     There is always a prime between n² and (n+1)².
 
-    Why an axiom? This is an OPEN PROBLEM. Known: prime in [n², n² + n^(2/3)]
-    (Ingham 1937); under RH, prime in [n², n² + n^(1/2+ε)].
-    The full conjecture (h = 2n+1) remains open. -/
+    Why an axiom? This is an OPEN PROBLEM. Known for large n: prime in [n², n² + n^1.05]
+    (Baker–Harman–Pintz 2001, x^0.525 at x = n²); under RH, [n², n² + O(n log n)].
+    Both are longer than the interval needed (h = 2n+1); the conjecture remains open. -/
 axiom legendre_conjecture (n : ℕ) (hn : n ≥ 1) :
     ∃ p : ℕ, Nat.Prime p ∧ n ^ 2 < p ∧ p ≤ (n + 1) ^ 2
 
@@ -297,7 +297,7 @@ questions in analytic number theory:
 1. **Proved (Bertrand, elementary)**: [n, 2n] always has a prime; π(n) ≥ log₂(n).
 2. **Proved (Baker-Harman-Pintz 2001)**: [x, x + x^0.525] always has a prime.
 3. **Proved under RH**: [x, x + x^(1/2+ε)] always has a prime.
-4. **Open (Legendre 1845)**: prime in [n², (n+1)²].
+4. **Open (Legendre, c. 1800)**: prime in [n², (n+1)²].
 5. **Open (Cramér 1936)**: maximal gap near p_n is O((log p_n)²).
 
 The gap between the best unconditional result (θ = 0.525) and the conjectured

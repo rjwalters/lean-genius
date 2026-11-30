@@ -12,7 +12,7 @@ Must k = o(log log n) for k-perfect numbers?
 
 ## Key Question
 If σ(n) = k·n, must k grow slower than log log n?
-Equivalently, is σ(n)/n = o(log log n)?
+Equivalently, is σ(n)/n = o(log log n) along k-perfect n? (False for general n: Gronwall.)
 
 ## Related
 Guy suggested finitely many k-perfect numbers for each k ≥ 3.
