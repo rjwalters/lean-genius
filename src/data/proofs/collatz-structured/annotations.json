@@ -9,7 +9,7 @@
     "type": "concept",
     "title": "Module Overview: Collatz for Structured Values",
     "content": "The Collatz conjecture \u2014 proposed by Lothar Collatz in 1937 and still unsolved \u2014 asks whether every positive integer eventually reaches 1 under the map $f(n) = n/2$ (even) or $3n+1$ (odd). Despite its elementary statement, the problem has resisted all proof attempts. Conway (1972) showed that generalizations are undecidable, and Tao (2019) proved the strongest partial result: almost all orbits attain almost bounded values.\n\nThis formalization proves the conjecture for an important infinite family: all numbers of the form $2^m \\cdot n$ where $n$ has been computationally verified. The approach separates the problem into (1) the trivial case of powers of 2 (pure halving), (2) closure under multiplication by powers of 2, and (3) computational verification of specific odd starting values via `native_decide`. The full conjecture is stated as an axiom.",
-    "mathContext": "The Collatz conjecture: $\\forall n \\geq 1,\\, \\exists k \\in \\mathbb{N},\\, f^{(k)}(n) = 1$. Verified for all $n < 2^{68} \\approx 2.95 \\times 10^{20}$. The file proves $\\text{ReachesOne}(2^m \\cdot n)$ for each verified $n \\in \\{1, 3, 5, 6, 7, 9, 27\\}$ and all $m \\geq 0$.",
+    "mathContext": "The Collatz conjecture: $\\forall n \\geq 1,\\, \\exists k \\in \\mathbb{N},\\, f^{(k)}(n) = 1$. Verified for all $n < 2^{71} \\approx 2.36 \\times 10^{21}$ (Barina 2025). The file proves $\\text{ReachesOne}(2^m \\cdot n)$ for each verified $n \\in \\{1, 3, 5, 6, 7, 9, 27\\}$ and all $m \\geq 0$.",
     "significance": "key",
     "relatedConcepts": [
       "Collatz conjecture",

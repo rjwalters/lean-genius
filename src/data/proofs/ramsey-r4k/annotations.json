@@ -57,7 +57,7 @@
     },
     "type": "concept",
     "title": "Binomial Upper Bound: R(4,k) ≤ C(k+2,3) via ramseyUpperBound",
-    "content": "The function ramseyUpperBound r s = C(r+s-2, r-1) encodes the classical upper bound R(r,s) ≤ C(r+s-2, r-1), which follows from the Pascal recursion R(r,s) ≤ R(r-1,s) + R(r,s-1) and the binomial identity C(n,k) + C(n,k+1) = C(n+1,k+1). For r=4: ramseyUpperBound 4 k = C(k+2, 3). Concrete values: R(4,3) ≤ 10 (exact: 9), R(4,4) ≤ 20 (exact: 18), R(4,5) ≤ 35 (exact: 25), R(4,6) ≤ 56 (best known: 36-41), R(4,7) ≤ 84 (best known: 43-61). The gap between the binomial bound and exact values grows with k. The theorem ramseyUpperBound_mono_s proves the bound is monotone in s using Nat.choose_mono.",
+    "content": "The function ramseyUpperBound r s = C(r+s-2, r-1) encodes the classical upper bound R(r,s) ≤ C(r+s-2, r-1), which follows from the Pascal recursion R(r,s) ≤ R(r-1,s) + R(r,s-1) and the binomial identity C(n,k) + C(n,k+1) = C(n+1,k+1). For r=4: ramseyUpperBound 4 k = C(k+2, 3). Concrete values: R(4,3) ≤ 10 (exact: 9), R(4,4) ≤ 20 (exact: 18), R(4,5) ≤ 35 (exact: 25), R(4,6) ≤ 56 (best known: 36-40), R(4,7) ≤ 84 (best known: 49-58). The gap between the binomial bound and exact values grows with k. The theorem ramseyUpperBound_mono_s proves the bound is monotone in s using Nat.choose_mono.",
     "mathContext": "$R(r,s) \\leq \\binom{r+s-2}{r-1}$; for $r=4$: $R(4,k) \\leq \\binom{k+2}{3} = \\frac{k(k+1)(k+2)}{6}$. Concrete gap: $R(4,5) = 25 \\ll 35 = \\binom{7}{3}$.",
     "significance": "key",
     "relatedConcepts": [
@@ -157,7 +157,7 @@
     "type": "insight",
     "title": "Cubic Upper Bound: R(4,k) ≤ (k+2)³",
     "content": "The theorem r4k_cubic_upper proves R(4,k) ≤ (k+2)³ by the chain: ramseyUpperBound 4 k = C(k+2,3) ≤ (k+2)³. The bound C(n,3) ≤ n³ is proved by induction using choose_le_pow_three: base case is trivial; inductive step applies the identity C(n+1,3) = C(n,2) + C(n,3), then choose_le_pow_two (C(n,2) ≤ n²) and the inductive hypothesis to bound n² + n³ ≤ (n+1)³ via nlinarith. The cubic growth O(k³) is weaker than the best known upper bound O(k³/log²k) from Ajtai-Komlos-Szemeredi (1980), but it is a clean formal result. The theorem r4k_bound_ge_k proves the complementary lower linear bound C(k+2,3) ≥ k via the Pascal decomposition C(k+2,3) = C(k+1,2) + C(k+1,3) ≥ C(k+1,2) = k + C(k,2) ≥ k.",
-    "mathContext": "$R(4,k) \\leq \\binom{k+2}{3} \\leq (k+2)^3$; the formal bound is $O(k^3)$. Best known: $R(4,k) = O(k^3 / \\log^2 k)$ (AKS 1980). Lower bound: $R(4,k) \\geq \\Omega(k^{5/2}/\\log^2 k)$ (probabilistic method).",
+    "mathContext": "$R(4,k) \\leq \\binom{k+2}{3} \\leq (k+2)^3$; the formal bound is $O(k^3)$. Best known: $R(4,k) = O(k^3 / \\log^2 k)$ (AKS 1980). Lower bound: $R(4,k) = \\Omega(k^3/\\log^4 k)$ (Mattheus-Verstraete 2024).",
     "significance": "key",
     "relatedConcepts": [
       "cubic growth rate",
