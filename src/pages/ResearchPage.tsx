@@ -247,7 +247,7 @@ export function ResearchPage() {
             >
               Learn
             </Link>
-            <span className="text-sm text-annotation font-medium">
+            <span className="text-sm text-annotation font-medium" aria-current="page">
               Research
             </span>
             <a

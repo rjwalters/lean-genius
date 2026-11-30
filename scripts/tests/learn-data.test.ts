@@ -16,6 +16,11 @@
  * No test framework is installed in this repo; this is a self-contained tsx
  * script that exits non-zero if any check fails (mirrors scripts/tests/*).
  *
+ * Excerpts are pinned to exact line numbers in the Lean files, so an unrelated
+ * edit to a quoted proof makes this fail. For that reason it is NOT part of
+ * `make test`: run it by hand after editing src/data/learn.ts or a quoted Lean
+ * file, and re-pin the line numbers if the excerpt merely moved.
+ *
  * Run: pnpm test:learn-data
  */
 
@@ -26,7 +31,10 @@ import {
   LEARN_SECTIONS,
   PRIMER_STEPS,
   TACTICS,
+  TACTICS_INTRO,
   TRACKS,
+  TRACKS_INTRO,
+  PRIMER_INTRO,
   EXTERNAL_RESOURCES,
   type LeanExcerpt,
 } from '../../src/data/learn'
@@ -95,6 +103,23 @@ checkUnique('TRACKS', TRACKS.map((t) => t.id))
 checkUnique('PRIMER_STEPS', PRIMER_STEPS.map((s) => s.id))
 checkUnique('TACTICS', TACTICS.map((t) => t.name))
 
+// --- counts stated in prose ------------------------------------------------
+
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+  'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
+
+function checkStatedCount(label: string, text: string, count: number): void {
+  const word = NUMBER_WORDS[count]
+  check(
+    word !== undefined && text.toLowerCase().includes(word),
+    `${label}: text does not say "${word ?? count}" but there are ${count} items`
+  )
+}
+
+checkStatedCount('PRIMER_INTRO', PRIMER_INTRO, PRIMER_STEPS.length)
+checkStatedCount('TRACKS_INTRO', TRACKS_INTRO, TRACKS.length)
+checkStatedCount('TACTICS_INTRO', TACTICS_INTRO, TACTICS.length)
+
 // --- tracks ----------------------------------------------------------------
 
 const featured: string[] = []
@@ -114,6 +139,13 @@ for (const track of TRACKS) {
   }
 }
 checkUnique('featured entries', featured)
+
+// The first track is read in order: the import-free file comes first.
+check(
+  TRACKS[0]?.entries[0]?.slug === 'russell-1-plus-1' && TRACKS[0]?.entries[1]?.slug === 'sqrt2-examples',
+  'first track must start with russell-1-plus-1, then sqrt2-examples'
+)
+check(TACTICS.some((t) => t.name === 'by_cases'), 'glossary has no by_cases entry')
 
 // --- excerpts --------------------------------------------------------------
 

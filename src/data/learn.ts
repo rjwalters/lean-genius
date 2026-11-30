@@ -11,7 +11,8 @@
  *   - Every Lean excerpt is copied verbatim from `file`, starting at
  *     `startLine`. `pnpm test:learn-data` re-checks slugs, statuses and
  *     excerpts against the repository, so run it after editing this file or
- *     any Lean file quoted here.
+ *     any Lean file quoted here. It pins exact line numbers, so it is run by
+ *     hand and is not part of `make test`.
  */
 
 export type LearnStatus = 'verified' | 'axiomatized'
@@ -99,7 +100,7 @@ export const WELCOME = {
   lead:
     'This page is for you if you know some mathematics, roughly strong high school to undergraduate, and little or no Lean. It shows you how to read a formal proof, then points you to entries in the gallery that are good places to start.',
   paragraphs: [
-    'Lean is a programming language in which you can state a theorem and write its proof so precisely that a computer can check every step. Every proof on this site has been checked by Lean. What that check does and does not guarantee is worth understanding, and there is a section on it below.',
+    'Lean is a programming language in which you can state a theorem and write its proof so precisely that a computer can check every step. The proofs on this site are written in Lean and checked by it; each entry\'s status says how far that check goes. What that check does and does not guarantee is worth understanding, and there is a section on it below.',
     'The proofs and annotations on this site were produced with AI assistance and machine-checked by Lean. Lean checks the proofs; nothing checks the annotations in the same way, and they can contain mistakes. Where we know an entry has a rough edge, the note beside it on this page says so.',
   ],
 }
@@ -168,7 +169,7 @@ export const PRIMER_STEPS: PrimerStep[] = [
     id: 'statement',
     heading: 'A theorem statement, read as a sentence',
     body: [
-      '`theorem` is followed by a name, then a colon, then the statement, then `:=` and the proof. Ignore the proof at first and read only what sits between the first `:` and the `:=`. Here: for every natural number n, there exists a natural number p such that p is prime and p > n. That is Euclid\'s theorem that the primes are unbounded.',
+      '`theorem` is followed by a name, then the statement, then `:=` and the proof. The statement is everything between the theorem\'s name and the `:=`. Bracketed items before the main colon are the givens, and what follows that colon is the claim. Ignore the proof at first and read only the statement. This one has no givens, so the claim is the whole of it: for every natural number n, there exists a natural number p such that p is prime and p > n. That is Euclid\'s theorem that the primes are unbounded.',
       'Symbols to learn first: ∀ for all, ∃ there exists, ∧ and, ∨ or, ¬ not, → implies, ↔ if and only if, ∣ divides.',
     ],
     excerpt: {
@@ -179,15 +180,15 @@ export const PRIMER_STEPS: PrimerStep[] = [
   },
   {
     id: 'hypotheses',
-    heading: 'Hypotheses before the colon, goal after it',
+    heading: 'Givens before the main colon, claim after it',
     body: [
-      'Most theorems put their assumptions in brackets before the colon. `{n : Nat}` in curly braces is an implicit argument: Lean works out which n is meant from context. `(h : Even n)` is a hypothesis: h is a proof that n is even. What comes after the final colon, `Odd (n + 1)`, is the goal, the thing to be shown. So this line says: given a proof h that n is even, n + 1 is odd.',
+      'The same rule, now with givens. The statement runs from the name `succ_even_is_odd` to the `:=`. The colons inside the brackets belong to the givens; the main colon is the one outside every bracket. Before it, `{n : Nat}` in curly braces is an implicit argument: Lean works out which n is meant from context. `(h : Even n)` is a hypothesis: h is a proof that n is even. After the main colon comes the claim, `Odd (n + 1)`, which Lean calls the goal. So this line says: given a proof h that n is even, n + 1 is odd.',
       'While a proof runs, Lean keeps exactly this picture: a list of named hypotheses, and a goal written after the symbol ⊢. On a proof page, click a line to see its annotation in the side panel.',
     ],
     excerpt: {
       ...SQRT2_AXIOMS,
       startLine: 72,
-      code: '/-- Successor of an even number is odd -/\ntheorem succ_even_is_odd {n : Nat} (h : Even n) : Odd (n + 1) := by\n  obtain ⟨k, hk⟩ := h\n  use k\n  omega',
+      code: '/-- Successor of an even number is odd -/\ntheorem succ_even_is_odd {n : Nat} (h : Even n) : Odd (n + 1) := by',
     },
   },
   {
@@ -222,7 +223,7 @@ export const PRIMER_STEPS: PrimerStep[] = [
     body: [
       'A proof can finish by naming a library theorem whose statement matches the goal. Here `exact irrational_sqrt_two` closes the goal with Mathlib\'s own proof that √2 is irrational. This is legitimate and fully checked, but the one line hides the construction of the real numbers, the definition of square root and of `Irrational`, and the argument itself.',
       'Compare the entry "Square Root of 2 is Irrational (From Axioms)", which spends about 120 lines building even and odd and the contradiction by hand, and proves a statement about natural numbers a, b with a² = 2b² rather than about the real number √2. Reading the two side by side is the quickest way to see the difference between using the library and doing the proof.',
-      'Names like `Nat.dvd_factorial` follow a convention: a namespace, then a description of the conclusion. You can look them up in the Mathlib documentation or with Loogle; both are linked at the end of this page.',
+      'Library names follow a convention: they describe the conclusion, often after a namespace. `irrational_sqrt_two` in the excerpt above says what it proves. `Nat.dvd_factorial`, which appears in the `exact` example in the glossary below, is a fact about natural numbers (`Nat`) whose conclusion is that something divides a factorial. You can look such names up in the Mathlib documentation or with Loogle; both are linked at the end of this page.',
     ],
     excerpt: {
       ...SQRT2_MATHLIB,
@@ -244,17 +245,8 @@ export const TRACKS: Track[] = [
     id: 'first-proofs',
     title: 'Your first Lean proofs',
     blurb:
-      'Start here if you have never read Lean. Four short files that use almost no library machinery: you meet `theorem`, `by`, `intro`, `exact`, `rfl`, `induction` and `decide` one at a time, on statements you already believe.',
+      "Four files to read in order. The first imports nothing, and the second needs only Mathlib's tactics and three basic order lemmas; the last two build on Mathlib's definitions and lemmas (primes and factorials) and, in Königsberg, Mathlib's graph theory.",
     entries: [
-      {
-        slug: 'sqrt2-examples',
-        title: 'Basic Lean Examples',
-        youWillLearn:
-          'Why a square is never negative and why implications chain, while learning to read a 48-line file tactic by tactic (`by_cases`, `push_neg`, `calc`, `intro`, `apply`, `exact`).',
-        status: 'verified',
-        caveat:
-          'The address says "sqrt2", but the file contains nothing about the square root of 2. It is a two-theorem tactic warm-up.',
-      },
       {
         slug: 'russell-1-plus-1',
         title: "Russell's 1+1=2",
@@ -263,6 +255,15 @@ export const TRACKS: Track[] = [
         status: 'verified',
         caveat:
           'Several annotations are attached about a dozen lines above the code they describe. For example, the note on the definition of addition sits on line 47, and `add` is on lines 59-61. The text is accurate; look a little further down for the matching Lean.',
+      },
+      {
+        slug: 'sqrt2-examples',
+        title: 'Basic Lean Examples',
+        youWillLearn:
+          'Why a square is never negative and why implications chain, while learning to read a 48-line file tactic by tactic (`by_cases`, `push_neg`, `calc`, `intro`, `apply`, `exact`).',
+        status: 'verified',
+        caveat:
+          'The address says "sqrt2", but the file contains nothing about the square root of 2. It is a two-theorem tactic warm-up. Start with `imp_trans`; `square_nonneg` above it is harder.',
       },
       {
         slug: 'infinitude-primes',
@@ -410,7 +411,7 @@ export const TRACKS: Track[] = [
           'The (G+1)!+2, …, (G+1)!+(G+1) construction of arbitrarily long prime-free runs, and how to pick "the least prime above" and "the greatest prime below" in Lean with `Nat.find` and `Nat.findGreatest`.',
         status: 'verified',
         caveat:
-          'Noticeably harder than the rest of the track (a 45-line main proof). The header and first annotation are written as a research note, which reads oddly if you arrive from here; skip to the construction.',
+          'Noticeably harder than the rest of the track (a 45-line main proof). The header and first annotation read like working notes; skip to the construction.',
       },
     ],
   },
@@ -468,7 +469,7 @@ export const TRACKS: Track[] = [
         slug: 'sqrt2-irrational',
         title: 'Irrationality of Square Roots',
         youWillLearn:
-          'The same theorem as "Square Root of 2 is Irrational (From Axioms)", but now about the actual real number √2 and in one line (`exact irrational_sqrt_two`), plus how the result generalises to √n for every non-square n via `decide`.',
+          'The same theorem as "Square Root of 2 is Irrational (From Axioms)", but now about the actual real number √2 and in one line (`exact irrational_sqrt_two`), plus the general statement for √n, which takes "n is not a perfect square" as a hypothesis; `decide` is used to check that particular numbers such as 6 are not squares.',
         status: 'verified',
         caveat:
           'Several annotations narrate the classical proof step by step and mention lemmas such as `even_of_even_sq` that are not in this file; here the main theorem is a library citation. The middle section of tactic examples is unrelated to √2.',
@@ -530,7 +531,7 @@ export const TRACKS: Track[] = [
         slug: 'platonic-solids',
         title: 'The Number of Platonic Solids',
         youWillLearn:
-          'Why (p−2)(q−2) < 4 leaves exactly five regular solids, and two reading lessons: `native_decide` trusts the compiler (it shows up as the axiom `Lean.ofReduceBool`), and the headline theorem only counts a hand-written list.',
+          'Why (p−2)(q−2) < 4 leaves exactly five regular solids, and two reading lessons: `native_decide` trusts the compiler (`#print axioms` then lists an extra axiom for it), and the headline theorem only counts a hand-written list.',
         status: 'axiomatized',
         caveat:
           'Counted as 1 axiom because `number_of_platonic_solids` is closed by `native_decide`. The step from actual polyhedra to the inequality (via Euler\'s formula) is explained in comments and not formalized. The file header still says "No axioms beyond Mathlib".',
@@ -562,7 +563,7 @@ export const TRACKS: Track[] = [
 // ---------------------------------------------------------------------------
 
 export const TACTICS_INTRO =
-  'A tactic is one instruction inside a `by` block. These eighteen cover most of what you will meet in the entries above. Each has the sentence a mathematician would write at that point, and a real use from the gallery.'
+  'A tactic is one instruction inside a `by` block. These nineteen cover most of what you will meet in the entries above. Each has the sentence a mathematician would write at that point, and a real use from the gallery.'
 
 export const TACTICS: Tactic[] = [
   {
@@ -676,6 +677,17 @@ export const TACTICS: Tactic[] = [
     },
   },
   {
+    name: 'by_cases',
+    plain:
+      'Splits the proof in two on a proposition you choose: one case where it holds and one where it does not. `by_cases h : P` gives the first case the hypothesis `h : P` and the second the hypothesis `h : ¬P`, and you prove the goal in each. Unlike `cases`, it needs no existing hypothesis to split on.',
+    analogy: '"Either n ≥ 0 or n < 0. In the first case ... In the second case ..."',
+    example: {
+      ...SQRT2_MATHLIB,
+      startLine: 89,
+      code: 'theorem int_sq_nonneg (n : ℤ) : 0 ≤ n^2 := by\n  -- Split into cases: n ≥ 0 or n < 0\n  by_cases h : 0 ≤ n\n  · -- Case: n ≥ 0\n    exact sq_nonneg n\n  · -- Case: n < 0\n    push_neg at h',
+    },
+  },
+  {
     name: 'induction',
     plain:
       'Proof by induction on a natural number, or on any inductively defined object. It creates a base case `zero` and a step case `succ n ih`, where `ih` is the induction hypothesis for n.',
@@ -772,7 +784,7 @@ export const TACTICS: Tactic[] = [
 export const TRUST_PARAGRAPHS: TrustParagraph[] = [
   {
     heading: 'Status',
-    body: 'Every entry on this site carries a status. "Verified" means the Lean file compiles with nothing left open: no `sorry`, no added axioms, no assumptions tucked into structures. "Axiomatized" means the argument is checked, but only relative to assumptions the entry states. Other statuses you may see (pending, open-question, disputed) mark work that is not a finished proof. Badges describe the kind of entry, for example Original Proof, Mathlib (the main result comes from the library), Learning Example or Axiomatized.',
+    body: 'Every entry on this site carries a status. "Verified" means the Lean file compiles with nothing left open: no `sorry`, no added axioms, no assumptions tucked into structures. "Axiomatized" means the argument is checked, but only relative to assumptions the entry states. Other statuses mark work that is not a finished proof. Badges describe the kind of entry, for example Original Proof, Mathlib (the main result comes from the library), Learning Example or Axiomatized.',
   },
   {
     heading: 'Axioms and sorry',

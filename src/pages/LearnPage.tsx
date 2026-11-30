@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, GraduationCap, Info } from 'lucide-react'
 import { Github } from '@/components/icons/Github'
@@ -26,6 +26,20 @@ const SECTION_CLASS = 'max-w-4xl mx-auto px-4 sm:px-6 pb-14 scroll-mt-6'
 const EYEBROW_CLASS = 'text-sm font-semibold uppercase tracking-wide text-muted-foreground'
 
 export function LearnPage() {
+  // This page is lazy-loaded, so the browser looks for the #fragment before the
+  // sections exist. Scroll to it once the page has mounted.
+  useEffect(() => {
+    const hash = window.location.hash
+    if (hash.length < 2) return
+    let id = hash.slice(1)
+    try {
+      id = decodeURIComponent(id)
+    } catch {
+      // Malformed escape: fall back to the raw fragment.
+    }
+    document.getElementById(id)?.scrollIntoView()
+  }, [])
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -90,7 +104,9 @@ export function LearnPage() {
             {LEARN_SECTIONS.map((section, index) => (
               <li key={section.id}>
                 <a href={`#${section.id}`} className="text-annotation hover:underline">
-                  <span className="text-muted-foreground tabular-nums mr-2">{index + 1}.</span>
+                  <span aria-hidden="true" className="text-muted-foreground tabular-nums mr-2">
+                    {index + 1}.
+                  </span>
                   {section.title}
                 </a>
               </li>
@@ -375,6 +391,7 @@ function EntryCard({ entry }: { entry: TrackEntry }) {
         <a
           href="#verified"
           title={status.title}
+          aria-label={`${status.label}: what this status means`}
           className={`shrink-0 px-2 py-0.5 rounded text-xs font-medium ${status.className}`}
         >
           {status.label}
