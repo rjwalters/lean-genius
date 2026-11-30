@@ -6,7 +6,7 @@
   "tier": "A",
   "path": "full",
   "problemStatement": {
-    "formal": "RiemannHypothesis \\implies |M(x)| = O(\\sqrt{x})",
+    "formal": "RiemannHypothesis \\implies |M(x)| = O(x^{1/2+\\varepsilon}) \\text{ for every } \\varepsilon > 0",
     "plain": "The Riemann Hypothesis implies various consequences for prime distribution, including bounds on the Mertens function M(x), Chebyshev functions theta(x) and psi(x), and prime gaps.",
     "whyMatters": [
       "Central conjecture in number theory",
@@ -54,7 +54,7 @@
       {"name": "vonMangoldt_zero", "type": "theorem", "description": "Lambda(0) = 0"},
       {"name": "chebyshevPsi_step", "type": "theorem", "description": "psi(n+1) = psi(n) + Lambda(n+1)"},
       {"name": "zeta_two_eq_pi_sq_div_six", "type": "theorem", "description": "zeta(2) = pi^2/6 (Basel problem)"},
-      {"name": "rh_implies_mertens_bound", "type": "axiom", "description": "RH implies |M(x)| = O(sqrt(x))"},
+      {"name": "rh_implies_mertens_bound", "type": "axiom", "description": "RH implies |M(x)| = O(x^(1/2+eps)) for every eps > 0 (statement corrected 2026-11-30; the earlier O(sqrt(x)) form is not implied by RH)"},
       {"name": "rh_implies_psi_bound", "type": "axiom", "description": "RH implies psi(x) = x + O(sqrt(x) log^2 x)"}
     ],
     "insights": [

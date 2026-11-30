@@ -37,7 +37,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. (The Lean FRO an
 Mathlib Initiative statement of 21 November certifies the Riemann Hypothesis
 statement and proof only; it does not mention Dirichlet L-functions.) As of
 30 November 2026 there is no human-readable proof and no peer-reviewed paper; a
-Polymath project is working to extract one. The result does not cover Dedekind,
+Polymath-style project announced on 24 November 2026 aims to extract one. The result does not cover Dedekind,
 Hecke or general automorphic L-functions.
 
 This file does not import that proof. Here GRH is a `Prop` (`GRH`) that appears as a

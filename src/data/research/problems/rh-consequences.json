@@ -6,7 +6,7 @@
   "tier": "B",
   "path": "full",
   "problemStatement": {
-    "formal": "\\text{RH} \\implies |M(x)| = O(\\sqrt{x})",
+    "formal": "\\text{RH} \\implies |M(x)| = O(x^{1/2+\\varepsilon}) \\text{ for every } \\varepsilon > 0",
     "plain": "Formalize consequences of the Riemann Hypothesis, including bounds on the Mertens function, prime gaps, and Chebyshev functions.",
     "whyMatters": [
       "RH is the central open problem in analytic number theory, and its conditional consequences are important even without proving RH.",

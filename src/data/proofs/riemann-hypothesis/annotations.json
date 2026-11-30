@@ -29,8 +29,8 @@
       "endLine": 81
     },
     "type": "insight",
-    "title": "A 166-Year-Old Problem and Its 2026 Formal Proof",
-    "content": "The Riemann Hypothesis was first stated by Bernhard Riemann in 1859 in his only paper on number theory: 'On the Number of Primes Less Than a Given Magnitude.' In just 8 pages, Riemann revolutionized our understanding of prime numbers.\n\nIn 2000, the Clay Mathematics Institute designated RH as one of seven Millennium Prize Problems, offering $1 million for its resolution.\n\nOn 20 November 2026 Levent Alpöge (Anthropic) released a Lean 4 formal proof, developed with Claude, of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative certified that the statement (Mathlib's `RiemannHypothesis`) and its proof are correct. As of 30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath project is working to extract one. The result does not cover Dedekind, Hecke or general automorphic L-functions, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof.",
+    "title": "A 167-Year-Old Problem and Its 2026 Formal Proof",
+    "content": "The Riemann Hypothesis was first stated by Bernhard Riemann in 1859 in his only paper on number theory: 'On the Number of Primes Less Than a Given Magnitude.' In just 8 pages, Riemann revolutionized our understanding of prime numbers.\n\nIn 2000, the Clay Mathematics Institute designated RH as one of seven Millennium Prize Problems, offering $1 million for its resolution.\n\nOn 20 November 2026 Levent Alpöge (Anthropic) released a Lean 4 formal proof, developed with Claude, of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative certified that the statement (Mathlib's `RiemannHypothesis`) and its proof are correct. As of 30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath-style project announced on 24 November 2026 aims to extract one. The result does not cover Dedekind, Hecke or general automorphic L-functions, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof.",
     "mathContext": "RH: If $\\zeta(s) = 0$ and $0 < \\text{Re}(s) < 1$, then $\\text{Re}(s) = 1/2$.",
     "significance": "key",
     "relatedConcepts": [
@@ -273,7 +273,7 @@
     },
     "type": "concept",
     "title": "Selberg's Positive Proportion (1942)",
-    "content": "**Selberg proved**: A positive proportion of all zeros lie on the critical line. This was refined:\n- Levinson (1974): >1/3 of zeros\n- Conrey (1989): >40% of zeros\n\nThese results suggest RH is likely true - if there were zeros off the line, we'd expect to have found one by now.",
+    "content": "**Selberg proved**: A positive proportion of all zeros lie on the critical line. This was refined:\n- Levinson (1974): >1/3 of zeros\n- Conrey (1989): >40% of zeros\n\nBefore the 2026 formal proof, these results were read as evidence that RH is likely true; they remain theorems proved without assuming RH.",
     "mathContext": "$\\liminf_{T \\to \\infty} \\frac{N_0(T)}{N(T)} > 0.40$\n\nwhere $N_0(T)$ = zeros on critical line, $N(T)$ = all zeros with $|\\text{Im}(s)| \\leq T$",
     "significance": "key",
     "relatedConcepts": [
@@ -295,7 +295,7 @@
     },
     "type": "insight",
     "title": "Computational Verification",
-    "content": "The first 10^13 (ten trillion) zeros of ζ(s) have been verified to lie on the critical line. The first zero is at s = 1/2 + 14.134725...i.\n\nWhile this provides strong evidence for RH, it cannot prove it - infinitely many zeros remain unverified. Some conjectures have counterexamples only at astronomically large values.",
+    "content": "The first 10^13 (ten trillion) zeros of ζ(s) have been verified to lie on the critical line. The first zero is at s = 1/2 + 14.134725...i.\n\nA finite computation of this kind is evidence for RH but cannot prove it - infinitely many zeros remain unchecked, and some conjectures have counterexamples only at astronomically large values. Before the 2026 formal proof, this was the main direct evidence.",
     "mathContext": "First zero: $s = \\frac{1}{2} + 14.134725141734693790...i$",
     "significance": "supporting",
     "relatedConcepts": [
@@ -364,7 +364,7 @@
       "endLine": 396
     },
     "type": "definition",
-    "title": "What We Know After 166 Years",
+    "title": "What We Know After 167 Years",
     "content": "**Proven without RH**:\n- Trivial zeros at -2, -4, -6, ...\n- No zeros for Re(s) ≥ 1\n- Infinitely many zeros on Re(s) = 1/2\n- >40% of zeros on critical line\n- First 10^13 zeros verified\n\n**Equivalent to RH**:\n- Robin's inequality\n- Mertens bound\n- Prime counting error O(√x log x)\n\n**Not proved in this file**: that ALL zeros are on the critical line (RH itself). A Lean 4 formal proof was released on 20 November 2026; as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper, and this file does not import the formal proof.",
     "mathContext": "Posed in 1859. $1M Clay prize (not awarded as of 30 November 2026). Lean 4 formal proof released 20 November 2026; not imported here.",
     "significance": "key",
@@ -625,7 +625,7 @@
     "range": { "startLine": 3664, "endLine": 3800 },
     "type": "concept",
     "title": "Conrey's Proportion of Zeros on the Critical Line",
-    "content": "Part XLI tracks the historical improvement in the proven proportion κ of zeros lying exactly on Re(s)=1/2: Hardy (1914, infinitely many), Selberg (1942, positive proportion), Levinson (1974, κ≥1/3, `levinson_one_third`), and Conrey (1989, κ≥2/5, axiom `conrey_two_fifths`) — still the record as of this writing. `critical_line_gap` computes the remaining gap to RH's prediction κ=1 as exactly 3/5=60%, and `conrey_improvement` notes the 15-year effort behind the 1/3→2/5 improvement (mollifier length plus Kloosterman-sum estimates) amounted to only 1/15 ≈ 6.67 percentage points.",
+    "content": "Part XLI tracks the historical improvement in the proven proportion κ of zeros lying exactly on Re(s)=1/2: Hardy (1914, infinitely many), Selberg (1942, positive proportion), Levinson (1974, κ≥1/3, `levinson_one_third`), and Conrey (1989, κ≥2/5, axiom `conrey_two_fifths`) — since improved slightly, to just over 5/12 ≈ 41.7% (Pratt, Robles, Zaharescu and Zeindler, 2020); the file formalizes the 2/5 milestone. `critical_line_gap` computes the remaining gap to RH's prediction κ=1 as exactly 3/5=60%, and `conrey_improvement` notes the 15-year effort behind the 1/3→2/5 improvement (mollifier length plus Kloosterman-sum estimates) amounted to only 1/15 ≈ 6.67 percentage points.",
     "mathContext": "$\\kappa = \\liminf_{T\\to\\infty} N_0(T)/N(T)$. Conrey: $\\kappa \\geq 2/5$. Gap to RH: $1-2/5 = 3/5$.",
     "significance": "key",
     "relatedConcepts": ["Conrey's theorem", "Levinson's method", "critical line proportion", "mollifiers"],

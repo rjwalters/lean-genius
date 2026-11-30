@@ -45,8 +45,8 @@ On 20 November 2026 Levent Alpöge (Anthropic) released a Lean 4 formal proof, d
 with Claude, of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for
 Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative certified
 that the statement (Mathlib's `RiemannHypothesis`) and its proof are correct. As of
-30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath
-project is working to extract one. The result does not cover Dedekind, Hecke or general
+30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath-style
+project announced on 24 November 2026 aims to extract one. The result does not cover Dedekind, Hecke or general
 automorphic L-functions, and the Clay Millennium Prize has not been awarded. This file
 does not import that proof.
 
@@ -6603,9 +6603,9 @@ structure ArtinPrimitiveRoot where
   conditionalOn : String
 
 def artinExamples : List ArtinPrimitiveRoot := [
-  ⟨2, "C_Artin ≈ 0.3739", "GRH (Hooley 1967)"⟩,
-  ⟨3, "C_Artin ≈ 0.3739", "GRH (Hooley 1967)"⟩,
-  ⟨10, "C_Artin · correction", "GRH (Hooley 1967)"⟩
+  ⟨2, "C_Artin ≈ 0.3739", "Kummer-field GRH (Hooley 1967)"⟩,
+  ⟨3, "C_Artin ≈ 0.3739", "Kummer-field GRH (Hooley 1967)"⟩,
+  ⟨10, "C_Artin · correction", "Kummer-field GRH (Hooley 1967)"⟩
 ]
 
 /-- Artin's constant C_Artin = ∏_p (1 - 1/(p(p-1))) ≈ 0.3739...
