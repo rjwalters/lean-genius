@@ -425,10 +425,27 @@ theorem lipschitz_isoperimetric (γ : LipschitzClosedCurve)
       have hf_int : IntervalIntegrable
           (fun t => γ'.x t * deriv γ'.y t - γ'.y t * deriv γ'.x t)
           MeasureTheory.volume 0 (2 * π) := by
-        -- TECHNICAL SORRY: For LipschitzWith K f, deriv f is a.e. bounded by K
-        -- (= 0 at non-differentiable points); γ'.x is continuous; the product
-        -- is essentially bounded and measurable, hence integrable on [0, 2π].
-        sorry
+        -- For `LipschitzWith K f`, `deriv f` is bounded by `K` at *every* point
+        -- (`norm_deriv_le_of_lipschitz`; where `f` is not differentiable `deriv f = 0`),
+        -- and `deriv f` is strongly measurable (`stronglyMeasurable_deriv`). A bounded
+        -- strongly-measurable function is integrable on the finite-measure interval, so
+        -- each derivative is interval-integrable; multiply by the continuous (Lipschitz)
+        -- components `γ'.x`, `γ'.y` and subtract.
+        have hdx_int : IntervalIntegrable (deriv γ'.x) MeasureTheory.volume 0 (2 * π) := by
+          rw [intervalIntegrable_iff]
+          refine IntegrableOn.of_bound measure_Ioc_lt_top
+            (stronglyMeasurable_deriv γ'.x).aestronglyMeasurable (Kx' : ℝ)
+            (Filter.Eventually.of_forall fun t => ?_)
+          exact norm_deriv_le_of_lipschitz hx'
+        have hdy_int : IntervalIntegrable (deriv γ'.y) MeasureTheory.volume 0 (2 * π) := by
+          rw [intervalIntegrable_iff]
+          refine IntegrableOn.of_bound measure_Ioc_lt_top
+            (stronglyMeasurable_deriv γ'.y).aestronglyMeasurable (Ky' : ℝ)
+            (Filter.Eventually.of_forall fun t => ?_)
+          exact norm_deriv_le_of_lipschitz hy'
+        have hxc : ContinuousOn γ'.x (Set.uIcc 0 (2 * π)) := hx'.continuous.continuousOn
+        have hyc : ContinuousOn γ'.y (Set.uIcc 0 (2 * π)) := hy'.continuous.continuousOn
+        exact (hdy_int.continuousOn_mul hxc).sub (hdx_int.continuousOn_mul hyc)
       have hg_int : IntervalIntegrable
           (fun t => c * Real.sqrt (γ'.x t ^ 2 + γ'.y t ^ 2))
           MeasureTheory.volume 0 (2 * π) :=
