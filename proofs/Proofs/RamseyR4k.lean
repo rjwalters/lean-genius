@@ -26,7 +26,7 @@ contributions are:
 
 The study of R(4,k) is a central problem in Ramsey theory. The best known bounds:
 - Upper: R(4,k) = O(k^3/log^2 k) (Ajtai-Komlos-Szemeredi)
-- Lower: R(4,k) = Omega(k^(5/2)/log^2 k) (probabilistic method)
+- Lower: R(4,k) = Omega(k^3/log^4 k) (Mattheus-Verstraete 2024, algebraic construction)
 
 Our formalization captures the classical structural framework.
 -/

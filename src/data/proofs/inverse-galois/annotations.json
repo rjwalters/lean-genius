@@ -200,7 +200,7 @@
     "type": "concept",
     "title": "The Open Problem and Its Landscape",
     "content": "After all the known results, the full IGP remains unsolved. The current state:\n\n**Solved**: abelian groups, solvable groups, symmetric groups, alternating groups, 25 of the 26 sporadic simple groups\n\n**Announced in 2026 (preprint)**: Mathieu group M₂₃, the last sporadic group whose realizability over ℚ was open — an explicit degree-23 polynomial is given in arXiv:2608.08538 (not yet peer reviewed as of 30 November 2026)\n\n**Fully open**: The general conjecture for all finite groups\n\nThe problem is connected to Grothendieck's programme, the Langlands programme, and the structure of the absolute Galois group Gal(ℚ̄/ℚ).",
-    "mathContext": "The absolute Galois group Gal(ℚ̄/ℚ) acts on all finite Galois extensions. If the IGP is true, this group is 'profinitely free' in a certain sense — it surjects onto every finite group, giving it a very rich structure.\n\nGroups that have been realized over ℚ include all groups of order ≤ 511, all finite groups of Lie type of small rank, and many sporadic groups including the Monster.",
+    "mathContext": "The absolute Galois group Gal(ℚ̄/ℚ) acts on all finite Galois extensions. If the IGP is true, this group is 'profinitely free' in a certain sense — it surjects onto every finite group, giving it a very rich structure.\n\nGroups that have been realized over ℚ include many (but not all) finite simple groups of Lie type and 25 of the 26 sporadic groups, including the Monster; the 26th, M₂₃, is claimed in a 2026 preprint (arXiv:2608.08538).",
     "significance": "supporting",
     "relatedConcepts": [
       "absolute Galois group",
