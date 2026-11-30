@@ -9,7 +9,7 @@
     "formal": "\\text{RH} \\implies |M(x)| = O(x^{1/2+\\varepsilon}) \\text{ for every } \\varepsilon > 0",
     "plain": "Formalize consequences of the Riemann Hypothesis, including bounds on the Mertens function, prime gaps, and Chebyshev functions.",
     "whyMatters": [
-      "RH is the central open problem in analytic number theory, and its conditional consequences are important even without proving RH.",
+      "RH was for 167 years the central open problem in analytic number theory (a Lean 4 formal proof was released on 20 November 2026; as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper), and its consequences are worked out here as implications from RH.",
       "The Mertens function and Chebyshev functions connect RH to concrete estimates about prime distribution.",
       "Formalizing the surrounding infrastructure identifies which parts are already in Mathlib and which analytic-number-theory components are still missing."
     ]
