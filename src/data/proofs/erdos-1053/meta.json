@@ -21,11 +21,11 @@
     "erdosUrl": "https://erdosproblems.com/1053",
     "dateAdded": "2025-01-15",
     "axiomCount": 1,
-    "assumptions": "1 axiom: robin_inequality_conditional. 0 sorries. Trust caveat: named computation theorems — sigma_one (σ(1)=1, used by IsKPerfect_one_iff), perfect_examples (6,28,496,8128 are 2-perfect) and triperfect_examples (120,672,523776 are 3-perfect) — close via `native_decide`, which relies on the `Lean.ofReduceBool` compiler-trust axiom (not counted in the axiom total above). These are finite k-perfect verifications; the robin_inequality_conditional axiom is unaffected.",
+    "assumptions": "1 axiom: robin_inequality_conditional (Robin 1984: Mathlib's `RiemannHypothesis` → σ(n) < e^γ·n·log log n for all n ≥ 5041, with γ = `Real.eulerMascheroniConstant`). The Riemann Hypothesis is an explicit hypothesis of the axiom and of robin_gives_O_bound, so the k = O(log log n) bound is stated conditionally on RH. 0 sorries. Trust caveat: named computation theorems — sigma_one (σ(1)=1, used by IsKPerfect_one_iff), perfect_examples (6,28,496,8128 are 2-perfect) and triperfect_examples (120,672,523776 are 3-perfect) — close via `native_decide`, which relies on the `Lean.ofReduceBool` compiler-trust axiom (not counted in the axiom total above). These are finite k-perfect verifications; the robin_inequality_conditional axiom is unaffected.",
     "badge": "axiom",
     "proofRepoPath": "Proofs/Erdos1053Problem.lean",
     "mathlib_version": "4.31.0",
-    "lineCount": 164,
+    "lineCount": 173,
     "mathlibDependencies": [
       {
         "theorem": "Nat.divisors",
@@ -234,7 +234,7 @@
     ],
     "opens": [],
     "namespace": "",
-    "lineCount": 164,
+    "lineCount": 173,
     "axiomCount": 1,
     "theoremCount": 10,
     "substantiveTheoremCount": 2,
@@ -249,7 +249,7 @@
       {
         "name": "robin_gives_O_bound",
         "type": "proved",
-        "description": "Robin's inequality (conditional on RH) implies k = O(log log n) for k-perfect n ≥ 5041"
+        "description": "Assuming the Riemann Hypothesis (explicit hypothesis), Robin's inequality implies k < e^γ · log log n, so k = O(log log n), for k-perfect n ≥ 5041"
       },
       {
         "name": "sigma_def",

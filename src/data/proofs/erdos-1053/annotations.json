@@ -257,7 +257,7 @@
     },
     "type": "concept",
     "title": "Robin's Inequality (1984)",
-    "content": "Robin's 1984 result: assuming the Riemann Hypothesis, $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n \\geq 5041$. This immediately gives $k < e^\\gamma \\cdot \\log\\log n$ for $k$-perfect $n \\geq 5041$, i.e., $k = O(\\log\\log n)$. The only known counterexamples to the unconditional version are 1, 2, 3, 4, 6, 12, 24, and 60 — all related to colossally abundant numbers. Robin showed that his inequality is equivalent to RH.",
+    "content": "Robin's 1984 result: assuming the Riemann Hypothesis, $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n \\geq 5041$. This immediately gives $k < e^\\gamma \\cdot \\log\\log n$ for $k$-perfect $n \\geq 5041$, i.e., $k = O(\\log\\log n)$. The inequality does fail for some small $n$; the largest known violation is $n = 5040$. Robin showed that his inequality holding for all $n > 5040$ is equivalent to RH. In the Lean file the axiom `robin_inequality_conditional` takes Mathlib's `RiemannHypothesis` as an explicit hypothesis and uses the exact constant `Real.exp Real.eulerMascheroniConstant` (a truncated decimal below $\\gamma$ would contradict Gronwall's theorem).",
     "mathContext": "RH $\\implies$ $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for $n \\geq 5041$. Equivalently, RH $\\iff$ $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n > 5040$.",
     "significance": "key",
     "relatedConcepts": [
@@ -303,7 +303,7 @@
     },
     "type": "insight",
     "title": "Robin's Criterion Implies O(log log n) Bound",
-    "content": "Derives the $O(\\log\\log n)$ bound on $k$ from Robin's inequality: if $\\sigma(n) = kn$ and $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$, then dividing by $n$ gives $k < e^\\gamma \\cdot \\log\\log n$. This is the tightest known conditional bound. The gap between $O(\\log\\log n)$ (from Robin/RH) and $o(\\log\\log n)$ (Erdős's question) is the precise frontier of this problem.",
+    "content": "Derives the $O(\\log\\log n)$ bound on $k$ from Robin's inequality, with the Riemann Hypothesis as an explicit hypothesis of `robin_gives_O_bound`: if $\\sigma(n) = kn$ and $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$, then dividing by $n$ gives $k < e^\\gamma \\cdot \\log\\log n$. This is the tightest known conditional bound. The gap between $O(\\log\\log n)$ (from Robin/RH) and $o(\\log\\log n)$ (Erdős's question) is the precise frontier of this problem.",
     "mathContext": "$\\sigma(n) = kn < e^\\gamma \\cdot n \\cdot \\log\\log n \\implies k < e^\\gamma \\cdot \\log\\log n \\approx 1.781 \\cdot \\log\\log n$.",
     "significance": "key",
     "relatedConcepts": [

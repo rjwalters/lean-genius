@@ -25,7 +25,6 @@ import Mathlib.Topology.Order.Basic
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import Mathlib.Order.Filter.Basic
 import Mathlib.Tactic
-import Proofs.RiemannHypothesis
 
 open Nat Filter Real Set
 
@@ -301,25 +300,80 @@ theorem cramer_in_unit_interval (c : ℝ) (hc : c ≥ 0) :
 ## Section VI: Gallagher's Conditional Result
 -/
 
-/-- Gallagher's theorem (1976): assuming the Riemann Hypothesis,
-normalized prime gaps have exponential distribution in the limit.
-Specifically, #{n ≤ x : g_n/log p_n ∈ [λ, λ+Δλ]}/π(x) → Δλ·e^{-λ}. -/
+/-
+Gallagher's theorem is conditional on a *uniform* form of the Hardy–Littlewood
+prime k-tuples conjecture. It is NOT a consequence of the Riemann Hypothesis:
+no implication from RH to the Poisson/exponential law for primes in intervals
+of length ≍ log N is known. (An earlier version of this file stated the axiom
+below with `RiemannHypothesis` as its hypothesis; that was a misattribution and
+was corrected on 2026-11-30.)
+
+References: P. X. Gallagher, "On the distribution of primes in short intervals",
+Mathematika 23 (1976), 4–9; K. Soundararajan, "The distribution of prime
+numbers", arXiv:math/0606408, Lecture 1.
+-/
+
+open Classical in
+/-- The number of `n ∈ [1, x]` such that `n + h` is prime for every `h ∈ H`. -/
+noncomputable def primeTupleCount (H : Finset ℕ) (x : ℕ) : ℕ :=
+  ((Finset.Icc 1 x).filter (fun n => ∀ h ∈ H, Nat.Prime (n + h))).card
+
+/-- `ν_H(p)`: the number of distinct residue classes mod `p` occupied by `H`. -/
+def residueClassCount (H : Finset ℕ) (p : ℕ) : ℕ := (H.image (· % p)).card
+
+/-- The Hardy–Littlewood singular series
+`𝔖(H) = ∏_p (1 - ν_H(p)/p) · (1 - 1/p)^{-|H|}`.
+It vanishes exactly when `H` occupies every residue class modulo some prime
+(i.e. when `H` is not admissible). -/
+noncomputable def singularSeries (H : Finset ℕ) : ℝ :=
+  ∏' p : Nat.Primes,
+    (1 - (residueClassCount H (p : ℕ) : ℝ) / ((p : ℕ) : ℝ)) /
+      (1 - 1 / ((p : ℕ) : ℝ)) ^ H.card
+
+/-- **Uniform Hardy–Littlewood prime k-tuples conjecture** (an OPEN conjecture,
+used here only as a hypothesis).
+
+For every `k ≥ 1` and every `Λ > 0`, the number of `n ≤ x` with `n + h` prime
+for all `h ∈ H` is `𝔖(H) · x / (log x)^k + o(x / (log x)^k)`, uniformly over all
+`k`-element sets `H ⊆ [0, Λ log x]`.
+
+This is the hypothesis of Gallagher (1976), who assumes the k-tuples asymptotic
+uniformly for shifts up to `h ∼ λ log N`. We state the uniformity with an
+additive error `ε · x / (log x)^k`, which implies Gallagher's relative form
+because `𝔖(H)` is bounded below on admissible `k`-tuples. -/
+def UniformHardyLittlewoodKTuples : Prop :=
+  ∀ k : ℕ, 1 ≤ k → ∀ lam : ℝ, 0 < lam → ∀ ε : ℝ, 0 < ε →
+    ∃ X : ℕ, ∀ x : ℕ, X ≤ x →
+      ∀ H : Finset ℕ, H.card = k → (∀ h ∈ H, (h : ℝ) ≤ lam * Real.log (x : ℝ)) →
+        |(primeTupleCount H x : ℝ) - singularSeries H * (x : ℝ) / Real.log (x : ℝ) ^ k|
+          ≤ ε * (x : ℝ) / Real.log (x : ℝ) ^ k
+
+/-- Gallagher's theorem (1976): assuming a uniform Hardy–Littlewood prime
+k-tuples conjecture, the number of primes in intervals of length `λ log N` is
+Poisson distributed with mean `λ`, and consequently normalized prime gaps have
+exponential distribution in the limit:
+#{n ≤ x : g_n/log p_n ∈ [λ, λ+Δλ]}/π(x) → Δλ·e^{-λ}.
+
+Axiomatized (the derivation — Gallagher's moment computation showing the
+singular series has average 1 — is not formalized here). The hypothesis is an
+open conjecture; it is not the Riemann Hypothesis. -/
 axiom gallagher_conditional :
-    RiemannHypothesis →
+    UniformHardyLittlewoodKTuples →
     ∀ c ≥ 0, Tendsto (fun N => gapProportion N c) atTop (nhds (cramerPrediction c))
 
-/-- Gallagher's result establishes the conjecture conditional on RH. -/
-theorem gallagher_implies_conjecture (hRH : RiemannHypothesis) :
+/-- Gallagher's result establishes the conjecture conditional on a uniform
+Hardy–Littlewood prime k-tuples conjecture (not on RH). -/
+theorem gallagher_implies_conjecture (hHL : UniformHardyLittlewoodKTuples) :
     ErdosProblem234 := by
   constructor
   · intro c hc
     use cramerPrediction c
-    exact gallagher_conditional hRH c hc
+    exact gallagher_conditional hHL c hc
   · use cramerPrediction
     constructor
     · exact cramer_continuous
     · intro c hc
-      exact gallagher_conditional hRH c hc
+      exact gallagher_conditional hHL c hc
 
 /-
 ## Section VII: Partial Results on Gap Distribution

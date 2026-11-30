@@ -8,15 +8,15 @@
       "endLine": 30
     },
     "title": "Library Imports and Namespace",
-    "content": "Imports Mathlib for prime enumeration (`Nat.Nth`), finite sets, real analysis (`Log.Basic`, `ExpDeriv`), topology (`nhds`, `Filter.atTop`), and the Riemann Hypothesis axiom from `Proofs.RiemannHypothesis`. Opens `Nat`, `Filter`, `Real`, `Set` namespaces.",
-    "mathContext": "The formalization uses `Nat.nth Nat.Prime` to enumerate primes, `Real.log` and `Real.exp` for the normalized gap and Cramér prediction, `Filter.Tendsto` with `atTop` for limits $\\lim_{N \\to \\infty}$, and `nhds` for topological convergence. The `RiemannHypothesis` import provides the axiom needed for Gallagher's conditional result.",
+    "content": "Imports Mathlib for prime enumeration (`Nat.Nth`), finite sets, real analysis (`Log.Basic`, `ExpDeriv`), and topology (`nhds`, `Filter.atTop`). Opens `Nat`, `Filter`, `Real`, `Set` namespaces.",
+    "mathContext": "The formalization uses `Nat.nth Nat.Prime` to enumerate primes, `Real.log` and `Real.exp` for the normalized gap and Cramér prediction, `Filter.Tendsto` with `atTop` for limits $\\lim_{N \\to \\infty}$, and `nhds` for topological convergence. Gallagher's conditional result uses an in-file hypothesis, `UniformHardyLittlewoodKTuples`; the Riemann Hypothesis is neither imported nor used.",
     "significance": "supporting",
     "relatedConcepts": [
       "Nat.nth",
       "Filter.Tendsto",
       "Real.log",
       "Real.exp",
-      "RiemannHypothesis"
+      "UniformHardyLittlewoodKTuples"
     ],
     "prerequisites": [
       "Lean 4 basics",
@@ -153,12 +153,12 @@
       "endLine": 202
     },
     "title": "Gallagher's Conditional Result (1976)",
-    "content": "Axiomatizes **Gallagher's theorem**: assuming the Riemann Hypothesis, $\\lim_{N \\to \\infty} \\text{gapProportion}(N, c) = 1 - e^{-c}$ for all $c \\geq 0$. Then proves `gallagher_implies_conjecture`: RH implies `ErdosProblem234`, since Cramér's prediction is continuous and matches the limit.",
-    "mathContext": "gallagher_conditional: RH $\\implies \\forall c \\geq 0, \\text{Tendsto}(\\text{gapProportion}(\\cdot, c), \\text{atTop}, \\text{nhds}(\\text{cramerPrediction}(c)))$. gallagher_implies_conjecture: RH $\\implies$ ErdosProblem234. Proof: the first conjunct uses `gallagher_conditional` to witness the limit; the second uses `cramerPrediction` as the continuous function (via `cramer_continuous`).",
+    "content": "Defines `UniformHardyLittlewoodKTuples`, a uniform form of the Hardy–Littlewood prime $k$-tuples conjecture (the count of $n \\leq x$ with all $n + h$, $h \\in H$, prime is $\\mathfrak{S}(H)\\, x/(\\log x)^k$ up to a uniformly small error for $k$-element $H \\subseteq [0, \\Lambda \\log x]$). Axiomatizes **Gallagher's theorem**: assuming that conjecture, $\\lim_{N \\to \\infty} \\text{gapProportion}(N, c) = 1 - e^{-c}$ for all $c \\geq 0$. Then proves `gallagher_implies_conjecture`: the uniform $k$-tuples conjecture implies `ErdosProblem234`, since Cramér's prediction is continuous and matches the limit. Gallagher's hypothesis is an open conjecture; his result is not known to follow from the Riemann Hypothesis.",
+    "mathContext": "gallagher_conditional: UniformHardyLittlewoodKTuples $\\implies \\forall c \\geq 0, \\text{Tendsto}(\\text{gapProportion}(\\cdot, c), \\text{atTop}, \\text{nhds}(\\text{cramerPrediction}(c)))$. gallagher_implies_conjecture: UniformHardyLittlewoodKTuples $\\implies$ ErdosProblem234. Proof: the first conjunct uses `gallagher_conditional` to witness the limit; the second uses `cramerPrediction` as the continuous function (via `cramer_continuous`).",
     "significance": "key",
     "relatedConcepts": [
       "Gallagher 1976",
-      "Riemann Hypothesis",
+      "Hardy–Littlewood prime k-tuples conjecture",
       "conditional results",
       "short intervals"
     ],
