@@ -21,8 +21,8 @@
     "sorries": 0,
     "dateAdded": "2026-07-04",
     "axiomCount": 1,
-    "assumptions": "1 axiom encoding the classical analytic input: rh_implies_short_interval_prime — under RH there is an absolute constant C > 0 such that every interval (x, x + C·√x·log x] with x ≥ 2 contains a prime. This is the standard short-interval consequence of RH (via the explicit formula and zero-free / zero-density estimates), whose analytic machinery is not yet in Mathlib. Everything downstream is machine-checked: rh_implies_prime_gap_bound derives the consecutive-gap statement p_{n+1} - p_n = O(√p_n·log p_n) by an elementary order-preserving-enumeration argument (the next prime after p_n is at most any prime exceeding p_n). No native_decide is used, so the proof carries no Lean.ofReduceBool dependency. The unconditional companion primeGap_le_nthPrime (gap ≤ p_n, from Bertrand's postulate) uses NO axioms.",
-    "lineCount": 197,
+    "assumptions": "1 axiom encoding the classical analytic input: rh_implies_short_interval_prime — under RH there is an absolute constant C > 0 such that every interval (x, x + C·√x·log x] with x ≥ 2 contains a prime. This is the standard short-interval consequence of RH (via the explicit formula and zero-free / zero-density estimates), whose analytic machinery is not yet in Mathlib. Everything downstream is machine-checked: rh_implies_prime_gap_bound derives the consecutive-gap statement p_{n+1} - p_n = O(√p_n·log p_n) by an elementary order-preserving-enumeration argument (the next prime after p_n is at most any prime exceeding p_n). No native_decide is used, so the proof carries no Lean.ofReduceBool dependency. The unconditional companion primeGap_le_nthPrime (gap ≤ p_n, from Bertrand's postulate) uses NO axioms. Status note (as of 30 November 2026): a Lean 4 formal proof of the Riemann Hypothesis was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. There is no human-readable proof and no peer-reviewed paper yet, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof, so its results remain stated as implications from RH.",
+    "lineCount": 200,
     "theoremCount": 7,
     "definitionCount": 3,
     "originalContributions": [
@@ -58,43 +58,43 @@
       "id": "sec-header-rh-consequences-oq-02",
       "title": "Module Overview: Cramér's Conditional Prime Gap Bound",
       "startLine": 1,
-      "endLine": 53,
+      "endLine": 56,
       "summary": "States the classical conditional theorem (Cramér 1920): assuming RH, consecutive prime gaps satisfy p_{n+1} - p_n = O(√p_n log p_n). The RH-dependent analytic content is isolated in a single axiom (rh_implies_short_interval_prime); everything downstream, including the unconditional baseline gap bound from Bertrand's postulate, is machine-checked with no further assumptions. Notes the historical gap to unconditional results (Baker–Harman–Pintz 2001, O(p_n^0.525)).",
       "mathContext": "RH $\\Rightarrow p_{n+1}-p_n = O(\\sqrt{p_n}\\log p_n)$ (one axiom); unconditional baseline $p_{n+1}-p_n \\le p_n$ (0 axioms, via Bertrand)."
     },
     {
       "id": "prime-enumeration",
       "title": "Prime enumeration",
-      "startLine": 54,
-      "endLine": 77,
+      "startLine": 57,
+      "endLine": 80,
       "summary": "Defines the n-th prime p_n as Nat.nth Nat.Prime n and the n-th gap p_{n+1} - p_n, then records the three structural facts derived from the infinitude of primes: each p_n is prime, the enumeration is strictly increasing, and p_n ≤ p_{n+1}."
     },
     {
       "id": "bridge-lemma",
       "title": "Order-preserving bridge lemma",
-      "startLine": 79,
-      "endLine": 110,
+      "startLine": 82,
+      "endLine": 113,
       "summary": "Proves nthPrime_succ_le_of_prime_gt: if q is prime and q > p_n then p_{n+1} ≤ q. Argued through the prime counting function Nat.count, which increases by exactly one at each prime. This upgrades 'a prime lies in the short interval' to 'the next prime lies in the short interval'."
     },
     {
       "id": "bertrand-baseline",
       "title": "Unconditional Bertrand baseline",
-      "startLine": 112,
-      "endLine": 126,
+      "startLine": 115,
+      "endLine": 129,
       "summary": "primeGap_le_nthPrime: the axiom-free bound p_{n+1} - p_n ≤ p_n, from Bertrand's postulate (a prime in (p_n, 2p_n]) plus the bridge lemma. The linear yardstick RH sharpens to near-√p_n."
     },
     {
       "id": "rh-axiom",
       "title": "The RH-conditional analytic input",
-      "startLine": 128,
-      "endLine": 144,
+      "startLine": 131,
+      "endLine": 147,
       "summary": "The single axiom rh_implies_short_interval_prime: RH forces an absolute constant C > 0 with a prime in every interval (x, x + C√x·log x] for x ≥ 2. The entire analytic content of Cramér's theorem, isolated here because the explicit-formula / zero-density machinery is not yet in Mathlib."
     },
     {
       "id": "conditional-bound",
       "title": "The conditional prime gap bound",
-      "startLine": 146,
-      "endLine": 192,
+      "startLine": 149,
+      "endLine": 195,
       "summary": "Defines PrimeGapBoundRH (∃C>0 bounding every gap by C√p_n·log p_n) and proves the main theorem rh_implies_prime_gap_bound by the elementary machine-checked reduction, plus the readability restatement rh_implies_prime_after_each_prime."
     }
   ],
@@ -104,13 +104,13 @@
     "openQuestions": [
       "Can the axiomatized short-interval input (rh_implies_short_interval_prime) be discharged in Lean from a formalized statement of RH? A proof needs the explicit formula for ψ(x) or π(x) with the RH error term O(√x log x), plus zero-density input to place a prime in (x, x + C√x log x] — machinery not yet in Mathlib.",
       "Can the exponent on the logarithm be reduced from the interval form C√x·log x toward Cramér's conjectural O((log x)^2) gap, or is √x·log x the honest RH ceiling? Formalizing the sharper conditional constants would sharpen the bound.",
-      "Does the RH short-interval input reduce to the Mertens √x bound already axiomatized in rh-consequences-oq-03, giving a single shared analytic axiom across the RH-consequences family?",
+      "Can the RH short-interval input and the Mertens ε-bound axiomatized in rh-consequences-oq-03 (M(x) = O(x^{1/2+ε}); RH does not give a √x bound) be derived from a single shared analytic axiom across the RH-consequences family?",
       "Can the unconditional baseline be improved inside Lean from Bertrand's gap ≤ p_n toward the Baker–Harman–Pintz O(p_n^{0.525}) bound, closing part of the gap to the conditional result without assuming RH?"
     ]
   },
   "leanFile": {
     "namespace": "RHConsequencesOQ02",
-    "lineCount": 197,
+    "lineCount": 200,
     "axiomCount": 1,
     "theoremCount": 7,
     "definitionCount": 3,

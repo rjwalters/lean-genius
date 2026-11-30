@@ -28,18 +28,30 @@ import Mathlib.Tactic
 
 ## What This File Contains
 
-This file formalizes the **Riemann Hypothesis** (RH), one of the seven Millennium Prize
-Problems. The RH is an open conjecture about the location of the non-trivial zeros of
-the Riemann zeta function.
+This file formalizes the statement of the **Riemann Hypothesis** (RH), one of the seven
+Millennium Prize Problems. The RH is a statement about the location of the non-trivial
+zeros of the Riemann zeta function.
 
-## The Conjecture
+## The Statement
 
 **Riemann Hypothesis**: All non-trivial zeros of the Riemann zeta function ζ(s) have
 real part equal to 1/2.
 
 Formally: If ζ(s) = 0 and 0 < Re(s) < 1, then Re(s) = 1/2.
 
-## Status: OPEN CONJECTURE
+## Status: AXIOMATIZED HERE (external formal proof released November 2026, not imported)
+
+On 20 November 2026 Levent Alpöge (Anthropic) released a Lean 4 formal proof, developed
+with Claude, of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for
+Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative certified
+that the statement (Mathlib's `RiemannHypothesis`) and its proof are correct. As of
+30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath-style
+project announced on 24 November 2026 aims to extract one. The result does not cover Dedekind, Hecke or general
+automorphic L-functions, and the Clay Millennium Prize has not been awarded. This file
+does not import that proof.
+
+Sources: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ ,
+https://math.mit.edu/~drew/grh/ , https://github.com/leanprover-community/riemann-hypothesis
 
 This file does NOT prove the Riemann Hypothesis. It provides:
 1. A precise formal statement of RH using Mathlib's zeta function
@@ -61,7 +73,7 @@ This file does NOT prove the Riemann Hypothesis. It provides:
 | Generalized RH for Dirichlet L-functions | FORMALIZED (definition) |
 | GRH implies RH | PROVEN (via LFunction_modOne_eq) |
 | Logarithmic integral Li(x) | DEFINED (proper integral, not axiom) |
-| All zeros in 0 < Re(s) < 1 have Re(s) = 1/2 | **CONJECTURE** |
+| All zeros in 0 < Re(s) < 1 have Re(s) = 1/2 | **NOT PROVED HERE** (external Lean proof, Nov 2026, not imported) |
 
 ## Historical Context
 
@@ -72,6 +84,9 @@ This file does NOT prove the Riemann Hypothesis. It provides:
 - **1914**: Hardy proves infinitely many zeros lie on the critical line Re(s) = 1/2
 - **1942**: Selberg proves positive proportion of zeros on critical line
 - **2000**: RH becomes one of the seven Millennium Prize Problems ($1M prize)
+- **2026**: A Lean 4 formal proof of RH and of GRH for Dirichlet L-functions is released
+  (20 November) and its RH statement and proof are certified by the Lean FRO and the
+  Mathlib Initiative (21 November); see the status note above for the dated caveats
 
 ## Mathlib Dependencies
 
@@ -122,8 +137,12 @@ All non-trivial zeros of the Riemann zeta function lie on the critical line Re(s
 
 This is equivalent to: If ζ(s) = 0 and 0 < Re(s) < 1, then Re(s) = 1/2.
 
-Constructing a proof of this type would resolve one of the Millennium Prize Problems.
-As of 2025, this remains an open conjecture.
+This `Prop` is only *stated* here; nothing in this file proves it. A Lean 4 formal proof
+of the corresponding Mathlib statement (`_root_.RiemannHypothesis`) was released on
+20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on
+21 November 2026. As of 30 November 2026 there is no human-readable proof and no
+peer-reviewed paper, and the Clay Millennium Prize has not been awarded. This file does
+not import that proof.
 -/
 def RiemannHypothesis : Prop :=
   ∀ s : ℂ, isNonTrivialZero s → s ∈ criticalLine
@@ -1072,7 +1091,11 @@ GRH implies:
 - The best error term in the prime number theorem for arithmetic progressions
 - The least quadratic non-residue mod p is O(log²p)
 - Efficient primality testing (Miller-Rabin becomes deterministic)
-- Artin's primitive root conjecture (for all but finitely many primes)
+
+Not a consequence of this Dirichlet-character GRH: Artin's primitive root conjecture.
+Hooley's conditional proof (1967) needs GRH for the Dedekind zeta functions of the
+Kummer fields ℚ(ζ_k, a^{1/k}), a different hypothesis; see `KummerFieldDedekindGRH` and
+`GRH_artin_primitive_root` in Part XXXVI.
 -/
 
 /-- **The Generalized Riemann Hypothesis (GRH)**
@@ -1641,7 +1664,11 @@ PART XVII: SUMMARY AND SIGNIFICANCE
    - Connections to random matrix theory
    - Applications in cryptography and primality testing
 
-8. **Status**: Open since 1859, $1M Millennium Prize
+8. **Status**: Posed in 1859; $1M Millennium Prize problem. A Lean 4 formal proof was
+   released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative
+   on 21 November 2026. As of 30 November 2026 there is no human-readable proof and no
+   peer-reviewed paper, and the Clay prize has not been awarded. This file does not
+   import that proof.
 -/
 theorem RH_summary : (2 : ℕ) ≤ 3 := by norm_num
 
@@ -3190,7 +3217,8 @@ PART XXXVI: DIRICHLET L-FUNCTIONS AND ARITHMETIC PROGRESSIONS
 ═══════════════════════════════════════════════════════════════════════════════
 
 GRH for Dirichlet L-functions has consequences for primes in arithmetic
-progressions, primitive roots, and efficient algorithms.
+progressions and efficient algorithms. Artin's primitive root conjecture needs
+a different hypothesis: GRH for Dedekind zeta functions of Kummer fields.
 -/
 
 section DirichletConsequences
@@ -3205,15 +3233,39 @@ def isPrimitiveRootMod (a : ℤ) (p : ℕ) : Prop :=
   Nat.Prime p ∧ ¬((p : ℤ) ∣ a) ∧
   ∀ k : ℕ, 1 ≤ k → (p : ℤ) ∣ a ^ k - 1 → (p - 1) ∣ k
 
-/-- **GRH implies Artin's primitive root conjecture** (Hooley, 1967):
-    for any non-square integer a ≠ 0, ±1, a is a primitive root modulo
-    infinitely many primes.
+/-- **GRH for Dedekind zeta functions of Kummer fields** (abstract hypothesis).
+
+    This stands for the statement Hooley's theorem actually uses: for every
+    non-square integer a ≠ 0, ±1 and every squarefree k ≥ 1, all zeros of the
+    Dedekind zeta function of the Kummer field ℚ(ζ_k, a^{1/k}) in the critical
+    strip lie on Re(s) = 1/2.
+
+    It is deliberately an opaque `Prop`: Dedekind zeta functions of these
+    (non-abelian) number fields are not formalized in this file, and nothing
+    here proves or unfolds it. It is NOT the same as
+    `GeneralizedRiemannHypothesis` (GRH for Dirichlet L-functions), and it is
+    not known to follow from it: the fields ℚ(ζ_k, a^{1/k}) are in general
+    non-abelian over ℚ, so their Dedekind zeta functions do not factor into
+    Dirichlet L-functions. In particular it is not covered by the Lean proof of
+    RH and Dirichlet GRH released in November 2026. -/
+opaque KummerFieldDedekindGRH : Prop
+
+/-- **Kummer-field GRH implies Artin's primitive root conjecture**
+    (Hooley, 1967): for any non-square integer a ≠ 0, ±1, a is a primitive
+    root modulo infinitely many primes.
+
+    The hypothesis is `KummerFieldDedekindGRH` (GRH for the Dedekind zeta
+    functions of the Kummer fields ℚ(ζ_k, a^{1/k})), which is what Hooley's
+    proof requires. An earlier version of this axiom took
+    `GeneralizedRiemannHypothesis` (Dirichlet L-functions only) as its
+    hypothesis; that was a misstatement and was corrected on 2026-11-30.
+    Artin's conjecture therefore remains conditional.
 
     This is the proper formulation using primitive roots. The previous
     axiom `GRH_artin_conjecture` had a trivially true conclusion (just
     "infinitely many primes exist") and has been converted to a theorem. -/
 axiom GRH_artin_primitive_root :
-    GeneralizedRiemannHypothesis →
+    KummerFieldDedekindGRH →
     ∀ a : ℤ, a ≠ 0 → a ≠ 1 → a ≠ -1 →
       (¬∃ b : ℤ, a = b ^ 2) →
         ∀ N : ℕ, ∃ p : ℕ, p > N ∧ isPrimitiveRootMod a p
@@ -3232,9 +3284,10 @@ theorem GRH_artin_conjecture :
   obtain ⟨p, hp_ge, hp_prime⟩ := Nat.exists_infinite_primes (N + 1)
   exact ⟨p, hp_prime, by omega⟩
 
-/-- The proper Artin conjecture implies the weaker version (PROVED). -/
+/-- The proper Artin conjecture implies the weaker version (PROVED).
+    The hypothesis is the Kummer-field GRH used by Hooley, not Dirichlet GRH. -/
 theorem artin_primitive_root_implies_infinite_primes :
-    GeneralizedRiemannHypothesis →
+    KummerFieldDedekindGRH →
     ∀ a : ℤ, a ≠ 0 → a ≠ 1 → a ≠ -1 →
       (¬∃ b : ℤ, a = b ^ 2) →
         ∀ N : ℕ, ∃ p : ℕ, Nat.Prime p ∧ p > N := by
@@ -3291,7 +3344,8 @@ section BombieriVinogradov
 /-- **PROVED: The level of distribution in BV is nearly optimal.**
 
     The Bombieri-Vinogradov theorem gives level Q = x^{1/2-ε}.
-    GRH would give level Q = x^{1-ε}. The gap between 1/2 and 1
+    GRH gives the same level 1/2 (individually for each modulus, not just on
+    average); it does NOT give level Q = x^{1-ε}. The gap between 1/2 and 1
     is the central problem in sieve theory.
 
     Elliott-Halberstam conjecture: level can be raised to x^{1-ε}.
@@ -3303,7 +3357,9 @@ theorem bv_level_bounds :
 
 -- Elliott-Halberstam conjecture (OPEN): level of distribution θ < 1.
 -- Not axiomatized because it is an unproven conjecture.
--- GRH → EH is a known theorem (Hooley), but EH itself is open.
+-- GRH does NOT imply EH: for each fixed modulus GRH gives an error O(√x log² x),
+-- which, like Bombieri-Vinogradov, only reaches level of distribution θ = 1/2.
+-- EH (every θ < 1) lies beyond GRH and is open.
 -- The relationship: BV (θ = 1/2, unconditional) < Zhang (θ = 1/2 + 1/584) < EH (θ < 1).
 
 /-- **PROVED: Zhang's bounded gaps follow from BV-type estimates.**
@@ -5574,11 +5630,11 @@ theorem part_l_summary : (3 : ℕ) = 3 := rfl
        Re(s) > 1 - c/(log t)^{2/3} (log log t)^{1/3}
        This is the best known zero-free region.
 
-    4. RH: ζ(s) ≠ 0 for Re(s) > 1/2 (the conjecture!)
+    4. RH: ζ(s) ≠ 0 for Re(s) > 1/2 (the Riemann Hypothesis itself; not proved in this file)
 
-    The gap between known and conjectured:
-    - Known: zero-free for σ > 1 - c/(log t)^{2/3+ε}
-    - Conjectured: zero-free for σ > 1/2
+    The gap between the classical zero-free regions and RH:
+    - Classical (human-readable proofs): zero-free for σ > 1 - c/(log t)^{2/3+ε}
+    - RH: zero-free for σ > 1/2
     - The gap narrows as t → ∞ but never closes
 
     Each improvement in the zero-free region gives better error terms
@@ -5692,7 +5748,9 @@ theorem selberg_trace_analogy :
     The Grand RH (GRH): ALL automorphic L-functions satisfy RH.
 
     Proved cases of automorphic RH:
-    - GL(1)/ℝ: the Riemann zeta function (OPEN!)
+    - GL(1)/ℚ: the Riemann zeta function and Dirichlet L-functions (Lean formal
+      proof released 20 November 2026; no human-readable proof or peer-reviewed
+      paper as of 30 November 2026; not imported by this file)
     - GL(1)/F_q: Weil's theorem (PROVED — Deligne 1974)
     - Artin L-functions: if modular (known for many cases by Langlands-Tunnell)
     - Rankin-Selberg L-functions L(s, π × π̃): proven to have no zeros for Re(s) = 1
@@ -6536,7 +6594,8 @@ theorem rsa_rh_independence :
     a is a primitive root mod p for infinitely many primes p, with density
     C_Artin ≈ 0.3739... (Artin's constant).
 
-    Hooley (1967): Artin's conjecture follows from GRH.
+    Hooley (1967): Artin's conjecture follows from GRH for the Dedekind zeta
+    functions of Kummer fields (not from GRH for Dirichlet L-functions alone).
     This is one of the most celebrated conditional results. -/
 structure ArtinPrimitiveRoot where
   base : ℤ
@@ -6544,9 +6603,9 @@ structure ArtinPrimitiveRoot where
   conditionalOn : String
 
 def artinExamples : List ArtinPrimitiveRoot := [
-  ⟨2, "C_Artin ≈ 0.3739", "GRH (Hooley 1967)"⟩,
-  ⟨3, "C_Artin ≈ 0.3739", "GRH (Hooley 1967)"⟩,
-  ⟨10, "C_Artin · correction", "GRH (Hooley 1967)"⟩
+  ⟨2, "C_Artin ≈ 0.3739", "Kummer-field GRH (Hooley 1967)"⟩,
+  ⟨3, "C_Artin ≈ 0.3739", "Kummer-field GRH (Hooley 1967)"⟩,
+  ⟨10, "C_Artin · correction", "Kummer-field GRH (Hooley 1967)"⟩
 ]
 
 /-- Artin's constant C_Artin = ∏_p (1 - 1/(p(p-1))) ≈ 0.3739...
@@ -6572,7 +6631,7 @@ theorem least_nonresidue_grh :
     3. Smooth number density ρ(u) controls factoring complexity
     4. NFS runs in L[1/3, 1.923] — smooth numbers are the bottleneck
     5. RSA not broken by RH: factoring remains hard regardless
-    6. Artin's primitive root conjecture follows from GRH (Hooley 1967)
+    6. Artin's primitive root conjecture follows from Kummer-field GRH (Hooley 1967)
     7. Least quadratic non-residue: O((log p)²) under GRH vs O(p^{0.15}) unconditional
     8. RH helps generate/certify primes more than it helps factor composites
 

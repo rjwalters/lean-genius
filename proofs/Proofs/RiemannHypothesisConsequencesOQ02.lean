@@ -6,8 +6,11 @@ This file formalizes the classical conditional theorem (Cramér, 1920):
   Assuming the Riemann Hypothesis, consecutive prime gaps satisfy
       p_{n+1} - p_n = O(√p_n · log p_n).
 
-**Status**: axiomatized.  The Riemann Hypothesis is open, so the bound cannot be
-verified.  The *analytic* content — that RH forces every interval
+**Status**: axiomatized.  (A Lean 4 formal proof of the Riemann Hypothesis was
+released on 20 November 2026 and certified by the Lean FRO and the Mathlib
+Initiative on 21 November 2026; as of 30 November 2026 there is no
+human-readable proof and no peer-reviewed paper.  This file does not import
+that proof.)  The *analytic* content — that RH forces every interval
 `(x, x + C√x·log x]` to contain a prime — is stated as a single axiom
 (`rh_implies_short_interval_prime`), matching the classical short-interval
 argument via the explicit formula / zero-density estimates that are not yet in

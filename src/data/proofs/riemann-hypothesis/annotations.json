@@ -26,11 +26,11 @@
     "proofId": "riemann-hypothesis",
     "range": {
       "startLine": 14,
-      "endLine": 69
+      "endLine": 81
     },
     "type": "insight",
-    "title": "The Most Important Unsolved Problem in Mathematics",
-    "content": "The Riemann Hypothesis was first stated by Bernhard Riemann in 1859 in his only paper on number theory: 'On the Number of Primes Less Than a Given Magnitude.' In just 8 pages, Riemann revolutionized our understanding of prime numbers.\n\nIn 2000, the Clay Mathematics Institute designated RH as one of seven Millennium Prize Problems, offering $1 million for its resolution. As of 2025, it remains unsolved after 166 years.",
+    "title": "A 167-Year-Old Problem and Its 2026 Formal Proof",
+    "content": "The Riemann Hypothesis was first stated by Bernhard Riemann in 1859 in his only paper on number theory: 'On the Number of Primes Less Than a Given Magnitude.' In just 8 pages, Riemann revolutionized our understanding of prime numbers.\n\nIn 2000, the Clay Mathematics Institute designated RH as one of seven Millennium Prize Problems, offering $1 million for its resolution.\n\nOn 20 November 2026 Levent Alpöge (Anthropic) released a Lean 4 formal proof, developed with Claude, of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions. On 21 November the Lean FRO and the Mathlib Initiative certified that the statement (Mathlib's `RiemannHypothesis`) and its proof are correct. As of 30 November 2026 there is no human-readable proof and no peer-reviewed paper; a Polymath-style project announced on 24 November 2026 aims to extract one. The result does not cover Dedekind, Hecke or general automorphic L-functions, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof.",
     "mathContext": "RH: If $\\zeta(s) = 0$ and $0 < \\text{Re}(s) < 1$, then $\\text{Re}(s) = 1/2$.",
     "significance": "key",
     "relatedConcepts": [
@@ -54,8 +54,8 @@
     "id": "ann-critical-line",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 84,
-      "endLine": 85
+      "startLine": 99,
+      "endLine": 100
     },
     "type": "definition",
     "title": "The Critical Line",
@@ -77,8 +77,8 @@
     "id": "ann-critical-strip",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 87,
-      "endLine": 88
+      "startLine": 102,
+      "endLine": 103
     },
     "type": "definition",
     "title": "The Critical Strip",
@@ -99,8 +99,8 @@
     "id": "ann-trivial-zeros",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 103,
-      "endLine": 104
+      "startLine": 118,
+      "endLine": 119
     },
     "type": "definition",
     "title": "Trivial Zeros",
@@ -120,12 +120,12 @@
     "id": "ann-rh-statement",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 100,
-      "endLine": 110
+      "startLine": 115,
+      "endLine": 125
     },
     "type": "concept",
     "title": "The Riemann Hypothesis - Formal Statement",
-    "content": "**THE RIEMANN HYPOTHESIS**: All non-trivial zeros of the Riemann zeta function lie on the critical line Re(s) = 1/2.\n\nThis is formalized as: for all s ∈ ℂ, if ζ(s) = 0 and 0 < Re(s) < 1, then Re(s) = 1/2.\n\nProving this would resolve one of the most important open problems in mathematics and earn a $1 million Millennium Prize.",
+    "content": "**THE RIEMANN HYPOTHESIS**: All non-trivial zeros of the Riemann zeta function lie on the critical line Re(s) = 1/2.\n\nThis is formalized as: for all s ∈ ℂ, if ζ(s) = 0 and 0 < Re(s) < 1, then Re(s) = 1/2.\n\nThis definition only states RH; nothing in this file proves it. A Lean 4 formal proof of the corresponding Mathlib statement was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. As of 30 November 2026 there is no human-readable proof and no peer-reviewed paper, and the $1 million Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof.",
     "mathContext": "$\\forall s \\in \\mathbb{C}: \\zeta(s) = 0 \\land 0 < \\text{Re}(s) < 1 \\Rightarrow \\text{Re}(s) = 1/2$",
     "significance": "key",
     "relatedConcepts": [
@@ -148,8 +148,8 @@
     "id": "ann-functional-equation",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 161,
-      "endLine": 165
+      "startLine": 180,
+      "endLine": 184
     },
     "type": "concept",
     "title": "The Functional Equation",
@@ -171,8 +171,8 @@
     "id": "ann-robins-inequality",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 187,
-      "endLine": 222
+      "startLine": 206,
+      "endLine": 241
     },
     "type": "concept",
     "title": "Robin's Inequality - An Arithmetic Equivalent",
@@ -195,8 +195,8 @@
     "id": "ann-mertens",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 224,
-      "endLine": 250
+      "startLine": 243,
+      "endLine": 269
     },
     "type": "insight",
     "title": "Mertens Function Bound",
@@ -219,8 +219,8 @@
     "id": "ann-prime-counting",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 252,
-      "endLine": 276
+      "startLine": 271,
+      "endLine": 295
     },
     "type": "definition",
     "title": "Prime Counting Error - Why RH Matters for Primes",
@@ -245,8 +245,8 @@
     "id": "ann-hardy-theorem",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 282,
-      "endLine": 291
+      "startLine": 301,
+      "endLine": 310
     },
     "type": "concept",
     "title": "Hardy's Theorem (1914)",
@@ -268,12 +268,12 @@
     "id": "ann-selberg",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 294,
-      "endLine": 302
+      "startLine": 313,
+      "endLine": 321
     },
     "type": "concept",
     "title": "Selberg's Positive Proportion (1942)",
-    "content": "**Selberg proved**: A positive proportion of all zeros lie on the critical line. This was refined:\n- Levinson (1974): >1/3 of zeros\n- Conrey (1989): >40% of zeros\n\nThese results suggest RH is likely true - if there were zeros off the line, we'd expect to have found one by now.",
+    "content": "**Selberg proved**: A positive proportion of all zeros lie on the critical line. This was refined:\n- Levinson (1974): >1/3 of zeros\n- Conrey (1989): >40% of zeros\n\nBefore the 2026 formal proof, these results were read as evidence that RH is likely true; they remain theorems proved without assuming RH.",
     "mathContext": "$\\liminf_{T \\to \\infty} \\frac{N_0(T)}{N(T)} > 0.40$\n\nwhere $N_0(T)$ = zeros on critical line, $N(T)$ = all zeros with $|\\text{Im}(s)| \\leq T$",
     "significance": "key",
     "relatedConcepts": [
@@ -290,12 +290,12 @@
     "id": "ann-computational",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 313,
-      "endLine": 327
+      "startLine": 332,
+      "endLine": 346
     },
     "type": "insight",
     "title": "Computational Verification",
-    "content": "The first 10^13 (ten trillion) zeros of ζ(s) have been verified to lie on the critical line. The first zero is at s = 1/2 + 14.134725...i.\n\nWhile this provides strong evidence for RH, it cannot prove it - infinitely many zeros remain unverified. Some conjectures have counterexamples only at astronomically large values.",
+    "content": "The first 10^13 (ten trillion) zeros of ζ(s) have been verified to lie on the critical line. The first zero is at s = 1/2 + 14.134725...i.\n\nA finite computation of this kind is evidence for RH but cannot prove it - infinitely many zeros remain unchecked, and some conjectures have counterexamples only at astronomically large values. Before the 2026 formal proof, this was the main direct evidence.",
     "mathContext": "First zero: $s = \\frac{1}{2} + 14.134725141734693790...i$",
     "significance": "supporting",
     "relatedConcepts": [
@@ -312,12 +312,12 @@
     "id": "ann-consequences",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 329,
-      "endLine": 346
+      "startLine": 348,
+      "endLine": 365
     },
     "type": "insight",
     "title": "Consequences of RH",
-    "content": "If RH is true, it would imply:\n\n1. **Prime gaps**: p_{n+1} - p_n = O(√p_n log²p_n)\n2. **Goldbach bounds**: Effective constants for Vinogradov's theorem\n3. **Cryptography**: Bounds on smooth numbers relevant to factoring\n4. **L-functions**: Similar results for Dirichlet L-functions\n\nRH is so central that hundreds of theorems are conditional on it.",
+    "content": "RH implies:\n\n1. **Prime gaps**: p_{n+1} - p_n = O(√p_n log²p_n)\n2. **Goldbach bounds**: Effective constants for Vinogradov's theorem\n3. **Cryptography**: Bounds on smooth numbers relevant to factoring\n4. **L-functions**: Similar results for Dirichlet L-functions\n\nRH is so central that hundreds of theorems were proved conditionally on it. In this file these remain implications from RH, because the 2026 formal proof is not imported.",
     "mathContext": "RH $\\Rightarrow$ $p_{n+1} - p_n = O(\\sqrt{p_n} \\log^2 p_n)$",
     "significance": "key",
     "relatedConcepts": [
@@ -338,8 +338,8 @@
     "id": "ann-sorry-meaning",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 227,
-      "endLine": 247
+      "startLine": 246,
+      "endLine": 266
     },
     "type": "insight",
     "title": "The sorry Statements",
@@ -360,29 +360,29 @@
     "id": "ann-summary",
     "proofId": "riemann-hypothesis",
     "range": {
-      "startLine": 348,
-      "endLine": 377
+      "startLine": 367,
+      "endLine": 396
     },
     "type": "definition",
-    "title": "What We Know After 166 Years",
-    "content": "**Proven without RH**:\n- Trivial zeros at -2, -4, -6, ...\n- No zeros for Re(s) ≥ 1\n- Infinitely many zeros on Re(s) = 1/2\n- >40% of zeros on critical line\n- First 10^13 zeros verified\n\n**Equivalent to RH**:\n- Robin's inequality\n- Mertens bound\n- Prime counting error O(√x log x)\n\n**Still unknown**: Whether ALL zeros are on the critical line.",
-    "mathContext": "Open since 1859. $1M prize. Greatest unsolved problem in pure mathematics.",
+    "title": "What We Know After 167 Years",
+    "content": "**Proven without RH**:\n- Trivial zeros at -2, -4, -6, ...\n- No zeros for Re(s) ≥ 1\n- Infinitely many zeros on Re(s) = 1/2\n- >40% of zeros on critical line\n- First 10^13 zeros verified\n\n**Equivalent to RH**:\n- Robin's inequality\n- Mertens bound\n- Prime counting error O(√x log x)\n\n**Not proved in this file**: that ALL zeros are on the critical line (RH itself). A Lean 4 formal proof was released on 20 November 2026; as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper, and this file does not import the formal proof.",
+    "mathContext": "Posed in 1859. $1M Clay prize (not awarded as of 30 November 2026). Lean 4 formal proof released 20 November 2026; not imported here.",
     "significance": "key",
     "relatedConcepts": [
-      "open problems",
+      "the 2026 formal proof",
       "Millennium Prize",
       "future directions"
     ],
     "prerequisites": [
       "unconditional results (Hardy, zero-free regions)",
       "results conditional on RH",
-      "the open status of the Riemann Hypothesis"
+      "the status of the Riemann Hypothesis (formal proof released November 2026, not imported here)"
     ]
   },
   {
     "id": "ann-partial-results-computational",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 378, "endLine": 457 },
+    "range": { "startLine": 397, "endLine": 476 },
     "type": "concept",
     "title": "Partial Results, Zero-Free Regions, and Computational Milestones",
     "content": "Part V states two deep unconditional results as axioms: Hardy's theorem (`hardy_infinitely_many_on_critical_line`, 1914) that infinitely many zeros lie exactly on Re(s)=1/2, and the classical de la Vallée-Poussin zero-free region (`classical_zero_free_region`, 1899) used to prove the Prime Number Theorem. Part VI records the first zero's imaginary part (`firstZeroImaginaryPart` ≈ 14.1347), and Part VII is a placeholder header for consequences developed later in the file.",
@@ -394,7 +394,7 @@
   {
     "id": "ann-euler-product-nonvanishing",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 457, "endLine": 642 },
+    "range": { "startLine": 476, "endLine": 661 },
     "type": "tactic",
     "title": "The Euler Product and PNT-Strength Non-Vanishing",
     "content": "Part VIII proves the Euler product identity `euler_product` ($\\zeta(s)=\\prod_p(1-p^{-s})^{-1}$ for Re(s)>1, from Mathlib's `riemannZeta_eulerProduct_tprod`) and its immediate corollary that ζ never vanishes there. Part IX goes further: `no_zeros_re_ge_one` uses Mathlib's `riemannZeta_ne_zero_of_one_le_re` to rule out zeros on the closed half-plane Re(s)≥1 — the classical '3-4-1 trick' of Hadamard/de la Vallée Poussin, equivalent in strength to the Prime Number Theorem. The file then builds up, from first principles, that any non-trivial zero must land in the open strip 0<Re(s)<1 (`zero_in_strip_of_zero`), case-splitting on whether s is a negative integer via the functional equation and Bernoulli-number special values.",
@@ -406,7 +406,7 @@
   {
     "id": "ann-conjugate-quadruple-symmetry",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 642, "endLine": 920 },
+    "range": { "startLine": 661, "endLine": 939 },
     "type": "concept",
     "title": "Conjugate Symmetry and the Quadruple Structure of Zeros",
     "content": "Part X proves ζ(conj(s)) = conj(ζ(s)) piecewise: `zeta_conj_of_one_lt_re` for Re(s)>1 (conjugating the Dirichlet series term-by-term) and `zeta_conj_of_neg_re` for Re(s)<0 (via the functional equation), leaving the critical strip itself as axiom `zeta_conj`. Combined with the functional-equation symmetry ζ(s)=0⟹ζ(1-s)=0, Part X-bis shows non-trivial zeros come in quadruples {ρ, conj(ρ), 1-ρ, conj(1-ρ)} (`quadruple_symmetry`), and `RH_iff_fundamental_domain` shows RH need only be checked on the fundamental domain Im(s)≥0, Re(s)≥1/2 — the other three quadruple members are determined by symmetry.",
@@ -418,7 +418,7 @@
   {
     "id": "ann-nyman-beurling",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 920, "endLine": 1062 },
+    "range": { "startLine": 939, "endLine": 1081 },
     "type": "concept",
     "title": "The Nyman-Beurling Criterion",
     "content": "Part X-ter formalizes Nyman (1950) and Beurling (1955)'s equivalence of RH to a density statement in $L^2(0,1)$: the constant function 1 lies in the closed linear span of the functions $f_\\theta(x) = \\{\\theta/x\\}$ (fractional part of θ/x) for $0<\\theta\\le 1$. The functions `fractionalPart` and `nymanBeurlingFunction` are defined concretely, and the equivalence itself is axiom `RH_iff_NymanBeurling` (Mellin-transform machinery not yet in Mathlib). A second Part X-ter block proves elementary properties — non-negativity, the [0,1) bound, and vanishing at integers — as ordinary theorems, grounding the axiom's building blocks.",
@@ -430,7 +430,7 @@
   {
     "id": "ann-grh-debruijn-newman",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1062, "endLine": 1236 },
+    "range": { "startLine": 1081, "endLine": 1259 },
     "type": "concept",
     "title": "GRH and the de Bruijn-Newman Constant",
     "content": "Part XI defines the Generalized Riemann Hypothesis for Dirichlet L-functions and proves `GRH_implies_RH` by specializing to the trivial character mod 1, using Mathlib's `LFunction_modOne_eq`. Part XII formalizes the de Bruijn-Newman constant Λ (`deBruijnNewmanConstant`, opaque): RH is exactly the statement Λ=0. The file states Rodgers-Tao's 2020 breakthrough Λ≥0 (`rodgers_tao`) and Platt-Trudgian's 2021 bound Λ≤1/5 as axioms, then proves `RH_iff_deBruijnNewman_le_zero` and the quantitative corollary that if RH fails, 0<Λ≤1/5 — a precise sense in which RH, if true, is 'just barely' true.",
@@ -442,7 +442,7 @@
   {
     "id": "ann-lagarias-inequality",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1236, "endLine": 1406 },
+    "range": { "startLine": 1259, "endLine": 1429 },
     "type": "concept",
     "title": "Lagarias's Elementary Inequality",
     "content": "Part XIII formalizes Lagarias's 2002 equivalence: RH holds iff $\\sigma(n) \\le H_n + e^{H_n}\\ln(H_n)$ for every $n\\ge 1$, where $H_n$ is the harmonic number (axiom `RH_iff_Lagarias`). Unlike Robin's inequality this holds for ALL n with no exceptional set. `Lagarias_implies_Robin` derives Robin's inequality from Lagarias's via RH as a hub. Part XIII-bis then grounds the statement in concrete arithmetic: `sigma_prime_eq` (σ(p)=p+1 for primes) and `sigma_ge_succ` (σ(n)≥n+1 for n≥2) are proved directly from the definition of the divisor-sum function, not axiomatized.",
@@ -454,7 +454,7 @@
   {
     "id": "ann-zeta-special-values-no-real-zeros",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1406, "endLine": 1531 },
+    "range": { "startLine": 1429, "endLine": 1554 },
     "type": "tactic",
     "title": "Zeta Special Values and No Real Zeros in the Strip",
     "content": "Part XIV proves exact special values of ζ directly from Mathlib — `zeta_two` (ζ(2)=π²/6, the Basel problem), `zeta_four`, `zeta_even_nat` (general even values via Bernoulli numbers), and `zeta_neg_nat` (negative integer values, giving the trivial zeros at -2,-4,-6,...). Part XV proves `nonTrivialZero_has_nonzero_im`: every non-trivial zero has nonzero imaginary part, built from axiom `no_real_zeros_in_strip` (real σ with 0<σ<1 is never a zero) combined with the Re(s)≥1 non-vanishing region — showing zeros truly come in conjugate pairs with nonzero height.",
@@ -466,7 +466,7 @@
   {
     "id": "ann-weil-positivity-summary",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1531, "endLine": 1649 },
+    "range": { "startLine": 1554, "endLine": 1676 },
     "type": "concept",
     "title": "Weil's Positivity Criterion and a Mid-File Summary",
     "content": "Part XVI states Weil's 1952 positivity criterion (opaque `WeilPositivity`, axiom `RH_iff_WeilPositivity`): RH is equivalent to non-negativity of $\\sum_\\rho \\hat f(\\rho)$ over non-trivial zeros for suitable test functions f — the analogue that inspired Connes's noncommutative-geometry trace-formula approach. Part XVII is a large docstring (`RH_summary`) inventorying everything proved and axiomatized so far: 7 equivalent formulations, the GRH implication, the de Bruijn-Newman quantitative picture, and the structural results about zero symmetry — a checkpoint before the file continues.",
@@ -478,7 +478,7 @@
   {
     "id": "ann-explicit-zeta-functional-equation",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1649, "endLine": 1777 },
+    "range": { "startLine": 1676, "endLine": 1804 },
     "type": "tactic",
     "title": "Explicit Zeta Values and Functional-Equation Consequences",
     "content": "Part XVIII computes concrete values from the Bernoulli-number formula: `zeta_neg_one` (ζ(-1)=-1/12, the famous Ramanujan-summation value of 1+2+3+...), `zeta_neg_two`/`zeta_neg_four` (trivial zeros), and `zeta_zero_ne_zero` (ζ(0)=-1/2 is not a zero). Part XIX draws structural corollaries from the functional equation: `deBruijnNewman_of_RH`, `critical_strip_width` (the strip has width exactly 1), and `symmetric_distance_from_critical_line`, which shows a zero ρ and its reflection 1-ρ are always equidistant from Re(s)=1/2 — the geometric content underlying the whole quadruple-symmetry apparatus.",
@@ -490,10 +490,10 @@
   {
     "id": "ann-mathlib-equivalence-lindelof",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1777, "endLine": 1883 },
+    "range": { "startLine": 1804, "endLine": 1910 },
     "type": "concept",
     "title": "Equivalence with Mathlib's RH and the Lindelöf Hypothesis",
-    "content": "Part XX proves `RH_iff_mathlib`: this file's critical-strip formulation of RH is logically equivalent to Mathlib's own `RiemannHypothesis` (which instead excludes trivial zeros and s=1 explicitly), validating that the whole 6594-line development targets the same statement Mathlib itself uses. Part XXI defines the Lindelöf Hypothesis ($\\zeta(1/2+it)=O(|t|^\\varepsilon)$ for every $\\varepsilon>0$) and proves (as axiom) `RH_implies_Lindelof`, then derives the weaker convexity bound $O(|t|^{1/4+\\varepsilon})$ as a genuine theorem — formalizing the hierarchy GRH ⟹ RH ⟹ Lindelöf ⟹ convexity.",
+    "content": "Part XX proves `RH_iff_mathlib`: this file's critical-strip formulation of RH is logically equivalent to Mathlib's own `RiemannHypothesis` (which instead excludes trivial zeros and s=1 explicitly), validating that the whole 6653-line development targets the same statement Mathlib itself uses. Part XXI defines the Lindelöf Hypothesis ($\\zeta(1/2+it)=O(|t|^\\varepsilon)$ for every $\\varepsilon>0$) and proves (as axiom) `RH_implies_Lindelof`, then derives the weaker convexity bound $O(|t|^{1/4+\\varepsilon})$ as a genuine theorem — formalizing the hierarchy GRH ⟹ RH ⟹ Lindelöf ⟹ convexity.",
     "mathContext": "Lindelöf: $|\\zeta(1/2+it)| = O(|t|^\\varepsilon)$ for every $\\varepsilon>0$. Convexity bound: $O(|t|^{1/4+\\varepsilon})$.",
     "significance": "key",
     "relatedConcepts": ["Lindelöf hypothesis", "convexity bound", "subconvexity"],
@@ -502,7 +502,7 @@
   {
     "id": "ann-cross-equivalence-theorems",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1883, "endLine": 1989 },
+    "range": { "startLine": 1910, "endLine": 2016 },
     "type": "tactic",
     "title": "Cross-Equivalence Theorems: Routing Through RH as a Hub",
     "content": "Part XXII proves that all 7 named equivalent formulations (Robin, Lagarias, Mertens, prime-counting, de Bruijn-Newman, Weil positivity, Nyman-Beurling) are pairwise equivalent to each other, not merely each to RH. The proof pattern is uniform throughout the file: to show `A ↔ B`, compose `A ↔ RH` with `RH ↔ B`, using RH as the 'hub' of the equivalence network (e.g. `Robin_iff_Lagarias`, `NymanBeurling_iff_deBruijnNewman`). `RH_equivalence_class` packages all of them into one theorem, and `not_RH_iff_deBruijnNewman_pos` shows ¬RH is equivalent to Λ>0.",
@@ -514,7 +514,7 @@
   {
     "id": "ann-speiser-montgomery",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 1989, "endLine": 2132 },
+    "range": { "startLine": 2016, "endLine": 2159 },
     "type": "concept",
     "title": "Speiser's Equivalence and Montgomery's Pair Correlation",
     "content": "Part XXIII formalizes Speiser's 1934 theorem (opaque `SpeiserCriterion`, axiom `RH_iff_Speiser`): RH is equivalent to ζ'(s) having no zeros in the open left half of the critical strip, 0<Re(s)<1/2 — turning a zero-location question about ζ into one about its derivative. Part XXIV introduces `pairCorrelation` and axiomatizes Montgomery's 1973 conjecture that the normalized pair-correlation of zeta zeros matches the GUE kernel $1-(\\sin\\pi u/\\pi u)^2$ — the discovery that, per Dyson's famous recognition, first linked zeta zeros to random matrix eigenvalue statistics.",
@@ -526,7 +526,7 @@
   {
     "id": "ann-prime-gaps-backlund-turan-crypto",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 2132, "endLine": 2320 },
+    "range": { "startLine": 2159, "endLine": 2347 },
     "type": "concept",
     "title": "Prime Gaps, S(T) Bounds, Turán's Method, and Early Cryptographic Consequences",
     "content": "Parts XXV-XXVIII survey four RH-adjacent research threads with light formalization: Cramér's 1936 prime-gap conjecture (`CramerConjecture`, still open even under RH); Backlund's unconditional bound S(T)=O(log T) on the zero-counting error term versus the RH-conditional Littlewood improvement; Turán's power-sum approach and the Turán inequalities on ξ-function derivatives (necessary but not sufficient for the Laguerre-Pólya property equivalent to RH); and Miller's 1976 theorem (`miller_primality_under_GRH`, axiom) that GRH makes primality testing deterministic with witnesses up to $2(\\log n)^2$, predating AKS by 26 years.",
@@ -538,7 +538,7 @@
   {
     "id": "ann-selberg-class-universality",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 2320, "endLine": 2482 },
+    "range": { "startLine": 2347, "endLine": 2509 },
     "type": "concept",
     "title": "The Selberg Class and Universality of ζ(s)",
     "content": "Part D defines the Selberg class axioms (`SelbergClassAxioms`): Dirichlet series, meromorphic continuation, functional equation, Ramanujan bound, and Euler product — the axiomatic framework in which the Grand Riemann Hypothesis is stated. Part E formalizes Voronin's 1975 universality theorem: ζ(s) can approximate any non-vanishing holomorphic function on a compact subset of $1/2<\\text{Re}(s)<1$ to arbitrary precision, with positive lower density in the translation parameter τ — and observes that this gives indirect evidence FOR RH, since ζ approximating the zero function there would itself force an off-line zero.",
@@ -550,7 +550,7 @@
   {
     "id": "ann-computational-verification-barriers",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 2484, "endLine": 2624 },
+    "range": { "startLine": 2511, "endLine": 2651 },
     "type": "concept",
     "title": "Computational Verification Methods and Barriers to Proving RH",
     "content": "Part F surveys the computational-verification toolchain — the Riemann-Siegel formula for O(√t) evaluation of ζ(1/2+it), a milestone table from Gram (1903, 15 zeros) to Gourdon (2004, 10^13 zeros), and Turing's rigorous method for certifying no zeros are missed between sign changes. Part G is a frank inventory of why every attempted approach has failed after 165+ years: Hilbert-Pólya (no self-adjoint operator has been constructed), Connes's noncommutative trace formula (an equivalent reformulation, not a proof), the function-field analogue (proved by Weil/Deligne but with no known 'Frobenius' for ℚ), and the Selberg-class barrier (some Selberg-class L-functions genuinely fail RH-type statements, ruling out purely axiomatic proof strategies).",
@@ -562,7 +562,7 @@
   {
     "id": "ann-zero-density-selberg-class",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 2732, "endLine": 2977 },
+    "range": { "startLine": 2759, "endLine": 3004 },
     "type": "tactic",
     "title": "Zero-Density Estimates and the Selberg Class Structure Theorem",
     "content": "After local definitions of `chebyshevPsi` and `mertensFunction`, Part XXX states classical zero-density bounds — Ingham (1940), Huxley (1972), and the density hypothesis $N(\\sigma,T)=O(T^{2(1-\\sigma)+\\varepsilon})$ — via a placeholder `zeroDensityCount := 0`, so these theorems hold trivially pending a genuine zero-counting definition; `VK_improves_classical` records that the Vinogradov-Korobov zero-free region is wider than the classical one. Part XXXI defines `SelbergClassFunction` with its degree/conductor/Ramanujan-bound fields and states the Kaczorowski-Perelli 2011 structure theorem: every degree-1 element of the extended Selberg class is a shifted Dirichlet L-function.",
@@ -574,7 +574,7 @@
   {
     "id": "ann-arithmetic-consequences-rmt",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 2869, "endLine": 3065 },
+    "range": { "startLine": 2896, "endLine": 3092 },
     "type": "concept",
     "title": "Explicit Arithmetic Estimates and Random Matrix Theory",
     "content": "Part XXXII states Schoenfeld's RH-conditional prime-counting bound (`rh_explicit_prime_counting`, corrected in a 2026-03-19 fix to compare against the logarithmic integral Li(x) rather than the weaker x/log x) alongside the unconditional Rosser-Schoenfeld bounds. Part XXXIII formalizes the Gaussian Unitary Ensemble pair-correlation function `gue_pair_correlation` and the Keating-Snaith moment exponents (k² for k=1,2, matching Hardy-Littlewood and Ingham). Part XXXIV states Connes's noncommutative-geometry criterion `connes_noncommutative_geometry` (opaque `ConnesPositivity` ↔ RH) as the section's culminating spectral reformulation.",
@@ -586,7 +586,7 @@
   {
     "id": "ann-logical-structure-network",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3065, "endLine": 3189 },
+    "range": { "startLine": 3092, "endLine": 3216 },
     "type": "insight",
     "title": "The Logical Structure of the RH Equivalence Network",
     "content": "Part XXXV assembles structural theorems tying the equivalence network together: `rh_barely_true` combines Rodgers-Tao with the Λ=0 equivalence to show RH's 'just barely true' character; `deBruijnNewman_dichotomy` proves the clean either/or — either Λ=0 and RH holds, or Λ>0 and RH fails; and several `gue_*` lemmas establish that the GUE pair-correlation function is symmetric and equals 1 at every positive integer (since sin(nπ)=0), consistency checks on the random-matrix model introduced in the previous section.",
@@ -598,10 +598,10 @@
   {
     "id": "ann-dirichlet-bombieri-vinogradov",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3189, "endLine": 3406 },
+    "range": { "startLine": 3216, "endLine": 3462 },
     "type": "concept",
     "title": "Dirichlet L-functions, Bombieri-Vinogradov, and Explicit PNT Bounds",
-    "content": "Part XXXVI states Hooley's 1967 theorem that GRH implies Artin's primitive-root conjecture (`GRH_artin_primitive_root`) in its proper form — a 2026-03-19 fix replaced a previous axiom whose conclusion was only the trivially-true 'infinitely many primes exist'. Part XXXVII records the Bombieri-Vinogradov theorem as 'GRH on average' — unconditionally matching GRH-quality error terms for primes in arithmetic progressions when summed over moduli q≤√x/(log x)^A — and notes Zhang's 2014 bounded-gaps breakthrough (gap ≤ 7×10⁷, later 246 by Maynard-Tao) as an application of pushing the level of distribution past 1/2. Part XXXVIII records Schoenfeld's and Dusart's explicit unconditional prime-counting and n-th-prime bounds.",
+    "content": "Part XXXVI states Hooley's 1967 theorem that Artin's primitive-root conjecture follows from GRH for the Dedekind zeta functions of Kummer fields (`GRH_artin_primitive_root`, with the opaque hypothesis `KummerFieldDedekindGRH`). This is not GRH for Dirichlet L-functions: a 2026-11-30 correction replaced the earlier hypothesis `GeneralizedRiemannHypothesis`, which misstated Hooley's theorem, so Artin's conjecture stays conditional. (A 2026-03-19 fix had already replaced a previous axiom whose conclusion was only the trivially-true 'infinitely many primes exist'.) Part XXXVII records the Bombieri-Vinogradov theorem as 'GRH on average' — unconditionally matching GRH-quality error terms for primes in arithmetic progressions when summed over moduli q≤√x/(log x)^A — and notes Zhang's 2014 bounded-gaps breakthrough (gap ≤ 7×10⁷, later 246 by Maynard-Tao) as an application of pushing the level of distribution past 1/2. Part XXXVIII records Schoenfeld's and Dusart's explicit unconditional prime-counting and n-th-prime bounds.",
     "mathContext": "Bombieri-Vinogradov: level of distribution $\\theta=1/2$ unconditionally; Elliott-Halberstam conjectures $\\theta<1$.",
     "significance": "supporting",
     "relatedConcepts": ["Artin's primitive root conjecture", "Bombieri-Vinogradov theorem", "Zhang's bounded gaps"],
@@ -610,7 +610,7 @@
   {
     "id": "ann-selberg-clt-deuring-heilbronn",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3406, "endLine": 3608 },
+    "range": { "startLine": 3462, "endLine": 3664 },
     "type": "concept",
     "title": "Selberg's Central Limit Theorem and the Deuring-Heilbronn Phenomenon",
     "content": "Part XXXIX formalizes Selberg's 1946 unconditional central limit theorem: $\\log|\\zeta(1/2+it)|/\\sqrt{(1/2)\\log\\log T}$ is asymptotically standard-normal-distributed as T→∞ (`selberg_central_limit_theorem`), and records the k² pattern in zeta moments (proved only for k=1,2). Part XL formalizes `SiegelZero` — a hypothetical real zero of $L(s,\\chi)$ near s=1 for a real character — and the Deuring-Heilbronn repulsion phenomenon: a Siegel zero for one L-function forces a WIDER zero-free region for every other L-function, since `deuring_heilbronn_repulsion` shows the repulsion strength $\\log(1/(1-\\beta))\\to\\infty$ as β→1. This repulsion underlies Goldfeld's effective class-number bound, resolved via Gross-Zagier.",
@@ -622,10 +622,10 @@
   {
     "id": "ann-conrey-proportion",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3608, "endLine": 3744 },
+    "range": { "startLine": 3664, "endLine": 3800 },
     "type": "concept",
     "title": "Conrey's Proportion of Zeros on the Critical Line",
-    "content": "Part XLI tracks the historical improvement in the proven proportion κ of zeros lying exactly on Re(s)=1/2: Hardy (1914, infinitely many), Selberg (1942, positive proportion), Levinson (1974, κ≥1/3, `levinson_one_third`), and Conrey (1989, κ≥2/5, axiom `conrey_two_fifths`) — still the record as of this writing. `critical_line_gap` computes the remaining gap to RH's prediction κ=1 as exactly 3/5=60%, and `conrey_improvement` notes the 15-year effort behind the 1/3→2/5 improvement (mollifier length plus Kloosterman-sum estimates) amounted to only 1/15 ≈ 6.67 percentage points.",
+    "content": "Part XLI tracks the historical improvement in the proven proportion κ of zeros lying exactly on Re(s)=1/2: Hardy (1914, infinitely many), Selberg (1942, positive proportion), Levinson (1974, κ≥1/3, `levinson_one_third`), and Conrey (1989, κ≥2/5, axiom `conrey_two_fifths`) — since improved slightly, to just over 5/12 ≈ 41.7% (Pratt, Robles, Zaharescu and Zeindler, 2020); the file formalizes the 2/5 milestone. `critical_line_gap` computes the remaining gap to RH's prediction κ=1 as exactly 3/5=60%, and `conrey_improvement` notes the 15-year effort behind the 1/3→2/5 improvement (mollifier length plus Kloosterman-sum estimates) amounted to only 1/15 ≈ 6.67 percentage points.",
     "mathContext": "$\\kappa = \\liminf_{T\\to\\infty} N_0(T)/N(T)$. Conrey: $\\kappa \\geq 2/5$. Gap to RH: $1-2/5 = 3/5$.",
     "significance": "key",
     "relatedConcepts": ["Conrey's theorem", "Levinson's method", "critical line proportion", "mollifiers"],
@@ -634,7 +634,7 @@
   {
     "id": "ann-completed-zeta-structure-revisited",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3744, "endLine": 3936 },
+    "range": { "startLine": 3800, "endLine": 3992 },
     "type": "tactic",
     "title": "Completed Zeta Structure and the Quadruple Symmetry, Revisited",
     "content": "This section (labeled Part XXXIX a second time, then 'Part XXXIXI' — numbering drift in the source) reproves the zero-quadruple structure directly from Mathlib's `completedRiemannZeta_one_sub`, rather than from the file's own functional-equation axioms: `completed_zeta_zero_symmetric`, `zero_quadruple`, and the key structural theorem `RH_iff_quadruple_collapse`, showing RH is exactly the statement that every zero quadruple collapses from 4 points to 2 (i.e. $1-\\rho = \\bar\\rho$, so $\\text{Re}(\\rho)=1/2$). `RH_from_upper_half` and `nontrivial_zeros_infinite` (from Hardy's axiom) round out the section's structural toolkit — all proved without new axioms.",
@@ -646,7 +646,7 @@
   {
     "id": "ann-k8-equivalence-network",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 3936, "endLine": 4084 },
+    "range": { "startLine": 3992, "endLine": 4140 },
     "type": "tactic",
     "title": "Completing the K₈ Equivalence Network",
     "content": "Part XLII fills in the remaining pairwise equivalences among the 8 named formulations (Robin, Lagarias, Mertens, PrimeCounting, deBruijnNewman, WeilPositivity, Speiser, NymanBeurling) that were not yet cross-connected — 15 more edges completing the graph $K_8$ with $\\binom{8}{2}=28$ total equivalences (`equivalence_network_complete`, proved by `native_decide`). Every edge is proved the same way: compose the two hub equivalences with RH in the middle. This is purely propositional bookkeeping (`Robin_implies_all`, `negation_propagates_all`) but establishes that ANY one of the 8 conditions is a fully interchangeable substitute for the others.",
@@ -658,7 +658,7 @@
   {
     "id": "ann-euler-product-algebra",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4099, "endLine": 4205 },
+    "range": { "startLine": 4155, "endLine": 4261 },
     "type": "tactic",
     "title": "Euler Product Algebra and Arithmetic Identities",
     "content": "Part XLIII is a purely computational section (no sorry, no axiom) verifying small arithmetic facts that underlie the file's analytic claims: truncated Euler products over the first few primes (`euler_product_first_three_primes`, `euler_product_first_four_primes`, approximating ζ(2)=π²/6), Möbius-sum identities Σ_{d|n}μ(d)=[n=1] for n=1,2,4,6,12,30, von Mangoldt prime-power factorizations, the moment exponents k² for k=1..4, Bourgain's subconvexity exponent 13/84<1/4, and the factorization 5040=2⁴·3²·5·7 of Robin's last known exceptional integer.",
@@ -670,7 +670,7 @@
   {
     "id": "ann-counterexample-structure",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4190, "endLine": 4380 },
+    "range": { "startLine": 4246, "endLine": 4436 },
     "type": "insight",
     "title": "Counterexample Structure: ¬RH Forces Four Off-Line Zeros",
     "content": "Part XLIV proves the file's sharpest structural result: `not_RH_four_distinct_off_line` shows that a single violation of RH is never 'cheap' — it forces the existence of at least 4 pairwise-distinct non-trivial zeros, all off the critical line. The proof composes `not_RH_off_critical_line` (extract one off-line zero), `not_RH_counterexample_upper` (move it to the upper half-plane via conjugation), `counterexample_all_off_line` (all 4 quadruple members are off-line), and `counterexample_quadruple_distinct` (all 4 are pairwise distinct, using Re(ρ)≠1/2 to rule out every possible coincidence).",
@@ -682,7 +682,7 @@
   {
     "id": "ann-failure-consequences",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4380, "endLine": 4559 },
+    "range": { "startLine": 4436, "endLine": 4615 },
     "type": "insight",
     "title": "Failure Consequences: Every Formulation Pays the Same Price",
     "content": "Part XLV connects the K₈ equivalence network (Part XLII) to the counterexample structure (Part XLIV): failure of ANY single named formulation — Robin, Lagarias, Mertens, prime-counting, Weil positivity, Speiser, or a nonzero de Bruijn-Newman constant — forces the same consequence, at least 4 distinct off-line zeros (`not_Robin_four_off_line`, `not_Lagarias_four_off_line`, etc., all routed through `not_RH_four_distinct_off_line`). `failure_iff_off_line_zeros` packages this as a clean biconditional: ¬RH is logically equivalent to the existence of 4 such zeros, unifying Parts XLII, XLIV, and XLV.",
@@ -694,7 +694,7 @@
   {
     "id": "ann-grh-comprehensive",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4559, "endLine": 4711 },
+    "range": { "startLine": 4615, "endLine": 4767 },
     "type": "insight",
     "title": "GRH's Comprehensive Consequences and the Conjecture Hierarchy",
     "content": "Part XLVI proves `GRH_implies_everything`: from GeneralizedRiemannHypothesis alone, all 8 named formulations plus the Lindelöf hypothesis follow simultaneously, in one theorem. `not_GRH_dichotomy` analyzes what ¬GRH actually means: either RH itself fails (propagating to everything via Part XLV), or RH holds but some individual Dirichlet L-function still has an off-line zero. `conjecture_hierarchy_strict` records that GRH⟹RH⟹Lindelöf is a proper one-way chain — none of the reverse implications are known.",
@@ -706,7 +706,7 @@
   {
     "id": "ann-k9-connes-positivity",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4711, "endLine": 4940 },
+    "range": { "startLine": 4767, "endLine": 4996 },
     "type": "tactic",
     "title": "Extending the Network to K₉: Connes' Positivity",
     "content": "Part XLVII adds Connes's 1999 noncommutative-geometry positivity criterion as a 9th named formulation, cross-connecting it to all 8 previous ones (`Connes_iff_Robin`, ..., `Connes_iff_NymanBeurling`) and completing the graph $K_9$ with $\\binom{9}{2}=36$ pairwise equivalences (`equivalence_network_K9`, `K9_minus_K8` showing exactly 8 new edges were added). `GRH_implies_everything_K9` extends the comprehensive-consequences theorem to include ConnesPositivity, giving the fullest single-theorem summary of GRH's reach up to this point in the file.",
@@ -718,7 +718,7 @@
   {
     "id": "ann-li-criterion-k10",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 4940, "endLine": 5335 },
+    "range": { "startLine": 4996, "endLine": 5391 },
     "type": "concept",
     "title": "Li's Criterion and the K₁₀ Equivalence Network",
     "content": "Part XLVIII formalizes Xian-Jin Li's 1997 criterion — RH is equivalent to non-negativity of every Li coefficient $\\lambda_n = \\sum_\\rho[1-(1-1/\\rho)^n]$ (opaque `liConstant`, axiom `RH_iff_LiPositivity`) — the 10th named formulation, completing $K_{10}$ with $\\binom{10}{2}=45$ pairwise equivalences (`equivalence_network_K10`). The section also formalizes Keiper's 1992 conjecture that the coefficients are not just non-negative but strictly increasing (`KeiperConjecture`, proved to imply Li positivity and hence RH via `keiper_implies_rh`), and Bombieri-Lagarias's 1999 generalization of the criterion to every Dirichlet character.",
@@ -730,7 +730,7 @@
   {
     "id": "ann-montgomery-weil-zerofree",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 5455, "endLine": 5753 },
+    "range": { "startLine": 5511, "endLine": 5811 },
     "type": "concept",
     "title": "Montgomery's Pair Correlation, Weil's Explicit Formula, and Zero-Free Regions",
     "content": "Part XLIX revisits Montgomery's 1973 GUE pair-correlation conjecture together with Odlyzko's numerical confirmation near the 10²⁰-th zero and the Keating-Snaith moment prediction. Part L states Weil's explicit formula linking $\\sum_\\rho \\hat f(\\rho)$ to a sum over primes (`weil_explicit_formula`) and the Riemann-von Mangoldt zero-counting asymptotic $N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi e}+O(\\log T)$ (`riemann_von_mangoldt_params`, including Backlund's 7/8 correction term). Part LI records the classical zero-free regions — de la Vallée-Poussin (1899), Vinogradov-Korobov (1958) — and the Siegel-zero obstruction (`siegel_zero_obstruction`) that keeps effective class-number bounds out of reach.",
@@ -742,7 +742,7 @@
   {
     "id": "ann-selberg-trace-langlands",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 5636, "endLine": 5953 },
+    "range": { "startLine": 5692, "endLine": 6011 },
     "type": "insight",
     "title": "The Selberg Trace Formula, the Langlands Program, and Computational Verification",
     "content": "Part LII surveys the Selberg trace formula and Selberg zeta function for compact Riemann surfaces, whose analogue of RH is an actually PROVED theorem (`selberg_trace_analogy`) — self-adjointness of the Laplacian forces all spectral zeros onto Re(s)=1/2, the model case that motivates the Hilbert-Pólya conjecture for ζ itself. It also records the Langlands program's Kim-Shahidi bound (7/64, `langlands_gl_hierarchy`), the Katz-Sarnak classification of 5 random-matrix symmetry types for L-function families, and the BSD-RH analogy (`bsd_rh_connection`). Part LIII documents computational verification history (Riemann to Platt, 10¹³ zeros) and Turing's rigorous zero-counting method (`turing_method_count`), tying back to Selberg's central limit theorem for the size of S(T).",
@@ -754,7 +754,7 @@
   {
     "id": "ann-moment-conjectures",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 5966, "endLine": 6080 },
+    "range": { "startLine": 6024, "endLine": 6138 },
     "type": "concept",
     "title": "Moment Conjectures and Mean Value Theorems",
     "content": "Part LIV formalizes the $2k$-th moment integral $I_k(T)=\\frac1T\\int_0^T|\\zeta(1/2+it)|^{2k}dt$ (opaque `zetaMomentIntegral`) and proves the exponent pattern $k^2$ is strictly increasing (`moment_exponent_growth`), matching random-matrix predictions for $\\mathbb E|\\det(I-U)|^{2k}\\sim N^{k^2}$. It states Harper's 2013 sharp upper bound and Radziwiłł-Soundararajan's 2015 lower bound (both RH-conditional axioms), which together pin down the growth rate exactly at $T(\\log T)^{k^2}$ (`moment_growth_rate_determined`) — leaving only the leading constant undetermined.",
@@ -766,7 +766,7 @@
   {
     "id": "ann-integral-criteria",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 6087, "endLine": 6233 },
+    "range": { "startLine": 6145, "endLine": 6291 },
     "type": "concept",
     "title": "Integral Criteria: BSY, Riesz, Báez-Duarte, and Volchkov",
     "content": "Part LV adds four more equivalent formulations beyond the K₁₀ network, each an axiomatized biconditional with an opaque defining quantity: the Balazard-Saias-Yor vanishing-integral criterion (1999, `RH_iff_BSY`), the Riesz criterion (1916, one of the earliest known equivalences, on the growth of an entire function built from $1/\\zeta(2k)$), the Báez-Duarte criterion (2003, using only ζ at positive even integers), and Volchkov's explicit single-integral criterion (1995). `rh_formulation_count` totals 10+4=14 named formulations with $\\binom{14}{2}=91$ pairwise equivalences (native_decide), and three PROVED theorems chain the four integral criteria together via RH as hub.",
@@ -778,7 +778,7 @@
   {
     "id": "ann-li-redux-prime-constellations",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 6249, "endLine": 6418 },
+    "range": { "startLine": 6307, "endLine": 6476 },
     "type": "concept",
     "title": "A Soundness Fix to Li's Criterion, and RH's Consequences for Prime Constellations",
     "content": "Part LVI documents a 2026-03-22 soundness fix: an earlier concrete `liCoefficient` definition used only the leading asymptotic term $n\\log(4\\pi)+n\\gamma-(n-1)\\log n$, which goes negative for n≈50+ even though the true Li coefficients stay positive under RH — combined with the (now-removed) `li_criterion` axiom, this let ¬RH be derived, a critical unsoundness. The correct, sound statement is the opaque `liConstant`/`RH_iff_LiPositivity` from Part XLVIII; `li_criterion_sharp` restates the sharp contrapositive test safely. Part LVII then surveys RH's consequences for prime patterns: effective Goldbach (`goldbach_ternary_effective`), Cramér-type prime-gap bounds (`rh_prime_gap_bound`, axiom), and twin-prime density asymptotics.",
@@ -790,10 +790,10 @@
   {
     "id": "ann-cryptographic-number-theory",
     "proofId": "riemann-hypothesis",
-    "range": { "startLine": 6480, "endLine": 6595 },
+    "range": { "startLine": 6538, "endLine": 6654 },
     "type": "concept",
     "title": "RH and Cryptographic Number Theory",
-    "content": "Part LVIII closes the file with RH/GRH's consequences for computational number theory: Miller's 1976 deterministic primality test under GRH (witness bound $O((\\log n)^2)$, `miller_faster_than_aks` shows it beats the unconditional AKS algorithm's $O((\\log n)^{6+\\varepsilon})$), the Dickman-de Bruijn function ρ(u) governing smooth-number density (and hence factoring-algorithm complexity via `factoring_rh_dependence`), Hooley's 1967 theorem that Artin's primitive-root conjecture follows from GRH, and the least-quadratic-nonresidue bound $O((\\log p)^2)$ under GRH versus Burgess's unconditional $O(p^{1/(4\\sqrt e)+\\varepsilon})$. The section's closing insight: RH would help cryptography (faster primality, better prime generation) far more than it would hurt it — factoring stays hard either way.",
+    "content": "Part LVIII closes the file with RH/GRH's consequences for computational number theory: Miller's 1976 deterministic primality test under GRH (witness bound $O((\\log n)^2)$, `miller_faster_than_aks` shows it beats the unconditional AKS algorithm's $O((\\log n)^{6+\\varepsilon})$), the Dickman-de Bruijn function ρ(u) governing smooth-number density (and hence factoring-algorithm complexity via `factoring_rh_dependence`), Hooley's 1967 theorem that Artin's primitive-root conjecture follows from GRH for Dedekind zeta functions of Kummer fields (not from Dirichlet GRH alone), and the least-quadratic-nonresidue bound $O((\\log p)^2)$ under GRH versus Burgess's unconditional $O(p^{1/(4\\sqrt e)+\\varepsilon})$. The section's closing insight: RH helps cryptography (faster primality, better prime generation) far more than it would hurt it — factoring stays hard either way.",
     "mathContext": "Miller under GRH: $O((\\log n)^4)$ deterministic vs. AKS's unconditional $O((\\log n)^{6+\\varepsilon})$. Least nonresidue: $O((\\log p)^2)$ under GRH.",
     "significance": "supporting",
     "relatedConcepts": ["Miller primality test", "Dickman function", "Artin's primitive root conjecture", "RSA and factoring"],

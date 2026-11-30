@@ -2,7 +2,7 @@
   "id": "rh-consequences-oq-03",
   "title": "Littlewood's Equivalence: RH ⟺ M(x) = O(x^{1/2+ε})",
   "slug": "rh-consequences-oq-03",
-  "description": "Formalizes Littlewood's 1912 theorem that the Riemann Hypothesis is equivalent to the Mertens function bound M(x) = O(x^{1/2+ε}) for all ε > 0. The biconditional is assembled from two classical inputs: the forward direction (RH ⟹ ε-bound) is machine-checked from the sharper √x bound, while only the deep reverse direction (ε-bound ⟹ RH) is taken as an axiom.",
+  "description": "Formalizes Littlewood's 1912 theorem that the Riemann Hypothesis is equivalent to the Mertens function bound M(x) = O(x^{1/2+ε}) for all ε > 0. The biconditional is assembled from two classical inputs: each direction (RH ⟹ ε-bound and ε-bound ⟹ RH) is taken as an axiom. A separate machine-checked lemma shows that a √x bound, if it held, would imply the ε-bound; RH does not give the √x bound.",
   "meta": {
     "author": "Lean Genius (researcher-4)",
     "date": "2026-07-02",
@@ -20,14 +20,14 @@
     "sorries": 0,
     "dateAdded": "2026-07-02",
     "axiomCount": 2,
-    "assumptions": "2 axioms encoding the two classical analytic inputs to Littlewood's equivalence: (1) rh_implies_mertens_sqrt_bound — RH implies the sharp Mertens bound |M(n)| ≤ C·√n; (2) littlewood_bound_implies_rh — the ε-bound M(x) = O(x^{1/2+ε}) implies RH (via convergence of Σμ(n)n^{-s} = 1/ζ(s) for Re s > 1/2). Both require analytic machinery (explicit formula / partial summation against the Dirichlet series of 1/ζ) not yet in Mathlib. The biconditional littlewood_equivalence is NOT axiomatized directly: it is derived, with the forward implication rh_implies_littlewood_bound fully machine-checked from axiom (1). No native_decide is used, so the proof carries no Lean.ofReduceBool dependency.",
-    "lineCount": 184,
-    "theoremCount": 8,
+    "assumptions": "2 axioms encoding the two classical analytic inputs to Littlewood's equivalence: (1) rh_implies_mertens_eps_bound — RH implies |M(n)| ≤ C_ε·n^{1/2+ε} for every ε > 0 (corrected on 2026-11-30: the earlier axiom rh_implies_mertens_sqrt_bound asserted |M(n)| ≤ C·√n, which RH does not imply and which is believed false); (2) littlewood_bound_implies_rh — the ε-bound M(x) = O(x^{1/2+ε}) implies RH (via convergence of Σμ(n)n^{-s} = 1/ζ(s) for Re s > 1/2). Both require analytic machinery (Perron's formula / partial summation against the Dirichlet series of 1/ζ) not yet in Mathlib. The biconditional littlewood_equivalence is NOT axiomatized directly: it is assembled from the two axiomatized implications, with rh_implies_littlewood_bound a restatement of axiom (1). No native_decide is used, so the proof carries no Lean.ofReduceBool dependency. Status note (as of 30 November 2026): a Lean 4 formal proof of the Riemann Hypothesis was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. There is no human-readable proof and no peer-reviewed paper yet, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof, so its results remain stated as implications from RH.",
+    "lineCount": 209,
+    "theoremCount": 9,
     "definitionCount": 2,
     "originalContributions": [
       "LittlewoodBound: precise ∀ε>0, ∃C>0, ∀n≥1, |M(n)| ≤ C·n^{1/2+ε} formalization of the big-O growth condition on the Mertens function",
-      "rh_implies_littlewood_bound: PROVED (not axiomatized) — derives the ε-relaxed bound from the sharp √n bound via n^{1/2} ≤ n^{1/2+ε} for n ≥ 1",
-      "littlewood_equivalence: RiemannHypothesis ↔ LittlewoodBound assembled from one derived and one axiomatized implication",
+      "sqrt_bound_implies_littlewood_bound: PROVED — a √n bound, taken as an explicit hypothesis, would give the ε-relaxed bound via n^{1/2} ≤ n^{1/2+ε} for n ≥ 1; rh_implies_littlewood_bound itself restates the ε-form axiom rh_implies_mertens_eps_bound",
+      "littlewood_equivalence: RiemannHypothesis ↔ LittlewoodBound assembled from the two axiomatized implications (forward ε-bound and deep converse)",
       "mertens_bound_exponent_mono: the Littlewood exponent is monotone — a bound at ε carries to any ε' ≥ ε",
       "mertens, mertens_step, mertens_zero, mertens_one: self-contained Mertens function infrastructure (sum of Möbius values), proved by simp with no native_decide",
       "rh_gives_explicit_constant: under RH, an explicit growth constant exists for every ε > 0"
@@ -36,10 +36,10 @@
   "overview": {
     "historicalContext": "John Edensor Littlewood proved in 1912 that the Riemann Hypothesis is equivalent to the estimate M(x) = O(x^{1/2+ε}) for every ε > 0, where M(x) = Σ_{n≤x} μ(n) is the Mertens function (summatory Möbius). The much stronger Mertens conjecture |M(x)| < √x was disproved by Odlyzko and te Riele (1985) using bounds on the imaginary parts of zeta zeros, but Littlewood's ε-relaxed equivalence remains valid and is exactly the growth rate RH controls. The conjecture's history predates Mertens's own 1897 paper, which only verified |M(x)| < √x numerically up to x = 10,000: in an 1885 letter to Hermite, Thomas Jan Stieltjes claimed a proof that M(x)/√x stays bounded, a proof he never published — a claim that could never have been correct, since the bound itself later turned out to be false.",
     "problemStatement": "State Littlewood's equivalence RH ⟺ (∀ ε > 0, M(x) = O(x^{1/2+ε})) as a Lean biconditional, deriving as much of it as possible rather than axiomatizing the equivalence wholesale.",
-    "text": "Using Mathlib's built-in RiemannHypothesis predicate and ArithmeticFunction.moebius, this file defines the Mertens function M(n), the Littlewood growth predicate LittlewoodBound (∀ε>0 ∃C>0 ∀n≥1, |M(n)| ≤ C·n^{1/2+ε}), and proves the forward direction of the equivalence outright from the classical sharp bound |M(n)| ≤ C·√n. Only the deep reverse implication (ε-bound ⟹ RH) is an axiom. The biconditional littlewood_equivalence is then assembled from these two pieces, so the equivalence itself is never assumed directly.",
-    "proofStrategy": "The forward direction rh_implies_littlewood_bound reuses the constant from the √n bound and observes √n = n^{1/2} ≤ n^{1/2+ε} for n ≥ 1 (Real.rpow_le_rpow_of_exponent_le), making the ε-relaxation machine-checked. The reverse direction littlewood_bound_implies_rh is axiomatized: it depends on the analytic fact that the M(n) bound forces convergence of the Dirichlet series Σ μ(n) n^{-s} = 1/ζ(s) for Re(s) > 1/2, so ζ is zero-free there, and the functional equation extends this to Re(s) < 1/2 — machinery not yet in Mathlib. A monotonicity lemma records that a valid bound at exponent ε carries to any ε' ≥ ε.",
+    "text": "Using Mathlib's built-in RiemannHypothesis predicate and ArithmeticFunction.moebius, this file defines the Mertens function M(n), the Littlewood growth predicate LittlewoodBound (∀ε>0 ∃C>0 ∀n≥1, |M(n)| ≤ C·n^{1/2+ε}), and takes each direction of the equivalence as an axiom: RH ⟹ ε-bound (rh_implies_mertens_eps_bound) and ε-bound ⟹ RH (littlewood_bound_implies_rh). The biconditional littlewood_equivalence is then assembled from these two pieces, so the equivalence itself is never assumed directly. A machine-checked comparison lemma (sqrt_bound_implies_littlewood_bound) shows the ε-bound is weaker than a √x bound, which RH does not give.",
+    "proofStrategy": "The forward direction rh_implies_littlewood_bound is the ε-form axiom rh_implies_mertens_eps_bound (RH does not give a √n bound, so none is assumed). The comparison lemma sqrt_bound_implies_littlewood_bound shows, machine-checked, that a hypothetical √n bound would give the ε-bound with the same constant, since √n = n^{1/2} ≤ n^{1/2+ε} for n ≥ 1 (Real.rpow_le_rpow_of_exponent_le). The reverse direction littlewood_bound_implies_rh is axiomatized: it depends on the analytic fact that the M(n) bound forces convergence of the Dirichlet series Σ μ(n) n^{-s} = 1/ζ(s) for Re(s) > 1/2, so ζ is zero-free there, and the functional equation extends this to Re(s) < 1/2 — machinery not yet in Mathlib. A monotonicity lemma records that a valid bound at exponent ε carries to any ε' ≥ ε.",
     "keyInsights": [
-      "Littlewood's ε-bound is strictly weaker than the √x bound — so RH ⟹ ε-bound is derivable, not a separate deep fact, and this file makes that step machine-checked",
+      "Littlewood's ε-bound is weaker than a √x bound: the step √x-bound ⟹ ε-bound is machine-checked here (sqrt_bound_implies_littlewood_bound). But RH gives only the ε-bound, not the √x bound (believed false), so RH ⟹ ε-bound is a genuine analytic input and is an axiom",
       "The equivalence need not be an axiom: only ONE of the two implications (the analytic converse) is genuinely deep",
       "M(x) = O(x^{1/2+ε}) is the honest RH-equivalent statement; the stronger Mertens conjecture |M(x)| < √x is FALSE (Odlyzko–te Riele 1985)",
       "The reverse direction is where all the analytic content lives: 1/ζ(s) = Σ μ(n) n^{-s} converges for Re(s) > 1/2 exactly when the ε-bound holds",
@@ -53,20 +53,20 @@
     ]
   },
   "conclusion": {
-    "summary": "A focused formalization of Littlewood's equivalence RH ⟺ M(x) = O(x^{1/2+ε}). The Mertens function and the Littlewood growth predicate are defined from Mathlib primitives, the forward implication is proved outright from the classical √x bound, and only the deep analytic converse is axiomatized. The biconditional is derived from these two pieces rather than assumed.",
-    "implications": "This entry isolates the precise logical content of Littlewood's theorem, separating the elementary forward direction (a genuine machine-checked derivation) from the single deep analytic input on the reverse side. It complements the broader rh-consequences entry, which states the √x bound but only comments on the equivalence. Discharging littlewood_bound_implies_rh would require formalizing partial summation against the Dirichlet series of 1/ζ, a natural target once that machinery reaches Mathlib.",
+    "summary": "A focused formalization of Littlewood's equivalence RH ⟺ M(x) = O(x^{1/2+ε}). The Mertens function and the Littlewood growth predicate are defined from Mathlib primitives, and both implications are axiomatized in their correct ε-form. The biconditional is derived from these two pieces rather than assumed. (Until 2026-11-30 the forward implication was derived from an axiomatized √x bound, which RH does not imply; that axiom has been replaced.)",
+    "implications": "This entry isolates the precise logical content of Littlewood's theorem, separating the two analytic inputs (one per direction) from the elementary exponent-monotonicity steps, which are machine-checked. It complements the broader rh-consequences entry, which states the forward ε-bound but only comments on the equivalence, and rh-consequences-oq-01, which factors the forward direction through Perron's formula. Discharging littlewood_bound_implies_rh would require formalizing partial summation against the Dirichlet series of 1/ζ, a natural target once that machinery reaches Mathlib.",
     "openQuestions": [
       "Can the axiomatized reverse direction (littlewood_bound_implies_rh) be discharged in Lean? A proof needs partial summation against the Dirichlet series 1/ζ(s) = Σ μ(n) n^{-s}, showing that the ε-bound M(x)=O(x^{1/2+ε}) forces convergence for Re(s) > 1/2, hence no zeros there — machinery not yet in Mathlib.",
-      "Is M(x) = O(√x)? The Mertens conjecture |M(x)| < √x is false (Odlyzko–te Riele, 1985), but whether M(x)/√x is bounded remains open; only the strictly weaker ε-bound is known to be RH-equivalent.",
+      "Is M(x) = O(√x)? The Mertens conjecture |M(x)| < √x is false (Odlyzko–te Riele, 1985), but whether M(x)/√x is bounded remains open (it is believed to be unbounded); only the strictly weaker ε-bound is known to be RH-equivalent, and RH does not imply M(x) = O(√x).",
       "Can the Odlyzko–te Riele disproof be formalized, at least the qualitative statement that limsup M(x)/√x > 1? This would give a machine-checked witness that the honest RH-equivalent bound cannot be sharpened to the naive √x conjecture.",
-      "Does the forward √x bound used here follow from a formalized statement of RH itself, rather than being imported as a classical input? Closing that loop would connect this entry to the broader rh-consequences entry and reduce its two axioms toward one."
+      "Can the forward ε-bound axiom (rh_implies_mertens_eps_bound) be derived from a formalized statement of RH itself, rather than being imported as a classical input? rh-consequences-oq-01 reduces it to a truncated Perron formula and a conditional 1/ζ bound; closing that loop would reduce this entry's two axioms toward one."
     ]
   },
   "leanFile": {
     "namespace": "RHConsequencesOQ03",
-    "lineCount": 184,
+    "lineCount": 209,
     "axiomCount": 2,
-    "theoremCount": 8,
+    "theoremCount": 9,
     "definitionCount": 2,
     "path": "Proofs/RiemannHypothesisConsequencesOQ03.lean",
     "sorries": 0
@@ -75,7 +75,7 @@
     {
       "targetId": "rh-consequences",
       "relationship": "extends",
-      "description": "Parent entry: defines the Mertens function and states the RH ⟹ √x bound, but only comments on the equivalence. This child states and derives the biconditional."
+      "description": "Parent entry: defines the Mertens function and states the forward bound RH ⟹ M(x) = O(x^{1/2+ε}), but only comments on the equivalence. This child states and derives the biconditional."
     },
     {
       "targetId": "riemann-hypothesis",
@@ -92,50 +92,50 @@
     {
       "id": "mertens-function",
       "title": "The Mertens function",
-      "startLine": 46,
-      "endLine": 69,
+      "startLine": 56,
+      "endLine": 79,
       "summary": "Defines M(n) = Σ_{k≤n} μ(k) from ArithmeticFunction.moebius and proves the step relation M(n+1) = M(n) + μ(n+1) together with M(0)=0 and M(1)=1, all by simp (no native_decide).",
       "mathContext": "The Mertens function is the summatory function of the Möbius function; it is the object whose growth rate Littlewood's theorem ties to RH."
     },
     {
       "id": "littlewood-condition",
       "title": "The Littlewood big-O condition",
-      "startLine": 71,
-      "endLine": 86,
+      "startLine": 81,
+      "endLine": 96,
       "summary": "Defines LittlewoodBound: for every ε > 0 there is C > 0 with |M(n)| ≤ C·n^{1/2+ε} for all n ≥ 1 — the explicit-constant form of M(x) = O(x^{1/2+ε}).",
       "mathContext": "This predicate is the right-hand side of Littlewood's equivalence, spelling out the big-O statement with quantified constants."
     },
     {
       "id": "classical-inputs",
       "title": "The two classical inputs",
-      "startLine": 87,
-      "endLine": 107,
-      "summary": "States the two classical analytic facts as axioms: RH ⟹ |M(n)| ≤ C·√n (sharp bound) and LittlewoodBound ⟹ RH (the deep converse via 1/ζ(s) = Σμ(n)n^{-s}).",
+      "startLine": 97,
+      "endLine": 121,
+      "summary": "States the two classical analytic facts as axioms: RH ⟹ |M(n)| ≤ C_ε·n^{1/2+ε} for every ε > 0 and LittlewoodBound ⟹ RH (the deep converse via 1/ζ(s) = Σμ(n)n^{-s}).",
       "mathContext": "These are the only assumptions in the file; both require analytic number theory not yet in Mathlib."
     },
     {
       "id": "exponent-monotonicity",
       "title": "Auxiliary monotonicity",
-      "startLine": 108,
-      "endLine": 128,
+      "startLine": 122,
+      "endLine": 142,
       "summary": "Proves mertens_bound_exponent_mono: a bound valid at exponent ε holds at any ε' ≥ ε, since n^{1/2+ε} ≤ n^{1/2+ε'} for n ≥ 1.",
       "mathContext": "Records that the Littlewood condition is monotone in the exponent — larger ε is a strictly weaker requirement."
     },
     {
       "id": "forward-direction",
-      "title": "Forward direction, derived",
-      "startLine": 129,
-      "endLine": 154,
-      "summary": "Proves rh_implies_littlewood_bound from the √x axiom: reuses the same constant and bounds √n = n^{1/2} ≤ n^{1/2+ε} for n ≥ 1. This is the genuine machine-checked content.",
-      "mathContext": "Shows the forward half of Littlewood's equivalence is elementary given the sharp bound — the ε-relaxation is a routine rpow monotonicity step."
+      "title": "Forward direction (ε-form axiom) and the √x comparison lemma",
+      "startLine": 143,
+      "endLine": 177,
+      "summary": "Proves sqrt_bound_implies_littlewood_bound: if a √x bound held (an explicit hypothesis, not a claim), the same constant would give the ε-bound, since √n = n^{1/2} ≤ n^{1/2+ε} for n ≥ 1. Then restates the forward axiom as rh_implies_littlewood_bound.",
+      "mathContext": "Shows the ε-bound is weaker than a √x bound by a routine rpow monotonicity step. RH itself gives only the ε-bound."
     },
     {
       "id": "littlewood-equivalence",
       "title": "Littlewood's equivalence",
-      "startLine": 155,
-      "endLine": 184,
-      "summary": "Assembles littlewood_equivalence : RiemannHypothesis ↔ LittlewoodBound from the derived forward direction and the axiomatized converse, with an unfolded restatement and the corollary rh_gives_explicit_constant.",
-      "mathContext": "The biconditional is derived from one proved and one axiomatized implication, so the equivalence itself is never assumed directly."
+      "startLine": 179,
+      "endLine": 209,
+      "summary": "Assembles littlewood_equivalence : RiemannHypothesis ↔ LittlewoodBound from the axiomatized forward direction and the axiomatized converse, with an unfolded restatement and the corollary rh_gives_explicit_constant.",
+      "mathContext": "The biconditional is derived from two axiomatized implications, so the equivalence itself is never assumed directly."
     }
   ],
   "sorries": 0,

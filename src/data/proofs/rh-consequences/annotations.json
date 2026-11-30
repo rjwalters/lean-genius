@@ -4,12 +4,12 @@
     "proofId": "rh-consequences",
     "range": {
       "startLine": 1,
-      "endLine": 19
+      "endLine": 20
     },
     "type": "concept",
     "title": "Overview: Consequences of the Riemann Hypothesis",
-    "content": "This survey file formalizes several classical consequences of the Riemann Hypothesis (RH). It builds on Mathlib's existing `RiemannHypothesis` definition (from `NumberTheory.LSeries.RiemannZeta`), which states that every non-trivial zero of the Riemann zeta function lies on the critical line Re(s) = 1/2. On top of it, the file defines the Mertens function M(x) = \u03a3_{n\u2264x} \u03bc(n) and the Chebyshev function \u03b8(x), and states \u2014 as axioms, since their full proofs need analytic machinery not yet in Mathlib \u2014 the sharp error terms that RH implies: |M(x)| = O(\u221ax) for the Mertens summatory function, |\u03c0(x) \u2212 li(x)| = O(\u221ax log x) for the prime-counting function against the logarithmic integral, and the prime-gap bound p_{n+1} \u2212 p_n = O(\u221ap_n log p_n). These conditional statements illustrate why RH is central to analytic number theory: it pins down the error in the Prime Number Theorem to essentially square-root size, the best possible.",
-    "mathContext": "RH \u27fa $\\psi(x) = x + O(\\sqrt{x}\\log^2 x)$ \u27fa $|M(x)| = O(x^{1/2+\\varepsilon})$; the sharp forms stated here are the classical corollaries. Writing $\\pi(x)$ for the prime counting function and $\\mathrm{li}(x)=\\int_0^x dt/\\log t$, RH is equivalent to $\\pi(x) = \\mathrm{li}(x) + O(\\sqrt{x}\\log x)$ (von Koch, 1901). The Mertens function bound $|M(x)| = O(\\sqrt{x})$ is strictly weaker than the disproved Mertens conjecture $|M(x)| < \\sqrt{x}$ but is implied by RH. The critical-line statement itself: all zeros $\\rho$ of $\\zeta$ with $0 < \\mathrm{Re}(\\rho) < 1$ satisfy $\\mathrm{Re}(\\rho) = 1/2$.",
+    "content": "This survey file formalizes several classical consequences of the Riemann Hypothesis (RH). It builds on Mathlib's existing `RiemannHypothesis` definition (from `NumberTheory.LSeries.RiemannZeta`), which states that every non-trivial zero of the Riemann zeta function lies on the critical line Re(s) = 1/2. On top of it, the file defines the Mertens function M(x) = \u03a3_{n\u2264x} \u03bc(n) and the Chebyshev function \u03b8(x), and states \u2014 as axioms, since their full proofs need analytic machinery not yet in Mathlib \u2014 the error terms that RH implies: |M(x)| = O(x^{1/2+\u03b5}) for every \u03b5 > 0 for the Mertens summatory function, |\u03c0(x) \u2212 li(x)| = O(\u221ax log x) for the prime-counting function against the logarithmic integral, and the prime-gap bound p_{n+1} \u2212 p_n = O(\u221ap_n log p_n). These conditional statements illustrate why RH is central to analytic number theory: it pins down the error in the Prime Number Theorem to essentially square-root size, the best possible.",
+    "mathContext": "RH \u27fa $\\psi(x) = x + O(\\sqrt{x}\\log^2 x)$ \u27fa $|M(x)| = O(x^{1/2+\\varepsilon})$; the forms stated here are the classical corollaries. Writing $\\pi(x)$ for the prime counting function and $\\mathrm{li}(x)=\\int_0^x dt/\\log t$, RH is equivalent to $\\pi(x) = \\mathrm{li}(x) + O(\\sqrt{x}\\log x)$ (von Koch, 1901). The bound $|M(x)| = O(\\sqrt{x})$ is weaker than the disproved Mertens conjecture $|M(x)| < \\sqrt{x}$, but it is NOT implied by RH and is believed false; RH gives only $|M(x)| = O(x^{1/2+\\varepsilon})$. The critical-line statement itself: all zeros $\\rho$ of $\\zeta$ with $0 < \\mathrm{Re}(\\rho) < 1$ satisfy $\\mathrm{Re}(\\rho) = 1/2$.",
     "significance": "key",
     "relatedConcepts": [
       "Riemann-hypothesis",
@@ -31,8 +31,8 @@
     "id": "ann-rh-mertens-def",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 62,
-      "endLine": 113
+      "startLine": 65,
+      "endLine": 116
     },
     "type": "definition",
     "title": "The Mertens Function M(n) = \u03a3_{k\u2264n} \u03bc(k)",
@@ -57,13 +57,13 @@
     "id": "ann-rh-mertens-bound-axiom",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 150,
-      "endLine": 153
+      "startLine": 157,
+      "endLine": 161
     },
     "type": "concept",
-    "title": "Axiom: RH Implies |M(n)| = O(\u221an)",
-    "content": "The most famous consequence of RH formalized here: under the Riemann Hypothesis, the Mertens function is bounded by a constant multiple of \u221an. This was proved by Littlewood (1912), who showed the equivalence RH \u27fa M(x) = O(x^{1/2+\u03b5}) for all \u03b5 > 0. The sharper form (O(\u221an) with a single constant C rather than x^\u03b5 factors) also follows from RH via exponential sum techniques. The axiom is stated with \u2203 C > 0 to capture the O-notation precisely without choosing a specific constant. The proof requires Perron's formula (connecting Dirichlet series to summatory functions) and bounds on \u03b6'(s)/\u03b6(s) inside the critical strip \u2014 neither is in Mathlib yet.",
-    "mathContext": "RH $\\Rightarrow$ $|M(n)| \\leq C\\sqrt{n}$ for some absolute constant $C > 0$. Proof sketch: by Perron's formula, $M(x) = \\frac{1}{2\\pi i} \\int_{\\sigma - iT}^{\\sigma + iT} \\frac{x^s}{s \\zeta(s)} ds + O(x^\\sigma/T)$. Under RH, shift the contour to $\\text{Re}(s) = 1/2 + \\epsilon$; the residue at $s=0$ gives 0, and the integral over the vertical line is $O(\\sqrt{x} \\log^2 x)$. The Mertens conjecture $|M(n)| < \\sqrt{n}$ is stronger but false.",
+    "title": "Axiom: RH Implies |M(n)| = O(n^{1/2+\u03b5})",
+    "content": "The most famous consequence of RH formalized here: under the Riemann Hypothesis, for every \u03b5 > 0 the Mertens function is bounded by a constant multiple of n^{1/2+\u03b5}. This was proved by Littlewood (1912), who showed the equivalence RH \u27fa M(x) = O(x^{1/2+\u03b5}) for all \u03b5 > 0. The sharper form O(\u221an) does NOT follow from RH and is believed false; an earlier version of this axiom asserted it and was corrected on 2026-11-30. The axiom is stated with \u2200 \u03b5 > 0, \u2203 C > 0 to capture the O-notation precisely without choosing specific constants. The proof requires Perron's formula (connecting Dirichlet series to summatory functions) and bounds on \u03b6'(s)/\u03b6(s) inside the critical strip \u2014 neither is in Mathlib yet.",
+    "mathContext": "RH $\\Rightarrow$ for every $\\epsilon > 0$ there is $C_\\epsilon > 0$ with $|M(n)| \\leq C_\\epsilon\\, n^{1/2+\\epsilon}$. Proof sketch: by Perron's formula, $M(x) = \\frac{1}{2\\pi i} \\int_{\\sigma - iT}^{\\sigma + iT} \\frac{x^s}{s \\zeta(s)} ds + O(x^\\sigma/T)$. Under RH, shift the contour to $\\text{Re}(s) = 1/2 + \\epsilon$; and, using the RH-conditional bound $1/\\zeta(1/2+\\epsilon+it) \\ll_\\epsilon |t|^\\epsilon$, the integral over the vertical line is $O(x^{1/2+\\epsilon})$. The Mertens conjecture $|M(n)| < \\sqrt{n}$ is stronger and false, and even $M(n) = O(\\sqrt{n})$ is believed false.",
     "significance": "key",
     "relatedConcepts": [
       "Perron's formula",
@@ -83,13 +83,13 @@
     "id": "ann-rh-trivial-consequences",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 182,
-      "endLine": 202
+      "startLine": 190,
+      "endLine": 210
     },
     "type": "insight",
     "title": "Trivial Consequences: Zeros on Critical Line and Trivial Zeros off It",
     "content": "The two simplest consequences of RH are proved directly from Mathlib's definition. First, `rh_zeros_on_critical_line`: if RH holds, then every non-trivial zero (not of the form s = \u22122(n+1) and not s = 1) has real part 1/2. This is just an unfolding of the definition `RiemannHypothesis := \u2200 s, \u03b6(s) = 0 \u2192 \u00ac\u2203n, s = \u22122(n+1) \u2192 s \u2260 1 \u2192 s.re = 1/2`. Second, `trivial_zeros_negative_real_part`: the trivial zeros at s = \u22122, \u22124, \u22126, ... have real part < 0 (specifically \u22122n < 0), hence they are NOT on the critical line Re(s) = 1/2. This is proved by a simple real-number inequality: (\u22122\u00b7(n+1)).re = \u22122(n+1) < 0 since n+1 > 0.",
-    "mathContext": "Mathlib's definition: $\\text{RiemannHypothesis} := \\forall s \\in \\mathbb{C},\\ \\zeta(s) = 0 \\to \\neg(\\exists n, s = -2(n+1)) \\to s \\neq 1 \\to \\text{Re}(s) = 1/2$. Trivial zeros: $s_n = -2n$ for $n = 1, 2, 3, \\ldots$ have $\\text{Re}(s_n) = -2n < 0 < 1/2$. Non-trivial zeros: all other zeros (excluding the pole at $s=1$), conjectured (RH) to satisfy $\\text{Re}(s) = 1/2$.",
+    "mathContext": "Mathlib's definition: $\\text{RiemannHypothesis} := \\forall s \\in \\mathbb{C},\\ \\zeta(s) = 0 \\to \\neg(\\exists n, s = -2(n+1)) \\to s \\neq 1 \\to \\text{Re}(s) = 1/2$. Trivial zeros: $s_n = -2n$ for $n = 1, 2, 3, \\ldots$ have $\\text{Re}(s_n) = -2n < 0 < 1/2$. Non-trivial zeros: all other zeros (excluding the pole at $s=1$), which RH asserts satisfy $\\text{Re}(s) = 1/2$.",
     "significance": "supporting",
     "relatedConcepts": [
       "critical line",
@@ -108,8 +108,8 @@
     "id": "ann-rh-lis-criterion",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 545,
-      "endLine": 546
+      "startLine": 553,
+      "endLine": 554
     },
     "type": "concept",
     "title": "Li's Criterion: RH \u27fa All Li Constants \u03bb\u2099 \u2265 0",
@@ -134,13 +134,13 @@
     "id": "ann-rh-triple-equivalence",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 1020,
-      "endLine": 1025
+      "startLine": 1028,
+      "endLine": 1033
     },
     "type": "insight",
     "title": "RH Implies Mertens Bound, Li's Criterion, and Density Hypothesis",
-    "content": "The theorem `rh_triple_equivalence` packages three results: (1) RH \u27f9 |M(n)| = O(\u221an) (Mertens bound), (2) RH \u27fa all Li constants \u2265 0 (Li's criterion), and (3) RH \u27f9 Density Hypothesis. The Density Hypothesis states that N(\u03c3,T) \u226a T^{2(1-\u03c3)+\u03b5} where N(\u03c3,T) counts zeros with Re(\u03c1) \u2265 \u03c3 \u2014 this is a quantitative strengthening of RH. The proof is immediate: just apply the three previously-stated axioms. The theorem documents that these diverse characterizations of RH all follow from a single hypothesis \u2014 illustrating how RH is a central organizing principle of analytic number theory.",
-    "mathContext": "Density Hypothesis (DH): $N(\\sigma, T) \\ll T^{2(1-\\sigma)+\\epsilon}$ for all $\\sigma \\geq 1/2$. RH $\\Rightarrow$ DH: under RH, $N(\\sigma, T) = 0$ for $\\sigma > 1/2$ (no zeros off the critical line), which vacuously satisfies DH. Li: RH $\\Leftrightarrow$ $\\lambda_n \\geq 0$. Mertens: RH $\\Rightarrow$ $|M(n)| = O(\\sqrt{n})$. All packaged in one theorem as evidence that RH unifies analytic number theory.",
+    "content": "The theorem `rh_triple_equivalence` packages three results: (1) RH \u27f9 |M(n)| = O(n^{1/2+\u03b5}) for every \u03b5 > 0 (Mertens bound), (2) RH \u27fa all Li constants \u2265 0 (Li's criterion), and (3) RH \u27f9 Density Hypothesis. The Density Hypothesis states that N(\u03c3,T) \u226a T^{2(1-\u03c3)+\u03b5} where N(\u03c3,T) counts zeros with Re(\u03c1) \u2265 \u03c3 \u2014 this is a quantitative strengthening of RH. The proof is immediate: just apply the three previously-stated axioms. The theorem documents that these diverse characterizations of RH all follow from a single hypothesis \u2014 illustrating how RH is a central organizing principle of analytic number theory.",
+    "mathContext": "Density Hypothesis (DH): $N(\\sigma, T) \\ll T^{2(1-\\sigma)+\\epsilon}$ for all $\\sigma \\geq 1/2$. RH $\\Rightarrow$ DH: under RH, $N(\\sigma, T) = 0$ for $\\sigma > 1/2$ (no zeros off the critical line), which vacuously satisfies DH. Li: RH $\\Leftrightarrow$ $\\lambda_n \\geq 0$. Mertens: RH $\\Rightarrow$ $|M(n)| = O(n^{1/2+\\varepsilon})$ for every $\\varepsilon > 0$. All packaged in one theorem as evidence that RH unifies analytic number theory.",
     "significance": "supporting",
     "relatedConcepts": [
       "Density Hypothesis",
@@ -159,8 +159,8 @@
     "id": "ann-rh-chebyshev-psi-bound",
     "proofId": "rh-consequences",
     "range": {
-      "startLine": 1053,
-      "endLine": 1075
+      "startLine": 1061,
+      "endLine": 1083
     },
     "type": "concept",
     "title": "RH Implies \u03c8(x) = x + O(\u221ax log\u00b2x): von Koch's Bound",
