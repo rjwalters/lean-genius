@@ -48,8 +48,8 @@
     "id": "sigma-def",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 31,
-      "endLine": 36
+      "startLine": 30,
+      "endLine": 35
     },
     "type": "concept",
     "title": "Sum-of-Divisors Function σ(n)",
@@ -72,7 +72,7 @@
     "id": "k-perfect",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 38,
+      "startLine": 37,
       "endLine": 47
     },
     "type": "definition",
@@ -95,8 +95,8 @@
     "id": "one-perfect",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 54,
-      "endLine": 68
+      "startLine": 80,
+      "endLine": 101
     },
     "type": "concept",
     "title": "Uniqueness of 1-Perfect Numbers",
@@ -116,8 +116,8 @@
     "id": "perfect-examples",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 72,
-      "endLine": 74
+      "startLine": 103,
+      "endLine": 107
     },
     "type": "concept",
     "title": "Classical Perfect Number Examples",
@@ -138,8 +138,8 @@
     "id": "euler-even-perfect",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 78,
-      "endLine": 80
+      "startLine": 109,
+      "endLine": 110
     },
     "type": "concept",
     "title": "Euler's Even Perfect Number Characterization",
@@ -160,8 +160,8 @@
     "id": "triperfect",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 86,
-      "endLine": 88
+      "startLine": 113,
+      "endLine": 117
     },
     "type": "concept",
     "title": "Triperfect Numbers (k = 3)",
@@ -182,8 +182,8 @@
     "id": "largest-k",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 92,
-      "endLine": 93
+      "startLine": 119,
+      "endLine": 120
     },
     "type": "concept",
     "title": "Existence of 11-Perfect Numbers",
@@ -204,8 +204,8 @@
     "id": "main-conjecture",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 99,
-      "endLine": 107
+      "startLine": 123,
+      "endLine": 127
     },
     "type": "concept",
     "title": "Erdős Conjecture: k = o(log log n)",
@@ -228,8 +228,8 @@
     "id": "gronwall",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 114,
-      "endLine": 116
+      "startLine": 130,
+      "endLine": 132
     },
     "type": "concept",
     "title": "Gronwall's Theorem (1913)",
@@ -252,12 +252,12 @@
     "id": "robin",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 120,
-      "endLine": 122
+      "startLine": 133,
+      "endLine": 146
     },
     "type": "concept",
     "title": "Robin's Inequality (1984)",
-    "content": "Robin's 1984 result: assuming the Riemann Hypothesis, $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n \\geq 5041$. This immediately gives $k < e^\\gamma \\cdot \\log\\log n$ for $k$-perfect $n \\geq 5041$, i.e., $k = O(\\log\\log n)$. The only known counterexamples to the unconditional version are 1, 2, 3, 4, 6, 12, 24, and 60 — all related to colossally abundant numbers. Robin showed that his inequality is equivalent to RH.",
+    "content": "Robin's 1984 result: assuming the Riemann Hypothesis, $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n \\geq 5041$. This immediately gives $k < e^\\gamma \\cdot \\log\\log n$ for $k$-perfect $n \\geq 5041$, i.e., $k = O(\\log\\log n)$. The inequality does fail for some small $n$; the largest known violation is $n = 5040$. Robin showed that his inequality holding for all $n > 5040$ is equivalent to RH. In the Lean file the axiom `robin_inequality_conditional` takes Mathlib's `RiemannHypothesis` as an explicit hypothesis and uses the exact constant `Real.exp Real.eulerMascheroniConstant` (a truncated decimal below $\\gamma$ would contradict Gronwall's theorem).",
     "mathContext": "RH $\\implies$ $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for $n \\geq 5041$. Equivalently, RH $\\iff$ $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for all $n > 5040$.",
     "significance": "key",
     "relatedConcepts": [
@@ -276,8 +276,8 @@
     "id": "guy-finiteness",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 128,
-      "endLine": 129
+      "startLine": 150,
+      "endLine": 151
     },
     "type": "concept",
     "title": "Guy's Finiteness Conjecture",
@@ -298,12 +298,12 @@
     "id": "robin-criterion",
     "proofId": "erdos-1053",
     "range": {
-      "startLine": 139,
-      "endLine": 152
+      "startLine": 154,
+      "endLine": 173
     },
     "type": "insight",
     "title": "Robin's Criterion Implies O(log log n) Bound",
-    "content": "Derives the $O(\\log\\log n)$ bound on $k$ from Robin's inequality: if $\\sigma(n) = kn$ and $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$, then dividing by $n$ gives $k < e^\\gamma \\cdot \\log\\log n$. This is the tightest known conditional bound. The gap between $O(\\log\\log n)$ (from Robin/RH) and $o(\\log\\log n)$ (Erdős's question) is the precise frontier of this problem.",
+    "content": "Derives the $O(\\log\\log n)$ bound on $k$ from Robin's inequality, with the Riemann Hypothesis as an explicit hypothesis of `robin_gives_O_bound`: if $\\sigma(n) = kn$ and $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$, then dividing by $n$ gives $k < e^\\gamma \\cdot \\log\\log n$. The bound $k = O(\\log\\log n)$ itself is unconditional (Gronwall's theorem, or Robin's unconditional $\\sigma(n) < e^\\gamma n \\log\\log n + 0.6483\\, n/\\log\\log n$ for $n \\geq 3$); what RH adds is the clean explicit constant $e^\\gamma$ for $n \\geq 5041$. The gap between $O(\\log\\log n)$ and $o(\\log\\log n)$ (Erdős's question) is the precise frontier of this problem.",
     "mathContext": "$\\sigma(n) = kn < e^\\gamma \\cdot n \\cdot \\log\\log n \\implies k < e^\\gamma \\cdot \\log\\log n \\approx 1.781 \\cdot \\log\\log n$.",
     "significance": "key",
     "relatedConcepts": [

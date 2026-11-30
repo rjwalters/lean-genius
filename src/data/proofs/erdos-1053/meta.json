@@ -2,7 +2,7 @@
   "id": "erdos-1053",
   "title": "Erdős Problem #1053: Growth Rate of k-Perfect Numbers",
   "slug": "erdos-1053",
-  "description": "If σ(n) = k·n (n is k-perfect), must k = o(log log n)? Known: k ≤ 11 exists. Gronwall: σ(n)/n = O(log log n). Robin's inequality gives k = O(log log n) conditionally on RH. Status: OPEN.",
+  "description": "If σ(n) = k·n (n is k-perfect), must k = o(log log n)? Known: k ≤ 11 exists. Gronwall: σ(n)/n = O(log log n), so k = O(log log n) unconditionally. Assuming RH, Robin's inequality gives the explicit bound k < e^γ·log log n for n ≥ 5041. Status: OPEN.",
   "meta": {
     "author": "Paul Erdős",
     "erdosNumber": 1053,
@@ -21,11 +21,11 @@
     "erdosUrl": "https://erdosproblems.com/1053",
     "dateAdded": "2025-01-15",
     "axiomCount": 1,
-    "assumptions": "1 axiom: robin_inequality_conditional. 0 sorries. Trust caveat: named computation theorems — sigma_one (σ(1)=1, used by IsKPerfect_one_iff), perfect_examples (6,28,496,8128 are 2-perfect) and triperfect_examples (120,672,523776 are 3-perfect) — close via `native_decide`, which relies on the `Lean.ofReduceBool` compiler-trust axiom (not counted in the axiom total above). These are finite k-perfect verifications; the robin_inequality_conditional axiom is unaffected.",
+    "assumptions": "1 axiom: robin_inequality_conditional (Robin 1984: Mathlib's `RiemannHypothesis` → σ(n) < e^γ·n·log log n for all n ≥ 5041, with γ = `Real.eulerMascheroniConstant`). The Riemann Hypothesis is an explicit hypothesis of the axiom and of robin_gives_O_bound, so the explicit bound k < e^γ·log log n (n ≥ 5041) is stated conditionally on RH. The weaker k = O(log log n) holds unconditionally by Gronwall's theorem; RH only supplies the explicit constant. 0 sorries. Trust caveat: named computation theorems — sigma_one (σ(1)=1, used by IsKPerfect_one_iff), perfect_examples (6,28,496,8128 are 2-perfect) and triperfect_examples (120,672,523776 are 3-perfect) — close via `native_decide`, which relies on the `Lean.ofReduceBool` compiler-trust axiom (not counted in the axiom total above). These are finite k-perfect verifications; the robin_inequality_conditional axiom is unaffected.",
     "badge": "axiom",
     "proofRepoPath": "Proofs/Erdos1053Problem.lean",
     "mathlib_version": "4.31.0",
-    "lineCount": 164,
+    "lineCount": 173,
     "mathlibDependencies": [
       {
         "theorem": "Nat.divisors",
@@ -69,39 +69,39 @@
       "id": "classical-perfect",
       "title": "Classical Perfect Numbers (k = 1, 2)",
       "startLine": 49,
-      "endLine": 81,
+      "endLine": 110,
       "summary": "Uniqueness of 1-perfect numbers (proved via subset sum argument), examples of 2-perfect numbers (native_decide), and Euler's characterization of even perfect numbers via Mersenne primes.",
       "mathContext": "$\\sigma(n) = n \\iff n = 1$. Even perfect: $n = 2^{p-1}(2^p - 1)$ with $2^p - 1$ prime (Euclid-Euler). Examples: $\\sigma(6) = 12, \\sigma(28) = 56, \\sigma(496) = 992, \\sigma(8128) = 16256$."
     },
     {
       "id": "multiperfect",
       "title": "Multiperfect Numbers (k ≥ 3)",
-      "startLine": 82,
-      "endLine": 96,
+      "startLine": 111,
+      "endLine": 120,
       "summary": "Known triperfect examples (k=3) and the existence of 11-perfect numbers, the largest known multiplicity.",
       "mathContext": "$\\sigma(120) = 360 = 3 \\cdot 120$ (triperfect). Six triperfect numbers known. Largest known multiplicity: $k = 11$, no $k = 12$ example found."
     },
     {
       "id": "main-conjecture",
       "title": "The Main Conjecture: k = o(log log n)",
-      "startLine": 97,
-      "endLine": 108,
+      "startLine": 121,
+      "endLine": 127,
       "summary": "States Erdős's central question: must the perfection multiplicity k grow strictly slower than log log n?",
       "mathContext": "Conjecture: $\\sigma(n) = kn \\implies k = o(\\log\\log n)$. Equivalently, $k / \\log\\log n \\to 0$ along the sequence of $k$-perfect numbers."
     },
     {
       "id": "bounds",
       "title": "Gronwall's Theorem and Robin's Inequality",
-      "startLine": 109,
-      "endLine": 123,
+      "startLine": 128,
+      "endLine": 147,
       "summary": "Gronwall's 1913 result establishing e^γ · log log n as the natural scale, and Robin's 1984 conditional upper bound from the Riemann Hypothesis.",
       "mathContext": "Gronwall: $\\limsup \\sigma(n)/(n \\log\\log n) = e^\\gamma \\approx 1.781$. Robin (conditional on RH): $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ for $n \\geq 5041$, giving $k < e^\\gamma \\cdot \\log\\log n$."
     },
     {
       "id": "finiteness-and-criterion",
       "title": "Guy's Finiteness Conjecture and Robin's Criterion",
-      "startLine": 124,
-      "endLine": 152,
+      "startLine": 148,
+      "endLine": 173,
       "summary": "Guy's stronger conjecture (finitely many k-perfect numbers for each k ≥ 3) and the derivation of k = O(log log n) from Robin's criterion.",
       "mathContext": "Guy: $\\forall k \\geq 3, |\\{n : \\sigma(n) = kn\\}| < \\infty$. Robin's criterion derivation: $\\sigma(n) = kn < e^\\gamma n \\log\\log n \\implies k < e^\\gamma \\log\\log n = O(\\log\\log n)$."
     }
@@ -109,13 +109,13 @@
   "overview": {
     "historicalContext": "The study of perfect numbers ($\\sigma(n) = 2n$) is among the oldest in mathematics, originating with Euclid's *Elements* (Book IX, Proposition 36, c. 300 BCE). The generalization to multiperfect numbers ($\\sigma(n) = kn$ for $k \\geq 3$) was explored by medieval and Renaissance mathematicians, with Robert Recorde noting 120 as triperfect in 1557. Systematic computational searches in the 20th century found multiperfect numbers up to $k = 11$. Thomas Gronwall's 1913 theorem established that $\\limsup \\sigma(n)/(n \\log\\log n) = e^\\gamma$, setting the natural scale. Guy Robin's 1984 breakthrough showed his inequality $\\sigma(n) < e^\\gamma \\cdot n \\cdot \\log\\log n$ (for $n \\geq 5041$) is equivalent to the Riemann Hypothesis, creating a deep connection between perfect number theory and the distribution of primes. Erdős's question asks whether the integers where $\\sigma(n)/n$ is exactly an integer are forced strictly below Gronwall's extremal growth rate.",
     "problemStatement": "If $n$ is $k$-perfect ($\\sigma(n) = k \\cdot n$), must $k = o(\\log\\log n)$? That is, does the multiplicative perfection ratio grow strictly slower than $\\log\\log n$ along the sequence of $k$-perfect numbers?",
-    "text": "If σ(n) = k·n (n is k-perfect), must k = o(log log n)? Known: k ≤ 11 exists. Gronwall: σ(n)/n = O(log log n). Robin's inequality gives k = O(log log n) conditionally on RH. Status: OPEN.",
+    "text": "If σ(n) = k·n (n is k-perfect), must k = o(log log n)? Known: k ≤ 11 exists. Gronwall: σ(n)/n = O(log log n), so k = O(log log n) unconditionally. Assuming RH, Robin's inequality gives the explicit bound k < e^γ·log log n for n ≥ 5041. Status: OPEN.",
     "proofStrategy": "The formalization axiomatizes the sum-of-divisors function $\\sigma(n)$, defines $k$-perfect numbers, catalogs known examples for $k = 1$ through $k = 11$, states the Euclid–Euler characterization for even perfect numbers, presents Gronwall's extremal bound and Robin's conditional inequality, and formally states the main $o(\\log\\log n)$ conjecture alongside Guy's stronger finiteness conjecture. The final section explicitly derives $k = O(\\log\\log n)$ from Robin's inequality.",
     "keyInsights": [
       "The abundancy index $\\sigma(n)/n$ is a multiplicative function: for coprime $m,n$, $\\sigma(mn)/(mn) = (\\sigma(m)/m)(\\sigma(n)/n)$, so high abundancy requires many prime factors",
       "Gronwall's theorem sets $e^\\gamma \\cdot \\log\\log n$ as the extremal growth rate for $\\sigma(n)/n$, achieved along primorial-type numbers — Erdős asks if $k$-perfect numbers can reach this ceiling",
       "Robin's inequality is equivalent to the Riemann Hypothesis, connecting k-perfect number growth to the deepest conjecture in analytic number theory",
-      "The gap between $O(\\log\\log n)$ (conditional on RH) and $o(\\log\\log n)$ (Erdős's question) is the precise frontier: can $k$-perfect numbers approach the Gronwall bound?",
+      "The gap between $O(\\log\\log n)$ (unconditional by Gronwall's theorem; RH supplies the explicit constant $e^\\gamma$) and $o(\\log\\log n)$ (Erdős's question) is the precise frontier: can $k$-perfect numbers approach the Gronwall bound?",
       "Guy's finiteness conjecture (each $k \\geq 3$ has finitely many $k$-perfect numbers) is strictly stronger and would resolve Erdős's question trivially",
       "No $k = 12$ perfect number is known despite exhaustive search, suggesting the frontier of computability has been reached near $k = 11$"
     ],
@@ -128,8 +128,8 @@
     ]
   },
   "conclusion": {
-    "summary": "This formalization captures Erdős Problem #1053 and its mathematical context: the growth rate of the perfection multiplicity $k$ for $k$-perfect numbers. The key tension is between Gronwall's theorem (showing $\\sigma(n)/n$ can reach $\\sim e^\\gamma \\cdot \\log\\log n$) and the open question of whether $k$-perfect numbers — where $\\sigma(n)/n$ is exactly an integer — can saturate this bound. Robin's inequality gives $k = O(\\log\\log n)$ conditional on RH; the $o(\\log\\log n)$ question remains open.",
-    "implications": "**Theoretical Significance**:\n\n1. **EXACT vs APPROXIMATE EXTREMALITY**: A proof of $k = o(\\log\\log n)$ would demonstrate a fundamental gap between what $\\sigma(n)/n$ can achieve approximately (Gronwall: $\\limsup = e^\\gamma \\log\\log n$) and exactly (no $k$-perfect $n$ with $k$ approaching $e^\\gamma \\log\\log n$). This would reveal that the multiplicative structure required for $n \\mid \\sigma(n)$ imposes arithmetic constraints that prevent extremality.\n\n2. **RIEMANN HYPOTHESIS CONNECTION**: Robin's inequality $\\sigma(n) < e^\\gamma n \\log\\log n$ for $n \\geq 5041$ is equivalent to RH. The conditional bound $k = O(\\log\\log n)$ thus means Erdős's question is at least as hard as proving $k$ cannot reach the $O$-constant — progress would illuminate the boundary between the $O$ and $o$ regimes that RH controls.\n\n3. **SMOOTH NUMBER ANATOMY**: Colossally abundant numbers (which extremize $\\sigma(n)/n$) have specific prime factorization patterns with many small prime factors. Understanding whether $k$-perfect numbers can mimic these patterns connects to the distribution of smooth numbers and the anatomy of highly composite numbers.\n\n4. **FINITENESS CONJECTURE**: Guy's stronger conjecture (each $k \\geq 3$ has finitely many $k$-perfect numbers) would trivially resolve Erdős's question. Progress on finiteness for any specific $k \\geq 3$ would be a major advance in multiplicative number theory.",
+    "summary": "This formalization captures Erdős Problem #1053 and its mathematical context: the growth rate of the perfection multiplicity $k$ for $k$-perfect numbers. The key tension is between Gronwall's theorem (showing $\\sigma(n)/n$ can reach $\\sim e^\\gamma \\cdot \\log\\log n$) and the open question of whether $k$-perfect numbers — where $\\sigma(n)/n$ is exactly an integer — can saturate this bound. $k = O(\\log\\log n)$ holds unconditionally by Gronwall's theorem, and Robin's inequality gives the explicit constant $e^\\gamma$ conditional on RH; the $o(\\log\\log n)$ question remains open.",
+    "implications": "**Theoretical Significance**:\n\n1. **EXACT vs APPROXIMATE EXTREMALITY**: A proof of $k = o(\\log\\log n)$ would demonstrate a fundamental gap between what $\\sigma(n)/n$ can achieve approximately (Gronwall: $\\limsup = e^\\gamma \\log\\log n$) and exactly (no $k$-perfect $n$ with $k$ approaching $e^\\gamma \\log\\log n$). This would reveal that the multiplicative structure required for $n \\mid \\sigma(n)$ imposes arithmetic constraints that prevent extremality.\n\n2. **RIEMANN HYPOTHESIS CONNECTION**: Robin's inequality $\\sigma(n) < e^\\gamma n \\log\\log n$ for $n \\geq 5041$ is equivalent to RH. The bound $k = O(\\log\\log n)$ (unconditional by Gronwall's theorem, with the explicit constant $e^\\gamma$ under RH) thus means Erdős's question is at least as hard as proving $k$ cannot reach the $O$-constant — progress would illuminate the boundary between the $O$ and $o$ regimes that RH controls.\n\n3. **SMOOTH NUMBER ANATOMY**: Colossally abundant numbers (which extremize $\\sigma(n)/n$) have specific prime factorization patterns with many small prime factors. Understanding whether $k$-perfect numbers can mimic these patterns connects to the distribution of smooth numbers and the anatomy of highly composite numbers.\n\n4. **FINITENESS CONJECTURE**: Guy's stronger conjecture (each $k \\geq 3$ has finitely many $k$-perfect numbers) would trivially resolve Erdős's question. Progress on finiteness for any specific $k \\geq 3$ would be a major advance in multiplicative number theory.",
     "openQuestions": [
       "Must $k = o(\\log\\log n)$ for $k$-perfect numbers? (Erdős Problem #1053)",
       "Are there only finitely many $k$-perfect numbers for each $k \\geq 3$? (Guy's conjecture, strictly stronger)",
@@ -197,7 +197,7 @@
       "title": "Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann",
       "year": "1984",
       "venue": "Journal de Mathématiques Pures et Appliquées, 63(2), 187–213",
-      "note": "Shows that σ(n) < e^γ · n · log log n for all n ≥ 5041 is equivalent to the Riemann Hypothesis, giving the conditional k = O(log log n) bound for k-perfect numbers."
+      "note": "Shows that σ(n) < e^γ · n · log log n for all n ≥ 5041 is equivalent to the Riemann Hypothesis, giving, under RH, the explicit bound k < e^γ · log log n for k-perfect numbers (k = O(log log n) itself is unconditional)."
     },
     {
       "authors": "Alaoglu, L. and Erdős, P.",
@@ -234,7 +234,7 @@
     ],
     "opens": [],
     "namespace": "",
-    "lineCount": 164,
+    "lineCount": 173,
     "axiomCount": 1,
     "theoremCount": 10,
     "substantiveTheoremCount": 2,
@@ -249,7 +249,7 @@
       {
         "name": "robin_gives_O_bound",
         "type": "proved",
-        "description": "Robin's inequality (conditional on RH) implies k = O(log log n) for k-perfect n ≥ 5041"
+        "description": "Assuming the Riemann Hypothesis (explicit hypothesis), Robin's inequality implies k < e^γ · log log n, so k = O(log log n), for k-perfect n ≥ 5041"
       },
       {
         "name": "sigma_def",

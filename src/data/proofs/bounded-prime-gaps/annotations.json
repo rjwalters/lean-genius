@@ -198,7 +198,7 @@
     "type": "insight",
     "title": "Oscillation: Bounded Liminf AND Unbounded Limsup",
     "content": "The `prime_gaps_unbounded` theorem proves that for every N, there exists a prime index n with gap ≥ N. The proof uses the classical factorial construction: N! + k is composite for 2 ≤ k ≤ N (since k divides both k and N!), giving N-1 consecutive composites. Combined with `liminf_prime_gaps_finite` (gap ≤ 246 infinitely often), the `prime_gaps_oscillate` theorem shows the prime gap function oscillates: it achieves both small (≤ 246) and arbitrarily large values infinitely often. This is a non-trivial result: $\\liminf = 2$ (conjectured) or $\\leq 246$ (proved), while $\\limsup = \\infty$ (elementary).",
-    "mathContext": "Factorial construction: for $2 \\leq k \\leq N$, $k \\mid N!$ and $k \\mid k$, so $k \\mid (N! + k)$ and $N! + k$ is composite. The run $N!+2, N!+3, \\ldots, N!+N$ has length $N-1$. In general $g(n) = O(p_n \\log p_n)$ (Cramér's conjecture: $g(n) = O((\\log p_n)^2)$). The oscillation: $\\liminf_{n \\to \\infty} g(n) \\leq 246$ (Polymath) and $\\limsup_{n \\to \\infty} g(n) = \\infty$ (elementary).",
+    "mathContext": "Factorial construction: for $2 \\leq k \\leq N$, $k \\mid N!$ and $k \\mid k$, so $k \\mid (N! + k)$ and $N! + k$ is composite. The run $N!+2, N!+3, \\ldots, N!+N$ has length $N-1$. Unconditionally $g(n) < p_n^{0.525}$ for all sufficiently large $n$ (Baker–Harman–Pintz 2001); Cramér's conjecture, still open, is $g(n) = O((\\log p_n)^2)$. The oscillation: $\\liminf_{n \\to \\infty} g(n) \\leq 246$ (Polymath) and $\\limsup_{n \\to \\infty} g(n) = \\infty$ (elementary).",
     "significance": "supporting",
     "relatedConcepts": [
       "factorial construction",

@@ -12,7 +12,7 @@ Must k = o(log log n) for k-perfect numbers?
 
 ## Key Question
 If σ(n) = k·n, must k grow slower than log log n?
-Equivalently, is σ(n)/n = o(log log n)?
+Equivalently, is σ(n)/n = o(log log n) along k-perfect n? (False for general n: Gronwall.)
 
 ## Related
 Guy suggested finitely many k-perfect numbers for each k ≥ 3.
@@ -130,11 +130,20 @@ theorem triperfect_examples :
 /-  Gronwall's theorem (1913): lim sup σ(n)/(n · log log n) = e^γ
     where γ is the Euler–Mascheroni constant.
     So σ(n)/n can be as large as ~e^γ · log log n for highly composite n. -/
-/-- Robin's inequality (1984): σ(n) < e^γ · n · log log n for n ≥ 5041,
-    assuming RH. Unconditionally true for most n. -/
-axiom robin_inequality_conditional (n : ℕ) (hn : n ≥ 5041) :
-    -- Assuming RH
-    (sigma n : ℝ) < Real.exp 0.5772 * (n : ℝ) * Real.log (Real.log (n : ℝ))
+/-- Robin's theorem (1984): **assuming the Riemann Hypothesis**,
+    σ(n) < e^γ · n · log log n for all n ≥ 5041, where γ is the
+    Euler–Mascheroni constant (`Real.eulerMascheroniConstant`).
+
+    The RH hypothesis is explicit (Mathlib's `RiemannHypothesis`), and the
+    constant is the exact e^γ. An earlier version of this axiom had no RH
+    hypothesis and used the truncated decimal `Real.exp 0.5772`; since
+    0.5772 < γ, that statement contradicts Gronwall's theorem
+    (lim sup σ(n)/(n log log n) = e^γ) and was false. Corrected 2026-11-30.
+
+    Axiomatized: Robin's proof is not formalized in this file. -/
+axiom robin_inequality_conditional (hRH : RiemannHypothesis) (n : ℕ) (hn : n ≥ 5041) :
+    (sigma n : ℝ) <
+      Real.exp Real.eulerMascheroniConstant * (n : ℝ) * Real.log (Real.log (n : ℝ))
 
 /- ## Guy's Finiteness Conjecture -/
 
@@ -142,16 +151,16 @@ axiom robin_inequality_conditional (n : ℕ) (hn : n ≥ 5041) :
     k-perfect numbers. This is stronger than Erdős's question. -/
 /- ## Relationship to Robin's Criterion -/
 
-/-- If σ(n) = k·n and Robin's inequality holds, then
+/-- Assuming the Riemann Hypothesis: if σ(n) = k·n then, by Robin's inequality,
     k < e^γ · log log n for n ≥ 5041, giving k = O(log log n).
     The Erdős question asks for the stronger o(log log n).
     Proof: From Robin, σ(n) < e^γ · n · log log n. Since σ(n) = k·n,
     we get k·n < e^γ · n · log log n, and dividing by n gives the result. -/
-theorem robin_gives_O_bound (n k : ℕ) (hn : n ≥ 5041)
+theorem robin_gives_O_bound (hRH : RiemannHypothesis) (n k : ℕ) (hn : n ≥ 5041)
     (hkp : IsKPerfect n k) :
-    (k : ℝ) < Real.exp 0.5772 * Real.log (Real.log (n : ℝ)) := by
+    (k : ℝ) < Real.exp Real.eulerMascheroniConstant * Real.log (Real.log (n : ℝ)) := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := by positivity
-  have hrobin := robin_inequality_conditional n hn
+  have hrobin := robin_inequality_conditional hRH n hn
   -- Cast σ(n) = k * n to ℝ
   have hσ_cast : (sigma n : ℝ) = (k : ℝ) * (n : ℝ) := by exact_mod_cast hkp.2
   -- k = σ(n) / n
@@ -159,6 +168,6 @@ theorem robin_gives_O_bound (n k : ℕ) (hn : n ≥ 5041)
     rw [hσ_cast]; field_simp
   -- σ(n)/n < exp(γ) * n * log(log n) / n = exp(γ) * log(log n)
   rw [hk_eq, div_lt_iff₀ hn_pos]
-  have : Real.exp 0.5772 * Real.log (Real.log (n : ℝ)) * (n : ℝ) =
-      Real.exp 0.5772 * (n : ℝ) * Real.log (Real.log (n : ℝ)) := by ring
+  have : Real.exp Real.eulerMascheroniConstant * Real.log (Real.log (n : ℝ)) * (n : ℝ) =
+      Real.exp Real.eulerMascheroniConstant * (n : ℝ) * Real.log (Real.log (n : ℝ)) := by ring
   linarith
