@@ -10,7 +10,7 @@ import { GalleryCard } from '@/components/proof'
 import { LoadMore } from '@/components/ui/load-more'
 import { groupListings } from '@/lib/oq-group'
 import { WIEDIJK_BADGE_INFO, HILBERT_BADGE_INFO, MILLENNIUM_BADGE_INFO, ERDOS_BADGE_INFO } from '@/types/proof'
-import { Plus, Filter, ArrowUpDown, Search, Share2, Dices } from 'lucide-react'
+import { Plus, Filter, ArrowUpDown, Search, Share2, Dices, GraduationCap, ArrowRight } from 'lucide-react'
 import { Github } from '@/components/icons/Github'
 import { useDebouncedUrlState, useUrlState, serializers, useFetchedData, useLazyFetchedData, useIncrementalList, useScrollRestoration } from '@/hooks'
 import { buildHaystacks, buildSortKeys, compareTitles, normalizeSearchText, sortKeysFor } from '@/lib/gallery-search'
@@ -228,7 +228,13 @@ export function HomePage() {
           <span className="text-2xl font-bold tracking-tight">
             Lean<span className="text-annotation">Genius</span>
           </span>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              to="/learn"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Learn
+            </Link>
             <Link
               to="/research"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -248,7 +254,7 @@ export function HomePage() {
               href="https://github.com/rjwalters/lean-genius"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="hidden sm:block text-muted-foreground hover:text-foreground transition-colors"
               aria-label="View on GitHub"
             >
               <Github className="h-5 w-5" />
@@ -268,6 +274,21 @@ export function HomePage() {
           Explore machine-verified mathematical proofs with rich annotations,
           historical context, and step-by-step explanations.
         </p>
+        <Link
+          to="/learn"
+          className="group mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 hover:border-annotation/50 transition-colors"
+        >
+          <GraduationCap className="h-5 w-5 shrink-0 text-annotation" />
+          <span>
+            <span className="block font-medium group-hover:text-annotation transition-colors">
+              New to Lean? Start here
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              Learn to read a formal proof, then pick a first entry.
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-annotation transition-colors" />
+        </Link>
       </section>
 
       {/* Proof Cards */}

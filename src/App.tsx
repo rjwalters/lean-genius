@@ -8,6 +8,7 @@ import { LoadingScreen } from '@/components/LoadingScreen'
 // Lazy load pages with auto-reload on stale chunk errors
 const HomePage = lazyWithRetry(() => import('@/pages/HomePage').then(m => ({ default: m.HomePage })))
 const ProofPage = lazyWithRetry(() => import('@/pages/ProofPage').then(m => ({ default: m.ProofPage })))
+const LearnPage = lazyWithRetry(() => import('@/pages/LearnPage').then(m => ({ default: m.LearnPage })))
 const ResearchPage = lazyWithRetry(() => import('@/pages/ResearchPage').then(m => ({ default: m.ResearchPage })))
 const ResearchProblemPage = lazyWithRetry(() => import('@/pages/ResearchProblemPage').then(m => ({ default: m.ResearchProblemPage })))
 const SubmitPage = lazyWithRetry(() => import('@/pages/SubmitPage').then(m => ({ default: m.SubmitPage })))
@@ -23,6 +24,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/proof/:slug" element={<ProofPage />} />
+              <Route path="/learn" element={<LearnPage />} />
               <Route path="/research" element={<ResearchPage />} />
               <Route path="/research/:slug" element={<ResearchProblemPage />} />
               <Route path="/submit" element={<SubmitPage />} />

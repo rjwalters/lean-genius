@@ -213,7 +213,13 @@ export function ErdosPage() {
           <Link to="/" className="text-2xl font-bold tracking-tight hover:opacity-80 transition-opacity">
             Lean<span className="text-annotation">Genius</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              to="/learn"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Learn
+            </Link>
             <Link
               to="/research"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -233,7 +239,7 @@ export function ErdosPage() {
               href="https://github.com/rjwalters/lean-genius"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="hidden sm:block text-muted-foreground hover:text-foreground transition-colors"
               aria-label="View on GitHub"
             >
               <Github className="h-5 w-5" />
