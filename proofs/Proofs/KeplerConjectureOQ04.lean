@@ -1374,4 +1374,172 @@ theorem exists_packingDensity_eq_of_mem_fcc_one {t : ℝ}
     (ht : fccDensity ≤ t) (ht1 : t ≤ 1) : ∃ p : PackingDensity, p.density = t :=
   ⟨⟨t, le_trans fccDensity_pos.le ht, ht1⟩, rfl⟩
 
+/-!
+## S18 — regular dodecahedron: an *irrational* algebraic lattice-packing benchmark
+
+Every concrete non-spherical density recorded so far is either rational
+(`tetrahedronDimerDensity = 4000/4671`, `octahedronPackingDensity = 18/19`,
+`rhombicDodecahedronPackingDensity = 1`, `ellipsoidNonLatticeDensity = 7707/10000`)
+or the single sphere irrational `fccDensity = π/(3√2)`. This section adds the first
+*algebraic irrational* non-sphere benchmark: the **densest lattice packing of the
+regular dodecahedron**, whose density is exactly
+
+  `δ_dodeca = (5 + √5)/8 ≈ 0.904508`.
+
+This closed form is the Betke–Henk (2000) optimal-lattice value for the regular
+dodecahedron — one of the five Platonic solids whose densest *lattice* packing they
+determined exactly. Numerically it slots strictly between the two neighbouring rungs
+already in the ladder:
+
+  `tetrahedronDimerDensity ≈ 0.8564 < (5+√5)/8 ≈ 0.9045 < 18/19 ≈ 0.9474 = octahedronPackingDensity`.
+
+Both flanking comparisons are genuine √5 facts (not rational `norm_num`): they reduce,
+after clearing denominators, to `√5 > 8645/4671 ≈ 1.851` and `√5 < 49/19 ≈ 2.579`, each
+discharged from the clean sandwich `2.2 < √5 < 2.25` via `Real.lt_sqrt` / `Real.sqrt_lt'`
+and `nlinarith` — exactly the irrational-comparison idiom the S3 refutation uses for
+`π/(3√2)`. All additions are axiom-free (the file's axiom count stays at 2). The
+dodecahedron is centrally symmetric, so a density above `fccDensity` is fully consistent
+with the (conjectural) Ulam floor (S6): another witness comfortably inside the admissible
+band `[fccDensity, 1]`, refining the ladder by one interior rung.
+
+Reference: U. Betke, M. Henk, *Densest lattice packings of 3-polytopes*, Comput. Geom.
+16 (2000), 157–186.
+-/
+
+/--
+**Regular-dodecahedron densest-lattice packing density in ℝ³.**
+
+The Betke–Henk (2000) exact optimal *lattice* packing density of the regular
+dodecahedron, `(5 + √5)/8 ≈ 0.904508` — the first algebraic *irrational* non-sphere
+benchmark in the shape hierarchy.
+-/
+noncomputable def dodecahedronLatticeDensity : ℝ := (5 + Real.sqrt 5) / 8
+
+/-- The dodecahedron lattice packing density is positive. -/
+theorem dodecahedronLatticeDensity_pos : 0 < dodecahedronLatticeDensity := by
+  unfold dodecahedronLatticeDensity
+  positivity
+
+/-- The dodecahedron lattice packing density is strictly less than one
+(`(5+√5)/8 < 1 ⟺ √5 < 3`, and `√5 < 2.25 < 3`). -/
+theorem dodecahedronLatticeDensity_lt_one : dodecahedronLatticeDensity < 1 := by
+  unfold dodecahedronLatticeDensity
+  have h5_ub : Real.sqrt 5 < 2.25 :=
+    (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 2.25)).mpr (by norm_num : (5 : ℝ) < 2.25 ^ 2)
+  rw [div_lt_one (by norm_num : (0 : ℝ) < 8)]
+  linarith [h5_ub]
+
+/--
+**The dodecahedron lattice packing beats the tetrahedral dimer.**
+
+`tetrahedronDimerDensity = 4000/4671 ≈ 0.8564 < (5+√5)/8 = dodecahedronLatticeDensity`.
+After clearing denominators this is `32000 < (5+√5)·4671`, i.e. `√5 > 8645/4671 ≈ 1.851`;
+closed by `nlinarith` from the lower bound `√5 > 2.2`. A genuine irrational comparison,
+axiom-free.
+-/
+theorem tetrahedronDimerDensity_lt_dodecahedron :
+    tetrahedronDimerDensity < dodecahedronLatticeDensity := by
+  unfold tetrahedronDimerDensity dodecahedronLatticeDensity
+  have h5_lb : (2.2 : ℝ) < Real.sqrt 5 :=
+    (Real.lt_sqrt (by norm_num : (0 : ℝ) ≤ 2.2)).mpr (by norm_num : (2.2 : ℝ) ^ 2 < 5)
+  rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 4671) (by norm_num : (0 : ℝ) < 8)]
+  -- Goal: 4000 * 8 < (5 + Real.sqrt 5) * 4671
+  nlinarith [h5_lb]
+
+/--
+**The octahedron beats the dodecahedron lattice packing.**
+
+`(5+√5)/8 = dodecahedronLatticeDensity ≈ 0.9045 < 18/19 = octahedronPackingDensity`.
+After clearing denominators this is `(5+√5)·19 < 144`, i.e. `√5 < 49/19 ≈ 2.579`;
+closed by `nlinarith` from the upper bound `√5 < 2.25`. Axiom-free.
+-/
+theorem dodecahedron_lt_octahedron :
+    dodecahedronLatticeDensity < octahedronPackingDensity := by
+  unfold dodecahedronLatticeDensity octahedronPackingDensity
+  have h5_ub : Real.sqrt 5 < 2.25 :=
+    (Real.sqrt_lt' (by norm_num : (0 : ℝ) < 2.25)).mpr (by norm_num : (5 : ℝ) < 2.25 ^ 2)
+  rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 8) (by norm_num : (0 : ℝ) < 19)]
+  -- Goal: (5 + Real.sqrt 5) * 19 < 18 * 8
+  nlinarith [h5_ub]
+
+/--
+**The dodecahedron lattice packing beats the FCC sphere density.**
+
+`fccDensity < dodecahedronLatticeDensity`, by transitivity through the tetrahedral
+dimer: `fccDensity < tetrahedronDimerDensity` (S3, axiom-free) and
+`tetrahedronDimerDensity < dodecahedronLatticeDensity` (above). No new axioms.
+-/
+theorem dodecahedronLatticeDensity_gt_fccDensity :
+    fccDensity < dodecahedronLatticeDensity :=
+  lt_trans tetrahedronDimerDensity_gt_fccDensity tetrahedronDimerDensity_lt_dodecahedron
+
+/--
+**Regular-dodecahedron lattice packing as a `PackingDensity` instance.**
+
+Bundles `dodecahedronLatticeDensity` with its positivity / less-than-one bounds into
+the parent's abstract `PackingDensity` structure, mirroring `octahedronPacking`.
+-/
+noncomputable def dodecahedronLatticePacking : PackingDensity where
+  density := dodecahedronLatticeDensity
+  nonneg  := dodecahedronLatticeDensity_pos.le
+  le_one  := dodecahedronLatticeDensity_lt_one.le
+
+/--
+**Non-vacuity of the ellipsoid-lattice gate, dodecahedron edition.**
+
+The dodecahedron lattice density exceeds the Bezdek–Kuperberg ellipsoid-lattice
+ceiling `fccDensity`, so `dodecahedronLatticePacking` is provably NOT an ellipsoid
+lattice packing — a further honest negative fact certifying the S5 shape gate is
+genuinely restrictive (cf. `tetrahedronDimer_not_ellipsoidLattice`,
+`octahedron_not_ellipsoidLattice`, `rhombicDodecahedron_not_ellipsoidLattice`).
+No new axioms.
+-/
+theorem dodecahedron_not_ellipsoidLattice :
+    ¬ IsEllipsoidLatticePacking dodecahedronLatticePacking := by
+  intro h
+  have hle : dodecahedronLatticeDensity ≤ fccDensity :=
+    bezdek_kuperberg_ellipsoid_lattice_upper_bound ⟨dodecahedronLatticePacking, h⟩
+  exact absurd hle (not_le.mpr dodecahedronLatticeDensity_gt_fccDensity)
+
+/--
+**Existential refinement: a `PackingDensity` strictly above the tetrahedral dimer,
+witnessed by an irrational algebraic density.**
+
+Strengthens `exists_packingDensity_gt_tetrahedronDimer` with an *irrational* witness:
+`dodecahedronLatticePacking`, density `(5+√5)/8`. No new axioms.
+-/
+theorem exists_packingDensity_gt_tetrahedronDimer_irrational :
+    ∃ p : PackingDensity, tetrahedronDimerDensity < p.density :=
+  ⟨dodecahedronLatticePacking, tetrahedronDimerDensity_lt_dodecahedron⟩
+
+/--
+**Strict three-shape chain around the new dodecahedron rung.**
+
+`tetrahedronDimerDensity < dodecahedronLatticeDensity < octahedronPackingDensity`,
+inserting the Betke–Henk dodecahedron value as a genuine interior rung between the
+tetrahedral dimer and the octahedron. Axiom-free.
+-/
+theorem tetrahedron_lt_dodecahedron_lt_octahedron :
+    tetrahedronDimerDensity < dodecahedronLatticeDensity ∧
+    dodecahedronLatticeDensity < octahedronPackingDensity :=
+  ⟨tetrahedronDimerDensity_lt_dodecahedron, dodecahedron_lt_octahedron⟩
+
+/--
+**Refined five-rung shape ladder, dodecahedron interpolated.**
+
+`fccDensity < tetrahedronDimerDensity < dodecahedronLatticeDensity <
+octahedronPackingDensity < rhombicDodecahedronPackingDensity`, refining
+`fcc_lt_tetra_lt_octa_lt_rhombicDodecahedron` by threading the Betke–Henk dodecahedron
+lattice density `(5+√5)/8` strictly between the tetrahedral dimer and the octahedron.
+Every strict inequality is axiom-free; the two involving the dodecahedron are honest
+√5 comparisons.
+-/
+theorem fcc_lt_tetra_lt_dodeca_lt_octa_lt_rhombicDodecahedron :
+    fccDensity < tetrahedronDimerDensity ∧
+    tetrahedronDimerDensity < dodecahedronLatticeDensity ∧
+    dodecahedronLatticeDensity < octahedronPackingDensity ∧
+    octahedronPackingDensity < rhombicDodecahedronPackingDensity :=
+  ⟨tetrahedronDimerDensity_gt_fccDensity, tetrahedronDimerDensity_lt_dodecahedron,
+    dodecahedron_lt_octahedron, octahedron_lt_rhombicDodecahedron⟩
+
 end KeplerConjectureOQ04
