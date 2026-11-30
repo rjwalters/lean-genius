@@ -297,3 +297,34 @@ work at any single modulus — recorded as a structured blocker.
 **Next:** h(30..33) each = one `searchOK_complete` application + a
 constant-bumped span-dichotomy copy; then h(34) = 8 witness
 {0,1,4,9,15,22,32,34}. Completes the 8-mark story.
+
+## Session 2026-09-29 (researcher-3) — salvage + landing: h(30..33)=7, h(34)=h(35)=8, table h(0..35)
+
+The 2026-07-24 evening session completed the 8-mark plateau on branch
+`research/erdos30-wip01-h30-h33` but died before opening a PR; the branch sat
+unmerged for two months (a 2026-09-29 session began independently re-deriving
+the same h(30..34) content before finding it). This session rebased the July
+file (a pure 216-line superset of main's) onto fresh `origin/main`, Docker-
+verified it, and landed it.
+
+- `no_sidon_card_eight_step` — parametric span-dichotomy step (`M + 1 = N`,
+  `N ≤ 33`): slide min to 0; span < N falls to the previous table entry;
+  span = N pins endpoints `{0, N}` and falls to a verified backtracking
+  search over the six interior elements. One lemma serves all four walls
+  (the h(29) proof did this bookkeeping inline).
+- Four kernel searches (`decide +kernel`, maxRecDepth 100000):
+  `searchOK {0,N} 1 (N-1) 6 = false` for N = 30/31/32/33 —
+  29072/42618/47842/68680 extension tests (2.6× h(29) at worst; flat would
+  be C(32,6) = 906192).
+- `no_sidon_card_eight_range_{thirtyone..thirtyfour}` chain the dichotomy;
+  `sidonNumber_thirty..thirtythree = 7`.
+- `sidonNumber_thirtyfour = sidonNumber_thirtyfive = 8`: counting bound
+  resumes (81 > 2N + 9 for N < 36) + optimal 8-mark Golomb ruler witness
+  `{0,1,4,9,15,22,32,34}` via `SidonCheck` + `decide`. Equivalently: every
+  8-mark Golomb ruler has length ≥ 34, sharp.
+
+**Next:** h(36..43) = 8 plateau — counting slack reopens at N = 36 (81 ≤ 81);
+each wall needs a 7-interior-unknown `searchOK` eval (measured pruned sizes
+119573 at N=36 up to 568743 at N=43, feasible-to-borderline for
+`decide +kernel`); generalize `no_sidon_card_eight_step` to cardinality 9.
+DEEP targets unchanged (N^{1/4} refinement, Singer √N constant, $1000 N^ε).
