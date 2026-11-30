@@ -195,12 +195,11 @@
     },
     "type": "concept",
     "title": "Summary and Logical Consequences",
-    "content": "**conjecture_implies_not_O_log**: If the conjecture holds, then f(n) ≠ O(log(n)).\n\nThis axiom captures the logical content of the conjecture: if f(n)/log(n) → ∞, then f(n) cannot be bounded by a constant multiple of log(n). Combined with the Erdős–Turán lower bound log(n) = O(f(n)), this would mean f(n) is in the range ω(log(n)) and O(n/log(n)).\n\n**Summary of all results:**\n- 1 definition (IsMaximalAddFactorsCard)\n- 1 definition (ErdosConjecture126)\n- 1 proved theorem (erdos_turan_bounds)\n- 6 axioms (main conjecture, lower/upper bounds, little-o, trivial bound, monotonicity, consequence)\n- Status: open ($250 prize) when this entry was written; reported proved in 2026",
+    "content": "**conjecture_implies_not_O_log**: If the conjecture holds, then f(n) ≠ O(log(n)).\n\nThis axiom captures the logical content of the conjecture: if f(n)/log(n) → ∞, then f(n) cannot be bounded by a constant multiple of log(n). Combined with the Erdős–Turán lower bound log(n) = O(f(n)), this would mean f(n) is in the range ω(log(n)) and O(n/log(n)).\n\n**Summary of all results:**\n- 1 definition (IsMaximalAddFactorsCard)\n- 1 definition (ErdosConjecture126)\n- 1 proved theorem (erdos_turan_bounds)\n- 2 axioms (erdos_turan_lower, erdos_turan_upper); the conjecture is a definition, not an axiom, and the remaining items (including conjecture_implies_not_O_log) appear only in comment blocks\n- Status: open ($250 prize) when this entry was written; reported proved in 2026",
     "mathContext": "The formalization axiomatizes all deep results since they require sieve theory, the prime number theorem, and asymptotic analysis not yet available in Mathlib.",
     "significance": "key",
     "relatedConcepts": [
       "axiomatization",
-      "open problems",
       "formalization strategy"
     ],
     "prerequisites": [
