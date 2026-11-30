@@ -3,15 +3,17 @@
 > *"The Truth Mines were a honeycomb of abstract constructs..."*
 > — Greg Egan, *Diaspora*
 
-An interactive gallery of formal mathematics — annotated Lean 4 proofs with line-by-line explanations, plus tooling for AI-assisted formalization of open problems.
+An interactive gallery of formal mathematics — annotated Lean 4 proofs with line-by-line explanations, built as a place to learn mathematics and Lean.
 
 **Live site**: [leangenius.org](https://leangenius.org)
 
 ## Goals
 
-- Formalize the [Erdos Problems](https://erdosproblems.com) in Lean 4
-- Build infrastructure for human-AI collaborative proof development
-- Create an accessible gallery for exploring verified mathematics
+- Be a learning and teaching resource: annotated Lean 4 proofs a newcomer can read and learn from
+- Keep the gallery honest: every entry states what is machine-checked and what is assumed
+- Keep the existing gallery available in full
+
+**Direction (November 2026).** The project's automated research program — agents working on open problems, including the Erdős problems — is paused. Frontier labs and professional mathematicians now produce machine-checked proofs at a scale a small project cannot match, so the effort here goes into explanation instead. The research record stays on the site as an archive; its statuses are a snapshot, not a live tracker. The proofs and annotations in this repository were produced with AI assistance and checked by Lean.
 
 See [ROADMAP.md](ROADMAP.md) for current plans.
 
@@ -21,13 +23,12 @@ See [ROADMAP.md](ROADMAP.md) for current plans.
 |--------|-------|
 | Lean proof files | 6,000+ |
 | Gallery proofs | 4,800+ |
-| Erdos problems formalized | 1,500+ |
-| Research problems tracked | 2,600+ |
+| Erdos problem entries (snapshot) | 1,500+ |
+| Research problems (archived) | 2,600+ |
 
 ### Infrastructure
 
-- **Multi-agent orchestration**: Autonomous researcher, enricher, auditor, and deployer agents
-- **Aristotle integration**: Automated proof search via [Harmonic's Aristotle](https://harmonic.fun)
+- **Multi-agent orchestration**: Enricher, auditor, mechanic and deployer agents; the researcher, seeker and Aristotle (proof search) agents are paused
 - **Smart account management**: Load balancing across multiple OAuth accounts with usage-aware scheduling
 - **Docker builds**: Memory-safe Lean compilation (direct `lake build` can consume 100GB+)
 - **Continuous deployment**: Automated PR merging, data sync, and Cloudflare deployment
@@ -36,9 +37,10 @@ See [ROADMAP.md](ROADMAP.md) for current plans.
 
 | Project | Focus |
 |---------|-------|
-| [erdosproblems.com](https://erdosproblems.com) | Canonical Erdos problem database |
 | [Mathlib](https://github.com/leanprover-community/mathlib4) | Lean 4 mathematical library |
-| [Erdosproblems-LLM-Hunter](https://github.com/mehmetmars7/Erdosproblems-llm-hunter) | Tracking informal LLM solution attempts |
+| [Tau Ceti](https://github.com/TauCetiProject/TauCeti) | AI-written Lean library downstream of Mathlib, with human-written roadmaps |
+| [teorth/erdosproblems](https://github.com/teorth/erdosproblems) | Current status data for the Erdős problems |
+| [erdosproblemaday.com](https://erdosproblemaday.com) | AI-friendly Erdős problem tracker and review site |
 
 ## Tech Stack
 

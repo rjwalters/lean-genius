@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Superseded (2026-11-30).** This roadmap describes the January 2026 plan: complete Erdős coverage and automated research. That program is paused. The project is now a learning and teaching resource; see the Goals section of [README.md](README.md). The text below is kept as history.
+
 Inspired by Greg Egan's "Truth Mines" — a vision of mathematics as an explorable, ever-growing landscape.
 
 ## Current State (January 2026)

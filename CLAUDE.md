@@ -2,6 +2,18 @@
 
 Lean Genius is a formal mathematics project that formalizes mathematical theorems and problems (including Erdős problems) in Lean 4 and presents them in an interactive web gallery.
 
+## Project Direction (2026-11-30)
+
+Lean Genius is a **learning and teaching resource**. The automated research program is **paused**.
+
+- Do not start the **Researcher**, **Seeker**, **Aristotle**, **Erdős Enhancer** or **Herald** agents, and do not propose new research or problem-coverage work, unless the owner asks.
+- All existing gallery entries stay available and first-class; do not hide, archive or demote content without the owner's say-so.
+- Prefer depth over breadth: annotation quality, correct statements, honest status.
+- Do not scrape erdosproblems.com (its robots.txt disallows AI crawlers); current Erdős status data is in `teorth/erdosproblems`.
+- External results (for example the November 2026 Lean proof of the Riemann Hypothesis) are described with dated, hedged wording — "machine-verified in Lean" is not "peer reviewed" — and an entry's local `status` stays `axiomatized` unless the proof is actually imported.
+
+The agent tables below describe the system as built; the research agents in them are dormant.
+
 ## Canonical Branch
 
 `main` is the sole canonical branch. All PRs must target `main`. Never use `master` as a PR base or branch origin. If `git remote show origin` or `git symbolic-ref refs/remotes/origin/HEAD` returns `master`, fix it locally:
