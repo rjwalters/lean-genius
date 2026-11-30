@@ -1,14 +1,15 @@
 /-
 # Generalized Riemann Hypothesis for Dirichlet L-functions
 
-**Open Question**: Does the Generalized Riemann Hypothesis hold for all Dirichlet
+**Question**: Does the Generalized Riemann Hypothesis hold for all Dirichlet
 L-functions? That is, do all non-trivial zeros of L(s, χ) lie on the critical line
 Re(s) = 1/2?
 
 ## Background
 
-The Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions is one of the
-most important open problems in mathematics. It asserts that for every Dirichlet
+The Generalized Riemann Hypothesis (GRH) for Dirichlet L-functions was for more
+than a century one of the most important open problems in mathematics (see the
+dated status note below). It asserts that for every Dirichlet
 character χ modulo q, all zeros of L(s, χ) in the critical strip 0 < Re(s) < 1
 lie on the critical line Re(s) = 1/2.
 
@@ -23,15 +24,30 @@ lie on the critical line Re(s) = 1/2.
 7. **Quadratic character specialization** — class number bounds
 8. **Equivalent formulations** — via zero-free regions and explicit formulae
 
-## Answer to the Open Question
+## Answer to the Question (status as of 30 November 2026)
 
-**OPEN**: The GRH for Dirichlet L-functions is unproved. No counterexample is known.
-Computational verification extends to enormous height, but a proof remains elusive.
-We axiomatize GRH and prove its consequences rigorously.
+**FORMALLY PROVED EXTERNALLY, NOT IMPORTED HERE.** On 20 November 2026 Levent
+Alpöge (Anthropic) released a Lean 4 formal proof, developed with Claude, of the
+Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet
+L-functions (all moduli, all characters). Independent verification logs by Andrew
+Sutherland (https://math.mit.edu/~drew/grh/) and Michael Rubinstein
+(https://mrubinst.github.io/grh-lean-verification/) report that the Dirichlet
+L-function theorems compile against Mathlib's definitions and depend only on the
+standard axioms `propext`, `Classical.choice` and `Quot.sound`. (The Lean FRO and
+Mathlib Initiative statement of 21 November certifies the Riemann Hypothesis
+statement and proof only; it does not mention Dirichlet L-functions.) As of
+30 November 2026 there is no human-readable proof and no peer-reviewed paper; a
+Polymath project is working to extract one. The result does not cover Dedekind,
+Hecke or general automorphic L-functions.
+
+This file does not import that proof. Here GRH is a `Prop` (`GRH`) that appears as a
+hypothesis; given the 2026 formal proof, the theorems below of the form `GRH → …`
+become unconditional only once that proof is imported, and only modulo this file's
+own four axioms.
 
 ## Status
 
-Axiomatized (GRH is an open conjecture). 0 sorry, 4 axioms.
+Axiomatized (GRH is a hypothesis, not proved in this file). 0 sorry, 4 axioms.
 -/
 
 import Mathlib.NumberTheory.LSeries.PrimesInAP
@@ -327,10 +343,16 @@ theorem GRH_equivalences :
   ⟨GRH_iff_right_half, GRH_log_derivative_eq_right_half.symm⟩
 
 /-
-## Part X: Computational Evidence and the Open Question
+## Part X: The GRH Question
 -/
 
-/-- **The open question**: Is GRH true?
+/-- **The question**: Is GRH for Dirichlet L-functions true?
+
+    This was an open question when this file was written (hence the name of the
+    definition). Given the 2026 formal proof (Lean 4, released 20 November 2026;
+    verification logs by Sutherland and Rubinstein; no human-readable proof or
+    peer-reviewed paper as of 30 November 2026), the answer is yes in the sense
+    of a machine-checked proof. This file does not import that proof.
 
     Key implications of GRH:
     1. Error term O(√x log x) in PNT for APs (vs O(x exp(-c√log x)))

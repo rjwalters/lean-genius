@@ -6,17 +6,22 @@ This file formalizes the **forward** direction of Littlewood's theorem:
   Assuming the Riemann Hypothesis, the Mertens function
   `M(x) = Σ_{n ≤ x} μ(n)` satisfies `M(x) = O(x^{1/2+ε})` for every `ε > 0`.
 
-**Status: axiomatized** (conditional on RH, which is open).
+**Status: axiomatized** (an implication from RH; the two analytic inputs are
+axioms).  A Lean 4 formal proof of RH was released on 20 November 2026 and
+certified by the Lean FRO and the Mathlib Initiative on 21 November 2026; as of
+30 November 2026 there is no human-readable proof and no peer-reviewed paper.
+This file does not import that proof.
 
 ## Why this file exists alongside the sibling `rh-consequences-oq-03`
 
-The sibling `RiemannHypothesisConsequencesOQ03.lean` also proves the forward
-direction, but it derives it from the **`√x` bound** `|M(n)| ≤ C·√n` taken as an
-axiom.  That `√x` bound is *strictly stronger* than what RH actually gives, and
-is in fact **believed false**: the Mertens conjecture `|M(x)| < √x` was disproved
-(Odlyzko–te Riele 1985), and more sharply `limsup M(x)/√x = +∞` is expected, so
-no bound of the form `|M(x)| ≤ C·√x` can hold.  Deriving the (true) ε-bound from
-a (believed-false) `√x` axiom is logically valid but rests on a false premise.
+The sibling `RiemannHypothesisConsequencesOQ03.lean` also has the forward
+direction.  Until 2026-11-30 it derived it from the **`√x` bound**
+`|M(n)| ≤ C·√n` taken as an axiom.  That `√x` bound is *strictly stronger* than
+what RH actually gives, and is **believed false**: the Mertens conjecture
+`|M(x)| < √x` was disproved (Odlyzko–te Riele 1985), and more sharply
+`limsup M(x)/√x = +∞` is expected, in which case no bound of the form
+`|M(x)| ≤ C·√x` can hold.  The sibling now axiomatizes the ε-form directly; this
+file goes one step further and factors that ε-form through Perron's formula.
 
 **This file uses the correct axiom boundary.**  The genuine RH consequence
 (Littlewood 1912) factors through Perron's formula *without* ever asserting the
@@ -44,12 +49,12 @@ machinery), which is why they are stated as axioms rather than proved.
 
 ## Correctness note against the parent
 
-The parent `RiemannHypothesisConsequences.lean` states
+Until 2026-11-30 the parent `RiemannHypothesisConsequences.lean` stated
 `axiom rh_implies_mertens_bound : RH → ∃ C, C>0 ∧ ∀ n≥1, |M n| ≤ C·√n`.
-By the argument above this **overclaims** — the `√x` form is believed false.
-The genuine consequence is the ε-form proved here as `rh_implies_mertens_eps_bound`.
-The parent axiom should be softened to the ε-form.  (The ε-form is genuinely
-weaker: `√n = n^{1/2} ≤ n^{1/2+ε}` for `n ≥ 1`; this monotonicity step is already
+By the argument above that **overclaimed** — the `√x` form is believed false.
+The genuine consequence is the ε-form proved here as `rh_implies_mertens_eps_bound`,
+and the parent axiom has now been corrected to that ε-form.  (The ε-form is genuinely
+weaker: `√n = n^{1/2} ≤ n^{1/2+ε}` for `n ≥ 1`; this monotonicity step is
 machine-checked in the sibling `oq-03`, so we do not repeat it here.)
 
 Mathlib already provides `RiemannHypothesis`

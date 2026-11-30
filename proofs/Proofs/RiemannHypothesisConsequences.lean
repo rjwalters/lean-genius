@@ -13,7 +13,8 @@ including auxiliary functions and conditional statements.
 See: Mathlib/NumberTheory/LSeries/RiemannZeta.lean
 
 **Classical Consequences of RH**:
-- |M(x)| = O(√x) where M(x) = Σ_{n≤x} μ(n)
+- |M(x)| = O(x^(1/2+ε)) for every ε > 0, where M(x) = Σ_{n≤x} μ(n)
+  (RH does NOT give O(√x); that stronger bound is believed false)
 - |π(x) - li(x)| = O(√x log x)
 - p_{n+1} - p_n = O(√p_n log p_n)
 -/
@@ -54,7 +55,9 @@ This says: all non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2.
 
 M(x) = Σ_{n≤x} μ(n) where μ is the Möbius function.
 
-The Mertens conjecture (|M(x)| < √x) was disproved, but RH implies |M(x)| = O(√x).
+The Mertens conjecture (|M(x)| < √x) was disproved (Odlyzko-te Riele 1985). RH implies
+only the weaker |M(x)| = O(x^(1/2+ε)) for every ε > 0 (Littlewood 1912); the bound
+|M(x)| = O(√x) does not follow from RH and is believed false.
 -/
 
 /-- The Mertens function: sum of Möbius function values up to n -/
@@ -144,11 +147,16 @@ These are stated as axioms since proving them requires analytic machinery
 (PNT, complex analysis bounds) not yet in Mathlib.
 -/
 
-/-- RH implies the Mertens function is O(√x).
-This is a classical result from analytic number theory. -/
+/-- RH implies the Mertens function is O(x^(1/2+ε)) for every ε > 0
+(Littlewood, 1912). This is a classical result from analytic number theory.
+
+Correction (2026-11-30): an earlier version of this axiom asserted the stronger
+bound |M(n)| ≤ C·√n. RH does not imply that bound, and it is believed false
+(limsup |M(x)|/√x = ∞ is expected), so the axiom now states the ε-form. -/
 axiom rh_implies_mertens_bound :
   RiemannHypothesis →
-  ∃ C : ℝ, C > 0 ∧ ∀ n : ℕ, n ≥ 1 → |mertens n| ≤ C * Real.sqrt n
+  ∀ ε : ℝ, ε > 0 →
+  ∃ C : ℝ, C > 0 ∧ ∀ n : ℕ, n ≥ 1 → |mertens n| ≤ C * (n : ℝ) ^ ((1 : ℝ) / 2 + ε)
 
 -- RH implies θ(x) and prime gap bounds: see Parts 23-24 below.
 
@@ -1017,8 +1025,8 @@ section CrossEquivalences
 
 /-- RH implies Mertens bound, Li's criterion, and Density Hypothesis -/
 theorem rh_triple_equivalence :
-    (RiemannHypothesis → ∃ C : ℝ, C > 0 ∧ ∀ n : ℕ, n ≥ 1 →
-      |mertens n| ≤ C * Real.sqrt n) ∧
+    (RiemannHypothesis → ∀ ε : ℝ, ε > 0 → ∃ C : ℝ, C > 0 ∧ ∀ n : ℕ, n ≥ 1 →
+      |mertens n| ≤ C * (n : ℝ) ^ ((1 : ℝ) / 2 + ε)) ∧
     (RiemannHypothesis ↔ ∀ n : ℕ, n ≥ 1 → liConstant n ≥ 0) ∧
     (RiemannHypothesis → DensityHypothesis) :=
   ⟨rh_implies_mertens_bound, lis_criterion, RH_implies_DensityHypothesis⟩
@@ -1137,13 +1145,14 @@ theorem chebyshevTheta_nonneg (n : ℕ) : chebyshevTheta n ≥ 0 := by
   exact Real.log_nonneg (by exact_mod_cast hprime.one_le)
 
 /-- The Mertens bound and ψ bound together give: under RH, both
-    M(n) = O(√n) and ψ(n) = n + O(√n log²n).
-    These are consistent: the ψ-bound is slightly weaker (extra log² factor)
-    but captures the same √n-scale fluctuations.
+    M(n) = O(n^(1/2+ε)) for every ε > 0 and ψ(n) = n + O(√n log²n).
+    Both capture √n-scale fluctuations up to sub-power factors (n^ε for M,
+    log² n for ψ); RH does not give M(n) = O(√n).
 
     PROVED: combining both axioms. -/
 theorem rh_dual_bounds (h : RiemannHypothesis) :
-    (∃ C₁ > 0, ∀ n : ℕ, n ≥ 1 → |mertens n| ≤ C₁ * Real.sqrt n) ∧
+    (∀ ε : ℝ, ε > 0 →
+      ∃ C₁ > 0, ∀ n : ℕ, n ≥ 1 → |mertens n| ≤ C₁ * (n : ℝ) ^ ((1 : ℝ) / 2 + ε)) ∧
     (∃ C₂ > 0, ∀ n : ℕ, n ≥ 2 →
       |chebyshevPsi n - (n : ℝ)| ≤ C₂ * Real.sqrt n * (Real.log n) ^ 2) :=
   ⟨rh_implies_mertens_bound h, rh_implies_psi_bound h⟩
@@ -1665,7 +1674,7 @@ theorem chebyshevPsi_nonneg (n : ℕ) : chebyshevPsi n ≥ 0 := by
 
 /-- √n < n + 1 for n ≥ 4 (PROVED).
     Illustrates the gap between the trivial |M(n)| ≤ n+1 and the
-    RH-conditional |M(n)| = O(√n). -/
+    √n scale that the RH-conditional bound |M(n)| = O(n^(1/2+ε)) approaches. -/
 theorem mertens_bound_gap (n : ℕ) (hn : n ≥ 4) :
     Real.sqrt n < (n : ℝ) + 1 := by
   have hpos : (0 : ℝ) ≤ n := by positivity

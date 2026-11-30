@@ -2,7 +2,7 @@
   "id": "rh-consequences",
   "title": "Riemann Hypothesis Consequences",
   "slug": "rh-consequences",
-  "description": "Formalizes consequences of the Riemann Hypothesis including the Mertens function bound |M(x)| = O(√x), Möbius function properties, Chebyshev theta function, and computed values. Uses Mathlib's built-in RiemannHypothesis definition.",
+  "description": "Formalizes consequences of the Riemann Hypothesis including the Mertens function bound |M(x)| = O(x^{1/2+ε}) for every ε > 0, Möbius function properties, Chebyshev theta function, and computed values. Uses Mathlib's built-in RiemannHypothesis definition.",
   "meta": {
     "author": "Lean Genius",
     "date": "2026-04-02",
@@ -21,8 +21,8 @@
     "sorries": 0,
     "dateAdded": "2026-04-02",
     "axiomCount": 9,
-    "assumptions": "9 axioms for classical RH consequences: rh_implies_mertens_bound (|M(x)| = O(√x)), lis_criterion (LI series criterion), riemann_von_mangoldt_formula, RH_implies_DensityHypothesis, rh_implies_psi_bound, explicit_formula_error, zeta_in_selberg_class, explicit_formula_zero_free, hadamard_product_exists. These are known results not yet formalized in Mathlib. Trust caveat: 36 named theorems are discharged by native_decide (e.g. mertens_thirty, moebius_sum_divisors_six, divisorSum_5040, perfect_496), which trusts the Lean compiler's kernel reduction and introduces the Lean.ofReduceBool axiom (not reflected in axiomCount, which counts mathematical assumptions). These are finite demonstrations — Mertens, Moebius, divisor-sum and perfect-number values at specific small integers — and do NOT carry the RH-consequence headline results, which rest on the axiom declarations above and stay kernel-checked.",
-    "lineCount": 1734,
+    "assumptions": "9 axioms for classical RH consequences: rh_implies_mertens_bound (|M(x)| = O(x^{1/2+ε}) for every ε > 0; corrected on 2026-11-30 from an earlier O(√x) form, which RH does not imply and which is believed false), lis_criterion (LI series criterion), riemann_von_mangoldt_formula, RH_implies_DensityHypothesis, rh_implies_psi_bound, explicit_formula_error, zeta_in_selberg_class, explicit_formula_zero_free, hadamard_product_exists. These are known results not yet formalized in Mathlib. Trust caveat: 36 named theorems are discharged by native_decide (e.g. mertens_thirty, moebius_sum_divisors_six, divisorSum_5040, perfect_496), which trusts the Lean compiler's kernel reduction and introduces the Lean.ofReduceBool axiom (not reflected in axiomCount, which counts mathematical assumptions). These are finite demonstrations — Mertens, Moebius, divisor-sum and perfect-number values at specific small integers — and do NOT carry the RH-consequence headline results, which rest on the axiom declarations above and stay kernel-checked. Status note (as of 30 November 2026): a Lean 4 formal proof of the Riemann Hypothesis was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. There is no human-readable proof and no peer-reviewed paper yet, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof, so its results remain stated as implications from RH.",
+    "lineCount": 1743,
     "theoremCount": 122,
     "definitionCount": 17,
     "originalContributions": [
@@ -32,13 +32,13 @@
       "mertens_step: M(n+1) = M(n) + μ(n+1)",
       "rh_zeros_on_critical_line: if RH then non-trivial zeros have Re = 1/2",
       "trivial_zeros_negative_real_part: trivial zeros at -2,-4,... have Re < 0",
-      "rh_implies_mertens_bound: RH ⟹ ∃C > 0, ∀n ≥ 1, |M(n)| ≤ C·√n",
+      "rh_implies_mertens_bound: RH ⟹ ∀ε > 0, ∃C > 0, ∀n ≥ 1, |M(n)| ≤ C·n^{1/2+ε}",
       "Extended computations: M(n) for n = 0,1,...,100,200,500,1000",
       "Selberg class infrastructure, von Mangoldt function, Hadamard product theory"
     ]
   },
   "overview": {
-    "historicalContext": "The Riemann Hypothesis (RH), stating that all non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2, is the most famous open problem in mathematics. Understanding its consequences is important even before it is proved. The Mertens function M(x) = Σ_{n≤x} μ(n) is intimately connected to RH: Littlewood proved (1912) that RH is equivalent to M(x) = O(x^{1/2+ε}) for all ε > 0. The Mertens conjecture (|M(x)| < √x) was disproved by Odlyzko and te Riele in 1985, but RH still implies the weaker bound |M(x)| = O(√x). The Chebyshev theta function θ(x) = Σ_{p≤x} log p is related to the prime number theorem and RH implies θ(x) = x + O(√x log²x).",
+    "historicalContext": "The Riemann Hypothesis (RH), stating that all non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2, was for 166 years the most famous open problem in mathematics; a Lean 4 formal proof was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November (as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper, and this page's Lean file does not import the formal proof). Its consequences were worked out long before any proof, as implications from RH. The Mertens function M(x) = Σ_{n≤x} μ(n) is intimately connected to RH: Littlewood proved (1912) that RH is equivalent to M(x) = O(x^{1/2+ε}) for all ε > 0. The Mertens conjecture (|M(x)| < √x) was disproved by Odlyzko and te Riele in 1985, and RH implies only the ε-form |M(x)| = O(x^{1/2+ε}); the bound |M(x)| = O(√x) does not follow from RH and is believed false. The Chebyshev theta function θ(x) = Σ_{p≤x} log p is related to the prime number theorem and RH implies θ(x) = x + O(√x log²x).",
     "problemStatement": "What can be formally proved assuming the Riemann Hypothesis? Formalize the classical conditional results including the Mertens bound, prime counting function error terms, and the Chebyshev function bounds.",
     "text": "Using Mathlib's built-in RiemannHypothesis definition (∀ non-trivial zero s of ζ, Re(s) = 1/2), this formalization proves the trivial consequences (zeros on critical line, trivial zeros off critical line), defines and computes the Mertens function and Chebyshev theta, proves Möbius function properties, and states the classical conditional results as axioms pending the analytic machinery needed to prove them.",
     "proofStrategy": "Part I uses Mathlib's ArithmeticFunction.moebius for the Möbius function and defines M(n) as a finite sum. Most specific values are proved by native_decide. Part II defines the Chebyshev theta function using PrimeCounting and real.log. Part III states classical RH consequences as axioms since their proofs require analytic number theory (exponential sum estimates, Perron's formula) not in Mathlib. The trivial consequences (zeros on critical line, sign of trivial zeros) are proved directly from the definition.",
@@ -62,7 +62,7 @@
     "summary": "A comprehensive formalization of the infrastructure surrounding the Riemann Hypothesis: Mertens function, Möbius function, Chebyshev theta, and 9 classical RH consequences. The file uses Mathlib's existing RiemannHypothesis definition and proves unconditional results (Möbius properties, Mertens computations) while stating the deep analytic consequences (Mertens bound, prime gaps) as axioms.",
     "implications": "This formalization serves as a reference for the classical analytic number theory surrounding RH. The computational parts (native_decide for specific Mertens values) verify the theory against concrete examples. The axiomatic consequences provide a roadmap for future formalization work as Mathlib's analytic number theory library grows.",
     "openQuestions": [
-      "Prove rh_implies_mertens_bound: requires Perron's formula + Vinogradov/Burgess estimates",
+      "Prove rh_implies_mertens_bound (the ε-form) from RH: requires a truncated Perron formula and a conditional bound for 1/ζ in the critical strip (see rh-consequences-oq-01 for the factored axiom boundary)",
       "Prove prime gap bound: p_{n+1} - p_n = O(√p_n log p_n) conditional on RH",
       "Formalize the Littlewood equivalence: RH ⟺ M(x) = O(x^{1/2+ε})",
       "Prove Hadamard product for ζ(s): requires complex analysis infrastructure in Mathlib"
@@ -70,7 +70,7 @@
   },
   "leanFile": {
     "namespace": "RHConsequences",
-    "lineCount": 1734,
+    "lineCount": 1743,
     "axiomCount": 9,
     "theoremCount": 122,
     "definitionCount": 17,
@@ -98,168 +98,168 @@
     {
       "id": "rh-definition",
       "title": "Recap: RiemannHypothesis in Mathlib",
-      "startLine": 38,
-      "endLine": 52,
+      "startLine": 39,
+      "endLine": 53,
       "summary": "Recalls Mathlib's formal RiemannHypothesis predicate (all nontrivial zeros of ζ have real part 1/2), the anchor for every conditional statement in the file.",
       "mathContext": "Recalls Mathlib's formal RiemannHypothesis predicate (all nontrivial zeros of ζ have real part 1/2), the anchor for every conditional statement in the file."
     },
     {
       "id": "mertens-chebyshev-mobius",
       "title": "Mertens Function, Chebyshev Theta, and the Fundamental Möbius Identity",
-      "startLine": 53,
-      "endLine": 140,
+      "startLine": 54,
+      "endLine": 143,
       "summary": "Defines the Mertens function M(x) = Σ μ(n), the Chebyshev theta function, and proves the fundamental Möbius identity Σ_{d|n} μ(d) = [n=1] together with basic summatory properties used throughout.",
       "mathContext": "Defines the Mertens function M(x) = Σ μ(n), the Chebyshev theta function, and proves the fundamental Möbius identity Σ_{d|n} μ(d) = [n=1] together with basic summatory properties used throughout."
     },
     {
       "id": "rh-consequences-statements",
       "title": "RH Consequences: Formal Statements, Unconditional and Trivial Results",
-      "startLine": 141,
-      "endLine": 203,
+      "startLine": 144,
+      "endLine": 211,
       "summary": "States the principal RH consequences as formal Lean propositions, separates the unconditionally provable facts from the RH-conditional ones, and records the trivial implications that hold regardless of RH.",
       "mathContext": "States the principal RH consequences as formal Lean propositions, separates the unconditionally provable facts from the RH-conditional ones, and records the trivial implications that hold regardless of RH."
     },
     {
       "id": "mertens-rh-equivalence",
       "title": "The Mertens-RH Equivalence and Chebyshev Psi / Von Mangoldt",
-      "startLine": 204,
-      "endLine": 303,
+      "startLine": 212,
+      "endLine": 311,
       "summary": "Develops the Mertens-RH equivalence (RH ⟺ M(x) = O(x^{1/2+ε})), extends the Mertens computations, and introduces the Chebyshev psi function and von Mangoldt Λ, linking ψ(x) to RH.",
       "mathContext": "Develops the Mertens-RH equivalence (RH ⟺ M(x) = O(x^{1/2+ε})), extends the Mertens computations, and introduces the Chebyshev psi function and von Mangoldt Λ, linking ψ(x) to RH."
     },
     {
       "id": "mathlib-zeta",
       "title": "Part 9: Mathlib Zeta Function Theorems",
-      "startLine": 304,
-      "endLine": 429,
+      "startLine": 312,
+      "endLine": 437,
       "summary": "Imports and packages the available Mathlib zeta function theorems (functional equation, special values, analytic continuation) as the analytic backbone for the conditional results.",
       "mathContext": "Imports and packages the available Mathlib zeta function theorems (functional equation, special values, analytic continuation) as the analytic backbone for the conditional results."
     },
     {
       "id": "zeta-values-xi",
       "title": "Parts 10-11: Computational Zeta Values and the Completed Zeta (Xi) Function",
-      "startLine": 430,
-      "endLine": 511,
+      "startLine": 438,
+      "endLine": 519,
       "summary": "Computes concrete zeta values and constructs the completed zeta (Xi) function, whose symmetric functional equation under s ↦ 1-s underlies the zero-symmetry arguments.",
       "mathContext": "Computes concrete zeta values and constructs the completed zeta (Xi) function, whose symmetric functional equation under s ↦ 1-s underlies the zero-symmetry arguments."
     },
     {
       "id": "li-criterion",
       "title": "Part 12: Li's Criterion (RH ⟺ λₙ ≥ 0)",
-      "startLine": 512,
-      "endLine": 552,
+      "startLine": 520,
+      "endLine": 560,
       "summary": "Formalizes Li's criterion: RH is equivalent to nonnegativity of the Li coefficients λₙ, giving a positivity reformulation of the hypothesis.",
       "mathContext": "Formalizes Li's criterion: RH is equivalent to nonnegativity of the Li coefficients λₙ, giving a positivity reformulation of the hypothesis."
     },
     {
       "id": "zero-counting",
       "title": "Parts 13-14: Zero Counting, the Riemann-von Mangoldt Formula, and More Zeta Values",
-      "startLine": 553,
-      "endLine": 627,
+      "startLine": 561,
+      "endLine": 635,
       "summary": "States the zero-counting function N(T) and the Riemann-von Mangoldt asymptotic for the number of zeros up to height T, with additional zeta value computations.",
       "mathContext": "States the zero-counting function N(T) and the Riemann-von Mangoldt asymptotic for the number of zeros up to height T, with additional zeta value computations."
     },
     {
       "id": "summary-pathforward",
       "title": "Summary and Path Forward (PrimeNumberTheoremAnd Project)",
-      "startLine": 628,
-      "endLine": 667,
+      "startLine": 636,
+      "endLine": 675,
       "summary": "Interim summary of results so far and the path forward, pointing to the PrimeNumberTheoremAnd project as the route to discharging several analytic axioms.",
       "mathContext": "Interim summary of results so far and the path forward, pointing to the PrimeNumberTheoremAnd project as the route to discharging several analytic axioms."
     },
     {
       "id": "zero-density-selberg-clt",
       "title": "Parts 15-16: Zero-Density Estimates and Selberg's Central Limit Theorem for Zeros",
-      "startLine": 668,
-      "endLine": 794,
+      "startLine": 676,
+      "endLine": 802,
       "summary": "Records zero-density estimates bounding the number of zeros off the critical line and Selberg's central limit theorem describing the Gaussian fluctuations of log|ζ| on the critical line.",
       "mathContext": "Records zero-density estimates bounding the number of zeros off the critical line and Selberg's central limit theorem describing the Gaussian fluctuations of log|ζ| on the critical line."
     },
     {
       "id": "arithmetic-structure",
       "title": "Parts 17-18: Structural Properties and Connections Between Equivalent Formulations",
-      "startLine": 795,
-      "endLine": 856,
+      "startLine": 803,
+      "endLine": 864,
       "summary": "Establishes structural properties of the arithmetic functions involved and maps the web of connections between the equivalent RH formulations, with an updated running summary.",
       "mathContext": "Establishes structural properties of the arithmetic functions involved and maps the web of connections between the equivalent RH formulations, with an updated running summary."
     },
     {
       "id": "axiom-budget",
       "title": "Axiom Budget and What Can Be Upgraded",
-      "startLine": 857,
-      "endLine": 880,
+      "startLine": 865,
+      "endLine": 888,
       "summary": "Itemizes the axiom budget (which analytic inputs are assumed) and identifies which axioms can plausibly be upgraded to theorems as Mathlib's analytic number theory matures.",
       "mathContext": "Itemizes the axiom budget (which analytic inputs are assumed) and identifies which axioms can plausibly be upgraded to theorems as Mathlib's analytic number theory matures."
     },
     {
       "id": "extended-mertens-divisor",
       "title": "Parts 19-21: Extended Mertens, Divisor Sum, and Von Mangoldt Extended",
-      "startLine": 881,
-      "endLine": 1012,
+      "startLine": 889,
+      "endLine": 1020,
       "summary": "Extends the Mertens function analysis, develops the divisor sum function σ and its summatory behavior, and proves further von Mangoldt identities supporting the conditional bounds.",
       "mathContext": "Extends the Mertens function analysis, develops the divisor sum function σ and its summatory behavior, and proves further von Mangoldt identities supporting the conditional bounds."
     },
     {
       "id": "cross-equivalences",
       "title": "Part 22: Cross-Equivalences",
-      "startLine": 1013,
-      "endLine": 1028,
+      "startLine": 1021,
+      "endLine": 1036,
       "summary": "Collects cross-equivalences linking the several RH-equivalent statements (Mertens growth, Li positivity, prime counting error) into a single network of implications.",
       "mathContext": "Collects cross-equivalences linking the several RH-equivalent statements (Mertens growth, Li positivity, prime counting error) into a single network of implications."
     },
     {
       "id": "chebyshev-prime-gaps",
       "title": "Parts 23-24: RH-Conditional Chebyshev Bounds and Prime Gap Bounds",
-      "startLine": 1029,
-      "endLine": 1153,
+      "startLine": 1037,
+      "endLine": 1162,
       "summary": "Derives the RH-conditional Chebyshev bound ψ(x) = x + O(√x log²x) (von Koch) and the resulting RH-conditional bounds on prime gaps.",
       "mathContext": "Derives the RH-conditional Chebyshev bound ψ(x) = x + O(√x log²x) (von Koch) and the resulting RH-conditional bounds on prime gaps."
     },
     {
       "id": "redheffer-explicit",
       "title": "Parts 25-26: The Redheffer Matrix Equivalence and the Explicit Formula",
-      "startLine": 1154,
-      "endLine": 1264,
+      "startLine": 1163,
+      "endLine": 1273,
       "summary": "Formalizes the Redheffer matrix equivalence connecting its determinant to the Mertens function and states the Riemann explicit formula relating prime sums to zeros of ζ.",
       "mathContext": "Formalizes the Redheffer matrix equivalence connecting its determinant to the Mertens function and states the Riemann explicit formula relating prime sums to zeros of ζ."
     },
     {
       "id": "mertens-growth-summary",
       "title": "Part 27: Unconditional Mertens Growth, with Updated Summary and Axiom Budget",
-      "startLine": 1265,
-      "endLine": 1316,
+      "startLine": 1274,
+      "endLine": 1325,
       "summary": "Proves unconditional results on Mertens function growth and refreshes the summary and axiom budget to account for Parts 23-27.",
       "mathContext": "Proves unconditional results on Mertens function growth and refreshes the summary and axiom budget to account for Parts 23-27."
     },
     {
       "id": "selberg-class-explicit",
       "title": "Parts 28-29: The Selberg Class and Von Mangoldt's Explicit Formula",
-      "startLine": 1317,
-      "endLine": 1445,
+      "startLine": 1326,
+      "endLine": 1454,
       "summary": "Introduces the Selberg class of L-functions and its axioms, then formalizes von Mangoldt's explicit formula for ψ(x) as a sum over the nontrivial zeros.",
       "mathContext": "Introduces the Selberg class of L-functions and its axioms, then formalizes von Mangoldt's explicit formula for ψ(x) as a sum over the nontrivial zeros."
     },
     {
       "id": "hadamard-functionfield",
       "title": "Parts 30-31: Hadamard Product, Zero Structure, and the Function Field Analogue",
-      "startLine": 1446,
-      "endLine": 1557,
+      "startLine": 1455,
+      "endLine": 1566,
       "summary": "Develops the Hadamard product representation encoding the zero structure of ζ and records the function field analogue (Weil's theorem), where the Riemann Hypothesis is a proved theorem.",
       "mathContext": "Develops the Hadamard product representation encoding the zero structure of ζ and records the function field analogue (Weil's theorem), where the Riemann Hypothesis is a proved theorem."
     },
     {
       "id": "random-matrix-identities",
       "title": "Parts 32-34: Keating-Snaith Moments, Unconditional Arithmetic Identities, and Li Criterion Extensions",
-      "startLine": 1558,
-      "endLine": 1701,
+      "startLine": 1567,
+      "endLine": 1710,
       "summary": "Records the Keating-Snaith random matrix moment conjectures for ζ, proves a family of unconditional arithmetic function identities, and extends the Li criterion properties.",
       "mathContext": "Records the Keating-Snaith random matrix moment conjectures for ζ, proves a family of unconditional arithmetic function identities, and extends the Li criterion properties."
     },
     {
       "id": "final-summary",
       "title": "Part 35: Summary of All Results",
-      "startLine": 1702,
-      "endLine": 1735,
+      "startLine": 1711,
+      "endLine": 1744,
       "summary": "Final consolidated summary of all formal statements, distinguishing the unconditionally proved theorems from the RH-conditional results and the remaining analytic axioms.",
       "mathContext": "Final consolidated summary of all formal statements, distinguishing the unconditionally proved theorems from the RH-conditional results and the remaining analytic axioms."
     }
@@ -297,14 +297,14 @@
       "name": "rh_triple_equivalence",
       "type": "theorem",
       "statement": "RH → Mertens √-bound, RH ↔ Li's criterion (liConstant n ≥ 0), and RH → Density Hypothesis",
-      "significance": "The hub theorem bundling three landmark equivalents/consequences of RH: the O(√x) Mertens bound, Li's positivity criterion (an iff), and the Density Hypothesis. It shows RH sitting at the center of a web of analytic-number-theory statements.",
+      "significance": "The hub theorem bundling three landmark equivalents/consequences of RH: the O(x^{1/2+ε}) Mertens bound, Li's positivity criterion (an iff), and the Density Hypothesis. It shows RH sitting at the center of a web of analytic-number-theory statements.",
       "description": "Assembles `rh_implies_mertens_bound`, `lis_criterion`, and `RH_implies_DensityHypothesis` into a single conjunction."
     },
     {
       "name": "rh_implies_mertens_bound",
       "type": "axiom",
-      "statement": "RH → ∃ C>0, ∀ n≥1, |M(n)| ≤ C·√n",
-      "significance": "The classical statement that RH forces the Mertens function M(x)=∑μ(k) to be O(√x). One of the oldest equivalents of RH; stated as an axiom since its analytic proof is not formalized in Mathlib.",
+      "statement": "RH → ∀ ε>0, ∃ C>0, ∀ n≥1, |M(n)| ≤ C·n^(1/2+ε)",
+      "significance": "The classical statement (Littlewood, 1912) that RH forces the Mertens function M(x)=∑μ(k) to be O(x^{1/2+ε}) for every ε > 0; this ε-form is one of the oldest equivalents of RH. RH does not give O(√x), which an earlier version of this axiom wrongly asserted; stated as an axiom since its analytic proof is not formalized in Mathlib.",
       "description": "Axiomatized consequence used inside `rh_triple_equivalence`. Its contrapositive powers `li_negative_disproves_rh`-style disproof routes via the Mertens sign-change results."
     },
     {
@@ -381,7 +381,7 @@
       "name": "mertens_sign_change_exists",
       "type": "theorem",
       "statement": "∃ a < b with M(a) > 0 and M(b) < 0 (M(1)=1, M(5)=−2)",
-      "significance": "Concretely exhibits the Mertens function changing sign, illustrating the oscillation whose amplitude RH bounds to O(√x). A computed, self-contained witness among the file's native_decide verifications.",
+      "significance": "Concretely exhibits the Mertens function changing sign, illustrating the oscillation whose amplitude RH bounds to O(x^{1/2+ε}). A computed, self-contained witness among the file's native_decide verifications.",
       "description": "Instantiates a = 1, b = 5 using the verified values `mertens_one` and `mertens_five`."
     }
   ],
@@ -399,7 +399,7 @@
       "title": "The Theory of the Riemann Zeta-Function",
       "year": 1986,
       "venue": "Oxford University Press, 2nd ed.",
-      "note": "Standard reference for the equivalence between RH and the error-term bounds M(x) = O(√x·) on the Mertens function."
+      "note": "Standard reference for the equivalence between RH and the error-term bounds M(x) = O(x^{1/2+ε}) on the Mertens function."
     },
     {
       "authors": "Harold M. Edwards",
@@ -413,7 +413,7 @@
       "title": "Introduction to Analytic Number Theory",
       "year": 1976,
       "venue": "Springer",
-      "note": "Chebyshev functions, Möbius function identities, and the O(√x) consequences under RH."
+      "note": "Chebyshev functions, Möbius function identities, and the square-root-scale consequences under RH."
     },
     {
       "authors": "The mathlib Community",
