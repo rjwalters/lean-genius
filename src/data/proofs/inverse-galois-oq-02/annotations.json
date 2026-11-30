@@ -8,7 +8,7 @@
     },
     "type": "concept",
     "title": "M\u2082\u2083: The Last Sporadic Simple Group to Be Realized",
-    "content": "Until 2026, M\u2082\u2083 was the ONLY sporadic simple group not known to be a Galois group over \u211a; a 2026 preprint (Huang, Jackson, Lee, Poonen, Pries, Zhang, arXiv:2608.08538; not yet peer reviewed as of 30 November 2026) announces an explicit degree-23 polynomial realizing it. All other 25 sporadic groups \u2014 including the Monster (the largest), all other Mathieu groups, and the Baby Monster \u2014 have been realized. The five Mathieu groups M\u2081\u2081, M\u2081\u2082, M\u2082\u2082, M\u2082\u2084 were all realized by Matzat (1984/1987). M\u2082\u2083 resisted: it has no 'rigid rational triples', the essential ingredient for Thompson's standard rigidity method. Dettweiler-Reiter (1999) showed M\u2082\u2083 IS realizable over \u211a(t) (the rational function field), but specializing to \u211a requires additional number-theoretic steps that remain incomplete. This file formalizes the group theory of M\u2082\u2083 and encodes the realizability question as a `sorry`; it does not formalize the 2026 realization.",
+    "content": "Until 2026, M\u2082\u2083 was the ONLY sporadic simple group not known to be a Galois group over \u211a; a 2026 preprint (Huang, Jackson, Lee, Poonen, Pries, Zhang, arXiv:2608.08538; not yet peer reviewed as of 30 November 2026) announces an explicit degree-23 polynomial realizing it. All other 25 sporadic groups \u2014 including the Monster (the largest), all other Mathieu groups, and the Baby Monster \u2014 have been realized. The five Mathieu groups M\u2081\u2081, M\u2081\u2082, M\u2082\u2082, M\u2082\u2084 were all realized by Matzat (1984/1987). M\u2082\u2083 resisted: it has no 'rigid rational triples', the essential ingredient for Thompson's standard rigidity method. Before 2026 M\u2082\u2083 was not known to be a regular Galois group over \u211a(t) either: regular M\u2082\u2083-extensions of k(t) were known only for other base fields k, such as \u211a(\u221a\u221223) and \u211a(\u221a\u22127). The 2026 preprint constructs a regular extension of \u211a(t) and specializes it. The file's header comment credits Dettweiler-Reiter (1999) with a realization over \u211a(t); that attribution is incorrect. This file formalizes the group theory of M\u2082\u2083 and encodes the realizability question as a `sorry`; it does not formalize the 2026 realization.",
     "mathContext": "The **Inverse Galois Problem** (IGP): Is every finite group $G$ realizable as $\\text{Gal}(K/\\mathbb{Q})$ for some Galois extension $K/\\mathbb{Q}$? Hilbert's irreducibility theorem reduces it to: does $G$ occur as a regular Galois group over $\\mathbb{Q}(t)$? Shafarevich (1954) resolved all solvable groups via class field theory and Schur multipliers. The remaining challenge is non-solvable groups. For sporadic groups, 25/26 were resolved before 2026; M\u2082\u2083 was the sole exception until a 2026 preprint (arXiv:2608.08538, not yet peer reviewed) announced a realization. $|M_{23}| = 10200960 = 2^7 \\cdot 3^2 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 23$.",
     "significance": "supporting",
     "relatedConcepts": [
@@ -16,7 +16,7 @@
       "sporadic simple groups",
       "Thompson rigidity criterion",
       "Mathieu groups",
-      "Dettweiler-Reiter 1999"
+      "regular extensions of \u211a(t)"
     ],
     "prerequisites": [
       "Galois theory",
@@ -86,14 +86,14 @@
     },
     "type": "insight",
     "title": "Thompson's Rigidity Obstruction: Why M\u2082\u2083 Resists Standard Methods",
-    "content": "Part VI explains the fundamental difficulty with M\u2082\u2083. Thompson's rigidity criterion (1984) realizes a finite group G as Gal(K/\u211a) if there exist conjugacy classes C\u2081,C\u2082,C\u2083 in G such that: (a) compatible (some g\u2081g\u2082g\u2083=1, g\u1d62\u2208C\u1d62), (b) generating (\u27e8g\u2081,g\u2082\u27e9=G), (c) rigid (unique solution up to simultaneous conjugation), (d) rational (classes fixed by Aut(G)). For M\u2082\u2083 with 17 conjugacy classes, all 4913 triples fail condition (c). This is the rigid rational triple obstruction. Dettweiler-Reiter (1999) worked around this using middle convolution to prove M\u2082\u2083 occurs over \u211a(t), but the specialization to \u211a requires the existence of a good rational specialization, which remains unproved.",
+    "content": "Part VI explains the fundamental difficulty with M\u2082\u2083. Thompson's rigidity criterion (1984) realizes a finite group G as Gal(K/\u211a) if there exist conjugacy classes C\u2081,C\u2082,C\u2083 in G such that: (a) compatible (some g\u2081g\u2082g\u2083=1, g\u1d62\u2208C\u1d62), (b) generating (\u27e8g\u2081,g\u2082\u27e9=G), (c) rigid (unique solution up to simultaneous conjugation), (d) rational (classes fixed by Aut(G)). For M\u2082\u2083, with 17 conjugacy classes, no triple of classes is rigid: the 2026 preprint (arXiv:2608.08538) reports that across the 86 Galois-stable 3-element multisets of nontrivial classes the Nielsen-class count is never 1 (and is 0 for 30 of them). This is the rigid rational triple obstruction. The file's comments say that Dettweiler-Reiter (1999) worked around it by proving M\u2082\u2083 occurs regularly over \u211a(t); that statement is incorrect. Before 2026 no regular M\u2082\u2083-extension of \u211a(t) was known (only extensions of k(t) for other base fields k). The 2026 preprint obtains one from the non-rigid triple (2A, 23A, 23B), whose Nielsen class has 7 elements, by computing the corresponding Belyi maps.",
     "mathContext": "**Thompson's rigidity criterion**: If $G$ has a rational rigid triple $(C_1, C_2, C_3)$ with $\\sum 1/|C_i| > 1$ (Hurwitz-type condition), then $G$ occurs as $\\text{Gal}(\\mathbb{Q}(x)/\\mathbb{Q}(t))$ via Belyi's theorem. For M\u2082\u2083: $|\\text{Aut}(M_{23})| = |M_{23}|$ (M\u2082\u2083 is complete \u2014 its automorphism group is M\u2082\u2083 itself, i.e., all automorphisms are inner). With 17 conjugacy classes, a computer search through all triples shows no rational rigid triple exists. This is a finite but computationally verified negative result \u2014 not a theoretical obstruction.",
     "significance": "key",
     "relatedConcepts": [
       "Thompson rigidity criterion",
       "rigid rational triples",
-      "Dettweiler-Reiter 1999",
-      "middle convolution",
+      "Nielsen classes",
+      "non-rigid triples",
       "Belyi's theorem",
       "M\u2082\u2083 conjugacy classes"
     ],
@@ -163,15 +163,15 @@
     },
     "type": "insight",
     "title": "Possible Approaches: Middle Convolution, Patching, and Golay Code Methods",
-    "content": "Part IX surveys four possible approaches to resolving M\u2082\u2083's realizability: (1) Middle convolution specialization (building on Dettweiler-Reiter): find a rational point t\u2080\u2208\u211a where the \u211a(t)-extension specializes to a Galois extension over \u211a. This requires showing the fiber over t\u2080 has the right Galois group, using Hilbert irreducibility. (2) Modular representation theory: study M\u2082\u2083 over finite fields to obtain congruence information. (3) Direct polynomial search: find f(x)\u2208\u211a[x] with discriminant structure forcing Gal(f)\u2245M\u2082\u2083. (4) Patching methods (Harbater-Hartmann): local-global principles for Galois groups. The `sporadic_census : 25 + 1 = 26` theorem humorously encodes the current state of knowledge.",
-    "mathContext": "**Hilbert's irreducibility theorem** (Hilbert 1892): For a polynomial $F(t,x) \\in \\mathbb{Q}[t,x]$ irreducible over $\\mathbb{Q}(t)$, there exist infinitely many $t_0 \\in \\mathbb{Q}$ such that $F(t_0,x)$ is irreducible over $\\mathbb{Q}$ with the same Galois group. Dettweiler-Reiter's result gives $F(t,x)$ with $\\text{Gal}(F/\\mathbb{Q}(t)) \\cong M_{23}$. Hilbert irreducibility guarantees the existence of good specializations, but identifying one explicitly with the right Galois group requires additional local computations at bad primes.",
+    "content": "Part IX lists four approaches that the file's comments proposed while the question was open: (1) Middle convolution specialization 'building on Dettweiler-Reiter': specialize a \u211a(t)-extension at a rational point t\u2080. This item rests on an incorrect premise, since no regular M\u2082\u2083-extension of \u211a(t) was known before 2026, so there was nothing to specialize. (2) Modular representation theory: study M\u2082\u2083 over finite fields to obtain congruence information. (3) Direct polynomial search: find f(x)\u2208\u211a[x] with discriminant structure forcing Gal(f)\u2245M\u2082\u2083. (4) Patching methods (Harbater-Hartmann): local-global principles for Galois groups. The 2026 preprint (arXiv:2608.08538; not yet peer reviewed) instead computes Belyi maps for a non-rigid class triple to build a regular M\u2082\u2083-extension of \u211a(t), and then specializes it. The `sporadic_census : 25 + 1 = 26` theorem humorously encodes the state of knowledge before 2026.",
+    "mathContext": "**Hilbert's irreducibility theorem** (Hilbert 1892): For a polynomial $F(t,x) \\in \\mathbb{Q}[t,x]$ irreducible over $\\mathbb{Q}(t)$, there exist infinitely many $t_0 \\in \\mathbb{Q}$ such that $F(t_0,x)$ is irreducible over $\\mathbb{Q}$ with the same Galois group. So a regular $M_{23}$-extension of $\\mathbb{Q}(t)$ yields $M_{23}$-extensions of $\\mathbb{Q}$ at once; the hard step is constructing the extension of $\\mathbb{Q}(t)$, which was not known for $M_{23}$ before the 2026 preprint (arXiv:2608.08538; not yet peer reviewed). That preprint also exhibits an explicit specialization, a degree-23 polynomial over $\\mathbb{Q}$.",
     "significance": "supporting",
     "relatedConcepts": [
       "Hilbert's irreducibility theorem",
       "middle convolution",
       "Harbater-Hartmann patching",
       "sporadic_census",
-      "Dettweiler-Reiter over \u211a(t)"
+      "regular extension of \u211a(t)"
     ],
     "prerequisites": [
       "Hilbert irreducibility theorem",

@@ -3,12 +3,12 @@
 
 Open question OQ-02 of `collatz-structured-oq-02` (Collatz Cycles):
 
-  "Is it possible to formalize Eliahou's full bound (cycle length > 17 billion)
+  "Is it possible to formalize Eliahou's full bound (cycle length ≥ 17,087,915)
    in Lean, or does the proof require analytic estimates that resist
    formalization?"
 
 Eliahou (1993, *Discrete Math.* 118:45–56) proved that any non-trivial Collatz
-cycle has length exceeding `1.7 × 10^10`.  His argument has two ingredients:
+cycle has at least 17,087,915 elements (about 17 million).  Two ingredients:
 
   (A) an **elementary, purely algebraic** core — the Syracuse cycle equation and
       the resulting Diophantine constraint `2^L > 3^j` together with the way the
@@ -17,7 +17,7 @@ cycle has length exceeding `1.7 × 10^10`.  His argument has two ingredients:
 
   (B) a **finite computational verification** (`n < 2^{40}` in 1993; pushed to
       `n < 2^{68}` by Barina 2020) that is combined with the "circuit"/level
-      counting of the convergent structure to amplify the bound to 17 billion.
+      counting of the convergent structure to amplify the bound to 17,087,915.
 
 The sibling file `CollatzStructuredOQ02OQ01.lean` simply *axiomatized* the whole
 Eliahou bound.  This file does the opposite: it **removes the algebraic core (A)
@@ -42,12 +42,12 @@ with **no axioms and no `sorry`**:
 
   4. **The obstacle is (B), not (A).**  We package the conclusion as: every
      non-trivial cycle is forced into the `2^L > 3^j` lattice, but pinning the
-     length below `1.7 × 10^10` additionally needs the finite range check on
-     `2^{68}` numbers plus the convergent circuit-count — neither of which is a
+     length to Eliahou's `17,087,915` additionally needs a finite range check
+     (`n < 2^{40}` in 1993) plus the convergent circuit-count — neither of which is a
      finitely-`decide`-able statement at Lean's kernel budget.
 
 So the answer to OQ-02 is: **the algebraic core formalizes cleanly (demonstrated
-below, axiom-free); the residual obstacle to the full 17-billion bound is a
+below, axiom-free); the residual obstacle to the full 17,087,915 bound is a
 large finite verification, not an essentially analytic estimate.**
 
 References:
@@ -153,7 +153,7 @@ The minimal `L` solving `3^j < 2^L` is `L = ⌈j · log₂ 3⌉`, and it jumps e
 the continued-fraction convergents of `log₂ 3 = [1; 1, 1, 2, 2, 3, 1, 5, 2, …]`,
 whose denominators are `1, 2, 5, 12, 17, 41, 53, …`.  At a convergent the value
 `2^L − 3^j` is *small* relative to `2^L`; these near-equalities are the lever
-Eliahou uses to amplify a finite range check into the 17-billion bound.  We
+Eliahou uses to amplify a finite range check into the 17,087,915 bound.  We
 record the three sharpest small near-misses as machine-checked numeric facts:
 `19/12`, `27/17`, `65/41`. -/
 
@@ -189,7 +189,7 @@ theorem min_halvings_table :
 Parts I–II reduce *every* hypothetical non-trivial Collatz cycle to a point of
 the integer lattice `{ (n, L) : 3^n < 2^L, L ≥ n+1 }`, axiom-free.  Part III shows
 the lattice is governed by the convergents of `log₂ 3`.  The one input that is
-**not** formalized here — and the genuine obstacle to the full 17-billion bound —
+**not** formalized here — and the genuine obstacle to the full 17,087,915 bound —
 is the *finite range verification* "no integer `1 < m ≤ 2^68` lies on a
 non-trivial cycle", together with Eliahou's circuit-count that turns it into a
 length bound.
@@ -203,7 +203,7 @@ verification rules out small cycle elements, encoded as the hypothesis that some
 cycle element `x i₀` exceeds a computational bound `B` while the cycle satisfies
 the Syracuse relations.  Then the cycle's period `N = n + L` is at least
 `2n + 1`, and its growth lattice obeys `3^n < 2^L`.  The remaining gap to
-`N > 1.7×10^10` is exactly the *combinatorial circuit count* over the `B`-range —
+`N ≥ 17,087,915` is exactly the *combinatorial circuit count* over the `B`-range —
 a finite (but `decide`-infeasible) computation, **not** an analytic estimate. -/
 theorem oq02_reduction (x l : Fin n → ℕ) (hx : ∀ i, 0 < x i)
     (hrel : ∀ i : Fin n, 2 ^ l i * x (i + 1) = 3 * x i + 1) :
@@ -224,7 +224,7 @@ theorem oq02_reduction (x l : Fin n → ℕ) (hx : ∀ i, 0 < x i)
    verification as the only missing input.
 
 **Answer to OQ-02**: the algebraic core of Eliahou's bound formalizes cleanly and
-axiom-free; the obstacle to the full `1.7×10^10` bound is a large finite
+axiom-free; the obstacle to the full `17,087,915` bound is a large finite
 verification (Barina's `2^68` range plus circuit counting), not an essentially
 analytic estimate that resists formalization.
 -/

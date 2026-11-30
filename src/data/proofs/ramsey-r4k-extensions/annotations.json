@@ -106,19 +106,18 @@
       "endLine": 1060
     },
     "type": "concept",
-    "title": "CGMS 2009: Exponentially Better Diagonal Upper Bound",
-    "content": "cgms_diagonal_upper_bound axiomatizes the Conlon-Fox-Sudakov 2009 improvement to the Erdős-Szekeres diagonal Ramsey bound. CGMS prove R(k,k) ≤ k^{-c·log k} · 4^k, exponentially better than the classical C(2k-2,k-1) ≤ 4^{k-1} bound. cgms_improves_erdos_szekeres quantifies this: CGMS ≤ Erdős-Szekeres for all large k. cgms_exponentially_better shows the ratio is exponential. The cgms_epsilon_estimate axiom bounds the improvement factor. The conjectured value R(k,k) ~ √2 · k · 2^{k/2} would require a matching lower bound improvement — the gap between Erdős's 2^{k/2} lower and CGMS's 4^k upper is a factor of 2^{k/2}/k.",
-    "mathContext": "CGMS: $R(k,k) \\leq k^{-c\\log k} \\cdot 4^k$; conjectured: $R(k,k) \\sim \\sqrt{2}\\cdot k \\cdot 2^{k/2}$; gap: $4^k/2^{k/2} = 2^{k/2}$ (exponential in $k$)",
+    "title": "CGMS 2023: Exponential Improvement of the Diagonal Upper Bound",
+    "content": "Part X describes the Campos–Griffiths–Morris–Sahasrabudhe theorem (arXiv:2303.09521, 2023): R(k,k) ≤ (4−ε)^k for a constant ε > 0 and all sufficiently large k, the first exponential improvement on the Erdős–Szekeres bound C(2k−2,k−1) ≤ 4^{k−1}. The theorem is stated in a comment only. Until 30 November 2026 the file carried two axioms named after it, cgms_diagonal_upper_bound and cgms_epsilon_estimate; they were stated for ramseyUpperBound k k = C(2k−2,k−1) rather than for the Ramsey number, were false as stated (the binomial coefficient outgrows C·(4−ε)^k for every ε > 0), were used by no other declaration, and have been removed. What is proved here: cgms_exponentially_better shows C·(4−ε)^k < 4^k for all large k; cgms_improves_erdos_szekeres and book_algorithm_structure are trivially-true placeholders. The diagonal gap remains exponential: the lower bound is of order k·2^{k/2} (Spencer), against an upper bound of (4−ε)^k.",
+    "mathContext": "CGMS (2023): $R(k,k) \\leq (4-\\varepsilon)^k$ for large $k$; later preprints claim $3.8^{k+o(k)}$ (Gupta–Ndiaye–Norin–Wei, arXiv:2407.19026) and $3.69507^k$ (Lu–Wang, arXiv:2609.14525), neither with a journal reference as of 30 November 2026. Lower bound: $R(k,k) \\geq (1+o(1))\\frac{\\sqrt{2}}{e}\\,k\\,2^{k/2}$ (Spencer). The gap is exponential in $k$.",
     "significance": "key",
     "relatedConcepts": [
-      "Conlon-Fox-Sudakov 2009",
+      "Campos-Griffiths-Morris-Sahasrabudhe 2023",
       "diagonal Ramsey",
       "exponential improvement",
       "Ramsey gap"
     ],
     "prerequisites": [
-      "cgms_diagonal_upper_bound",
-      "cgms_epsilon_estimate",
+      "cgms_exponentially_better",
       "ramseyUpperBound"
     ]
   },
