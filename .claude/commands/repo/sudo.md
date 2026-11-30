@@ -4,6 +4,7 @@ description: "Opt-in passwordless sudo for a dev machine — install a visudo-va
 domain: repo
 type: command
 user-invocable: true
+disable-model-invocation: true
 ---
 
 # /repo:sudo — Passwordless-sudo setup for dev machines
@@ -18,7 +19,7 @@ once, safely, so agent-driven remote sessions can finish end-to-end.
 
 This is **machine-global, consequential setup**: the drop-in grants anyone
 holding the user's SSH key effective root on this box. It is therefore in the
-same **always-confirm-first** class as `/repo:remote`, `/repo:followups`, and
+same **always-confirm-first** class as `/repo:followups` and
 `/repo:update-tools` — it shows the **exact file contents** it will write and
 **never applies silently**, even without `--ask`. There is nothing to opt into;
 confirmation is the only mode. The reasonable trade this makes — passwordless
@@ -88,7 +89,7 @@ so `--status`, `--remove`, and any later host-posture audit (e.g.
 filename:
 
 ```
-# Installed by /repo:sudo (rjwalters/repo) — see .claude/commands/repo/sudo.md
+# Installed by /repo:sudo (2AMLogic/repo) — see .claude/commands/repo/sudo.md
 ```
 
 Two scopes are supported:
@@ -326,7 +327,7 @@ TMP="$(mktemp)"
 
 # Header first (discoverability), then the grant line for the chosen scope:
 {
-  echo "# Installed by /repo:sudo (rjwalters/repo) — see .claude/commands/repo/sudo.md"
+  echo "# Installed by /repo:sudo (2AMLogic/repo) — see .claude/commands/repo/sudo.md"
   # Default (ALL):
   echo "${USER_NAME} ALL=(ALL) NOPASSWD: ALL"
   # --scoped instead:

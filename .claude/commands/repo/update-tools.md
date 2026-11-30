@@ -78,12 +78,16 @@ inline → unknown resolution order, including the repo#96 "sidecar deleted by a
 pull" signature and the exact suggestion to append). Read C6 before implementing
 this step; do not re-derive the rules from what a given tool happens to do.
 
+When running from a linked worktree (which never has the gitignored sidecar),
+also check the primary checkout's sidecar — `git rev-parse --git-common-dir`
+locates it — before treating the source as unknown.
+
 Two things are *this command's* behavior rather than the contract's, so they
 stay here: an unresolved source means **skip to the GitHub check in step 2**
 (not an error), and the repo#96 signature gets its own distinct report row —
 see step 3.
 
-[contract]: https://github.com/rjwalters/repo/blob/main/INSTALLER-CONTRACT.md
+[contract]: https://github.com/2AMLogic/repo/blob/main/INSTALLER-CONTRACT.md
 
 **kicad-tools does not conform to C5/C6 — resolve its shape directly instead
 of via the sidecar ladder.** `.kct/install-metadata.json` carries `kct_version`
@@ -107,9 +111,29 @@ source in step 2, and treat its presence as a resolved sidecar for step 3's
 `sidecar missing` status below.
 
 Known family members: Loom (`.loom/`), Anvil (`.anvil/`), Repo Skills
-(`.claude/skills/repo/`), kicad-tools, and anything else that follows the same
-metadata pattern. Report any metadata file found even if the tool is
-unrecognized.
+(`.claude/skills/repo/`), squad (`.claude/skills/squad/`), kicad-tools, and
+anything else that follows the same metadata pattern. Report any metadata file
+found even if the tool is unrecognized.
+
+**squad installs from a release, not a source clone — the sidecar `source` can
+be a non-git directory.** squad conforms to C5/C6 (tracked
+`.claude/skills/squad/install-metadata.json` with `layout_version: 2`,
+gitignored `.install-local.json` sidecar), but its sidecar `source` points at
+the release install (`<SQUAD_HOME>/current`), which has no `.git` and no
+`origin` remote. Apply the **release-path rule** when the sidecar `source`
+resolves to a directory with no git remote **and** `install-metadata.json`
+names `package: @rjwalters/squad`:
+
+- Resolve the GitHub slug from a repository URL recorded in the metadata if one
+  is present; otherwise resolve it from a known-package map (`@rjwalters/squad`
+  → `2AMLogic/squad`) and say it is inferred — never assume the npm scope
+  equals the GitHub owner (a renamed package keeps its old scope). The tool is then
+  **not** UNKNOWN: take step 2's GitHub version-file fallback with that slug.
+- Commit drift is not computable on this path (squad also records
+  `"commit": "unknown"`); step 3 reports it as such.
+- If the `package` key is absent or names another package, nothing changes: the
+  tool stays UNKNOWN. If the sidecar itself is missing, the existing `sidecar
+  missing` row applies.
 
 **A tool's top-level `version` can be a partial claim — read the per-component
 fields too where the tool records them.** `install-anvil.sh` deliberately
@@ -207,6 +231,26 @@ git -C <source> show origin/HEAD:VERSION 2>/dev/null
 git -C <source> log --oneline <installed-commit>..origin/HEAD | wc -l
 ```
 
+**Verify the slug the remote gives you before using it — a repo move leaves
+the old URL redirecting, and nothing else in this step notices.** The
+`<owner>/<repo>` the version check (and any issue filing in `/repo:followups`)
+reads comes from the source clone's `origin` remote. When the upstream repo
+has moved owners, the old remote URL still works — `git fetch` succeeds
+through the redirect — so the check would silently compare and file against
+the stale owner forever. After reading the slug off the remote, ask the API
+what it resolves to:
+
+```bash
+gh api repos/<owner>/<repo> --jq .full_name
+```
+
+When the returned `full_name` is a different `owner/name` than the slug read
+off the remote, use the returned `full_name` for the version check and any
+issue filing, and add a report row naming the fix — e.g.
+`source clone remote is stale — git -C <source> remote set-url origin <new-url>`.
+Report only: this command does not rewrite the consumer's source-clone remote
+itself.
+
 **Record three numbers per non-dev tool, not one — version drift, commit
 drift, and (for a tool that records per-component versions) its
 frozen-component count (step 1).** Version equality alone systematically
@@ -266,7 +310,7 @@ source HEAD is the exact failure this comparison exists to remove.
 If the source clone no longer exists, fall back to the GitHub API — **read the
 version file on the default branch first, tags/releases only as a last
 resort.** Tags routinely lag the version file by a wide margin (observed on
-`rjwalters/loom`: latest tag `v0.18.0` against `VERSION` `0.18.121` at
+`2AMLogic/loom`: latest tag `v0.18.0` against `VERSION` `0.18.121` at
 `origin/HEAD` — 121 patch versions of drift) because installers read
 `VERSION` / `package.json` / `pyproject.toml`, never tags, so a tags-first
 comparison would confidently report a version dozens of releases stale as
@@ -343,6 +387,12 @@ their versions inline (truncate with `…` past three) so the operator can see t
 scale without re-reading the manifest; a component whose version is unrecorded
 (pre-anvil#633 manifest, step 1) is named with `unknown` rather than the
 top-level number.
+
+**Release-path installs (squad).** A tool resolved by step 1's release-path
+rule fills the unknown row's `<why>` slot with `source is a release install, not
+a source clone`, i.e. `current (commit drift unknown — source is a release
+install, not a source clone)`. Version drift still comes from the GitHub
+version-file fallback using the resolved slug.
 
 A frozen count of zero is a real `0`, not an `unknown` — the manifest's
 `skipped_overrides` is authoritative and requires no remote lookup — so this row
@@ -467,13 +517,27 @@ files:
 git -C <source> pull --ff-only
 # Loom:        <this-repo>/.loom/scripts/resync-installed.sh --dry-run   # preview drift
 #              <this-repo>/.loom/scripts/resync-installed.sh             # apply once confirmed
+#              <this-repo>/.loom/scripts/resync-installed.sh --output <dir>  # stage into a disposable worktree (see below)
 # Repo Skills: <this-repo>/.claude/skills/repo/scripts/resync-installed.sh --dry-run
 #              <this-repo>/.claude/skills/repo/scripts/resync-installed.sh
 # Anvil:       <source>/scripts/install-anvil.sh <this-repo>
 # kicad-tools: <source>/scripts/install-kct.sh <this-repo>
+# squad:       <source>/scripts/release-install.sh                      # in the source clone, builds the release
+#              bash <SQUAD_HOME>/current/install.sh [--no-codex] [--no-link] <this-repo>
+#              (squad ships no C7 resync-installed.sh)
 # Unknown tools: look for <tool-root>/scripts/resync-installed.sh first (contract
 #                C7); failing that, install.sh / scripts/install-*.sh in the source
 ```
+
+**squad's update is two commands, and its source is a release install.** Run
+`scripts/release-install.sh` in the squad source clone first (do not `git pull`
+`<SQUAD_HOME>/current`, which is not a clone), then the installer from
+`<SQUAD_HOME>/current`. If the installer exits `1` with `differs from its
+installed copy`, report the tool as a **legacy (pre-receipt) install needing
+manual adoption** — squad's installer cannot upgrade a pre-receipt install
+(e.g. v0.1.0) until it is adopted — and point the operator at the upstream
+migration issue in `2AMLogic/squad`. Do not report it as a generic failure,
+and do not retry or force it.
 
 **Prefer a tool's C7 resync over its installer.** [Contract][contract] C7 gives
 every conforming tool the same consumer-side entry point —
@@ -492,7 +556,7 @@ trailing `<this-repo>` is a positional argument that **selects** the repo the
 installer acts on. So do **not** "fix" a resync row to look like its siblings by
 appending a bare target path: Loom's script rejects a positional with exit `1`
 (its arg loop matches only `--dry-run`/`-n`, `--quiet`/`-q`, `--allow-worktree`,
-`--help`/`-h`), and so does Repo Skills' (which takes an explicit `--target
+`--output <dir>`, `--base <ref>`, `--help`/`-h`), and so does Repo Skills' (which takes an explicit `--target
 <path>` instead) — in both cases with an error that does not obviously point back
 to the cause.
 
@@ -510,6 +574,20 @@ they will silently resync whichever repo cwd happens to be.
   an update command for it: Loom's installer refuses a non-interactive reinstall
   over an existing `.loom/` and exits with an error, which is the only situation
   this step ever runs in.
+
+  **Prefer `--output <dir>`** whenever the update is landing on a branch or
+  worktree, or the host runs a Loom daemon. It creates a disposable detached
+  worktree at `<dir>` (which must not exist yet), resyncs into that, and never
+  touches the primary checkout — safe mid-sweep, from the primary or any linked
+  worktree. The staged commit is based on the **invoking checkout's HEAD**
+  (`--base <ref>` overrides), so to land it: run the `git add` / `git commit` /
+  `git push` sequence the script prints from `<dir>`, then `git worktree remove
+  <dir>`; the commit fast-forwards onto the branch you ran it from. With
+  `--base`, the script points at `git cherry-pick <sha>` instead.
+  `--allow-worktree` is the **fallback** for when you deliberately mean to write
+  the primary checkout from a linked worktree; it is unsafe while the fleet is
+  live, and it writes `.loom/install-metadata.json` there too, not on your
+  branch.
 - **Repo Skills** resolves its target via `git rev-parse --show-toplevel`, so
   writes land in the worktree you are standing in; there is no `--allow-worktree`
   because there is nothing to escape. It re-stamps `version` / `commit` into the
@@ -701,12 +779,12 @@ reinstall over an existing install, so `<source>/scripts/install-anvil.sh
 <this-repo>` and `<source>/scripts/install-kct.sh <this-repo>` both succeed on
 a second run and need no resync-equivalent or destructive-fallback split:
 
-- **Anvil** (`rjwalters/anvil` `scripts/install-anvil.sh`, checked at `8302890`):
+- **Anvil** (`2AMLogic/anvil` `scripts/install-anvil.sh`, checked at `8302890`):
   Stage 3's "active-install guard" only sets `UPGRADE=true` when `.anvil/`
   already exists and proceeds — no exit, no confirmation gate bypassed by
   `-y`. The installer's own `--help` text tells consumers to "re-run
   `install-anvil.sh .` from the anvil checkout" to upgrade.
-- **kicad-tools** (`rjwalters/kicad-tools` `scripts/install-kct.sh`, checked at
+- **kicad-tools** (`2AMLogic/kicad-tools` `scripts/install-kct.sh`, checked at
   `87561cf`): the header comment states outright "Re-running the installer is
   the upgrade/idempotency path: a second run with the same args adds no
   duplicate CLAUDE.md block and no duplicate dependency" — Stage 5 explicitly
@@ -784,7 +862,7 @@ Land each tool's bump as its own commit:
    # Net line delta per changed file (added - removed), most-negative first —
    # a resync that dropped a local patch shows up as a large negative number:
    git -C <this-repo> diff --numstat --cached -- $(cat /tmp/update-tools-changed.txt) \
-     | awk '{printf "%+d\t%s\n", $1 - $2, $3}' | sort -n
+     | awk '{printf "%+d\t%s\n", $(1) - $(2), $(3)}' | sort -n
    ```
 
    **Any file from step 4's `LOCAL MODIFICATIONS` set whose net delta is
