@@ -14,12 +14,12 @@
 # the anvil source repo on the consumer machine.
 
 [build-system]
-requires = ["setuptools>=84.0.0", "wheel"]
+requires = ["setuptools>=84.2.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "anvil"
-version = "0.11.39"
+version = "0.11.57"
 description = "AI-orchestrated artifact creation using the filesystem as the coordination layer (consumer-side install)."
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -36,7 +36,7 @@ license = { text = "MIT" }
 #     transitively required by `from anvil.lib import ...` — see issue
 #     #231 for the canary reproducer.
 dependencies = [
-    "pydantic>=2.14.1",
+    "pydantic>=2.14.3",
     "pyyaml>=6.0.3",
 ]
 
@@ -53,7 +53,7 @@ dependencies = [
 # re-resolve past the vulnerable pin the next time install-anvil.sh runs.
 auto_shrink = [
     "Pillow>=13.0.0",
-    "numpy>=2.2.6",
+    "numpy>=2.4.6",
 ]
 # `anvil:deck` deck-imagegen JPEG/WebP-to-PNG transcode (issue #564).
 # Real image backends (Flux, DALL-E, SDXL, etc.) often default to JPEG or
