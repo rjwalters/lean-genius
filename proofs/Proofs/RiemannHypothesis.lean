@@ -2136,8 +2136,9 @@ For any 0 < a < b, as T → ∞:
   #{(m,n) : γ̃ₘ,γ̃ₙ ∈ (0,T], a ≤ γ̃ₘ - γ̃ₙ ≤ b} / N(T)
   → ∫_a^b [1 - (sin(πu)/(πu))²] du
 
-This is the function field analog of the GUE conjecture for random matrices. -/
-axiom montgomery_pair_correlation :
+This is an open conjecture (Montgomery proved only a restricted range, assuming RH),
+so it is stated as a proposition and passed as a hypothesis, not asserted as an axiom. -/
+def MontgomeryPairCorrelationConjecture : Prop :=
   ∀ u : ℝ, u ≠ 0 →
     pairCorrelation u = 1 - (Real.sin (Real.pi * u) / (Real.pi * u))^2
 
@@ -2150,9 +2151,10 @@ theorem gue_kernel_symmetric (u : ℝ) (hu : u ≠ 0) :
 
 /-- The pair correlation function is symmetric (PROVED from conjecture statement).
 If the Montgomery conjecture holds, f(u) = f(-u) since the GUE kernel is even. -/
-theorem pair_correlation_symmetric (u : ℝ) (hu : u ≠ 0) :
+theorem pair_correlation_symmetric (h : MontgomeryPairCorrelationConjecture)
+    (u : ℝ) (hu : u ≠ 0) :
     pairCorrelation u = pairCorrelation (-u) := by
-  rw [montgomery_pair_correlation u hu, montgomery_pair_correlation (-u) (neg_ne_zero.mpr hu)]
+  rw [h u hu, h (-u) (neg_ne_zero.mpr hu)]
   simp [Real.sin_neg, neg_mul, neg_div_neg_eq]
 
 /- ═══════════════════════════════════════════════════════════════════════════════
@@ -2297,17 +2299,26 @@ RH has practical consequences for algorithms that rely on prime distribution:
    quadratic fields can be computed in polynomial time.
 -/
 
-/-- **Miller's Theorem (1976)**: Under GRH, every composite n has a witness
-a ≤ 2(log n)² such that a^{(n-1)/2} ≢ ±1 (mod n) or the strong pseudoprime
-test fails. This gives a deterministic polynomial-time primality test.
+/-- `a` is a **strong (Miller) witness** for the compositeness of `n`: writing
+`n - 1 = 2^s · d` with `d` odd, `a^d ≢ 1 (mod n)` and `a^(2^r · d) ≢ -1 (mod n)`
+for every `r < s`. A prime `n` has no strong witness. -/
+def IsMillerWitness (a n : ℕ) : Prop :=
+  ∃ s d : ℕ, d % 2 = 1 ∧ n - 1 = 2 ^ s * d ∧
+    ¬Nat.ModEq n (a ^ d) 1 ∧
+    ∀ r : ℕ, r < s → ¬Nat.ModEq n (a ^ (2 ^ r * d) + 1) 0
 
-Stated abstractly since the Miller-Rabin test involves modular exponentiation
-details beyond our current formalization scope. -/
+/-- **Miller's Theorem (1976), with Bach's constant (1990)**: under GRH for Dirichlet
+L-functions, every composite n ≥ 3 has a strong witness a ≤ 2(ln n)².
+This gives a deterministic polynomial-time primality test.
+
+The witness must be a *strong* witness. The weaker Fermat condition
+`a^(n-1) ≢ 1 (mod n)` is not enough: a Carmichael number passes the Fermat test for
+every base coprime to it, and its smallest prime factor can exceed the bound
+(n = 168003672409 = 3037 · 6073 · 9109 passes for every base up to 2·(log₂ n)² = 2738). -/
 axiom miller_primality_under_GRH :
   GeneralizedRiemannHypothesis →
     ∀ n : ℕ, n ≥ 3 → ¬Nat.Prime n →
-      ∃ a : ℕ, a ≤ 2 * (Nat.log 2 n)^2 ∧ a ≥ 2 ∧
-        ¬(n ∣ a ^ (n - 1) - 1)
+      ∃ a : ℕ, 2 ≤ a ∧ (a : ℝ) ≤ 2 * (Real.log n) ^ 2 ∧ IsMillerWitness a n
 
 /- ═══════════════════════════════════════════════════════════════════════════════
 PART XXIX: STRUCTURAL THEOREMS FROM EQUIVALENCES (PROVED)
@@ -2720,7 +2731,7 @@ end ApproachesAndBarriers
 #check Speiser_iff_WeilPositivity
 
 -- Montgomery pair correlation
-#check montgomery_pair_correlation
+#check MontgomeryPairCorrelationConjecture
 #check gue_kernel_symmetric
 
 -- Prime gaps
@@ -2874,22 +2885,31 @@ structure SelbergClassFunction where
   /-- Normalization: a₁ = 1 -/
   normalized : coeff 1 = 1
 
-/-- Kaczorowski-Perelli structure theorem (2011):
-    Functions of degree 1 in the extended Selberg class
-    are products of shifted Dirichlet L-functions. -/
+/-- Membership in the Selberg class. `SelbergClassFunction` records only the
+    coefficients, the invariants and the Ramanujan bound; analytic continuation, the
+    functional equation and the Euler product are not expressible with those fields,
+    so membership is an opaque predicate. Without it the structure theorem below would
+    be false: the record with `coeff n = 1 + log n`, `degree = 1`, `conductor = 0`
+    satisfies every field. -/
+opaque InSelbergClass : SelbergClassFunction → Prop
+
+/-- Kaczorowski-Perelli structure theorem (1999):
+    a function of degree 1 in the Selberg class is ζ(s) or a shifted Dirichlet
+    L-function L(s + iθ, χ) with χ primitive, so its conductor is a positive
+    integer and its coefficients χ(n)·n^{-iθ} have absolute value at most 1. -/
 axiom kaczorowski_perelli_degree_one :
-    ∀ F : SelbergClassFunction, F.degree = 1 →
+    ∀ F : SelbergClassFunction, InSelbergClass F → F.degree = 1 →
       ∃ q : ℕ, q ≥ 1 ∧ F.conductor = q ∧
       ∀ n : ℕ, n ≥ 1 → ‖F.coeff n‖ ≤ 1
 
 /-- Degree 1 elements include Riemann zeta and Dirichlet L-functions.
     PROVED from Kaczorowski-Perelli (stronger result). -/
 theorem selberg_degree_one_classification :
-    ∀ F : SelbergClassFunction, F.degree = 1 →
+    ∀ F : SelbergClassFunction, InSelbergClass F → F.degree = 1 →
       -- F is a shift of a Dirichlet L-function
       ∃ q : ℕ, q ≥ 1 ∧ F.conductor = q := by
-  intro F hF
-  obtain ⟨q, hq1, hq2, _⟩ := kaczorowski_perelli_degree_one F hF
+  intro F hS hF
+  obtain ⟨q, hq1, hq2, _⟩ := kaczorowski_perelli_degree_one F hS hF
   exact ⟨q, hq1, hq2⟩
 
 /- ═══════════════════════════════════════════════════════════════════════════════
@@ -3296,11 +3316,11 @@ theorem artin_primitive_root_implies_infinite_primes :
   exact ⟨p, hp_prim, hp_gt⟩
 
 /-- GRH implies efficient deterministic compositeness testing (PROVED from axiom):
-    if n ≥ 3 is composite, there exists a witness a ≤ 2·log²(n) with a^(n-1) ≢ 1 (mod n). -/
+    if n ≥ 3 is composite, there exists a strong (Miller) witness a ≤ 2·ln²(n). -/
 theorem GRH_implies_efficient_primality :
     GeneralizedRiemannHypothesis →
     ∀ n : ℕ, n ≥ 3 → ¬Nat.Prime n →
-      ∃ a : ℕ, a ≤ 2 * (Nat.log 2 n)^2 ∧ a ≥ 2 ∧ ¬(n ∣ a ^ (n - 1) - 1) :=
+      ∃ a : ℕ, 2 ≤ a ∧ (a : ℝ) ≤ 2 * (Real.log n) ^ 2 ∧ IsMillerWitness a n :=
   miller_primality_under_GRH
 
 end DirichletConsequences
@@ -6079,7 +6099,7 @@ theorem rmt_dictionary_consistent :
     exact constant) for all moments, assuming RH. -/
 axiom harper_sharp_upper_bound :
     _root_.RiemannHypothesis →
-    ∀ k : ℕ, k ≥ 1 → ∃ C > 0, ∀ T ≥ 1,
+    ∀ k : ℕ, k ≥ 1 → ∃ C > 0, ∀ T ≥ 2,
       zetaMomentIntegral k T ≤ C * T * (Real.log T) ^ (k ^ 2)
 
 /-- **Radziwiłł-Soundararajan lower bound (2015)**
@@ -6093,7 +6113,7 @@ axiom harper_sharp_upper_bound :
     The remaining challenge is the exact leading coefficient. -/
 axiom radziwill_soundararajan_lower_bound :
     _root_.RiemannHypothesis →
-    ∀ k : ℕ, k ≥ 1 → ∃ c > 0, ∀ T ≥ 1,
+    ∀ k : ℕ, k ≥ 1 → ∃ c > 0, ∀ T ≥ 2,
       zetaMomentIntegral k T ≥ c * T * (Real.log T) ^ (k ^ 2)
 
 /-- **PROVED: Upper and lower bounds together determine the growth rate.**
@@ -6104,8 +6124,8 @@ axiom radziwill_soundararajan_lower_bound :
     This means the growth rate is exactly T(log T)^{k²}, and only
     the leading constant remains to be determined. -/
 theorem moment_growth_rate_determined (hrh : _root_.RiemannHypothesis) (k : ℕ) (hk : k ≥ 1) :
-    (∃ c > 0, ∀ T ≥ 1, zetaMomentIntegral k T ≥ c * T * (Real.log T) ^ (k ^ 2)) ∧
-    (∃ C > 0, ∀ T ≥ 1, zetaMomentIntegral k T ≤ C * T * (Real.log T) ^ (k ^ 2)) :=
+    (∃ c > 0, ∀ T ≥ 2, zetaMomentIntegral k T ≥ c * T * (Real.log T) ^ (k ^ 2)) ∧
+    (∃ C > 0, ∀ T ≥ 2, zetaMomentIntegral k T ≤ C * T * (Real.log T) ^ (k ^ 2)) :=
   ⟨radziwill_soundararajan_lower_bound hrh k hk, harper_sharp_upper_bound hrh k hk⟩
 
 /-- **PROVED: The moment hierarchy.**
@@ -6357,9 +6377,19 @@ structure PrimeGapBound where
     which gives π(x) = Li(x) + O(x^{1/2} · log x).
 
     **Why an axiom?** Requires the explicit formula for ψ(x) with
-    RH-strength error term. -/
-axiom rh_prime_gap_bound :
-    RiemannHypothesis → ∃ (b : PrimeGapBound), b.exponent = 1/2
+    RH-strength error term. (Cramér, 1920.) -/
+axiom rh_cramer_prime_gap :
+    RiemannHypothesis → ∃ C > 0, ∀ n : ℕ,
+      ((Nat.nth Nat.Prime (n + 1) : ℝ) - (Nat.nth Nat.Prime n : ℝ)) ≤
+        C * Real.sqrt (Nat.nth Nat.Prime n) * Real.log (Nat.nth Nat.Prime n)
+
+/-- **PROVED: the exponent record for the RH gap bound.**
+
+    `PrimeGapBound` only records an exponent, so this statement is bookkeeping and
+    holds with or without RH; the mathematical content is `rh_cramer_prime_gap`. -/
+theorem rh_prime_gap_bound :
+    RiemannHypothesis → ∃ (b : PrimeGapBound), b.exponent = 1/2 :=
+  fun _ => ⟨⟨1/2, by norm_num⟩, rfl⟩
 
 /-- **PROVED: The RH prime gap exponent is strictly less than 1.**
     Under RH, prime gaps grow slower than p_n itself.
