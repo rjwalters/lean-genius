@@ -14,7 +14,7 @@ This file answers:
 2. Extended halving constraints for j = 5..8 odd steps
 3. Resulting minimum cycle length bounds (j = 5..8)
 4. The parity case explosion: ruling out k-cycles requires checking 2^k patterns
-5. The Eliahou (1993) axiom: any non-trivial cycle has length > 17 billion
+5. The Eliahou (1993) axiom: any non-trivial cycle has length at least 17,087,915
 
 Result: Direct case analysis CAN rule out specific small k with bounded effort.
 For large k, algebraic/analytic methods (Eliahou) are necessary.
@@ -174,28 +174,32 @@ example : parityCases 20 = 1048576 := by decide
 /-! ## Part VI: The Eliahou (1993) Bound
 
 The algebraic/analytic answer to OQ-01: Eliahou proved any non-trivial Collatz cycle
-must have period exceeding 1.7 × 10^10. This completely supersedes case analysis.
+has at least 17,087,915 elements. This completely supersedes case analysis.
 -/
 
-/-- Eliahou (1993): any non-trivial Collatz cycle has period greater than 17 billion.
-    (The 3x+1 problem: new lower bounds on nontrivial cycle lengths, Discrete Math 118.) -/
+/-- Eliahou (1993): a non-trivial Collatz cycle has at least 17,087,915 elements.
+    (The 3x+1 problem: new lower bounds on nontrivial cycle lengths, Discrete Math 118.)
+
+    Eliahou counts elements of a cycle of the accelerated map (odd n ↦ (3n+1)/2); a cycle
+    of `collatz`, where 3n+1 and the halving are separate steps, is at least as long, and
+    any period k of a point is a multiple of its cycle length. The trivial cycle is
+    {1, 4, 2}, so all three of its points are excluded, not only n = 1. -/
 axiom eliahou_cycle_bound : ∀ k : ℕ, k ≥ 1 →
     ∀ n : ℕ, n ≥ 1 → IsPeriodic n k →
-      n = 1 ∨ k > 17 * 10^9
+      n = 1 ∨ n = 4 ∨ n = 2 ∨ k ≥ 17087915
 
 /-- OQ-01 resolution: case analysis suffices only for very small k.
-    The Eliahou bound shows all cycles of period ≤ 17 billion reduce to {1, 4, 2}. -/
+    The Eliahou bound shows all cycles of period < 17,087,915 reduce to {1, 4, 2}. -/
 theorem oq01_case_analysis_limited :
-    ∀ k : ℕ, k ≥ 1 → k ≤ 17 * 10^9 →
+    ∀ k : ℕ, k ≥ 1 → k < 17087915 →
     ∀ n : ℕ, n ≥ 1 → IsPeriodic n k →
       n = 1 ∨ n = 4 ∨ n = 2 := by
   intro k hk hkbound n hn hper
-  have := eliahou_cycle_bound k hk n hn hper
-  rcases this with rfl | hk'
-  · -- n = 1: verify it's in the cycle
-    left; rfl
-  · -- k > 17 * 10^9, contradicting k ≤ 17 * 10^9
-    omega
+  rcases eliahou_cycle_bound k hk n hn hper with h | h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr h)
+  · omega
 
 /-! ## Summary
 
@@ -205,12 +209,12 @@ theorem oq01_case_analysis_limited :
 3. ✓ Extended halving bounds: j=5 → M≥8, j=6 → M≥10, j=7 → M≥12, j=8 → M≥13
 4. ✓ Minimum cycle lengths: j=5 → ≥13, j=6 → ≥16, j=7 → ≥19, j=8 → ≥21
 5. ✓ Case explosion: parity patterns = 2^k, superlinear in k
-6. Axiom: Eliahou bound (1993): non-trivial cycles have period > 17 billion
+6. Axiom: Eliahou bound (1993): non-trivial cycles have at least 17,087,915 elements
 
 **Combined with parent (CollatzCycles.lean)**:
 - j=1..4: minimum cycle lengths 3, 6, 8, 11
 - j=5..8: minimum cycle lengths 13, 16, 19, 21
-- The only cycle with period ≤ 17 billion is {1, 4, 2}
+- The only cycle with period < 17,087,915 is {1, 4, 2}
 
 **Axiom count**: 1 (eliahou_cycle_bound — proven 1993, axiomatized)
 **Sorry count**: 0

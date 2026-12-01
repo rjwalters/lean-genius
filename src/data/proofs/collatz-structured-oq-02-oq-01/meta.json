@@ -2,7 +2,7 @@
   "id": "collatz-structured-oq-02-oq-01",
   "title": "Extending Collatz k-Cycle Exclusion via Case Analysis",
   "slug": "collatz-structured-oq-02-oq-01",
-  "description": "Addresses OQ-01 of the Collatz cycle non-existence problem: can parity case analysis be extended to rule out k-cycles for small k ≥ 4? Proves the j=1 algebraic uniqueness theorem (3n+1 = 2^M·n forces n=1, M=2), extends the halving constraint bounds to j=5..8 odd steps, and establishes minimum cycle lengths. Axiomatizes the Eliahou (1993) bound: any non-trivial cycle has period > 17 billion.",
+  "description": "Addresses OQ-01 of the Collatz cycle non-existence problem: can parity case analysis be extended to rule out k-cycles for small k ≥ 4? Proves the j=1 algebraic uniqueness theorem (3n+1 = 2^M·n forces n=1, M=2), extends the halving constraint bounds to j=5..8 odd steps, and establishes minimum cycle lengths. Axiomatizes the Eliahou (1993) bound: any non-trivial cycle has at least 17,087,915 elements.",
   "meta": {
     "author": "Research formalization 2026",
     "sourceUrl": "https://en.wikipedia.org/wiki/Collatz_conjecture#Cycle_length",
@@ -20,14 +20,14 @@
     "sorries": 0,
     "axiomCount": 1,
     "lineCount": 219,
-    "assumptions": "1 axiom: eliahou_cycle_bound — Eliahou (1993) proved any non-trivial Collatz cycle has period > 17 billion (Discrete Math 118:45–56). Fully machine-verified results: j=1 uniqueness theorem, halving bounds j=5..8, minimum cycle lengths, case complexity lower bound.",
+    "assumptions": "1 axiom: eliahou_cycle_bound — Eliahou (1993) proved any non-trivial Collatz cycle has at least 17,087,915 elements (Discrete Math 118:45–56); the axiom excludes all three points of the trivial cycle {1, 4, 2}. Fully machine-verified results: j=1 uniqueness theorem, halving bounds j=5..8, minimum cycle lengths, case complexity lower bound.",
     "dateAdded": "2026-04-03",
     "mathlib_version": "4.31.0",
     "theoremCount": 16,
     "definitionCount": 1
   },
   "overview": {
-    "historicalContext": "The Collatz conjecture is equivalent to the non-existence of cycles other than {1,4,2}. Lagarias (1985) systematized the algebraic approach via the 2^M > 3^j constraint, and Eliahou (1993) pushed this to a lower bound of 17 billion on any non-trivial cycle's length. The parity case analysis approach (ruling out fixed points and 2-cycles directly) raises the natural question: how far can it go? This file shows it works cleanly for the j=1 (algebraic uniqueness) case and can verify specific small k via interval_cases, but the exponential growth of parity patterns (2^k) makes it infeasible for large k without the algebraic machinery.",
+    "historicalContext": "The Collatz conjecture is equivalent to the non-existence of cycles other than {1,4,2}. Lagarias (1985) systematized the algebraic approach via the 2^M > 3^j constraint, and Eliahou (1993) pushed this to a lower bound of 17,087,915 on the number of elements of any non-trivial cycle. The parity case analysis approach (ruling out fixed points and 2-cycles directly) raises the natural question: how far can it go? This file shows it works cleanly for the j=1 (algebraic uniqueness) case and can verify specific small k via interval_cases, but the exponential growth of parity patterns (2^k) makes it infeasible for large k without the algebraic machinery.",
     "problemStatement": "**OQ-01**: Can parity case analysis be extended to rule out Collatz k-cycles for specific small k ≥ 4? What are the minimum lengths for cycles with j = 5..8 odd steps?",
     "text": "Extends the CollatzCycles.lean analysis with the j=1 uniqueness theorem and halving bounds for j=5..8, establishing minimum cycle lengths and quantifying the exponential case explosion that limits direct case analysis.",
     "proofStrategy": "The j=1 uniqueness theorem is proved algebraically: 3n+1 = 2^M·n rearranges to n·(2^M-3)=1, forcing n|1 and n=1 (with M=2). For j≥2 in small cycles, the 2^(k-j) > 3^j constraint is verified by norm_num. Extended halving bounds for j=5..8 use interval_cases with norm_num. The Eliahou bound is axiomatized.",
@@ -99,7 +99,7 @@
       "title": "Eliahou Bound and OQ-01 Resolution",
       "startLine": 177,
       "endLine": 210,
-      "summary": "Axiomatizes Eliahou (1993): non-trivial cycles have period > 17 billion. Proves OQ-01 corollary: all cycles of period ≤ 17 billion reduce to {1,4,2}.",
+      "summary": "Axiomatizes Eliahou (1993): non-trivial cycles have period at least 17,087,915. Proves OQ-01 corollary: all cycles of period < 17,087,915 reduce to {1,4,2}.",
       "mathContext": "Eliahou (1993): any non-trivial Collatz cycle has period $> 1.7 \\times 10^{10}$."
     }
   ],
@@ -130,7 +130,7 @@
       "title": "The 3x+1 problem: new lower bounds on nontrivial cycle lengths",
       "year": "1993",
       "venue": "Discrete Mathematics 118(1-3):45–56",
-      "note": "Proves any non-trivial cycle has length > 1.7 × 10^10"
+      "note": "Proves any non-trivial cycle has at least 17,087,915 elements"
     },
     {
       "authors": "Lagarias, J.C.",
