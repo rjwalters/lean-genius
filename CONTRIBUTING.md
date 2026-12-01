@@ -168,7 +168,7 @@ gh pr create --title "Research: <topic>" --body "Summary of findings..."
 | `src/data/research/problems/*.json` | Problem definitions, current knowledge | Yes |
 | `.lean/state/candidate-pool.json` | Problem registry and status | No (gitignored; lives in the main checkout) |
 | `research/db/data/*.sql` | Historical sessions, detailed records | No (gitignored; dir may not exist) |
-| `research/db/schema.sql` | Research DB schema (read by `pnpm db:rebuild`) | No (gitignored; `research/db/` is currently absent — see the Known-Gaps Ledger in `.lean/roles/COMMON.md`) |
+| `research/db/schema.sql` | Research DB schema (read by `pnpm db:rebuild`) | No (gitignored; the file is currently absent — only `research/db/sync_pool.py` is tracked; see the Known-Gaps Ledger in `.lean/roles/COMMON.md`) |
 | `research/db/knowledge.db` | Local SQLite database | No (gitignored) |
 
 > `shared/db/schema.ts` is a different schema: the tracked Drizzle definition of the
