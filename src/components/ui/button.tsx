@@ -59,4 +59,5 @@ function Button({
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shadcn/ui convention: buttonVariants is co-located with Button; only affects dev fast-refresh granularity
 export { Button, buttonVariants }

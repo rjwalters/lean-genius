@@ -133,7 +133,7 @@ export function createMastodonClient(opts: MastodonClientOptions = {}) {
   const skipState = opts.skipStateUpdate ?? false
 
   // Lazy-init the REST client (only when we actually need the API)
-  let _client: any = null
+  let _client: import('masto').mastodon.rest.Client | null = null
   async function getClient() {
     if (!_client) {
       const { createRestAPIClient } = await import('masto')

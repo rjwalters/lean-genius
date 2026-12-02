@@ -4,7 +4,7 @@
 
 import * as fs from 'fs'
 import * as path from 'path'
-import type { CacheEntry, CacheManifest } from './types'
+import type { CacheManifest } from './types'
 import { MAX_PROBLEM_NUMBER } from './types'
 
 const CACHE_DIR = '.erdos-cache'

@@ -65,6 +65,7 @@ export function ResearchProblemPage() {
   useEffect(() => {
     if (!slug) return
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets to the loading state when the slug changes, before the async problem fetch
     setLoading(true)
     getResearchProblemAsync(slug)
       .then((data) => {

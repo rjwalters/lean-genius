@@ -26,6 +26,7 @@ export function ProofPage() {
 
   // Load proof data asynchronously
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets to the loading state when the slug changes, before the async proof fetch
     setLoading(true)
     setProofData(null)
     setError(null)

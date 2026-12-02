@@ -326,23 +326,6 @@ function extractProblemStatement(html: string): string {
 }
 
 /**
- * Clean HTML content for the statement (legacy, returns full HTML)
- */
-function cleanStatementHtml(html: string): string {
-  // Remove script and style tags
-  let cleaned = html.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-  cleaned = cleaned.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
-
-  // Remove HTML comments
-  cleaned = cleaned.replace(/<!--[\s\S]*?-->/g, '')
-
-  // Remove excess whitespace
-  cleaned = cleaned.replace(/\s+/g, ' ').trim()
-
-  return cleaned
-}
-
-/**
  * Scrape a single problem
  */
 export async function scrapeProblem(
@@ -420,7 +403,7 @@ export async function scrapeProblem(
             cacheLatex(problemNumber, latex, config)
           }
         }
-      } catch (error) {
+      } catch {
         // LaTeX is optional, don't fail on this
         console.log(`  Could not fetch LaTeX for problem #${problemNumber}`)
       }

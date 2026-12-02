@@ -6,7 +6,6 @@
  */
 
 import * as fs from 'fs';
-import * as path from 'path';
 import {
   parseLeanFile,
   findByAnchor,
@@ -15,14 +14,12 @@ import {
 } from './lean-parser.js';
 import type {
   SourceAnnotation,
-  ResolvedAnnotation,
   SourceSection,
   ResolvedSection,
   AnnotationAnchor,
   ResolutionResult,
   ResolutionReport,
   ParsedLeanFile,
-  LeanConstruct,
 } from './types.js';
 
 /**

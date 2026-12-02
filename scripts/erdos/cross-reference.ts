@@ -9,7 +9,6 @@
 
 import { readFileSync, existsSync, readdirSync, writeFileSync, mkdirSync } from 'fs'
 import { join, dirname } from 'path'
-import type { EnrichedProblem } from './external-sync'
 
 const ROOT_DIR = join(dirname(import.meta.url.replace('file://', '')), '../..')
 const REGISTRY_PATH = join(ROOT_DIR, 'research/registry.json')

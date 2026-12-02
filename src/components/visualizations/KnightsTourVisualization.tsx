@@ -54,6 +54,7 @@ export function KnightsTourVisualization({ className = '', compact = false }: Pr
       lastTimeRef.current = timestamp
     }
     if (isPlaying) {
+      // eslint-disable-next-line react-hooks/immutability -- self-rescheduling requestAnimationFrame loop; the recursive reference is only read from a later frame callback
       animationRef.current = requestAnimationFrame(animate)
     }
   }, [isPlaying, speed])

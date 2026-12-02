@@ -100,7 +100,7 @@ export async function onRequestGet(context: EventContext<Env, string, unknown>) 
 
     // Find or create user in database
     const now = Date.now()
-    let user = await db.query.users.findFirst({
+    const user = await db.query.users.findFirst({
       where: and(
         eq(users.oauthProvider, 'google'),
         eq(users.oauthId, googleUser.id)
