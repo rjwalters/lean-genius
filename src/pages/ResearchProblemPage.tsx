@@ -51,6 +51,11 @@ function getSafeGithubUrl(url: string | undefined): string | undefined {
 /** Default number of items to show before requiring expand */
 const COLLAPSED_ITEM_LIMIT = 20
 
+/** True when `value` parses as a date (some research records carry no start date). */
+function isValidDate(value: unknown): value is string {
+  return typeof value === 'string' && value !== '' && !Number.isNaN(new Date(value).getTime())
+}
+
 export function ResearchProblemPage() {
   const { slug } = useParams<{ slug: string }>()
   const [problem, setProblem] = useState<ResearchProblem | null>(null)
@@ -174,7 +179,7 @@ export function ResearchProblemPage() {
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Started</span>
-                <span>{new Date(problem.started).toLocaleDateString()}</span>
+                <span>{isValidDate(problem.started) ? new Date(problem.started).toLocaleDateString() : 'not recorded'}</span>
               </div>
               {problem.completed && (
                 <div className="flex justify-between text-sm">
@@ -272,7 +277,11 @@ export function ResearchProblemPage() {
                     </div>
                   )}
                   <div className="text-muted-foreground">
-                    <MarkdownMath>{problem.problemStatement.plain}</MarkdownMath>
+                    {problem.problemStatement.plain ? (
+                      <MarkdownMath>{problem.problemStatement.plain}</MarkdownMath>
+                    ) : (
+                      <p className="text-sm italic">No problem statement was recorded for this entry.</p>
+                    )}
                   </div>
                   {problem.problemStatement.whyMatters?.length > 0 && (
                     <div className="mt-4">
@@ -295,9 +304,11 @@ export function ResearchProblemPage() {
                   <div className="bg-card border border-border rounded-lg p-4 space-y-4">
                     <div className="flex items-center gap-4">
                       <PhaseIndicator phase={problem.currentState.phase} size="md" />
-                      <span className="text-sm text-muted-foreground">
-                        since {new Date(problem.currentState.since).toLocaleDateString()}
-                      </span>
+                      {isValidDate(problem.currentState.since) && (
+                        <span className="text-sm text-muted-foreground">
+                          since {new Date(problem.currentState.since).toLocaleDateString()}
+                        </span>
+                      )}
                     </div>
                     {problem.currentState.focus && (
                       <div>

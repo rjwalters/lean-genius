@@ -33,6 +33,7 @@
 import type { ResearchListing, ResearchProblem } from '@/types/research'
 
 import dataManifest from './research-data-manifest.json'
+import { normalizeResearchProblem } from './normalize'
 
 const DATA_MANIFEST: Record<string, string> = dataManifest as Record<string, string>
 
@@ -133,7 +134,7 @@ export async function getResearchProblemAsync(slug: string): Promise<ResearchPro
   try {
     const resp = await fetch(`/data/research/${slug}.json?v=${v}`)
     if (!resp.ok) return undefined
-    return (await resp.json()) as ResearchProblem
+    return normalizeResearchProblem(await resp.json(), slug)
   } catch (e) {
     console.error(`Failed to load research problem: ${slug}`, e)
     return undefined

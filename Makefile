@@ -168,7 +168,7 @@ build:
 test: test-unit test-scripts
 
 test-unit:
-	pnpm test:oq-slug && pnpm test:oq-group && pnpm test:research-state && pnpm test:learn-data
+	pnpm test:oq-slug && pnpm test:oq-group && pnpm test:research-state && pnpm test:learn-data && pnpm test:research-normalize
 
 # Shell harnesses for the fleet/research scripts, plus the python test for
 # proofs/scripts/build-safe-subset.sh (it stubs `lake`; no Lean build runs).
