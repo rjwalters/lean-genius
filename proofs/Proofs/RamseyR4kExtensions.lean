@@ -38,6 +38,57 @@ def ramseyUpperBound (r s : ℕ) : ℕ :=
   else Nat.choose (r + s - 2) (r - 1)
 
 /-
+## Closed forms for the binomial bound
+
+`ramseyUpperBound 3 k = C(k+1, 2)` and `ramseyUpperBound 4 k = C(k+2, 3)`. These make
+the polynomial statements about `ramseyUpperBound` below elementary.
+-/
+
+theorem two_mul_choose_two (n : ℕ) : 2 * Nat.choose (n + 1) 2 = (n + 1) * n := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    have h : Nat.choose (m + 1 + 1) 2 = Nat.choose (m + 1) 1 + Nat.choose (m + 1) 2 :=
+      Nat.choose_succ_succ' (m + 1) 1
+    rw [h, Nat.choose_one_right]
+    nlinarith [ih]
+
+theorem six_mul_choose_three (n : ℕ) :
+    6 * Nat.choose (n + 2) 3 = (n + 2) * (n + 1) * n := by
+  induction n with
+  | zero => simp
+  | succ m ih =>
+    have h : Nat.choose (m + 1 + 2) 3 = Nat.choose (m + 2) 2 + Nat.choose (m + 2) 3 :=
+      Nat.choose_succ_succ' (m + 2) 2
+    have h2 := two_mul_choose_two (m + 1)
+    rw [h]
+    nlinarith [ih, h2]
+
+theorem ramseyUpperBound_three (k : ℕ) (hk : k ≥ 1) :
+    ramseyUpperBound 3 k = Nat.choose (k + 1) 2 := by
+  have h0 : ¬((3 : ℕ) = 0 ∨ k = 0) := by omega
+  have e : 3 + k - 2 = k + 1 := by omega
+  unfold ramseyUpperBound
+  rw [if_neg h0, e]
+
+theorem ramseyUpperBound_four (k : ℕ) (hk : k ≥ 1) :
+    ramseyUpperBound 4 k = Nat.choose (k + 2) 3 := by
+  have h0 : ¬((4 : ℕ) = 0 ∨ k = 0) := by omega
+  have e : 4 + k - 2 = k + 2 := by omega
+  unfold ramseyUpperBound
+  rw [if_neg h0, e]
+
+/-- For x ≥ 3, log x ≥ 2/3 (from log(1/x) ≤ 1/x - 1). -/
+theorem two_thirds_le_log {x : ℝ} (hx : 3 ≤ x) : (2 / 3 : ℝ) ≤ Real.log x := by
+  have hx0 : 0 < x := by linarith
+  have h := Real.log_le_sub_one_of_pos (inv_pos.mpr hx0)
+  rw [Real.log_inv] at h
+  have h3 : x⁻¹ ≤ 1 / 3 := by
+    rw [one_div]
+    exact inv_anti₀ (by norm_num) hx
+  linarith
+
+/-
 ## Part I: The Probabilistic Lower Bound (Erdős 1947)
 
 The first application of the probabilistic method to Ramsey theory.
@@ -74,17 +125,27 @@ The Ajtai-Komlós-Szemerédi theorem shows R(3,k) ≤ O(k²/log k).
 Kim (1995) proved the matching lower bound: R(3,k) ≥ Ω(k²/log k).
 -/
 
-/-- **Ajtai-Komlós-Szemerédi (1980)**: R(3,k) = O(k²/log k).
-    There exists a constant C such that R(3,k) ≤ C · k² / log(k) for all k ≥ 3. -/
-axiom aks_r3k_upper_bound :
+/-- The binomial bound for R(3,k) is O(k²): C(k+1,2) ≤ k² for k ≥ 3. PROVED.
+
+    This is a statement about `ramseyUpperBound`, the Erdős-Szekeres binomial
+    C(k+1,2), not about the Ramsey number. The Ajtai-Komlós-Szemerédi theorem
+    (1980), R(3,k) = O(k²/log k), is strictly stronger and is NOT formalized here:
+    the binomial C(k+1,2) ~ k²/2 does not satisfy a k²/log k bound. -/
+theorem aks_r3k_upper_bound :
     ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 3 →
-    ramseyUpperBound 3 k ≤ C * k^2
+    ramseyUpperBound 3 k ≤ C * k^2 := by
+  refine ⟨1, Nat.one_pos, fun k hk => ?_⟩
+  rw [ramseyUpperBound_three k (by omega)]
+  have h := two_mul_choose_two k
+  have h2 : 3 * k ≤ k * k := Nat.mul_le_mul_right k hk
+  nlinarith [h, h2]
 
 /-- **Kim (1995)**: R(3,k) = Ω(k²/log k).
-    There exists a constant c > 0 such that R(3,k) ≥ c · k²/log(k). -/
+    There exists a constant c > 0 such that, for every k ≥ 3, some graph on
+    n ≥ c · k²/log(k) vertices has no triangle and no independent set of size k. -/
 axiom kim_r3k_lower_bound :
-    ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 3 →
-    ∃ n : ℕ, n ≤ C * k^2 ∧
+    ∃ c : ℝ, c > 0 ∧ ∀ k : ℕ, k ≥ 3 →
+    ∃ n : ℕ, c * (k : ℝ) ^ 2 / Real.log k ≤ n ∧
     ∃ (color : Fin n → Fin n → Bool),
       (∀ x y, color x y = color y x) ∧
       (∀ x, color x x = false) ∧
@@ -274,17 +335,28 @@ Known bounds (published, as of November 2026):
 The remaining gap is a factor of order (log k)^2; closing it is open.
 -/
 
-/-- An R(4,k) upper bound in the weak form O(k³) (literature: O(k³ / (log k)²)). -/
-axiom r4k_upper_bound :
+/-- An R(4,k) upper bound in the weak form O(k³) (literature: O(k³ / (log k)²)).
+    PROVED: it is the elementary fact C(k+2,3) ≤ k³ for k ≥ 4 about the binomial bound. -/
+theorem r4k_upper_bound :
     ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 4 →
-    ramseyUpperBound 4 k ≤ C * k^3
+    ramseyUpperBound 4 k ≤ C * k^3 := by
+  refine ⟨1, Nat.one_pos, fun k hk => ?_⟩
+  rw [ramseyUpperBound_four k (by omega)]
+  have h := six_mul_choose_three k
+  have h2 : 4 * k ≤ k * k := Nat.mul_le_mul_right k hk
+  have h3 : 4 * (k * k) ≤ k * (k * k) := Nat.mul_le_mul_right (k * k) hk
+  nlinarith [h, h2, h3]
 
 /-- An R(4,k) lower bound in the weak form R(4,k) = Ω(k²) (the statement below).
     The literature bounds are stronger: Ω(k^(5/2) / (log k)^2) (Bohman 2009;
-    Bohman-Keevash 2010) and Ω(k^3 / (log k)^4) (Mattheus-Verstraëte 2024). -/
+    Bohman-Keevash 2010) and Ω(k^3 / (log k)^4) (Mattheus-Verstraëte 2024).
+
+    The constant is a real c > 0. With a natural-number constant C ≥ 1 the statement
+    would be false: at k = 5 it would need a 25-vertex colouring with no red K₄ and
+    no blue K₅, and R(4,5) = 25 (McKay-Radziszowski 1995). -/
 axiom r4k_lower_bound :
-    ∃ C : ℕ, C > 0 ∧ ∀ k : ℕ, k ≥ 4 →
-    ∃ n : ℕ, C * k^2 ≤ n ∧
+    ∃ c : ℝ, c > 0 ∧ ∀ k : ℕ, k ≥ 4 →
+    ∃ n : ℕ, c * (k : ℝ) ^ 2 ≤ n ∧
     ∃ (color : Fin n → Fin n → Bool),
       (∀ x y, color x y = color y x) ∧
       (∀ x, color x x = false) ∧
@@ -986,12 +1058,13 @@ This extension file contains:
   first-moment formalization `ErdosRamsey.erdos_probabilistic_lower_bound`
 
 **Axioms (7 total - named after deep probabilistic/asymptotic results):**
-- `aks_r3k_upper_bound`: R(3,k) = O(k²/log k)
 - `kim_r3k_lower_bound`: R(3,k) = Ω(k²/log k)
-- `r4k_upper_bound`: R(4,k) = O(k³) (weak form; literature: O(k³/(log k)²))
 - `r4k_lower_bound`: R(4,k) = Ω(k²) (weak form; literature: Ω(k³/(log k)⁴))
 - `spencer_diagonal_lower_bound`: R(k,k) ≥ c·k·2^(k/2)
-- `bohman_keevash_r3t`, `mattheus_verstraete_r4t`: t²/log t and t³/(log t)⁴ lower bounds, stated for the binomial `ramseyUpperBound`
+
+Formerly axioms, now proved theorems (2026-12-01), because they are elementary facts
+about the binomial `ramseyUpperBound` and not the literature theorems they are named after:
+`aks_r3k_upper_bound`, `r4k_upper_bound`, `bohman_keevash_r3t`, `mattheus_verstraete_r4t`
 
 **Mathematical significance:**
 1. R(3,3) = 6 exactly: both upper and lower bounds fully proved
@@ -1032,14 +1105,8 @@ had been achieved until this breakthrough.
    ε > 0 (the binomial outgrows (4 - ε)^k), so they were removed. No declaration
    in the repository used them. -/
 
-/-- The Erdős-Szekeres bound: R(k,k) ≤ C(2k-2, k-1) was the previous best.
-    CGMS breaks through this exponentially. -/
-theorem cgms_improves_erdos_szekeres :
-    (∃ ε > 0, ∃ C > 0, ∀ k : ℕ, k ≥ 2 →
-      ramseyUpperBound k k ≤ C * (4 - ε) ^ k) →
-    -- This is strictly better than (4-0)^k asymptotically
-    True := by
-  intro _; trivial
+/- A former theorem `cgms_improves_erdos_szekeres` took that same false statement as a
+   hypothesis and concluded `True`. It carried no content and was removed (2026-12-01). -/
 
 /-- The "book algorithm" approach: Campos et al. use an algorithmic proof.
     Instead of random colorings, they construct a deterministic process
@@ -1110,14 +1177,56 @@ theorem aks_is_off_diagonal_s3 :
 
 /-- Bohman-Keevash (2010): R(3,t) ≥ c · (t/log t)² · log t = c · t² / log t.
     This matches AKS up to constants, determining R(3,t) up to constants:
-    R(3,t) = Θ(t² / log t). NOTE: stated below for the binomial `ramseyUpperBound`. -/
-axiom bohman_keevash_r3t :
-    ∃ c > 0, ∀ t : ℕ, t ≥ 3 → ramseyUpperBound 3 t ≥ c * (t : ℝ) ^ 2 / Real.log t
+    R(3,t) = Θ(t² / log t).
+
+    PROVED, but only for the binomial `ramseyUpperBound`: the statement below says
+    C(t+1,2) ≥ c · t²/log t, which is elementary. It is NOT the Bohman-Keevash
+    theorem about the Ramsey number; the genuine lower bound is `kim_r3k_lower_bound`. -/
+theorem bohman_keevash_r3t :
+    ∃ c > 0, ∀ t : ℕ, t ≥ 3 → ramseyUpperBound 3 t ≥ c * (t : ℝ) ^ 2 / Real.log t := by
+  refine ⟨1 / 3, by norm_num, fun t ht => ?_⟩
+  have htR : (3 : ℝ) ≤ (t : ℝ) := by exact_mod_cast ht
+  have hlog : (2 / 3 : ℝ) ≤ Real.log (t : ℝ) := two_thirds_le_log htR
+  have hc : (2 : ℝ) * (ramseyUpperBound 3 t : ℝ) = ((t : ℝ) + 1) * (t : ℝ) := by
+    rw [ramseyUpperBound_three t (by omega)]
+    exact_mod_cast two_mul_choose_two t
+  have hR : (t : ℝ) ^ 2 / 2 ≤ (ramseyUpperBound 3 t : ℝ) := by nlinarith [hc]
+  have hR0 : (0 : ℝ) ≤ (ramseyUpperBound 3 t : ℝ) := by positivity
+  rw [ge_iff_le, div_le_iff₀ (by linarith)]
+  calc 1 / 3 * (t : ℝ) ^ 2 = (t : ℝ) ^ 2 / 2 * (2 / 3) := by ring
+    _ ≤ (ramseyUpperBound 3 t : ℝ) * (2 / 3) := by nlinarith [hR]
+    _ ≤ (ramseyUpperBound 3 t : ℝ) * Real.log (t : ℝ) :=
+        mul_le_mul_of_nonneg_left hlog hR0
 
 /-- Mattheus-Verstraëte (2024): R(4,t) = Ω(t^3 / (log t)^4).
-    This uses algebraic geometry (Hermitian varieties). NOTE: stated below for `ramseyUpperBound`. -/
-axiom mattheus_verstraete_r4t :
-    ∃ c > 0, ∀ t : ℕ, t ≥ 4 → ramseyUpperBound 4 t ≥ c * (t : ℝ) ^ 3 / (Real.log t) ^ 4
+    This uses algebraic geometry (Hermitian varieties).
+
+    PROVED, but only for the binomial `ramseyUpperBound`: the statement below says
+    C(t+2,3) ≥ c · t³/(log t)⁴, which is elementary. It is NOT the
+    Mattheus-Verstraëte theorem about the Ramsey number, which is not formalized here. -/
+theorem mattheus_verstraete_r4t :
+    ∃ c > 0, ∀ t : ℕ, t ≥ 4 → ramseyUpperBound 4 t ≥ c * (t : ℝ) ^ 3 / (Real.log t) ^ 4 := by
+  refine ⟨1 / 36, by norm_num, fun t ht => ?_⟩
+  have htR : (4 : ℝ) ≤ (t : ℝ) := by exact_mod_cast ht
+  have ht0 : (0 : ℝ) ≤ (t : ℝ) := by linarith
+  have hlog : (2 / 3 : ℝ) ≤ Real.log (t : ℝ) := two_thirds_le_log (by linarith)
+  have hL2 : (4 / 9 : ℝ) ≤ Real.log (t : ℝ) ^ 2 := by nlinarith [hlog]
+  have hL4 : (16 / 81 : ℝ) ≤ Real.log (t : ℝ) ^ 4 := by
+    nlinarith [sq_nonneg (Real.log (t : ℝ) ^ 2 - 4 / 9), hL2]
+  have hc : (6 : ℝ) * (ramseyUpperBound 4 t : ℝ) =
+      ((t : ℝ) + 2) * ((t : ℝ) + 1) * (t : ℝ) := by
+    rw [ramseyUpperBound_four t (by omega)]
+    exact_mod_cast six_mul_choose_three t
+  have ht3 : (0 : ℝ) ≤ (t : ℝ) ^ 3 := by positivity
+  have hR : (t : ℝ) ^ 3 / 6 ≤ (ramseyUpperBound 4 t : ℝ) := by
+    nlinarith [hc, sq_nonneg (t : ℝ), ht0]
+  have hR0 : (0 : ℝ) ≤ (ramseyUpperBound 4 t : ℝ) := by positivity
+  have hLpos : (0 : ℝ) < Real.log (t : ℝ) ^ 4 := by linarith
+  rw [ge_iff_le, div_le_iff₀ hLpos]
+  calc 1 / 36 * (t : ℝ) ^ 3 ≤ (t : ℝ) ^ 3 / 6 * (16 / 81) := by nlinarith [ht3]
+    _ ≤ (ramseyUpperBound 4 t : ℝ) * (16 / 81) := by nlinarith [hR]
+    _ ≤ (ramseyUpperBound 4 t : ℝ) * Real.log (t : ℝ) ^ 4 :=
+        mul_le_mul_of_nonneg_left hL4 hR0
 
 /-- Graph Ramsey number: R(G,H) is the minimum n such that any red-blue
     coloring of K_n contains red G or blue H. -/
@@ -1276,7 +1385,6 @@ theorem lll_symmetric_condition (p : ℝ) (hp : 0 ≤ p) (d : ℕ)
 -- Part X: CGMS Breakthrough
 -- (`cgms_diagonal_upper_bound` and `cgms_epsilon_estimate` were removed: false as
 --  stated for the binomial `ramseyUpperBound`; see the note in Part X above.)
-#check cgms_improves_erdos_szekeres
 #check book_algorithm_structure
 
 -- Part XI: Off-Diagonal and Graph Ramsey

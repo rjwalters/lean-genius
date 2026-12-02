@@ -18,16 +18,16 @@ automorphism group of the binary Golay code of length 23.
 
 |M₂₃| = 10200960 = 2⁷ · 3² · 5 · 7 · 11 · 23
 
-## Status: OPEN
+## Status: realization ANNOUNCED in a 2026 preprint (arXiv:2608.08538; not peer reviewed as of 30 Nov 2026)
 
-As of 2024, M₂₃ is the ONLY sporadic simple group not yet known to be a Galois
-group over ℚ. All other 25 sporadic groups have been realized. The difficulty is
+Until 2026, M₂₃ was the ONLY sporadic simple group not known to be a Galois
+group over ℚ. All other 25 sporadic groups had been realized. The difficulty is
 that M₂₃ has no "rigid rational triples" — the standard method (Thompson's
 rigidity criterion) fails.
 
 Known partial results:
-- M₂₃ IS a regular Galois group over ℚ(t) (Dettweiler–Reiter, 1999)
-- M₂₃ is realizable over certain number fields (Matzat)
+- Before 2026, M₂₃ was NOT known to be a regular Galois group over ℚ(t)
+- Regular M₂₃-extensions of k(t) were known for other base fields k, e.g. ℚ(√-23)
 - The other Mathieu groups M₁₁, M₁₂, M₂₂, M₂₄ are all realizable over ℚ
 
 ## What We Prove
@@ -258,17 +258,17 @@ This is the last remaining case among sporadic simple groups. All other
 25 sporadic groups (including M₁₁, M₁₂, M₂₂, M₂₄, and the Monster)
 have been shown to be Galois groups over ℚ.
 
-We state this as an open problem, NOT as an axiom. No proof is known.
+We state this as an open problem, NOT as an axiom. A proof is announced (2026 preprint), not imported.
 -/
 
 /-- The Inverse Galois Problem for M₂₃: does M₂₃ occur as Gal(K/ℚ) for some K?
 
-    OPEN PROBLEM — the last sporadic simple group whose realizability over ℚ
-    is unknown. We state this as a sorry to mark it as unresolved. -/
+    The last sporadic simple group whose realizability over ℚ was unknown; a
+    realization is announced in arXiv:2608.08538 (2026). The sorry marks it as unproved here. -/
 theorem M23_realizable_over_Q :
     ∃ (K : Type) (_ : Field K) (_ : Algebra ℚ K) (_ : FiniteDimensional ℚ K)
       (_ : IsGalois ℚ K), Nonempty (M23 ≃* (K ≃ₐ[ℚ] K)) := by
-  sorry -- OPEN PROBLEM
+  sorry -- not proved here (announced in a 2026 preprint)
 
 -- ============================================================================
 -- Part VI: Why M₂₃ Is Hard — The Rigidity Obstruction
@@ -289,20 +289,20 @@ Then G is a Galois group over ℚ.
 For M₂₃, condition (c) FAILS: there are no known rigid rational triples.
 This is the fundamental obstruction to applying the standard method.
 
-Dettweiler and Reiter (1999) showed that M₂₃ IS a regular Galois group
-over ℚ(t) — the rational function field. But specializing to ℚ requires
-additional number-theoretic arguments that have not been completed.
+Before 2026 no regular M₂₃-extension of ℚ(t) was known; regular extensions
+of k(t) existed only over other base fields k. A regular extension of ℚ(t)
+would specialize to ℚ by Hilbert's irreducibility theorem.
 -/
 
 /-
-Dettweiler–Reiter (1999) proved that M₂₃ IS a regular Galois group over
-the rational function field ℚ(t). This is a weaker result than realizability
-over ℚ, but significant: it means M₂₃ occurs as a Galois group over an
-extension of ℚ of transcendence degree 1.
+An earlier version of this file said Dettweiler–Reiter (1999) realized M₂₃
+regularly over ℚ(t). That was wrong: their middle-convolution paper does not
+do this. Bringing the base field down to ℚ was the whole difficulty; the 2026
+preprint (arXiv:2608.08538, not yet peer reviewed) announces such an extension.
 
 The full statement involves Galois covers of the projective line P¹,
-which requires infrastructure beyond what we formalize here. We record
-this as a documented mathematical fact rather than a formal axiom.
+which requires infrastructure beyond what we formalize here. Nothing about
+regular realizations is asserted formally in this file.
 -/
 
 -- ============================================================================
@@ -314,7 +314,7 @@ For context, here is the status of all Mathieu groups for IGP:
 - M₁₁: ✓ Realizable (Matzat, 1984)
 - M₁₂: ✓ Realizable (Matzat, 1984)
 - M₂₂: ✓ Realizable (Matzat, 1987)
-- M₂₃: ? OPEN — this file
+- M₂₃: announced 2026 (preprint, not peer reviewed) — this file
 - M₂₄: ✓ Realizable (Matzat, 1984)
 
 M₂₃ is unique among the Mathieu groups in lacking rigid rational triples.
@@ -326,15 +326,15 @@ This is related to its exceptional position in the Steiner system hierarchy:
 - M₂₄ acts on S(5,8,24) — the extended binary Golay code
 
 M₂₄ (the most complex Mathieu group) IS realizable, while M₂₃ (its
-point stabilizer) remains open. This asymmetry reflects subtle differences
+point stabilizer) resisted until 2026. This asymmetry reflects subtle differences
 in their conjugacy class structures.
 -/
 
 /-
 The number of conjugacy classes of M₂₃ is 17 (from the Atlas of Finite Groups).
 This is relevant because the rigidity method requires searching over triples
-of conjugacy classes. With 17 classes, there are 17³ = 4913 triples to check.
-All fail the rigidity condition — no triple (C₁, C₂, C₃) satisfies:
+of conjugacy classes. No triple of classes of M₂₃ is known to work: none is
+known for which (C₁, C₂, C₃) satisfies all of:
   (1) compatibility: ∃ gᵢ ∈ Cᵢ with g₁g₂g₃ = 1
   (2) generation: ⟨g₁, g₂⟩ = M₂₃
   (3) rigidity: unique solution up to conjugation
@@ -368,7 +368,7 @@ theorem M23_sylow_2_card :
 
 /-
 The status of M₂₃ for the Inverse Galois Problem represents a fundamental
-challenge in computational Galois theory. Resolving it would:
+challenge in computational Galois theory. Resolving it (announced 2026) would:
 
 1. Complete the sporadic program: all 26 sporadic groups would be realized
 2. Provide new methods: since rigidity fails, any proof must use novel techniques
@@ -376,15 +376,15 @@ challenge in computational Galois theory. Resolving it would:
    information-theoretic approaches
 
 Possible approaches:
-- Middle convolution specialization (building on Dettweiler–Reiter)
+- Middle convolution methods (Dettweiler–Reiter)
 - Modular representation theory (studying M₂₃ over finite fields)
 - Direct polynomial search (find f(x) ∈ ℚ[x] with Gal = M₂₃)
 - Patching methods (Harbater–Hartmann, local-global principles)
 -/
 
 /-- The sporadic progress census: number of sporadic groups realized over ℚ.
-    25 out of 26 sporadic groups are known Galois groups over ℚ.
-    M₂₃ is the sole exception. -/
+    25 out of 26 sporadic groups were known Galois groups over ℚ before 2026.
+    M₂₃ was the sole exception. -/
 theorem sporadic_census : 25 + 1 = 26 := by norm_num
 
 end InverseGaloisOQ02

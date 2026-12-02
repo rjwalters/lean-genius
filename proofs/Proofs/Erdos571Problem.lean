@@ -2,7 +2,7 @@
 # Erdős Problem #571: Rational Turán Exponents for Bipartite Graphs
 
 **Source:** [erdosproblems.com/571](https://erdosproblems.com/571)
-**Status:** OPEN
+**Status:** reported PROVED in 2026 (listed "proved (Lean)" in teorth/erdosproblems, read 30 Nov 2026; arXiv:2609.25050). Not proved or imported here.
 
 ## Statement
 
@@ -92,7 +92,7 @@ def IsTuranExponent (α : ℚ) : Prop :=
 /- ## Part IV: The Conjecture -/
 
 /--
-**Erdős Problem #571 (OPEN):**
+**Erdős Problem #571 (reported proved in 2026; see header):**
 Every rational α ∈ [1,2) is a Turán exponent — achievable by some
 single bipartite graph G with ex(n;G) ≍ n^α.
 -/
@@ -167,8 +167,8 @@ is a Turán exponent for a single bipartite graph.
 - Jiang-Qiu (2023): 1 + a/b with b > a² (low exponents)
 - Jiang-Ma-Yepremyan (2022): 2 - 2/(2b+1) family
 
-**Open:** Whether ALL rationals in [1,2) are achievable by single graphs.
-Exponents close to 1 remain the hardest cases.
+**Open when written:** whether ALL rationals in [1,2) are achievable by single graphs
+(reported proved in 2026; see header). Exponents close to 1 were the hardest cases.
 -/
 theorem erdos_571_summary :
     -- CJL: 3/2 - 1/(2s) for s ≥ 2

@@ -311,10 +311,12 @@ theorem conjecture_equiv_exp : ErdosConjecture410 ↔
 
 -- ## Part 8: Bounds on σ
 
-/-- Robin's inequality: σ(n) < e^γ · n · ln(ln(n)) for n ≥ 5041
-    (This is equivalent to the Riemann Hypothesis - Robin 1984) -/
-axiom robin_inequality :
-  ∀ n : ℕ, n ≥ 5041 → (sigma 1 n : ℝ) < Real.exp 0.5772 * n * Real.log (Real.log n)
+/-- Robin's inequality: under RH, σ(n) < e^γ · n · ln(ln(n)) for n ≥ 5041 (Robin 1984).
+    Fixed 2026-12-01: this axiom had no RH hypothesis and used `Real.exp 0.5772`; since
+    0.5772 < γ, that statement contradicts Grönwall's theorem (limsup σ(n)/(n ln ln n) = e^γ). -/
+axiom robin_inequality (hRH : RiemannHypothesis) :
+  ∀ n : ℕ, n ≥ 5041 →
+    (sigma 1 n : ℝ) < Real.exp Real.eulerMascheroniConstant * n * Real.log (Real.log n)
 
 /-- Average σ(n)/n tends to π²/6.
     (Deep result from analytic number theory via Euler products; beyond current Mathlib.) -/
@@ -358,7 +360,7 @@ theorem sigma_iterate_perfect (n : ℕ) (hp : IsPerfect n) :
 - The conjecture is equivalent to super-exponential growth (proved from limit theory)
 
 **Remaining axioms (2):**
-- robin_inequality: Equivalent to the Riemann Hypothesis (Robin 1984), unprovable
+- robin_inequality: Robin (1984), conditional on RH (taken as a hypothesis); not proved here
 - average_sigma: Deep analytic number theory (Euler products), not in Mathlib
 
 **What remains open:**

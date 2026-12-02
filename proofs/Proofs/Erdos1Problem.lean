@@ -2,14 +2,14 @@
   Erdős Problem #1: Distinct Subset Sums
 
   Source: https://erdosproblems.com/1
-  Status: OPEN ($500 prize)
+  Status: reported DISPROVED in 2026 (listed "disproved (Lean)" in teorth/erdosproblems, read 30 Nov 2026; arXiv:2609.25050). Not proved or imported here.
 
   Statement:
   If A ⊆ {1,...,N} with |A| = n and all 2^n subset sums are distinct,
   must N ≥ c · 2^n for some absolute constant c > 0?
 
   The basic counting bound gives N ≥ (2^n - 1)/n. The full conjecture
-  (with constant c > 0 independent of n) is open.
+  (with constant c > 0 independent of n) was open when this file was written.
 
   Known bounds:
   - Lower: N ≥ √(2/π) · 2^n / √n (Dubroff-Fox-Xu 2021)
@@ -101,7 +101,7 @@ theorem erdos_1_lower_bound {A : Finset ℕ} {N : ℕ}
     such that any set with n elements and distinct subset sums has
     maximum element ≥ c · 2^n.
 
-    Status: OPEN. Best lower bound: N ≥ Ω(2^n / √n) (Dubroff-Fox-Xu 2021).
+    Status: reported false in 2026 (see header). Best lower bound: N ≥ Ω(2^n / √n) (Dubroff-Fox-Xu 2021).
     Best upper bound on minimum N: 0.22009 · 2^n (Conway-Guy 1968). -/
 def erdos_1_conjecture : Prop :=
   ∃ c : ℚ, c > 0 ∧ ∀ (A : Finset ℕ) (N : ℕ),
@@ -113,7 +113,7 @@ def erdos_1_conjecture : Prop :=
 /-
 ## Summary
 
-**Problem Status: OPEN ($500 prize)**
+**Problem Status: reported DISPROVED in 2026 (see header; not proved or imported here)**
 
 Erdős Problem #1 asks whether a set of n positive integers with
 distinct subset sums must have maximum element ≥ c · 2^n for some
