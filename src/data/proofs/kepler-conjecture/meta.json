@@ -30,17 +30,17 @@
     "originalContributions": [
       "Hexagonal packing density π/(2√3) with positivity proof",
       "Thue's theorem axiomatized (2D optimal packing)",
-      "FCC density π/(3√2) with positivity proof and numerical bounds",
+      "FCC density π/(3√2) with positivity proof; the numerical bounds 0.74 < δ < 0.75 are an axiom (fccDensity_approx)",
       "Kepler conjecture statement axiomatized with PackingDensity abstraction",
       "E₈ lattice density π⁴/384 with Viazovska's theorem axiomatized",
-      "Density comparison chain proved: 2D > 3D > 8D"
+      "Density comparison chain 2D > 3D > 8D stated: both inequalities (hexagonal_gt_fcc, fcc_gt_e8) are axioms, and density_decreases_with_dimension is their conjunction"
     ],
     "dateAdded": "2025-12-29",
     "hilbertNumber": 18,
     "proofRepoPath": "Proofs/KeplerConjecture.lean",
     "axiomCount": 10,
     "lineCount": 477,
-    "assumptions": "10 axioms: hexagonalDensity2D_lt_one, thues_theorem, fccDensity_lt_one, and 7 more. See Lean source for complete statements.",
+    "assumptions": "10 axioms: hexagonalDensity2D_lt_one, thues_theorem, fccDensity_lt_one, fcc_density_equivalence, fccDensity_approx, kepler_conjecture, gauss_lattice_theorem, viazovska_theorem_8d, hexagonal_gt_fcc, fcc_gt_e8. The six that are elementary real-number facts (the two < 1 bounds, the π/(3√2) = π√2/6 identity, the 0.74–0.75 enclosure and the two density comparisons) are axiomatized rather than proved. See Lean source for complete statements.",
     "mathlib_version": "4.31.0",
     "theoremCount": 6,
     "definitionCount": 13

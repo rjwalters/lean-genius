@@ -7,7 +7,7 @@ Formalize consequences of the Riemann Hypothesis, including bounds on the Merten
 
 ### Formal Statement
 $$
-\text{RH} \implies |M(x)| = O(\sqrt{x})
+\text{RH} \implies |M(x)| = O(x^{1/2+\varepsilon}) \text{ for every } \varepsilon > 0
 $$
 
 ## Classification
@@ -28,8 +28,8 @@ tags:
 
 ## Why This Matters
 
-1. **Famous** - RH is the most important open problem in mathematics
-2. **Conditional** - Explore what RH implies without proving RH
+1. **Famous** - RH was for 167 years the central open problem in analytic number theory (a Lean 4 formal proof was released on 20 November 2026; as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper)
+2. **Conditional** - Its consequences are worked out here as implications from RH; the external formal proof is not imported
 3. **Foundational** - Mertens function connects to prime distribution
 
 ## Related Gallery Proofs
