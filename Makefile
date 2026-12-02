@@ -6,7 +6,7 @@
 .PHONY: help clean clean-all clean-enhancers clean-research clean-loom clean-branches \
         status status-enhancers status-research status-aristotle \
         sync-research \
-        build test lint \
+        build test test-unit test-scripts lint \
         enhance research aristotle aristotle-loop \
         deploy deployer deployer-stop deployer-attach deployer-logs deployer-status \
         restart-all restart-research restart-deployer restart-aristotle restart-enhancers \
@@ -37,7 +37,9 @@ help:
 	@echo ""
 	@echo "Build:"
 	@echo "  make build            - Build the project (pnpm build)"
-	@echo "  make test             - Run tests"
+	@echo "  make test             - Run all tests (test-unit + test-scripts)"
+	@echo "  make test-unit        - Run the tsx unit tests (pnpm test:*)"
+	@echo "  make test-scripts     - Run scripts/tests/*.test.sh and the safe-subset python test"
 	@echo "  make lint             - Run linter"
 	@echo ""
 	@echo "Agents:"
@@ -163,8 +165,25 @@ sync-research:  ## Sync research tracking (JSON -> DB -> pool)
 build:
 	pnpm build
 
-test:
-	pnpm test:oq-slug && pnpm test:oq-group && pnpm test:research-state
+test: test-unit test-scripts
+
+test-unit:
+	pnpm test:oq-slug && pnpm test:oq-group && pnpm test:research-state && pnpm test:learn-data
+
+# Shell harnesses for the fleet/research scripts, plus the python test for
+# proofs/scripts/build-safe-subset.sh (it stubs `lake`; no Lean build runs).
+# Every test runs even if an earlier one fails; the target fails if any did.
+# Not wired: scripts/tests/gallery-scroll-restoration.cjs needs a running dev
+# server and a Playwright Chromium download, so it stays a manual check (#43766).
+test-scripts:
+	@fail=0; \
+	for t in scripts/tests/*.test.sh; do \
+		echo "== $$t"; \
+		bash "$$t" || { echo "FAILED: $$t"; fail=1; }; \
+	done; \
+	echo "== proofs/scripts/test_build_safe_subset.py"; \
+	python3 proofs/scripts/test_build_safe_subset.py || { echo "FAILED: proofs/scripts/test_build_safe_subset.py"; fail=1; }; \
+	exit $$fail
 
 lint:
 	pnpm lint
