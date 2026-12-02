@@ -22,7 +22,7 @@
     "erdosUrl": "https://erdosproblems.com/508",
     "erdosProblemStatus": "open",
     "dateAdded": "2025-01-01",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph",
@@ -32,7 +32,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Graph coloring and chromatic number definitions",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "EuclideanSpace",
@@ -131,7 +131,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Tactic"
     ],

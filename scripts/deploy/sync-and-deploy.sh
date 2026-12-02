@@ -959,7 +959,7 @@ build_website() {
            && [[ "$last_deployed_commit" != "$current_head" ]] \
            && git cat-file -e "${last_deployed_commit}^{commit}" 2>/dev/null; then
             if git diff --quiet "$last_deployed_commit" "$current_head" -- \
-                 src/ public/ proofs/Proofs/ \
+                 src/ public/ proofs/Proofs/ proofs/lean-toolchain \
                  scripts/annotations/ scripts/research/ scripts/lib/ \
                  package.json pnpm-lock.yaml tsconfig.json tsconfig.app.json tsconfig.node.json \
                  vite.config.ts 2>/dev/null; then

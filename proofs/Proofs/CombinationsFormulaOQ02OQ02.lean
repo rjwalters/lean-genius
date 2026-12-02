@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Nat.Factorial.Basic

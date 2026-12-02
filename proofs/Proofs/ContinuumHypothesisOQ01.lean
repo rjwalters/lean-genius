@@ -1,7 +1,7 @@
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.Order.SuccPred.Basic
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 import Proofs.ContinuumHypothesis
 
@@ -93,7 +93,7 @@ theorem aleph_one_le_continuum : ContinuumHypothesis.aleph_one ≤ ContinuumHypo
   have haleph1 : Cardinal.aleph 1 = Order.succ ℵ₀ := by
     have h01 : (1 : Ordinal) = Order.succ (0 : Ordinal) := by
       rw [Order.succ_eq_add_one, zero_add]
-    rw [h01, Cardinal.aleph_succ, Cardinal.aleph_zero]
+    rw [h01, Order.succ_eq_add_one, ← Cardinal.succ_aleph, Cardinal.aleph_zero]
   -- Step 2: ℵ₀ < 2 ^ ℵ₀  (Cantor's theorem)
   -- Step 3: succ ℵ₀ ≤ 2 ^ ℵ₀  (by succ_le_of_lt)
   rw [haleph1]
@@ -122,7 +122,7 @@ theorem not_CH_implies_aleph_two_le_continuum (h : ¬CH) :
   have haleph2 : Cardinal.aleph 2 = Order.succ (Cardinal.aleph 1) := by
     have h12 : (2 : Ordinal) = Order.succ (1 : Ordinal) := by
       rw [Order.succ_eq_add_one]; norm_num
-    rw [h12, Cardinal.aleph_succ]
+    rw [h12, Order.succ_eq_add_one, ← Cardinal.succ_aleph]
   rw [haleph2]
   exact Order.succ_le_of_lt hlt
 

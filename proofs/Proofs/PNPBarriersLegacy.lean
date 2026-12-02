@@ -1,8 +1,8 @@
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Set.Card
-import Mathlib.Computability.TMComputable
+import Mathlib.Computability.TuringMachine.Computable
 
 /-
 DEPRECATED: This file uses an unsound computation model.
@@ -5801,8 +5801,7 @@ theorem natToBits_injective : Function.Injective natToBits := by
   omega
 
 /-- Natural number encoding for Mathlib TM2 -/
-def natEncoding : Computability.Encoding Nat where
-  Γ := Bit
+def natEncoding : Computability.Encoding Nat Bit where
   encode := natToBits
   decode := some ∘ bitsToNat
   decode_encode := by
@@ -5811,9 +5810,7 @@ def natEncoding : Computability.Encoding Nat where
     rw [bitsToNat_natToBits]
 
 /-- Finite encoding of natural numbers -/
-def natFinEncoding : Computability.FinEncoding Nat where
-  toEncoding := natEncoding
-  ΓFin := show Fintype Bit from inferInstance
+abbrev natFinEncoding := natEncoding
 
 /-- Boolean alphabet (true/false markers) -/
 inductive BoolMarker : Type where
@@ -5826,8 +5823,7 @@ instance : Fintype BoolMarker where
   complete := by intro x; cases x <;> simp
 
 /-- Boolean encoding for Mathlib TM2 -/
-def boolEncoding : Computability.Encoding Bool where
-  Γ := BoolMarker
+def boolEncoding : Computability.Encoding Bool BoolMarker where
   encode := fun b => [if b then BoolMarker.tt else BoolMarker.ff]
   decode := fun l => match l with
     | [BoolMarker.tt] => some true
@@ -5836,9 +5832,7 @@ def boolEncoding : Computability.Encoding Bool where
   decode_encode := by intro b; cases b <;> rfl
 
 /-- Finite encoding of booleans -/
-def boolFinEncoding : Computability.FinEncoding Bool where
-  toEncoding := boolEncoding
-  ΓFin := show Fintype BoolMarker from inferInstance
+abbrev boolFinEncoding := boolEncoding
 
 -- ============================================================
 -- Mathlib-based Complexity Class Definitions
@@ -5850,8 +5844,8 @@ def boolFinEncoding : Computability.FinEncoding Bool where
     This uses Mathlib's concrete TM2 model: a finite-state machine with multiple
     stacks, where each step executes a push/pop/peek/branch operation. -/
 def MathLibInP (problem : Nat → Bool) : Prop :=
-  ∃ (ea : Computability.FinEncoding Nat)
-    (eb : Computability.FinEncoding Bool),
+  ∃ (A B : Type) (_ : Fintype A) (_ : Fintype B)
+    (ea : Computability.Encoding Nat A) (eb : Computability.Encoding Bool B),
     Nonempty (Turing.TM2ComputableInPolyTime ea.encode eb.encode problem)
 
 /-- MathLib P: the class of all problems computable in polynomial time
@@ -5872,8 +5866,8 @@ def MathLibInNP (problem : Nat → Bool) : Prop :=
   ∃ (poly : Polynomial)  -- Our Polynomial (degree, coeff)
     (verifier : Nat → Nat → Bool),
     -- Verifier is polynomial-time computable
-    (∃ (ea : Computability.FinEncoding (Nat × Nat))
-       (eb : Computability.FinEncoding Bool),
+    (∃ (A B : Type) (_ : Fintype A) (_ : Fintype B)
+       (ea : Computability.Encoding (Nat × Nat) A) (eb : Computability.Encoding Bool B),
        Nonempty (Turing.TM2ComputableInPolyTime ea.encode eb.encode (Function.uncurry verifier))) ∧
     -- Completeness: if x is in the language, some witness works
     (∀ x : Nat, problem x = true →

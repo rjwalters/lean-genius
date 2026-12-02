@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Data.Nat.Choose.Sum
@@ -75,12 +75,10 @@ theorem choose_2n_succ (n : ℕ) :
   · simp
   · -- Apply absorption identity: (m+1) * C(m,k) = C(m+1,k+1) * (k+1)
     -- With m = 2n+1, k = n+1: (2n+2) * C(2n+1, n+1) = C(2n+2, n+2) * (n+2)
-    have h1 := Nat.succ_mul_choose_eq (2 * n + 1) (n + 1)
-    simp only [Nat.succ_eq_add_one] at h1
+    have h1 := Nat.add_one_mul_choose_eq (2 * n + 1) (n + 1)
     -- h1: (2*n+2) * C(2*n+1, n+1) = C(2*n+2, n+2) * (n+2)
     -- With m = 2n+1, k = n: (2n+2) * C(2n+1, n) = C(2n+2, n+1) * (n+1)
-    have h2 := Nat.succ_mul_choose_eq (2 * n + 1) n
-    simp only [Nat.succ_eq_add_one] at h2
+    have h2 := Nat.add_one_mul_choose_eq (2 * n + 1) n
     -- h2: (2*n+2) * C(2*n+1, n) = C(2*n+2, n+1) * (n+1)
     -- Symmetry: C(2n+1, n+1) = C(2n+1, n)
     have hsym : Nat.choose (2 * n + 1) (n + 1) = Nat.choose (2 * n + 1) n :=

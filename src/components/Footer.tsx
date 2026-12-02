@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import toolchain from '../../proofs/lean-toolchain?raw'
 import { Github } from '@/components/icons/Github'
 
 // Format ISO date to readable format in Pacific time
@@ -20,6 +21,7 @@ function formatBuildTime(isoString: string): string {
 }
 
 export function Footer() {
+  const leanVersion = toolchain.trim().replace('leanprover/lean4:v', '')
   const commitHash = __COMMIT_HASH__
   const buildTime = __BUILD_TIME__
   const hasCommitLink = commitHash.length > 0 && commitHash !== 'unknown'
@@ -28,14 +30,14 @@ export function Footer() {
     <footer className="border-t border-border">
       <div className="max-w-6xl mx-auto px-6 py-8 text-center text-sm text-muted-foreground">
         <p>
-          Proofs are formalized in{' '}
+          The proof project uses{' '}
           <a
-            href="https://lean-lang.org/"
+            href={`https://github.com/leanprover/lean4/releases/tag/v${leanVersion}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-annotation hover:underline"
           >
-            Lean 4
+            Lean {leanVersion}
           </a>{' '}
           with{' '}
           <a

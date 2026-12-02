@@ -1,7 +1,7 @@
 import Mathlib.FieldTheory.Separable
-import Mathlib.Algebra.Polynomial.Factors
 import Mathlib.Tactic
 import Proofs.FactorRemainderTheoremOQ01OQ02
+
 
 /-
 # Factor–remainder theorem OQ-01-OQ-02-OQ-01: separability is "no repeated linear factor"

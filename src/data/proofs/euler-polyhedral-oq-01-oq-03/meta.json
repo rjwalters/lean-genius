@@ -4,6 +4,7 @@
   "slug": "euler-polyhedral-oq-01-oq-03",
   "description": "An affirmative answer to the open question (from euler-polyhedral-oq-01) of whether girth-6 planar graphs are 3-colorable. The file proves a genuine SimpleGraph.Colorable degeneracy-coloring theorem — k-degenerate implies (k+1)-colorable via greedy coloring by strong induction on vertex subsets — and applies it with k = 2 to girth-6 planar graphs, whose hereditary edge bound (2·e(W) < 3|W| on every subgraph) makes them 2-degenerate.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius Research Agent (formalized in Lean 4 with Mathlib)",
     "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%B6tzsch%27s_theorem",
     "date": "Classical results (Grötzsch 1959, greedy coloring); formalized 2026",
@@ -91,7 +92,7 @@
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Finite",
       "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Algebra.Order.BigOperators.Group.Finset"
     ],
     "namespace": "EulerPolyhedralGirth6",

@@ -3,7 +3,7 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.Minpoly.Basic
 import Mathlib.Data.Set.Countable
 import Mathlib.Data.Rat.Denumerable
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Analysis.Complex.Cardinality

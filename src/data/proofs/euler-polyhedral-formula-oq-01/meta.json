@@ -27,7 +27,7 @@
       {
         "theorem": "SimpleGraph.Colorable",
         "description": "Graph colorability predicate",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.Connected",
@@ -52,7 +52,7 @@
     "axiomCount": 0,
     "lineCount": 903,
     "assumptions": "Fully verified. 0 axioms, 0 sorries.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 60,
     "definitionCount": 14
   },
@@ -242,7 +242,7 @@
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Finite",
       "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
       "Mathlib.Data.Fintype.Basic",
       "Mathlib.Data.Int.Basic",

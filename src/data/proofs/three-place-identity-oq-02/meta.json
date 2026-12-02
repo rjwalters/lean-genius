@@ -4,6 +4,7 @@
   "slug": "three-place-identity-oq-02",
   "description": "Formalizes Etter's Stereo Equality Theorem: two equivalence relations suffice to encode three-place relative identity. Proves the forward and reverse constructions, round-trip properties, and shows why a single equivalence relation is insufficient. 0 sorries, 0 axioms.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "status": "verified",
     "tags": [
       "foundations",
@@ -104,7 +105,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Tactic.Tauto",
-      "Mathlib.Logic.Basic"
+      "Mathlib.Basic.Logic.Basic"
     ],
     "namespace": "StereoEquality",
     "lineCount": 175,

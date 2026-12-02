@@ -55,6 +55,8 @@ The Sturm → root-count half is then **validated axiom-free** on linear polynom
 import Proofs.DescartesRuleOfSigns
 import Proofs.DescartesRuleOfSignsOQ02OQ01OQ02
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace DescartesRuleOfSignsOQ01OQ03
 
 open Polynomial
@@ -1038,7 +1040,7 @@ theorem signChangesInCoeffs_reverse_smul {c : ℝ} (hc : c ≠ 0) {p : ℝ[X]}
     DescartesRuleOfSigns.signChangesInCoeffs (reverse (c • p))
       = DescartesRuleOfSigns.signChangesInCoeffs p := by
   have h0' : (c • p).coeff 0 ≠ 0 := by
-    rw [coeff_smul, smul_eq_mul]; exact mul_ne_zero hc h0
+    rw [Polynomial.coeff_smul, smul_eq_mul]; exact mul_ne_zero hc h0
   rw [signChangesInCoeffs_reverse h0', signChangesInCoeffs_smul hc]
 
 /-- **Invariance under a pointwise-positive weight.**  Multiplying a sequence entrywise by
@@ -1290,7 +1292,7 @@ theorem countSignChanges_alternate_add {n : ℕ} {f : Fin n → ℝ} (hnz : ∀ 
       rcases lt_or_gt_of_ne hfij with h | h
       · exact absurd h hopp
       · linarith
-  rw [hF, hG, Finset.filter_card_add_filter_neg_card_eq_card, hAdj, card_adjacent]
+  rw [hF, hG, Finset.card_filter_add_card_filter_not, hAdj, card_adjacent]
 
 /-- **Reflection complementarity (polynomial form) — Descartes for positive *and*
 negative roots.**  If every coefficient `p.coeff 0, …, p.coeff (deg p)` is nonzero
@@ -1426,7 +1428,7 @@ theorem signChangesInCoeffs_monomial (c : ℝ) (k : ℕ) :
         t.val = 0 := by
       intro t ht
       unfold DescartesRuleOfSigns.coeffSequence at ht
-      rw [coeff_monomial] at ht
+      rw [coeff_monomial, Finsupp.single_apply] at ht
       have h2 := t.isLt
       split_ifs at ht with hcond
       · omega

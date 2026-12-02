@@ -2,7 +2,7 @@ import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Cofinality
 import Mathlib.SetTheory.Cardinal.Aleph
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 
 /-
@@ -32,7 +32,7 @@ Mathlib. This entry **eliminates them**, giving a fully machine-checked,
 
 The engine is König's theorem for cardinals, `Σᵢ κᵢ < Πᵢ λᵢ` whenever
 `κᵢ < λᵢ`, packaged in Mathlib as
-`Cardinal.lt_cof_power : ℵ₀ ≤ a → 1 < b → a < (b ^ a).ord.cof`.
+`Cardinal.lt_cof_ord_power : ℵ₀ ≤ a → 1 < b → a < (b ^ a).ord.cof`.
 
 We prove:
 
@@ -57,7 +57,7 @@ singular alephs are forbidden — a fact, not an assumption.
 ## References
 - König (1905): `Σ κᵢ < Π λᵢ` (König's inequality for cardinals)
 - Jech, *Set Theory* (2003), Theorem 3.11 (König) and Corollary 5.13 (cf 2^κ > κ)
-- Mathlib: `Cardinal.lt_cof_power`, `Ordinal.cof_omega`, `Ordinal.cof_omega0`
+- Mathlib: `Cardinal.lt_cof_ord_power`, `Ordinal.cof_omega`, `Ordinal.cof_omega0`
 -/
 
 set_option linter.unusedVariables false
@@ -84,7 +84,7 @@ PART I: KÖNIG'S COFINALITY BOUND (replaces `konig_cofinality_bound`)
     `2 ^ κ` is never a sum of `κ`-many smaller cardinals. -/
 theorem konig_cofinality_general {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
     κ < ((2 : Cardinal.{0}) ^ κ).ord.cof :=
-  Cardinal.lt_cof_power hκ one_lt_two
+  Cardinal.lt_cof_ord_power hκ one_lt_two
 
 /-- **The parent's first axiom, now a theorem.** The cofinality of the
     continuum exceeds `ℵ₀`: `ℵ₀ < cf(2^ℵ₀)`. -/

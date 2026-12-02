@@ -3,8 +3,8 @@
 Tracking issue: [#43638](https://github.com/rjwalters/lean-genius/issues/43638).
 Porting epic: [#37507](https://github.com/rjwalters/lean-genius/issues/37507).
 Upstream: <https://github.com/openai/cdc-lean> (`CDCLean/`, Lean `v4.31.0`,
-Mathlib `9a9483a92959bc92bd6a60176dd1fe597298c1f8` — the same pin this
-repository uses).
+Mathlib `9a9483a92959bc92bd6a60176dd1fe597298c1f8` — the pin used when this
+port was imported).
 
 This file is the standing record for the one legal question the port leaves
 open: `openai/cdc-lean` has no license, and part of the port vendors upstream

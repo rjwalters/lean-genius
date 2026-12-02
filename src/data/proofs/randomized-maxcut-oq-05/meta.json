@@ -4,6 +4,7 @@
   "slug": "randomized-maxcut-oq-05",
   "description": "Characterizes exactly when the universal bound maxCut(G) ≤ |E(G)| is attained: the maximum cut equals the whole edge set if and only if G is bipartite (Bool-colorable). As a corollary, the max cut of the complete bipartite graph K_{m,n} is |E| = m·n. Reuses the Cut / maxCutValue framework of the base randomized-maxcut entry.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Classical (folklore); formalized in Lean 4",
     "date": "2026",
     "status": "verified",
@@ -124,7 +125,7 @@
   "leanFile": {
     "imports": [
       "Proofs.RandomizedMaxCut",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.DegreeSum"
     ],
     "namespace": "RandomizedMaxCutOQ05",

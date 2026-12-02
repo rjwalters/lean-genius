@@ -52,10 +52,10 @@ References:
 -/
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Paths
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Combinatorics.SimpleGraph.Circulant
-import Mathlib.Combinatorics.SimpleGraph.ConcreteColorings
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions
 import Mathlib.Combinatorics.SimpleGraph.Matching
 import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 import Mathlib.Combinatorics.SimpleGraph.Girth
@@ -729,7 +729,7 @@ theorem cycleGraph_cycle_length_eq {N : ℕ} (hN : 3 ≤ N) {v : Fin N}
     have hnodup : p.support.tail.Nodup := hp.support_nodup
     have hmem : a ∈ p.support.tail := by
       have ha : a ∈ p.support := hspan a
-      rw [Walk.support_eq_cons] at ha
+      rw [← p.cons_tail_support] at ha
       rcases List.mem_cons.mp ha with h | h
       · subst h
         rw [← Walk.support_tail_of_not_nil p hp.not_nil]

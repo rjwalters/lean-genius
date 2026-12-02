@@ -51,7 +51,7 @@ References
 - Folklore: a graph is coverable by `k` bipartite graphs iff `χ(G) ≤ 2^k`.
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Logic.Equiv.Defs

@@ -7,7 +7,7 @@ import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Analysis.Real.Pi.Irrational
 import Mathlib.Tactic
 import Proofs.eTranscendental

@@ -22,7 +22,7 @@
     "erdosNumber": 800,
     "erdosUrl": "https://erdosproblems.com/800",
     "erdosProblemStatus": "solved",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "dateAdded": "2026-01-19",
     "mathlibDependencies": [
       {
@@ -149,7 +149,7 @@
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Subgraph",
       "Mathlib.Combinatorics.SimpleGraph.Clique",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Fintype.Basic",
       "Mathlib.Data.Real.Basic"
     ],

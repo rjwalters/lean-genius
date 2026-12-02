@@ -25,7 +25,7 @@ produce them are listed so they can be re-run.
 
 - Site: [leangenius.org](https://leangenius.org), with a starting page for
   newcomers at [/learn](https://leangenius.org/learn).
-- Lean toolchain: 4.31.0 (`proofs/lean-toolchain`), with Mathlib.
+- Lean toolchain: 4.36.0 (`proofs/lean-toolchain`), with Mathlib.
 - Lean builds go through `./proofs/scripts/docker-build.sh`; direct
   `lake build` is not safe on this project (see CLAUDE.md).
 - Checks on gallery data run as part of `pnpm build`. A CI workflow

@@ -4,6 +4,7 @@
   "slug": "ptolemys-complex-proof",
   "description": "The algebraic identity (z₁-z₃)(z₂-z₄) = (z₁-z₂)(z₃-z₄) + (z₂-z₃)(z₁-z₄) yields Ptolemy's inequality via the triangle inequality in ℂ",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Formalized in Lean 4 with Mathlib",
     "sourceUrl": "https://en.wikipedia.org/wiki/Ptolemy%27s_theorem#Proof_using_complex_numbers",
     "date": "2026-03-30",

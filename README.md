@@ -62,7 +62,7 @@ Counts as of 2026-12-01, rounded down; [ROADMAP.md](ROADMAP.md) lists the comman
 - Drizzle ORM
 
 **Proofs**
-- Lean 4.31.0
+- Lean 4.36.0
 - Mathlib
 
 ## Getting Started

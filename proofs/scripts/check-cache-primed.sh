@@ -27,10 +27,7 @@
 #
 set -euo pipefail
 
-# Must match docker-build.sh
-IMAGE="lean4-arm64:v4.31.0"
-CACHE_VOLUME="lean-mathlib-cache"
-PACKAGES_VOLUME="lean-mathlib-packages"
+source "$(dirname "${BASH_SOURCE[0]}")/docker-config.sh"
 
 FAST=false
 QUIET=false

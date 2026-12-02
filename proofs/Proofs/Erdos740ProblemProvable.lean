@@ -26,7 +26,7 @@ References:
 
 import Mathlib.Data.Nat.Basic
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Data.Set.Basic
 import Mathlib.Data.ZMod.Basic

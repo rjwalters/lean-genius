@@ -5,7 +5,7 @@ defaultTargets = ["Proofs"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "9a9483a92959bc92bd6a60176dd1fe597298c1f8"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Proofs"

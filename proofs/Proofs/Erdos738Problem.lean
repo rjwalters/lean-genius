@@ -26,12 +26,12 @@ are genuinely weaker than the full conjecture.
 
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic
 
-open SimpleGraph
+open SimpleGraph hiding pathGraph
 
 /- ## Core Definitions -/
 

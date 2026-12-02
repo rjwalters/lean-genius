@@ -4,6 +4,7 @@
   "slug": "cube-root-2-irrational",
   "description": "Proves that the cube root of 2 is irrational using Mathlib's irrational_nrt_of_notint_nrt. The proof establishes that 2 is not a perfect cube (1³ = 1 < 2 < 8 = 2³, so no integer satisfies n³ = 2), hence cbrt2 = 2^(1/3) is not an integer, hence irrational. Also provides the alternative form irrational_two_pow_one_third. 5 theorems, 1 definition, 0 axioms.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius",
     "date": "2025-12-30",
     "status": "verified",

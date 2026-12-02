@@ -22,7 +22,7 @@
     "badge": "mathlib",
     "sorries": 0,
     "dateAdded": "2026-07-08",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.Walk.IsCycle.three_le_length",
@@ -32,7 +32,7 @@
       {
         "theorem": "SimpleGraph.Walk.length_cons",
         "description": "Length of a cons walk: (cons h p).length = p.length + 1 — the induction step of the parity engine.",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Counting"
       },
       {
         "theorem": "Nat.even_add_one",

@@ -24,7 +24,7 @@
     "erdosNumber": 753,
     "erdosUrl": "https://erdosproblems.com/753",
     "erdosProblemStatus": "disproved",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "relatedProblems": [],
     "mathlibDependencies": [
       {
@@ -35,7 +35,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Graph coloring and chromatic number",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "Real.log",
@@ -171,7 +171,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Data.Real.Basic",
       "Mathlib.Analysis.SpecialFunctions.Log.Basic"

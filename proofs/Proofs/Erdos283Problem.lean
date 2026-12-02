@@ -26,7 +26,7 @@ References:
 
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.Rat.Defs
 import Mathlib.Order.Filter.AtTopBot.Basic

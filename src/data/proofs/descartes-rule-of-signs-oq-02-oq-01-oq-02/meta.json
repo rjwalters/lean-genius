@@ -4,6 +4,7 @@
   "slug": "descartes-rule-of-signs-oq-02-oq-01-oq-02",
   "description": "Sturm's theorem (1829) provides the EXACT number of distinct real roots of a squarefree polynomial in any interval via sign-change counting in the Sturm sequence. This upgrades Budan's upper bound (OQ-02) to an equality: #{roots in (a,b]} = σ_p(a) - σ_p(b), where the Sturm sequence is constructed via polynomial GCD.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Jacques Charles François Sturm (1829), Lean Genius formalization",
     "date": "1829",
     "status": "axiomatized",

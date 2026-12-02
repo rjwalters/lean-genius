@@ -202,7 +202,7 @@ export function SubmitPage() {
                 'bg-background text-foreground resize-y',
                 'focus:outline-none focus:ring-2 focus:ring-annotation'
               )}
-              placeholder={`import Mathlib.Data.Real.Irrational
+              placeholder={`import Mathlib.NumberTheory.Real.Irrational
 
 theorem sqrt3_irrational : Irrational (Real.sqrt 3) := by
   ...`}

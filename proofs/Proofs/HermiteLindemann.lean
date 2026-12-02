@@ -213,35 +213,16 @@ If π algebraic → iπ algebraic (product) → exp(iπ) transcendental.
 But exp(iπ) = -1 is algebraic. Contradiction! -/
 theorem pi_transcendental :
     Transcendental ℤ (Real.pi : ℂ) := by
-  intro halg
-  -- i is algebraic over ℚ (root of X² + 1)
-  have hI_ne : (X ^ 2 + 1 : ℚ[X]) ≠ 0 := by
-    intro h
-    have h2 : Polynomial.eval (0 : ℚ) (X ^ 2 + 1) = 1 := by simp
-    rw [h] at h2
-    simp at h2
-  have hi : IsAlgebraic ℚ (Complex.I : ℂ) :=
-    ⟨X ^ 2 + 1, hI_ne, by simp [Polynomial.aeval_def]⟩
-  -- π is algebraic over ℚ (from our assumption via ℤ↔ℚ)
-  have hpi_q : IsAlgebraic ℚ (↑Real.pi : ℂ) :=
-    (IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mp halg
-  -- Product iπ is algebraic over ℚ
-  have hipi_q : IsAlgebraic ℚ (↑Real.pi * Complex.I : ℂ) := hpi_q.mul hi
-  -- πi ≠ 0
-  have hipi_ne : ↑Real.pi * Complex.I ≠ 0 :=
-    mul_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero) Complex.I_ne_zero
-  -- By Hermite-Lindemann: exp(πi) is transcendental over ℤ
-  have hexp := hermite_lindemann (↑Real.pi * Complex.I) hipi_ne hipi_q
-  -- But exp(πi) = -1 by Euler's identity
-  have h_euler : Complex.exp (↑Real.pi * Complex.I) = -1 := by
-    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
-        Real.cos_pi, Real.sin_pi]
-    push_cast
-    ring
-  rw [h_euler] at hexp
-  exact hexp (show IsAlgebraic ℤ ((-1 : ℂ)) by
-    rw [show ((-1 : ℂ)) = ((-1 : ℤ) : ℂ) by push_cast; ring]
-    exact isAlgebraic_int (-1))
+  have obstruction (z : ℂ) (hz : z ≠ 0) (he : Complex.exp (z * Complex.I) = -1) :
+      Transcendental ℤ z := by
+    intro halg
+    have hz_alg := (IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mp halg
+    have hI_alg := (Complex.isIntegral_I ℚ).isAlgebraic
+    have ht := hermite_lindemann (z * Complex.I) (mul_ne_zero hz Complex.I_ne_zero)
+      (hz_alg.mul hI_alg)
+    rw [he] at ht
+    exact ht (isAlgebraic_one.neg : IsAlgebraic ℤ (-(1 : ℂ)))
+  exact obstruction _ (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero) Complex.exp_pi_mul_I
 
 /-- **Corollary 2b: π is transcendental in ℝ**
 

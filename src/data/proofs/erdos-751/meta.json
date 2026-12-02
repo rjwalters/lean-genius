@@ -23,7 +23,7 @@
     "erdosUrl": "https://erdosproblems.com/751",
     "erdosProblemStatus": "disproved",
     "dateAdded": "2026-01-18",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.Basic",
@@ -144,7 +144,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting",
+      "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
       "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.Girth",
       "Mathlib.Data.Finset.Basic",

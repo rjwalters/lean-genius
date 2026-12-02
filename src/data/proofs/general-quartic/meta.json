@@ -51,7 +51,7 @@
       "Completing the square and factorization techniques"
     ],
     "assumptions": "0 axioms, 0 sorries — the entry is fully machine-checked. All results, including the previously-axiomatized `quartic_has_four_roots`, `biquadratic_forward`, and `biquadratic_backward`, are now proved: the monic degree-4 quartic splits over ℂ via Mathlib's FTA infrastructure (`IsAlgClosed.splits`, `splits_iff_card_roots`, `Multiset.card_eq_three`, `mem_roots`), and the biquadratic cases follow from the complex quadratic formula (`Complex.cpow_nat_inv_pow`, `linear_combination`). `#print axioms` on the main theorems reports only `[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no `Lean.ofReduceBool`). The Ferrari factorization / root-verification lemmas (`ferrari_factorization`, `ferrari_roots_verify_ne`) carry an `α ≠ 0` (equivalently `2m + p ≠ 0`) non-degeneracy hypothesis, threaded from every call site — this replaced the earlier `*_forward/backward` and `ferrari_roots_verify` axioms, which were latently unsound at `α = 0`. Docker build verified (3058 jobs, success).",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 30,
     "definitionCount": 6
   },
@@ -205,7 +205,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Algebra.Polynomial.Basic",
-      "Mathlib.Algebra.Polynomial.Degree.Definitions",
+      "Mathlib.Algebra.Polynomial.Degree.Defs",
       "Mathlib.Algebra.Polynomial.FieldDivision",
       "Mathlib.Analysis.Complex.Polynomial.Basic",
       "Mathlib.Data.Complex.Basic",

@@ -24,7 +24,7 @@
   - Parent: ballot-problem-oq-03-oq-01 (lattice path LGV lemma)
 -/
 
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Nat.Choose.Central
 import Mathlib.Tactic

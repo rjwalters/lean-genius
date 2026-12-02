@@ -1,5 +1,5 @@
 import Mathlib.Data.Setoid.Basic
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Combinatorics.Enumerative.DyckWord
 import Mathlib.Tactic
 

@@ -24,7 +24,7 @@
     "erdosNumber": 1091,
     "erdosUrl": "https://erdosproblems.com/1091",
     "erdosProblemStatus": "solved",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph",
@@ -34,7 +34,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Proper graph colorings for chromatic number",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.IsClique",

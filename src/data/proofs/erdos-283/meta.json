@@ -23,7 +23,7 @@
     "erdosUrl": "https://erdosproblems.com/283",
     "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-18",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Polynomial",
@@ -154,7 +154,7 @@
     "imports": [
       "Mathlib.Algebra.Polynomial.Basic",
       "Mathlib.Algebra.Polynomial.Eval.Defs",
-      "Mathlib.Algebra.Polynomial.Degree.Definitions",
+      "Mathlib.Algebra.Polynomial.Degree.Defs",
       "Mathlib.Data.Int.Basic",
       "Mathlib.Data.Rat.Defs",
       "Mathlib.Order.Filter.AtTopBot.Basic",

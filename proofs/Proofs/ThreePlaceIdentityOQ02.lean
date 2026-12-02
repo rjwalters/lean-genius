@@ -1,5 +1,5 @@
 import Mathlib.Tactic.Tauto
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 
 /-
 # Etter's Stereo Equality Theorem

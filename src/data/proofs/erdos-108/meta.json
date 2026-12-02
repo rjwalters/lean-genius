@@ -22,12 +22,12 @@
     "erdosUrl": "https://erdosproblems.com/108",
     "erdosProblemStatus": "disproved",
     "dateAdded": "2026-01-14",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.chromaticNumber",
         "description": "The chromatic number of a graph",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.girth",
@@ -218,7 +218,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.Subgraph",
       "Mathlib.Combinatorics.SimpleGraph.Girth",
       "Mathlib.Data.Nat.Basic"

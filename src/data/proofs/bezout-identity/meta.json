@@ -89,7 +89,7 @@
       }
     ],
     "assumptions": "None propagating. Every named theorem, lemma, and definition in this entry is 0-sorry and axiom-free, depending only on the standard foundational axioms `propext` / `Classical.choice` / `Quot.sound` (which are not counted). All `native_decide` numerical spot-checks sit inside anonymous `example` blocks, which produce no reusable declaration, so their `Lean.ofReduceBool` footprint does not attach to any named theorem or definition. There are no literal `axiom` declarations and no structure-encoded assumptions, so meta.axiomCount is 0.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 8,
     "definitionCount": 0
   },

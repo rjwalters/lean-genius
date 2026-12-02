@@ -24,7 +24,7 @@
     "erdosUrl": "https://erdosproblems.com/645",
     "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-16",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Bool",
@@ -39,7 +39,7 @@
       {
         "theorem": "Fin",
         "description": "Finite types for indexing AP terms",
-        "module": "Mathlib.Logic.Basic"
+        "module": "Mathlib.Basic.Logic.Basic"
       }
     ],
     "originalContributions": [
@@ -156,7 +156,7 @@
     "imports": [
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Data.Bool.Basic",
-      "Mathlib.Logic.Basic",
+      "Mathlib.Basic.Logic.Basic",
       "Mathlib.Tactic.Common"
     ],
     "opens": [

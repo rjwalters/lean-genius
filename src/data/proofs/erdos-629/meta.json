@@ -24,7 +24,7 @@
     "axiomCount": 0,
     "lineCount": 923,
     "assumptions": "7 sorry(s). No axioms.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 37,
     "definitionCount": 14,
     "additionalFiles": [
@@ -143,7 +143,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Finset.Basic",
       "Mathlib.Data.Fintype.Basic",
       "Mathlib.Analysis.SpecialFunctions.Log.Basic",

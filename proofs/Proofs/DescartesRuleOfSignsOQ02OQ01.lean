@@ -34,7 +34,7 @@ Source: Extension of Descartes Rule OQ-02
 -/
 
 import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.Real.Basic

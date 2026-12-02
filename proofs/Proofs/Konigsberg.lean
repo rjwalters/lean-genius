@@ -61,6 +61,7 @@ Why use bridge vertices? This creates a simple graph (no multi-edges) while
 faithfully representing the multiple bridges between landmasses.
 -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Vertices of the Königsberg graph: 4 landmasses and 7 bridges -/
 inductive Verts : Type
   | V1  -- North bank (Altstadt-Löbenicht)
@@ -75,7 +76,6 @@ inductive Verts : Type
   | B6  -- Bridge 6: V2 to V4
   | B7  -- Bridge 7: V3 to V4
   deriving DecidableEq, Fintype
-
 open Verts
 
 /-!
@@ -109,7 +109,7 @@ symmetric and irreflexive (no self-loops).
 def graph : SimpleGraph Verts where
   Adj v w := adj v w
   symm := by constructor; dsimp [Symmetric, adj]; decide
-  loopless := by constructor; dsimp [Irreflexive, adj]; decide
+  loopless := ⟨by decide⟩
 
 instance : DecidableRel graph.Adj := fun a b => inferInstanceAs <| Decidable (adj a b)
 

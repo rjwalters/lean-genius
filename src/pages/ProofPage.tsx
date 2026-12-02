@@ -211,6 +211,7 @@ export function ProofPage() {
               actively attempting
             </span>
           )}
+          {proof.meta.mathlib_version && <span>Mathlib {proof.meta.mathlib_version}</span>}
           <span>{annotations.length} annotations</span>
         </div>
 

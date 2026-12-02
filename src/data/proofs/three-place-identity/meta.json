@@ -37,7 +37,7 @@
     "axiomCount": 0,
     "lineCount": 426,
     "assumptions": "None. Fully verified with 0 axioms and 0 sorries.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 10,
     "definitionCount": 13
   },
@@ -201,7 +201,7 @@
     "imports": [
       "Mathlib.Tactic.Tauto",
       "Mathlib.Tactic.Push",
-      "Mathlib.Logic.Basic"
+      "Mathlib.Basic.Logic.Basic"
     ],
     "opens": [],
     "namespace": "ThreePlaceIdentity",

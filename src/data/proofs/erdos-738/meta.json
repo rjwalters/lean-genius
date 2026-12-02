@@ -29,7 +29,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Proper graph coloring type",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.Adj",
@@ -60,7 +60,7 @@
       "Induced subgraph embeddings",
       "Finite tree definitions (paths, stars, caterpillars)"
     ],
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 14,
     "definitionCount": 11
   },
@@ -157,7 +157,7 @@
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Clique",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.Acyclic",
       "Mathlib.Data.Fintype.Basic",
       "Mathlib.Tactic"

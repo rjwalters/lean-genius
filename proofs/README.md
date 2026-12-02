@@ -37,8 +37,10 @@ Lean 4 mathematical proofs with Mathlib, integrated into the LeanGenius monorepo
 
 | Component | Version |
 |-----------|---------|
-| Lean | 4.31.0 (authoritative: `proofs/lean-toolchain`) |
-| Mathlib | `9a9483a929` (authoritative: `proofs/lakefile.toml`) |
+| Lean | 4.36.0 (authoritative: `proofs/lean-toolchain`) |
+| Mathlib | `v4.36.0` (authoritative: `proofs/lakefile.toml`) |
+
+Gallery entries record the Mathlib release used for that entry in `meta.mathlib_version`. The 4.36.0 migration checked the Learn-page proofs, the core proofs above, and the modules and gallery companions covered by the port. For an entry still recording 4.31.0, the [last project revision on that toolchain](https://github.com/rjwalters/lean-genius/tree/1ea032c306b7/proofs) includes the matching source and dependency lock.
 
 ## Setup
 
@@ -52,14 +54,11 @@ Lean 4 mathematical proofs with Mathlib, integrated into the LeanGenius monorepo
 ### Build
 
 ```bash
-cd proofs
-./scripts/setup.sh
+./proofs/scripts/prime-cache.sh
+./proofs/scripts/docker-build.sh Proofs.Sqrt2Irrational
 ```
 
-This will:
-- Download Mathlib dependencies
-- Download prebuilt Mathlib cache
-- Build all proofs
+Run these commands from the repository root. The first downloads the pinned toolchain and Mathlib cache. The second builds the selected proof inside Docker.
 
 ## Adding New Proofs
 
@@ -104,7 +103,7 @@ Output is saved as `<filename>.leanInk` JSON files.
 proofs/
 ├── lakefile.toml        # Lake configuration
 ├── lake-manifest.json   # Lake dependency lockfile
-├── lean-toolchain       # Lean 4.31.0
+├── lean-toolchain       # Lean 4.36.0
 ├── Dockerfile           # Memory-limited build image used by scripts/docker-build.sh
 ├── Proofs.lean          # Root module (intentionally no imports; modules found by lakefile globs)
 ├── Proofs/              # Individual proofs

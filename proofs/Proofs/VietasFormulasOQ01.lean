@@ -51,7 +51,7 @@ by direct field computation, with concrete quadratic and cubic wrappers througho
 -/
 
 import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.Algebra.Polynomial.Factors
+import Mathlib.Tactic
 
 open Polynomial Multiset
 

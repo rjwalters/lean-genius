@@ -19,8 +19,8 @@
 #   REMOTE_BUILD_LIVE     If "1", actually POST the request to REMOTE_BUILD_ENDPOINT.
 #                         Default unset => dry-run: print the request and exit 0.
 #   REMOTE_BUILD_ENDPOINT Submit URL (required only when REMOTE_BUILD_LIVE=1).
-#   TOOLCHAIN             Lean toolchain (default: leanprover/lean4:v4.31.0).
-#   WORKER_IMAGE          Worker image tag (default: lean4-arm64:v4.31.0).
+#   TOOLCHAIN             Lean toolchain (defaults to proofs/lean-toolchain).
+#   WORKER_IMAGE          Worker image (defaults to lean4-arm64 with the selected toolchain tag).
 #   PER_TARGET_TIMEOUT_S  Per-target recheck timeout (default: 300, matches runner2.sh).
 #   BULK_TIMEOUT_S        Bulk warm-pass timeout (default: 2400, matches runner2.sh).
 #   MEMORY_LIMIT_MB       Per-container --memory (default: 32768, matches docker-build.sh).
@@ -32,8 +32,9 @@
 
 set -euo pipefail
 
-TOOLCHAIN="${TOOLCHAIN:-leanprover/lean4:v4.31.0}"
-WORKER_IMAGE="${WORKER_IMAGE:-lean4-arm64:v4.31.0}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TOOLCHAIN="${TOOLCHAIN:-$(cat "$SCRIPT_DIR/../../proofs/lean-toolchain")}"
+WORKER_IMAGE="${WORKER_IMAGE:-lean4-arm64:${TOOLCHAIN##*:}}"
 PER_TARGET_TIMEOUT_S="${PER_TARGET_TIMEOUT_S:-300}"
 BULK_TIMEOUT_S="${BULK_TIMEOUT_S:-2400}"
 MEMORY_LIMIT_MB="${MEMORY_LIMIT_MB:-32768}"

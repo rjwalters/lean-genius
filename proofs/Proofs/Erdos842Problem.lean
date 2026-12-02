@@ -35,7 +35,7 @@ Tags: graph-coloring, chromatic-number, hamiltonian-cycle, triangle-graph
 -/
 
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.Fin.Basic
 

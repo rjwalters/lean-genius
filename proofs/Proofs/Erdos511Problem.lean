@@ -43,7 +43,7 @@ import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Connected.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Algebra.Polynomial.Eval.Defs
 
 open Complex Polynomial Metric Set

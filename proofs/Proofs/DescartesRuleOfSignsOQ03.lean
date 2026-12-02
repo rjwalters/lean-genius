@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.RuleOfSigns
@@ -127,8 +127,8 @@ theorem no_positive_roots_of_zero_sign_variations (p : ℝ[X]) (hp : p ≠ 0)
 private lemma sign_nonneg_real (a : ℝ) (ha : 0 ≤ a) :
     SignType.sign a = 0 ∨ SignType.sign a = 1 := by
   rcases eq_or_lt_of_le ha with rfl | hpos
-  · left; simp [SignType.sign]
-  · right; simp [SignType.sign, hpos]
+  · exact Or.inl sign_zero
+  · exact Or.inr (sign_pos hpos)
 
 private lemma sign_nonneg_ne_zero (a : ℝ) (ha : 0 ≤ a) (hne : SignType.sign a ≠ 0) :
     SignType.sign a = 1 := by
@@ -173,7 +173,7 @@ private lemma list_all_same_destutter_le_one (l : List SignType)
 theorem signVariations_zero_of_nonneg_coeffs (p : ℝ[X]) (_hp : p ≠ 0)
     (_hcoeffs : ∀ i, 0 ≤ p.coeff i) :
     p.signVariations = 0 := by
-  simp only [Polynomial.signVariations]
+  simp only [Polynomial.signVariations, List.signVariations]
   have hL := filtered_signs_all_pos p _hcoeffs
   have hlen := list_all_same_destutter_le_one _ hL
   omega

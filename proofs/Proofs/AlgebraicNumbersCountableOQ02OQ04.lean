@@ -6,8 +6,8 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Countable
 import Mathlib.Data.Rat.Cardinal
 import Mathlib.Data.Rat.Denumerable
-import Mathlib.Logic.Denumerable
-import Mathlib.Computability.Primrec
+import Mathlib.Basic.Denumerable
+import Mathlib.Computability.Primrec.List
 import Mathlib.Computability.Partrec
 import Mathlib.Computability.PartrecCode
 import Mathlib.Topology.Instances.Real.Lemmas
@@ -485,7 +485,7 @@ theorem exists_non_computable_real : ∃ r : ℝ, ¬ IsComputable r := by
     Combines `Set.subset_univ` (the non-strict inclusion) with
     `exists_non_computable_real` (a witness in the complement). -/
 theorem computable_reals_strict_ssubset_univ :
-    HasSSubset.SSubset ({r : ℝ | IsComputable r} : Set ℝ) Set.univ := by
+    ({r : ℝ | IsComputable r} : Set ℝ) ⊂ Set.univ := by
   refine ⟨Set.subset_univ _, ?_⟩
   intro h_univ_sub
   obtain ⟨r, hr⟩ := exists_non_computable_real
