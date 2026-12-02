@@ -2,7 +2,7 @@
   "id": "erdos-1021",
   "title": "Erdős Problem #1021: Extremal Numbers for Bipartite Pair Graphs",
   "slug": "erdos-1021",
-  "description": "For k ≥ 3, does there exist c_k > 0 such that ex(n, G_k) ≪ n^(3/2 - c_k)? Here G_k is the bipartite graph with k primary vertices and C(k,2) pair vertices. Even ex(n, G_k) = o(n^(3/2)) is unknown.",
+  "description": "For k ≥ 3, does there exist c_k > 0 such that ex(n, G_k) ≪ n^(3/2 - c_k)? Here G_k is the bipartite graph with k primary vertices and C(k,2) pair vertices. Even ex(n, G_k) = o(n^(3/2)) is unknown. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős-Simonovits",
     "sourceUrl": "https://erdosproblems.com/1021",
@@ -20,7 +20,7 @@
     "sorries": 2,
     "erdosNumber": 1021,
     "erdosUrl": "https://erdosproblems.com/1021",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "relatedProblems": [
       "erdos-572",
       "erdos-926"

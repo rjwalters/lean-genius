@@ -2,7 +2,7 @@
   "id": "erdos-477",
   "title": "Erdős Problem #477: Polynomial Complements of Integer Sets",
   "slug": "erdos-477",
-  "description": "Is there a polynomial f: ℤ → ℤ of degree ≥ 2 and a set A ⊆ ℤ such that every integer has a unique representation a + f(n)? Sekanina (1959) showed no for f(x) = x². Erdős–Graham conjecture: no for all such f. Open.",
+  "description": "Is there a polynomial f: ℤ → ℤ of degree ≥ 2 and a set A ⊆ ℤ such that every integer has a unique representation a + f(n)? Sekanina (1959) showed no for f(x) = x². Erdős–Graham conjecture: no for all such f. Open. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Graham",
     "sourceUrl": "https://erdosproblems.com/477",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 477,
     "erdosUrl": "https://erdosproblems.com/477",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 262,
     "assumptions": "0 axioms, 0 sorries. All results proved from Lean primitives.",

@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 825,
     "erdosUrl": "https://erdosproblems.com/825",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 1,
     "assumptions": "No mathematical axioms and 0 sorries. Compiler-trust disclosure: the showcased concrete facts — weird_70 (IsWeird 70) and sigma_70 (divisorSum 70 = 144) — are discharged with native_decide, so their axiom footprint includes Lean.ofReduceBool (kernel reduction trusts the compiled decision procedure; #print axioms lists Lean.ofReduceBool, not a purely foundational proof). These are finite decidable divisor computations (in principle replaceable by decide); the reduction does not add any mathematical assumption, but 'axiom-free' would be inaccurate. leanFile.axiomCount remains 0 because there are no literal axiom declarations.",
     "lineCount": 105,

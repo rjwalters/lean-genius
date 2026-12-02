@@ -2,7 +2,7 @@
   "id": "erdos-793",
   "title": "Erdős Problem #793: Primitive Sets Avoiding Product Divisibility",
   "slug": "erdos-793",
-  "description": "Let F(n) = max size of A ⊆ {1,...,n} where a ∤ bc for distinct a,b,c ∈ A. Is F(n) = π(n) + (C+o(1))·n^{2/3}·(log n)^{-2} for some constant C? Known: bounds with different constants c₁, c₂. OPEN.",
+  "description": "Let F(n) = max size of A ⊆ {1,...,n} where a ∤ bc for distinct a,b,c ∈ A. Is F(n) = π(n) + (C+o(1))·n^{2/3}·(log n)^{-2} for some constant C? Known: bounds with different constants c₁, c₂. OPEN. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős (1938)",
     "sourceUrl": "https://erdosproblems.com/793",
@@ -21,7 +21,7 @@
     "sorries": 0,
     "erdosNumber": 793,
     "erdosUrl": "https://erdosproblems.com/793",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 5,
     "lineCount": 199,
     "assumptions": "5 axiom(s). See the Lean source for details.",

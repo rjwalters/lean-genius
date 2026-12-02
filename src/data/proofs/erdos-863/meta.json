@@ -2,7 +2,7 @@
   "id": "erdos-863",
   "title": "B₂[r] Sum Sets vs Difference Sets",
   "slug": "erdos-863",
-  "description": "For B₂[r] sets in {1,...,N}, do the asymptotic constants cᵣ (sums) and c'ᵣ (differences) differ when r ≥ 2? For r = 1 (Sidon sets), c₁ = c'₁ = 1. Erdős conjectured c'ᵣ < cᵣ. Open.",
+  "description": "For B₂[r] sets in {1,...,N}, do the asymptotic constants cᵣ (sums) and c'ᵣ (differences) differ when r ≥ 2? For r = 1 (Sidon sets), c₁ = c'₁ = 1. Erdős conjectured c'ᵣ < cᵣ. Open. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Berend, Freud",
     "sourceUrl": "https://erdosproblems.com/863",
@@ -18,7 +18,7 @@
     "sorries": 0,
     "erdosNumber": 863,
     "erdosUrl": "https://erdosproblems.com/863",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 204,
     "assumptions": "None. 0 axioms, 0 sorries. All 13 theorems proved from Lean primitives. The open conjecture (cᵣ ≠ c'ᵣ for r ≥ 2) is described in comments — not stated as an axiom or theorem.",

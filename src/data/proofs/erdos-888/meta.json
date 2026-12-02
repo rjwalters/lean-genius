@@ -2,7 +2,7 @@
   "id": "erdos-888",
   "title": "Erdős Problem #888: Square Products with ad = bc Constraint",
   "slug": "erdos-888",
-  "description": "What is the size of the largest A ⊆ {1,...,n} such that if a ≤ b ≤ c ≤ d ∈ A and abcd is a perfect square, then ad = bc? The exact answer is OPEN, but bounds are SOLVED: Sárközy proved |A| = o(n), while the primes show |A| ≫ n/log n.",
+  "description": "What is the size of the largest A ⊆ {1,...,n} such that if a ≤ b ≤ c ≤ d ∈ A and abcd is a perfect square, then ad = bc? The exact answer is OPEN, but bounds are SOLVED: Sárközy proved |A| = o(n), while the primes show |A| ≫ n/log n. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Sárközy, Sós",
     "sourceUrl": "https://erdosproblems.com/888",
@@ -22,7 +22,7 @@
     "sorries": 0,
     "erdosNumber": 888,
     "erdosUrl": "https://erdosproblems.com/888",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-16",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [

@@ -2,7 +2,7 @@
   "id": "erdos-123",
   "title": "Erdős #123: d-Complete Sequences",
   "slug": "erdos-123",
-  "description": "Is the set {a^i·b^j·c^k : i,j,k ≥ 0} d-complete for pairwise coprime a,b,c? OPEN in general; {2^k·3^l} case is SOLVED.",
+  "description": "Is the set {a^i·b^j·c^k : i,j,k ≥ 0} d-complete for pairwise coprime a,b,c? OPEN in general; {2^k·3^l} case is SOLVED. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős-Lewin",
     "sourceUrl": "https://erdosproblems.com/123",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 123,
     "erdosUrl": "https://erdosproblems.com/123",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 3,
     "lineCount": 317,
     "assumptions": "3 axiom(s): powers23_repr, erdos_123_conjecture, erdos_lewin_357. See Lean source for complete statements.",

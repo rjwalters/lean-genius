@@ -2,7 +2,7 @@
   "id": "erdos-351",
   "title": "Erdős Problem #351: Strong Completeness of Polynomial-Reciprocal Sequences",
   "slug": "erdos-351",
-  "description": "Is {p(n) + 1/n : n in N} strongly complete for all polynomials p(x)? General case open; solved for p(x) = x and p(x) = x².",
+  "description": "Is {p(n) + 1/n : n in N} strongly complete for all polynomials p(x)? General case open; solved for p(x) = x and p(x) = x². Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Graham (1963), Alekseyev (2019)",
     "sourceUrl": "https://erdosproblems.com/351",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 351,
     "erdosUrl": "https://erdosproblems.com/351",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-16",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [

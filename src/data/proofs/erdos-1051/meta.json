@@ -2,7 +2,7 @@
   "id": "erdos-1051",
   "title": "Erdős Problem #1051: Irrationality of Reciprocal Product Series",
   "slug": "erdos-1051",
-  "description": "If a₁ < a₂ < ⋯ are integers with lim inf aₙ^{1/2ⁿ} > 1, is Σ 1/(aₙ·aₙ₊₁) irrational? Known for rapid growth aₙ₊₁ ≥ C·aₙ². OPEN in general.",
+  "description": "If a₁ < a₂ < ⋯ are integers with lim inf aₙ^{1/2ⁿ} > 1, is Σ 1/(aₙ·aₙ₊₁) irrational? Known for rapid growth aₙ₊₁ ≥ C·aₙ². OPEN in general. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős",
     "sourceUrl": "https://erdosproblems.com/1051",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 1051,
     "erdosUrl": "https://erdosproblems.com/1051",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 230,
     "assumptions": "0 axioms. series_converges is now a proved theorem: for strictly increasing positive integer sequences, summability follows by comparison with Σ 1/((n+1)(n+2)), bounded by the convergent p-series Σ 1/n².",

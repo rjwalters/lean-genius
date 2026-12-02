@@ -2,7 +2,7 @@
   "id": "erdos-369",
   "title": "Erdős Problem #369: Consecutive Smooth Numbers",
   "slug": "erdos-369",
-  "description": "For ε > 0 and k ≥ 2, does {1,…,n} contain k consecutive n^ε-smooth integers for all large n? Open even for k=2. Balog-Wooley: infinitely many exist. OPEN.",
+  "description": "For ε > 0 and k ≥ 2, does {1,…,n} contain k consecutive n^ε-smooth integers for all large n? Open even for k=2. Balog-Wooley: infinitely many exist. OPEN. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "erdosNumber": 369,
     "status": "axiomatized",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosUrl": "https://erdosproblems.com/369",
     "sourceUrl": "https://erdosproblems.com/369",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "mathlib_version": "4.31.0",
     "proofRepoPath": "Proofs/Erdos369Problem.lean",
     "dateAdded": "2026-01-23",

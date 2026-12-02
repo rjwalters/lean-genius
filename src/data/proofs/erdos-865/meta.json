@@ -2,7 +2,7 @@
   "id": "erdos-865",
   "title": "Erdős Problem #865: Pairwise Sums in Dense Sets",
   "slug": "erdos-865",
-  "description": "If A ⊆ {1,...,N} has size ≥ (5/8)N + C, must there exist distinct a,b,c ∈ A with a+b, a+c, b+c ∈ A? The threshold 5/8 is conjectured optimal. Status: OPEN.",
+  "description": "If A ⊆ {1,...,N} has size ≥ (5/8)N + C, must there exist distinct a,b,c ∈ A with a+b, a+c, b+c ∈ A? The threshold 5/8 is conjectured optimal. Status: OPEN. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Sós, Choi, Szemerédi",
     "sourceUrl": "https://erdosproblems.com/865",
@@ -21,7 +21,7 @@
     "sorries": 0,
     "erdosNumber": 865,
     "erdosUrl": "https://erdosproblems.com/865",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-19",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
