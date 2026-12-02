@@ -1,0 +1,74 @@
+name: CI
+
+# Lint, test and build the gallery site on every pull request and on pushes to
+# main (#43770, #43866, #43766).
+#
+# Lean is deliberately NOT built here: `lake build` can take 100 GB+ of memory
+# and must only run through proofs/scripts/docker-build.sh (see CLAUDE.md).
+# Changes confined to proofs/**, research/** or Markdown therefore skip this
+# workflow. Note that `pnpm build` does read proofs/Proofs/*.lean and
+# research/problems/** as inputs, so a change there that breaks the site build
+# is first caught by the next run that touches anything else.
+
+on:
+  pull_request:
+    paths-ignore:
+      - "proofs/**"
+      - "research/**"
+      - "**.md"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "proofs/**"
+      - "research/**"
+      - "**.md"
+
+# One run per ref; a newer push supersedes the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Default shallow checkout, no submodules: the build needs neither the
+      # external/ submodules nor secrets nor network access beyond the install.
+      - uses: actions/checkout@v4
+
+      # package.json has no packageManager field; 12 matches the major used to
+      # write pnpm-lock.yaml and pnpm-workspace.yaml (allowBuilds).
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      # No .nvmrc; package.json engines is the open range ">=20.19", so use the
+      # current LTS rather than whatever newest release satisfies the range.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      # The shell harnesses under scripts/tests/ create throwaway git repos and
+      # commits, which need an identity on a fresh runner.
+      - name: Test
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@users.noreply.github.com"
+          git config --global init.defaultBranch main
+          make test
+
+      # Includes tsc -b, the gallery guardrail checks and the bundle budget.
+      - name: Build
+        run: pnpm build
