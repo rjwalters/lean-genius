@@ -207,7 +207,7 @@
     "proofId": "erdos-977",
     "type": "definition",
     "title": "Mersenne Prime",
-    "content": "A Mersenne prime is a prime of the form $M_p = 2^p - 1$ where $p$ itself must be prime (since if $d \\mid n$ with $1 < d < n$, then $2^d - 1 \\mid 2^n - 1$). As of 2024, 51 Mersenne primes are known, the largest being $M_{82589933} = 2^{82589933} - 1$ (24,862,048 digits). It is unknown whether infinitely many exist.",
+    "content": "A Mersenne prime is a prime of the form $M_p = 2^p - 1$ where $p$ itself must be prime (since if $d \\mid n$ with $1 < d < n$, then $2^d - 1 \\mid 2^n - 1$). As of November 2026, 52 Mersenne primes are known, the largest being $M_{136279841} = 2^{136279841} - 1$ (found by GIMPS in October 2024). It is unknown whether infinitely many exist.",
     "mathContext": "$\\text{isMersennePrime}(n) \\iff \\text{Nat.Prime}(2^n - 1)$. Necessary condition: $n$ must be prime. Known examples: $M_2, M_3, M_5, M_7, M_{13}, M_{17}, M_{19}, \\ldots$",
     "significance": "key",
     "relatedConcepts": [

@@ -308,7 +308,7 @@
     },
     "type": "axiom",
     "title": "Ramsey Number R(k,m)",
-    "content": "**RamseyNumber k m**: The Ramsey number $R(k,m)$ is the smallest $n$ such that every 2-coloring of the edges of $K_n$ contains either a red $K_k$ or a blue $K_m$. Axiomatized because the full definition requires quantifying over all edge 2-colorings. Ramsey numbers are notoriously difficult to compute: $R(3,3) = 6$, $R(4,4) = 18$, and $R(5,5)$ is still unknown (known to be between 43 and 48).",
+    "content": "**RamseyNumber k m**: The Ramsey number $R(k,m)$ is the smallest $n$ such that every 2-coloring of the edges of $K_n$ contains either a red $K_k$ or a blue $K_m$. Axiomatized because the full definition requires quantifying over all edge 2-colorings. Ramsey numbers are notoriously difficult to compute: $R(3,3) = 6$, $R(4,4) = 18$, and $R(5,5)$ is still unknown (known to be between 43 and 46).",
     "mathContext": "$R(k,m) = \\min\\{n : \\forall c: E(K_n) \\to \\{\\text{red, blue}\\}, \\exists \\text{red } K_k \\text{ or blue } K_m\\}$. Ramsey's theorem guarantees $R(k,m) < \\infty$. The Erdős-Szekeres bound gives $R(k,m) \\leq \\binom{k+m-2}{k-1}$.",
     "significance": "key",
     "relatedConcepts": [
@@ -380,7 +380,7 @@
     "type": "concept",
     "title": "Mattheus-Verstraete Ramsey Bound R(4,m)",
     "content": "**mattheus_verstraete_ramsey**: $R(4,m) \\geq c \\cdot m^3 / (\\log m)^4$ for some $c > 0$. The 2023 breakthrough by Mattheus and Verstraete. They constructed $K_4$-free graphs using norm graphs over the finite field $\\mathbb{F}_{q^3}$: vertices are elements of $\\mathbb{F}_{q^3}^*$, edges connect $x,y$ when the norm $N(x+y) = 0$. These graphs are pseudorandom with controlled clique and independence numbers. Published in Annals of Mathematics, this resolved a problem open since the 1950s.",
-    "mathContext": "$R(4,m) \\geq c \\cdot m^3/(\\log m)^4$. With $\\alpha = 3$, $\\beta = 4$: $g_4(n) \\geq c' \\cdot n^{1-1/3}/(\\log n)^{4/3} = c' \\cdot n^{2/3}/(\\log n)^{4/3}$. The exponent $2/3 = 1 - 1/(4-1)$ matches the Erdős conjecture. The previous best was $R(4,m) \\gg m^{5/2}$ (Spencer, Ajtai-Komlós-Szemerédi).",
+    "mathContext": "$R(4,m) \\geq c \\cdot m^3/(\\log m)^4$. With $\\alpha = 3$, $\\beta = 4$: $g_4(n) \\geq c' \\cdot n^{1-1/3}/(\\log n)^{4/3} = c' \\cdot n^{2/3}/(\\log n)^{4/3}$. The exponent $2/3 = 1 - 1/(4-1)$ matches the Erdős conjecture. The previous best was $R(4,m) = \\Omega(m^{5/2}/\\log^2 m)$, from the random $K_4$-free process (Bohman 2009; Bohman-Keevash 2010).",
     "significance": "key",
     "relatedConcepts": [
       "Norm graphs",
