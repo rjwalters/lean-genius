@@ -26,8 +26,9 @@
     "id": "ann-main-theorem",
     "proofId": "cantors-theorem",
     "anchor": {
-      "type": "doc-comment",
-      "contains": "Cantor's Theorem (Wiedijk #63)**: For any type A, "
+      "type": "declaration",
+      "name": "cantor_no_surjection",
+      "kind": "theorem"
     },
     "type": "insight",
     "title": "No Surjection to Power Set",
