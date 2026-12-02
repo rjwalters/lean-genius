@@ -2,7 +2,7 @@
   "id": "erdos-96",
   "title": "Erdős Problem #96: Unit Distances in Convex Polygons",
   "slug": "erdos-96",
-  "description": "In a convex n-gon, are there only O(n) pairs at unit distance? Conjectured by Erdős-Moser. Best upper: n log n (Aggarwal 2015), lower: 2n-7 (Edelsbrunner-Hajnal 1991). OPEN.",
+  "description": "In a convex n-gon, are there only O(n) pairs at unit distance? Conjectured by Erdős-Moser. Best upper: n log n (Aggarwal 2015), lower: 2n-7 (Edelsbrunner-Hajnal 1991). OPEN. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős-Moser (conjecture), Füredi (1990), Aggarwal (2015)",
     "sourceUrl": "https://erdosproblems.com/96",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 96,
     "erdosUrl": "https://erdosproblems.com/96",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
       {

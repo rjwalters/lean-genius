@@ -142,7 +142,7 @@
     },
     "type": "concept",
     "title": "Spencer's Lower Bound (1977)",
-    "content": "Spencer proved $R(4,k) \\geq c \\cdot (k \\log k)^{5/2}$ using probabilistic methods with dependent random choices (the Lovász Local Lemma). This was the best lower bound for 46 years, but fell far short of the expected $k^3/(\\log k)^{O(1)}$. The exponent $5/2$ on $(k \\log k)$ translates to roughly $k^{5/2} (\\log k)^{5/2}$, which is suboptimal by a factor of $k^{1/2}$.",
+    "content": "Spencer proved $R(4,k) \\geq c \\cdot (k \\log k)^{5/2}$ using probabilistic methods with dependent random choices (the Lovász Local Lemma). The exponent $5/2$ stood for 46 years (Bohman 2009 and Bohman-Keevash 2010 obtained $\\Omega(k^{5/2}/\\log^2 k)$ from the random $K_4$-free process), but fell far short of the expected $k^3/(\\log k)^{O(1)}$. The exponent $5/2$ on $(k \\log k)$ translates to roughly $k^{5/2} (\\log k)^{5/2}$, which is suboptimal by a factor of $k^{1/2}$.",
     "mathContext": "$R(4,k) \\geq c \\cdot (k \\log k)^{5/2}$ for some $c > 0$. Note: $(k \\log k)^{5/2} = k^{5/2} (\\log k)^{5/2} \\ll k^3/(\\log k)^4$.",
     "significance": "key",
     "relatedConcepts": [

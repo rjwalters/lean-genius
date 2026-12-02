@@ -2,7 +2,7 @@
   "id": "erdos-851",
   "title": "Erdős Problem #851: Density of Integers 2^k + n",
   "slug": "erdos-851",
-  "description": "Romanoff (1934) proved that integers of the form 2^k + p (p prime) have positive lower density. Erdős asked: for any ε > 0, is there r such that integers of form 2^k + n (n has ≤ r prime factors) have density ≥ 1 - ε? OPEN.",
+  "description": "Romanoff (1934) proved that integers of the form 2^k + p (p prime) have positive lower density. Erdős asked: for any ε > 0, is there r such that integers of form 2^k + n (n has ≤ r prime factors) have density ≥ 1 - ε? OPEN. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Romanoff (1934), Erdős-Odlyzko (1979)",
     "sourceUrl": "https://erdosproblems.com/851",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 851,
     "erdosUrl": "https://erdosproblems.com/851",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-17",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [

@@ -2,7 +2,7 @@
   "id": "erdos-304",
   "title": "Erdős Problem #304: Egyptian Fractions Complexity",
   "slug": "erdos-304",
-  "description": "For integers 1 ≤ a < b, let N(a,b) denote the minimal number of distinct unit fractions summing to a/b. Let N(b) = max N(a,b). Erdős (1950) proved log log b ≪ N(b) ≪ log b/log log b. Vose (1985) improved to N(b) ≪ √(log b). Open: Is N(b) ≪ log log b?",
+  "description": "For integers 1 ≤ a < b, let N(a,b) denote the minimal number of distinct unit fractions summing to a/b. Let N(b) = max N(a,b). Erdős (1950) proved log log b ≪ N(b) ≪ log b/log log b. Vose (1985) improved to N(b) ≪ √(log b). Open: Is N(b) ≪ log log b? Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Vose",
     "sourceUrl": "https://erdosproblems.com/304",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 304,
     "erdosUrl": "https://erdosproblems.com/304",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-17",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [

@@ -22,7 +22,7 @@
     "axiomCount": 5,
     "lineCount": 315,
     "dateAdded": "2026-05-04",
-    "assumptions": "5 axioms: vonKoch_rh_error (von Koch 1901), pnt_classical_error (Vinogradov-Korobov), littlewood_omega (Littlewood 1914), pi_exceeds_li_infinitely (sign change), backlund_zero_counting (Backlund 1918). The Riemann Hypothesis itself is the main open conjecture. Axiom-free additions: reflected_mem_strip, zeros_pair_in_strip, and rh_pair_on_line establish that ζ-zeros come in functional-equation pairs {s, 1-s} within the critical strip, both on the line Re=1/2 under RH.",
+    "assumptions": "5 axioms: vonKoch_rh_error (von Koch 1901), pnt_classical_error (Vinogradov-Korobov), littlewood_omega (Littlewood 1914), pi_exceeds_li_infinitely (sign change), backlund_zero_counting (Backlund 1918). The Riemann Hypothesis itself is not assumed as an axiom: it enters only as a hypothesis of the conditional results. Axiom-free additions: reflected_mem_strip, zeros_pair_in_strip, and rh_pair_on_line establish that ζ-zeros come in functional-equation pairs {s, 1-s} within the critical strip, both on the line Re=1/2 under RH. Status note (as of 30 November 2026): a Lean 4 formal proof of the Riemann Hypothesis was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. There is no human-readable proof and no peer-reviewed paper yet, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof, so its results remain stated as implications from RH.",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
       {
@@ -65,7 +65,7 @@
       "title": "From PNT to optimal prime distribution under the Riemann Hypothesis",
       "startLine": 1,
       "endLine": 57,
-      "summary": "The Prime Number Theorem gives π(x) ~ x/log x via non-vanishing of ζ(s) on Re(s)=1; the Riemann Hypothesis conjectures all non-trivial zeros lie on Re(s)=1/2, which via the explicit formula would sharpen the PNT error term to von Koch's optimal O(√x log x). This file formalizes the RH statement, proves the zero-free strip consequences conditional on RH, and axiomatizes von Koch's bound, the unconditional error term, Littlewood's Ω lower bound, and Backlund's zero-counting asymptotic — RH itself is left as an open conjecture."
+      "summary": "The Prime Number Theorem gives π(x) ~ x/log x via non-vanishing of ζ(s) on Re(s)=1; the Riemann Hypothesis conjectures all non-trivial zeros lie on Re(s)=1/2, which via the explicit formula would sharpen the PNT error term to von Koch's optimal O(√x log x). This file formalizes the RH statement, proves the zero-free strip consequences conditional on RH, and axiomatizes von Koch's bound, the unconditional error term, Littlewood's Ω lower bound, and Backlund's zero-counting asymptotic — RH itself is left as a hypothesis (the November 2026 Lean proof of RH is not imported)."
     },
     {
       "id": "formal-rh",
@@ -126,7 +126,7 @@
   ],
   "overview": {
     "historicalContext": "**From PNT to Optimal Prime Distribution**\n\nThe Prime Number Theorem (PNT), proved by Hadamard and de la Vallée Poussin in 1896, states that π(x) ~ x/log x. Its proof relies on the non-vanishing of ζ(s) on the line Re(s) = 1 — the boundary of the region where the Euler product converges.\n\nRiemann's 1859 paper introduced the Riemann Hypothesis: that all non-trivial zeros of ζ(s) lie on the critical line Re(s) = 1/2. Von Koch (1901) proved that RH is equivalent to the optimal PNT error bound |π(x) - Li(x)| = O(√x log x).\n\nThe hierarchy of zero-free regions directly controls the PNT error term:\n- Standard PNT: Re(s) ≥ 1 → O(x exp(-c√log x)) error\n- Under RH: Re(s) > 1/2 → O(√x log x) error\n\nLittlewood (1914) showed the error term is Ω(√x log log log x / log x) infinitely often, making √x essentially optimal. The connection between zero locations and prime distribution is mediated by the explicit formula: ψ(x) = x - ∑_ρ x^ρ/ρ + ..., where under RH every |x^ρ| = √x.",
-    "problemStatement": "**Open Question OQ-01**: Does the Riemann Hypothesis hold? That is, do all non-trivial zeros of the Riemann zeta function ζ(s) have real part equal to 1/2?\n\nThis is one of the seven Millennium Prize Problems, with a $1,000,000 prize for a proof or disproof. This entry formalizes the precise mathematical statement, known consequences, and the quantitative relationship between zero locations and prime distribution.",
+    "problemStatement": "**Question OQ-01**: Does the Riemann Hypothesis hold? That is, do all non-trivial zeros of the Riemann zeta function ζ(s) have real part equal to 1/2?\n\n**Status (as of 30 November 2026)**: open when this entry was written. A Lean 4 formal proof was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November; there is no human-readable proof and no peer-reviewed paper, and the Clay Millennium Prize ($1,000,000) has not been awarded. This page's Lean file does not import that proof. This entry formalizes the precise mathematical statement, known consequences, and the quantitative relationship between zero locations and prime distribution.",
     "text": "Formalizes the Riemann Hypothesis in its prime-distribution context: zero-free regions, von Koch's optimal error bound, and the role of the explicit formula.",
     "proofStrategy": "1. **Formal statement**: Define RH via Mathlib's `riemannZeta : ℂ → ℂ` as all non-trivial zeros having Re(s) = 1/2.\n2. **Proved results**: Use Mathlib's `riemannZeta_ne_zero_of_one_le_re` for the PNT zero-free region; derive the extended zero-free region under RH by contradiction with the RH definition; prove zero symmetry via `riemannZeta_one_sub`.\n3. **Axiomatized results**: State von Koch's theorem, the unconditional error bound, Littlewood's omega result, and Backlund's zero-counting asymptotic as named axioms with precise mathematical statements.",
     "keyInsights": [
@@ -145,9 +145,9 @@
   },
   "conclusion": {
     "summary": "Formalizes the Riemann Hypothesis from the PNT angle: proved that RH extends the zero-free region to 1/2 < Re(s) < 1, and axiomatized von Koch's optimal O(√x log x) error bound, Littlewood's omega lower bound, and Backlund's zero-counting asymptotic. 0 sorries, 5 axioms.",
-    "implications": "If RH is ever proved, replacing the 5 axioms with actual proofs would immediately give Lean-verified versions of: (1) the best known error bound for the prime counting function, (2) prime gap estimates O(√p log p), and (3) the distribution of zeros on the critical line.",
+    "implications": "RH was machine-verified in Lean in November 2026 (no human-readable proof or peer-reviewed paper as of 30 November 2026). Importing that proof and replacing the 5 axioms with actual proofs would give Lean-verified versions of: (1) the best known error bound for the prime counting function, (2) prime gap estimates O(√p log p), and (3) the distribution of zeros on the critical line.",
     "openQuestions": [
-      "Is the Riemann Hypothesis true? ($1M Millennium Prize Problem, Clay Mathematics Institute)",
+      "Can a human-readable, peer-reviewed proof of the Riemann Hypothesis be extracted from the Lean formal proof released in November 2026? (As of 30 November 2026 none exists, and the Clay Millennium Prize has not been awarded.)",
       "Can the explicit formula ψ(x) = x - ∑_ρ x^ρ/ρ + ... be formalized in Lean 4 using Mathlib's complex analysis?",
       "Can von Koch's theorem be proved conditionally in Lean, given the explicit formula as an axiom?",
       "What is the optimal constant C in |π(x) - Li(x)| ≤ C√x log x (under RH)? Schoenfeld's explicit bound: C = 1/(8π) for x ≥ 2657."
@@ -157,7 +157,7 @@
     {
       "targetId": "prime-number-theorem",
       "relationship": "extends",
-      "description": "Extends the PNT gallery entry with RH as an open follow-up question"
+      "description": "Extends the PNT gallery entry with RH as a follow-up question (open when this entry was written; machine-verified in Lean in November 2026)"
     },
     {
       "targetId": "riemann-hypothesis",

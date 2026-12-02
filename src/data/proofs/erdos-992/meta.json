@@ -2,7 +2,7 @@
   "id": "erdos-992",
   "title": "Erdős Problem #992: Discrepancy of Sequences mod 1",
   "slug": "erdos-992",
-  "description": "For integer sequence x₁ < x₂ < ⋯, is D(N) ≪ √N·(log N)^{o(1)} for almost all α? Known: D(N) ≪ √N·(log N)^{3/2} (Baker 1981). Status: OPEN.",
+  "description": "For integer sequence x₁ < x₂ < ⋯, is D(N) ≪ √N·(log N)^{o(1)} for almost all α? Known: D(N) ≪ √N·(log N)^{3/2} (Baker 1981). Status: OPEN. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Koksma, Cassels, Baker",
     "sourceUrl": "https://erdosproblems.com/992",
@@ -59,7 +59,7 @@
     ],
     "erdosNumber": 992,
     "erdosUrl": "https://erdosproblems.com/992",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "axiomCount": 2,
     "lineCount": 162,
     "assumptions": "2 axioms: baker_1981, erdos_gal_lacunary. 0 sorries.",

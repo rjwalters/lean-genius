@@ -2,7 +2,7 @@
   "id": "erdos-119",
   "title": "Maximum Modulus of Polynomials on the Unit Circle",
   "slug": "erdos-119",
-  "description": "For points z_i on the unit circle, define M_n = max_{|z|=1} |∏(z - z_i)|. Parts 1-2 (limsup M_n = ∞, M_n > n^c i.o.) are solved. Part 3 (∑M_k > n^{1+c}) remains open.",
+  "description": "For points z_i on the unit circle, define M_n = max_{|z|=1} |∏(z - z_i)|. Parts 1-2 (limsup M_n = ∞, M_n > n^c i.o.) are solved. Part 3 (∑M_k > n^{1+c}) remains open. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős",
     "sourceUrl": "https://erdosproblems.com/119",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 119,
     "erdosUrl": "https://erdosproblems.com/119",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 96,
     "assumptions": "0 axioms, 0 sorries. Previously cited axiom names have been removed from the Lean source. The 'axiomatized' status reflects that the main result is not yet fully formalized in Lean.",

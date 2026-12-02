@@ -2,7 +2,7 @@
   "id": "erdos-705",
   "title": "Erdős Problem #705: Unit Distance Graphs with Large Girth",
   "slug": "erdos-705",
-  "description": "Is there some k such that every finite unit distance graph in the plane with girth at least k has chromatic number at most 3? Known: 4-chromatic UDGs exist with girth up to 5 (Wormald, 6448 vertices). Open for girth 6+.",
+  "description": "Is there some k such that every finite unit distance graph in the plane with girth at least k has chromatic number at most 3? Known: 4-chromatic UDGs exist with girth up to 5 (Wormald, 6448 vertices). Open for girth 6+. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős (1981)",
     "sourceUrl": "https://erdosproblems.com/705",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 705,
     "erdosUrl": "https://erdosproblems.com/705",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
       {

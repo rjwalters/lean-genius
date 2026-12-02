@@ -2,7 +2,7 @@
   "id": "erdos-320",
   "title": "Erdős Problem #320: Distinct Sums of Unit Fractions",
   "slug": "erdos-320",
-  "description": "Estimate S(N), the number of distinct sums ∑_{n∈A} 1/n for A ⊆ {1,...,N}. OPEN - Bleicher-Erdős (1975-76) gave bounds with iterated logarithms. BGMS (2025) improved the lower bound.",
+  "description": "Estimate S(N), the number of distinct sums ∑_{n∈A} 1/n for A ⊆ {1,...,N}. OPEN - Bleicher-Erdős (1975-76) gave bounds with iterated logarithms. BGMS (2025) improved the lower bound. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Bleicher-Erdős (1975-76), Bettin-Grenié-Molteni-Sanna (2025)",
     "sourceUrl": "https://erdosproblems.com/320",
@@ -22,7 +22,7 @@
     "sorries": 0,
     "erdosNumber": 320,
     "erdosUrl": "https://erdosproblems.com/320",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-23",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [

@@ -2,7 +2,7 @@
   "id": "erdos-152",
   "title": "Erdős Problem #152: Isolated Elements in Sidon Sumsets",
   "slug": "erdos-152",
-  "description": "For large finite Sidon sets A, do A+A contain arbitrarily many isolated elements a with a±1 ∉ A+A? The WEAK form was resolved by DeepMind AlphaProof Nexus (2026-05-21): the minimum isolated count over size-n Sidon sets satisfies Tendsto f atTop atTop. The strong form (≫ |A|² isolated elements with an absolute constant valid for all Sidon sets) and the infinite version remain open.",
+  "description": "For large finite Sidon sets A, do A+A contain arbitrarily many isolated elements a with a±1 ∉ A+A? The WEAK form was resolved by DeepMind AlphaProof Nexus (2026-05-21): the minimum isolated count over size-n Sidon sets satisfies Tendsto f atTop atTop. The strong form (≫ |A|² isolated elements with an absolute constant valid for all Sidon sets) and the infinite version remain open. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős–Sárközy–Sós (1994); weak form resolved by DeepMind AlphaProof Nexus (2026-05-21)",
     "sourceUrl": "https://erdosproblems.com/152",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 152,
     "erdosUrl": "https://erdosproblems.com/152",
-    "erdosProblemStatus": "partially-solved",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 508,
     "assumptions": "Fully verified (0 axioms, 0 sorries) across two Lean files. The companion file `Erdos152ProblemAPN.lean` is a verbatim port of the DeepMind AlphaProof Nexus proof (517 source lines) establishing `16 * num_isolated A + 100*n + 16 ≥ n*n` for any Sidon set of size n, and concluding `Tendsto f atTop atTop` — the weak form of Erdős #152. The gallery file `Erdos152Problem.lean` retains the original verified definitions (`IsSidonFinset`, `sumsetFinset`, `IsIsolated`, `isolatedCount`) and supporting lemmas (`sidon_sumset_size`, `sidon_set_range_lower_bound`, `gap_existence_pigeonhole` for |A|≥5). The strong form `ErdosProblem152Strong` (universal constant c>0 with I(A) ≥ c|A|² for all Sidon A) and `ErdosProblem152Infinite` are stated but remain open as Lean propositions; the DeepMind bound implies asymptotic f(n) ≫ n² but does not directly furnish the universally-quantified constant for small Sidon sets. The companion port was confirmed to elaborate against Mathlib v4.26.0 via `./proofs/scripts/docker-build.sh Proofs.Erdos152ProblemAPN` (exit 0, warnings only) on 2026-07-07 (issue #20841); status is now 'verified' (badge stays 'wip' pending peer review).",

@@ -274,7 +274,7 @@
     },
     "type": "concept",
     "title": "Connection to Riemann Hypothesis",
-    "content": "**rh_from_error_bound:**\n\nIf |E(x)| ≪ x^(1/4+ε) for all ε > 0, then the Riemann Hypothesis holds.\n\n**Profound implication:** Proving the conjectured upper bound would solve one of the Millennium Prize Problems!\n\nThis shows how squarefree counting connects to the deepest questions in number theory.",
+    "content": "**rh_from_error_bound:**\n\nIf |E(x)| ≪ x^(1/4+ε) for all ε > 0, then the Riemann Hypothesis holds.\n\n**Profound implication:** Proving the conjectured upper bound would give a new proof of the Riemann Hypothesis, one of the Millennium Prize Problems (RH was machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026).\n\nThis shows how squarefree counting connects to the deepest questions in number theory.",
     "mathContext": "The RH equivalence comes from the explicit formula relating E(x) to zeta zeros.",
     "significance": "key",
     "relatedConcepts": [

@@ -2,7 +2,7 @@
   "id": "erdos-783",
   "title": "Erdős Problem #783: Optimal Sieving with Coprime Sets",
   "slug": "erdos-783",
-  "description": "Given budget C on reciprocal sums, which pairwise coprime A ⊆ {2,...,n} minimizes unsieved integers? Conjectured: first k primes with Σ 1/p_i ≤ C. Status: OPEN.",
+  "description": "Given budget C on reciprocal sums, which pairwise coprime A ⊆ {2,...,n} minimizes unsieved integers? Conjectured: first k primes with Σ 1/p_i ≤ C. Status: OPEN. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "erdosNumber": 783,
     "status": "axiomatized",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "sourceUrl": "https://erdosproblems.com/783",
     "erdosUrl": "https://erdosproblems.com/783",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "axiomCount": 0,
     "lineCount": 429,
     "assumptions": "0 axioms, 0 sorries. All results proved from Lean primitives. Includes composite_replacement_improves_product (added 2026-04-27): bridges prime_factor_better_sieve with the product structure of smaller_prime_better, formalizing the improvement step when converting any coprime sieving set toward a prime-only one.",

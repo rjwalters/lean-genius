@@ -2,7 +2,7 @@
   "id": "erdos-81",
   "title": "Erdős Problem #81: Clique Partitions of Chordal Graphs",
   "slug": "erdos-81",
-  "description": "Can every chordal graph (no induced cycles > 3) have its edges partitioned into n²/6 + O(n) cliques? The extremal split graph K_{n/3} ∪ 2n/3 isolated vertices requires ≈ n²/6 cliques, while the Erdős-Ordman-Zalcstein upper bound gives (1/4 − ε)n². The gap factor of ~1.5 remains open.",
+  "description": "Can every chordal graph (no induced cycles > 3) have its edges partitioned into n²/6 + O(n) cliques? The extremal split graph K_{n/3} ∪ 2n/3 isolated vertices requires ≈ n²/6 cliques, while the Erdős-Ordman-Zalcstein upper bound gives (1/4 − ε)n². The gap factor of ~1.5 remains open. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Ordman & Zalcstein (1993)",
     "sourceUrl": "https://erdosproblems.com/81",
@@ -21,7 +21,7 @@
     "sorries": 0,
     "erdosNumber": 81,
     "erdosUrl": "https://erdosproblems.com/81",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph",

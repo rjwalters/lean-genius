@@ -128,7 +128,7 @@
       "startLine": 149,
       "endLine": 173,
       "summary": "Part 4 is reserved for PNT-based density results; no axioms are currently declared here (the section comment exists but contains no Lean declarations).",
-      "mathContext": "$\\pi(x) \\sim x/\\ln x$ (PNT, Hadamard and de la Vallée Poussin, 1896). For intervals: $\\pi(x+h) - \\pi(x) \\sim h/\\ln x$ when $h = x^\\theta$ with $\\theta > 1/2$ (conditional on RH) or $\\theta > 0.525$ (unconditional, BHP)."
+      "mathContext": "$\\pi(x) \\sim x/\\ln x$ (PNT, Hadamard and de la Vallée Poussin, 1896). For intervals: $\\pi(x+h) - \\pi(x) \\sim h/\\ln x$ when $h = x^\\theta$ with $\\theta > 1/2$ (from RH, machine-verified in Lean in November 2026) or $\\theta > 0.525$ (unconditional, BHP)."
     },
     {
       "id": "bhp-theorem",

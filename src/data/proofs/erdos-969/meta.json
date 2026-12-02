@@ -37,7 +37,7 @@
       "Squarefree density 6/π² = 1/ζ(2) connects to the Basel problem",
       "Lower bound x^(1/4) is believed to be the true order of magnitude",
       "The Riemann Hypothesis would follow from proving E(x) ≪ x^(1/4)",
-      "Even under RH, the best known upper bound is only x^(11/35+o(1)}",
+      "Even with RH (machine-verified in Lean in November 2026), the best known upper bound is only x^(11/35+o(1)}",
       "The Möbius function provides the key counting formula via inclusion-exclusion"
     ],
     "prerequisites": [
@@ -128,7 +128,7 @@
     }
   ],
   "conclusion": {
-    "summary": "Erdős Problem #969 asks for the true order of magnitude of E(x), the error term in the squarefree counting asymptotic. Despite substantial progress, we only know x^(1/4) ≪ |E(x)| ≪ x^(1/2 - o(1)}. The conjectured answer E(x) ≍ x^(1/4) remains unproven even under the Riemann Hypothesis.",
+    "summary": "Erdős Problem #969 asks for the true order of magnitude of E(x), the error term in the squarefree counting asymptotic. Despite substantial progress, we only know x^(1/4) ≪ |E(x)| ≪ x^(1/2 - o(1)}. The conjectured answer E(x) ≍ x^(1/4) remains unproven even with the Riemann Hypothesis (machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026), under which the best known upper bound is x^(11/35+o(1)) (Liu 2016).",
     "implications": "**Theoretical Significance**: Resolution would have profound implications for analytic number theory.\n\nProving E(x) ≪ x^(1/4+ε) for all ε > 0 would establish the Riemann Hypothesis. The problem exemplifies how questions about integer counting connect to the deepest structures in complex analysis.",
     "openQuestions": [
       "Is E(x) ≍ x^(1/4)?",

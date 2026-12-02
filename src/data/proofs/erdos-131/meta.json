@@ -2,7 +2,7 @@
   "id": "erdos-131",
   "title": "Erdős Problem #131: Non-Dividing Sets",
   "slug": "erdos-131",
-  "description": "Maximum size of A ⊆ {1,...,N} where no a ∈ A divides the sum of other elements. Original question (F(N) > N^{1/2-o(1)}?) resolved NO by Pham-Zakharov (2024). Exact growth rate remains open.",
+  "description": "Maximum size of A ⊆ {1,...,N} where no a ∈ A divides the sum of other elements. Original question (F(N) > N^{1/2-o(1)}?) resolved NO by Pham-Zakharov (2024). Exact growth rate remains open. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős (1975)",
     "sourceUrl": "https://erdosproblems.com/131",
@@ -21,7 +21,7 @@
     "sorries": 0,
     "erdosNumber": 131,
     "erdosUrl": "https://erdosproblems.com/131",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "mathlibDependencies": [
       {
         "theorem": "Finset.sum",

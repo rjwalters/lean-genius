@@ -2,7 +2,7 @@
   "id": "erdos-505",
   "title": "Erdős Problem #505: Borsuk's Conjecture",
   "slug": "erdos-505",
-  "description": "Can every diameter-1 set in ℝⁿ be partitioned into ≤ n+1 parts of smaller diameter? TRUE for n ≤ 3, FALSE for n ≥ 64 (Brouwer–Jenrich 2014). Open for 4 ≤ n ≤ 63.",
+  "description": "Can every diameter-1 set in ℝⁿ be partitioned into ≤ n+1 parts of smaller diameter? TRUE for n ≤ 3, FALSE for n ≥ 64 (Brouwer–Jenrich 2014). Open for 4 ≤ n ≤ 63. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Borsuk",
     "sourceUrl": "https://erdosproblems.com/505",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 505,
     "erdosUrl": "https://erdosproblems.com/505",
-    "erdosProblemStatus": "partially solved",
+    "erdosProblemStatus": "disproved",
     "axiomCount": 1,
     "lineCount": 61,
     "assumptions": "1 axiom: borsukNumber (Borsuk partition number — axiomatized). 0 sorries.",

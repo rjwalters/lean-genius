@@ -2,7 +2,7 @@
   "id": "erdos-106",
   "title": "Erdős Problem #106: Square Packing in the Unit Square",
   "slug": "erdos-106",
-  "description": "Pack n squares in the unit square with disjoint interiors. Let f(n) = max sum of side lengths. Is f(k²+1) = k? Known: f(k²) = k, f(2) = 1, f(5) = 2. Axis-parallel case solved (2024). OPEN.",
+  "description": "Pack n squares in the unit square with disjoint interiors. Let f(n) = max sum of side lengths. Is f(k²+1) = k? Known: f(k²) = k, f(2) = 1, f(5) = 2. Axis-parallel case solved (2024). OPEN. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős",
     "sourceUrl": "https://erdosproblems.com/106",
@@ -21,7 +21,7 @@
     "sorries": 1,
     "erdosNumber": 106,
     "erdosUrl": "https://erdosproblems.com/106",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "axiomCount": 6,
     "assumptions": "6 axiom declarations: f_bounded (Cauchy-Schwarz sqrt bound), f_mono (monotone increasing), f_2 (f(2)=1 Erdos), f_perfect_square (f(k^2)=k), halasz_odd (odd increment bound), bku_theorem (axis-parallel 2024 result). Proved: f_1, f_4, f_9 from f_perfect_square; f_k2_plus_1_lower from f_mono + f_perfect_square",
     "lineCount": 237,

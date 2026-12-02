@@ -2,7 +2,7 @@
   "id": "erdos-293",
   "title": "Erdős Problem #293: Missing Denominators in Egyptian Fractions",
   "slug": "erdos-293",
-  "description": "Let v(k) be the smallest integer not appearing in any k-term Egyptian fraction decomposition of 1. Current bounds: e^{ck²} ≤ v(k) ≤ k·c₀^{2^k}. The enormous gap remains open.",
+  "description": "Let v(k) be the smallest integer not appearing in any k-term Egyptian fraction decomposition of 1. Current bounds: e^{ck²} ≤ v(k) ≤ k·c₀^{2^k}. The enormous gap remains open. Status note (December 2026): teorth/erdosproblems records this problem as solved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Bleicher-Erdős (1975), van Doorn-Tang (2025)",
     "sourceUrl": "https://erdosproblems.com/293",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 293,
     "erdosUrl": "https://erdosproblems.com/293",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
       {

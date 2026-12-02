@@ -2,7 +2,7 @@
   "id": "erdos-533",
   "title": "Erdős Problem #533: Triangle-Free Subsets in K₅-Free Dense Graphs",
   "slug": "erdos-533",
-  "description": "Must a K₅-free graph on n vertices with ≥ δn² edges contain a triangle-free subset of ≫ n vertices? True for δ > 1/16 (EHSSS). Fails for K₇ at δ = 1/4 (Erdős–Rogers). Open.",
+  "description": "Must a K₅-free graph on n vertices with ≥ δn² edges contain a triangle-free subset of ≫ n vertices? True for δ > 1/16 (EHSSS). Fails for K₇ at δ = 1/4 (Erdős–Rogers). Open. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős, Hajnal, Simonovits, Sós, Szemerédi",
     "sourceUrl": "https://erdosproblems.com/533",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 533,
     "erdosUrl": "https://erdosproblems.com/533",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "axiomCount": 3,
     "lineCount": 400,
     "assumptions": "3 axioms: ehsss_result (EHSSS partial result for delta>1/16), k4_free_triangle_free_subset (K4-free case for all delta>0), turan_k5_free (Turán bound: K5-free has ≤ 3n²/8 edges). erdos_533_conjecture converted from axiom to def (open conjecture should not be axiom-asserted). Neighborhood structure and K4-free neighborhood lemma proved.",

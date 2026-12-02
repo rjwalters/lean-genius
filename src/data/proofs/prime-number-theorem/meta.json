@@ -75,7 +75,7 @@
     "keyInsights": [
       "The distribution of primes is governed by the Riemann zeta function via Euler's product ζ(s) = Π_p(1−p⁻ˢ)⁻¹",
       "Li(x) = ∫₂ˣ dt/ln(t) is a far better approximation than x/ln(x) — at 10⁹, Li is off by 1,701 vs x/ln x off by 2.6 million",
-      "The Riemann Hypothesis would give the optimal error term O(√x · log x) via von Koch's theorem",
+      "The Riemann Hypothesis gives the optimal error term O(√x · log x) via von Koch's theorem (RH was machine-verified in Lean in November 2026; this page's Lean file does not import that proof)",
       "Chebyshev's bounds (1852) showed the limit, if it exists, must be 1 — 44 years before existence was proved",
       "Four equivalent formulations — ratio, asymptotic, error term, Li — are all proved equivalent in the formalization"
     ],
@@ -162,7 +162,7 @@
     "summary": "The Prime Number Theorem is one of the crowning achievements of 19th century mathematics, connecting the discrete world of primes to the continuous world of analysis through the Riemann zeta function. The formalization presents four equivalent formulations with axiomatized equivalences, derives key consequences, and connects to the Riemann Hypothesis.",
     "implications": "PNT is foundational for cryptography: RSA and elliptic-curve cryptography rely on the prime density estimate 1/ln(x) to guarantee that random key generation finds primes efficiently — a 1024-bit prime is found after roughly 1024·ln(2) ≈ 710 random odd candidates on average. In computational number theory, PNT underlies the complexity analysis of primality tests (AKS, Miller-Rabin) and sieving algorithms. In analytic number theory, PNT in arithmetic progressions (π(x; q, a) ~ x/(φ(q) ln x)) underpins the structure of Dirichlet L-functions and the Generalized Riemann Hypothesis. The Brun-Titchmarsh inequality and Bombieri-Vinogradov theorem are quantitative refinements that feed into Goldbach-type results. The Green-Tao theorem (2004) — primes contain arbitrarily long arithmetic progressions — uses Szemerédi's theorem and PNT-type estimates for its prime pseudorandomness measure. PNT also motivates the Birch–Swinnerton-Dyer conjecture: BSD posits an analytic rank formula for elliptic curve L-functions that is philosophically parallel to PNT's statement about the Riemann zeta function.",
     "openQuestions": [
-      "The Riemann Hypothesis: do all non-trivial zeros of ζ(s) have real part 1/2?",
+      "The Riemann Hypothesis (all non-trivial zeros of ζ(s) have real part 1/2) was machine-verified in Lean in November 2026: can a human-readable, peer-reviewed proof be extracted? (None exists as of 30 November 2026.)",
       "What is the true size of the error term |π(x) − Li(x)|? (Cramér's conjecture: O(√x · ln²x))",
       "Can PNT be proved elementarily with error bounds matching the analytic proof?"
     ]

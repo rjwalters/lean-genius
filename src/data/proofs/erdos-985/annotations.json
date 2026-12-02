@@ -194,7 +194,7 @@
     },
     "type": "concept",
     "title": "Artin's Conjecture",
-    "content": "**artin_conjecture_for_2:**\n\nArtin conjectured (1927) that 2 is a primitive root for infinitely many primes.\n\n**Generalization:** Any integer a ≠ -1, 0, 1 that is not a perfect square is a primitive root for infinitely many primes.\n\n**Status:**\n- Unconditionally OPEN\n- Hooley (1967) proved it assuming GRH\n- Density would be ≈ 37.4% of primes",
+    "content": "**artin_conjecture_for_2:**\n\nArtin conjectured (1927) that 2 is a primitive root for infinitely many primes.\n\n**Generalization:** Any integer a ≠ -1, 0, 1 that is not a perfect square is a primitive root for infinitely many primes.\n\n**Status:**\n- Unconditionally OPEN\n- Hooley (1967) proved it assuming GRH for Kummer fields (still open; not covered by the November 2026 Lean proof of RH and Dirichlet GRH)\n- Density would be ≈ 37.4% of primes",
     "mathContext": "Artin's constant C = ∏_p (1 - 1/(p(p-1))) ≈ 0.3739558136 is the conjectured density.",
     "significance": "key",
     "relatedConcepts": [

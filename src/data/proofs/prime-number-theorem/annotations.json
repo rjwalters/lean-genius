@@ -24,7 +24,7 @@
       },
       {
         "proofId": "riemann-hypothesis",
-        "relationship": "RH would sharpen PNT's error term from O(x·exp(-c√ln x)) to O(√x·ln x) — the zeros of ζ(s) control prime distribution"
+        "relationship": "RH sharpens PNT's error term from O(x·exp(-c√ln x)) to O(√x·ln x) — the zeros of ζ(s) control prime distribution"
       }
     ],
     "prerequisites": [
@@ -401,7 +401,7 @@
     },
     "type": "concept",
     "title": "The Riemann Hypothesis",
-    "content": "The **Riemann Hypothesis** (RH, 1859):\n\nAll non-trivial zeros of ζ(s) have Re(s) = 1/2.\n\nThis is one of the seven **Millennium Prize Problems** ($1M reward, Clay Mathematics Institute). It is the deepest open problem connected to prime distribution.\n\nRH is axiomatized here as a `Prop` (the formalization focuses on PNT, and RH is only used for conditional error bounds). A proper definition requires ζ(s) for complex s with analytic continuation.\n\n**Known**: Over 10¹³ zeros computed, all on the critical line. Hardy (1914) proved infinitely many zeros lie on Re(s) = 1/2.",
+    "content": "The **Riemann Hypothesis** (RH, 1859):\n\nAll non-trivial zeros of ζ(s) have Re(s) = 1/2.\n\nThis is one of the seven **Millennium Prize Problems** ($1M reward, Clay Mathematics Institute). For 167 years it was the deepest open problem connected to prime distribution. A Lean 4 formal proof was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November; as of 30 November 2026 there is no human-readable proof and no peer-reviewed paper, and the prize has not been awarded.\n\nRH is axiomatized here as a `Prop` (the formalization focuses on PNT, and RH is only used for conditional error bounds). A proper definition requires ζ(s) for complex s with analytic continuation.\n\n**Known**: Over 10¹³ zeros computed, all on the critical line. Hardy (1914) proved infinitely many zeros lie on Re(s) = 1/2.",
     "mathContext": "RH: ∀s, ζ(s) = 0 ∧ 0 < Re(s) < 1 → Re(s) = 1/2. Axiomatized as a Prop since defining ζ: ℂ → ℂ with analytic continuation is beyond this file's scope.",
     "significance": "key",
     "relatedConcepts": [

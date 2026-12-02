@@ -2,7 +2,7 @@
   "id": "erdos-193",
   "title": "Erdős Problem #193: Collinear Points in Lattice Walks",
   "slug": "erdos-193",
-  "description": "Let S ⊆ ℤ³ be a finite step set and A an infinite S-walk in ℤ³. Must A contain three collinear points? Proved for ℤ² by Gerver–Ramsey; the ℤ³ case remains open.",
+  "description": "Let S ⊆ ℤ³ be a finite step set and A an infinite S-walk in ℤ³. Must A contain three collinear points? Proved for ℤ² by Gerver–Ramsey; the ℤ³ case remains open. Status note (December 2026): teorth/erdosproblems records this problem as disproved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Gerver–Ramsey (attributed by Erdős)",
     "sourceUrl": "https://erdosproblems.com/193",
@@ -19,7 +19,7 @@
     "sorries": 0,
     "erdosNumber": 193,
     "erdosUrl": "https://erdosproblems.com/193",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "disproved",
     "axiomCount": 1,
     "lineCount": 421,
     "assumptions": "1 axiom: gerver_ramsey_2d (Gerver-Ramsey 2D theorem, published result). Proved: erdos193_rank_le_2 (reduction to 2D via projection + Gerver-Ramsey), plus 18 other theorems including collinearity properties, dimension-1 case, singleton/parallel step sets, and dimension reduction framework.",

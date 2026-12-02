@@ -2,7 +2,7 @@
   "id": "erdos-457",
   "title": "Erdős Problem #457: Small Prime Divisors of Consecutive Products",
   "slug": "erdos-457",
-  "description": "Is there ε > 0 such that infinitely many n have all primes p ≤ (2+ε)log(n) dividing the product of ⌊log n⌋ consecutive integers starting at n+1? Equivalently, is q(n, log n) ≥ (2+ε)log(n) infinitely often? Open.",
+  "description": "Is there ε > 0 such that infinitely many n have all primes p ≤ (2+ε)log(n) dividing the product of ⌊log n⌋ consecutive integers starting at n+1? Equivalently, is q(n, log n) ≥ (2+ε)log(n) infinitely often? Open. Status note (December 2026): teorth/erdosproblems records this problem as proved; this entry's text was written earlier and has not yet been revised to match.",
   "meta": {
     "author": "Erdős-Pomerance (c. 1979-1980)",
     "sourceUrl": "https://erdosproblems.com/457",
@@ -20,7 +20,7 @@
     "sorries": 0,
     "erdosNumber": 457,
     "erdosUrl": "https://erdosproblems.com/457",
-    "erdosProblemStatus": "open",
+    "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-26",
     "mathlib_version": "4.31.0",
     "mathlibDependencies": [
