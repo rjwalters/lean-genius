@@ -5,12 +5,12 @@ Let f(n) → ∞ (possibly very slowly). Is there a graph G with infinite chroma
 number such that every finite subgraph on n vertices can be made bipartite by
 deleting at most f(n) edges?
 
-**Status**: OPEN
+**Status**: reported DISPROVED in 2026 (listed "disproved (Lean)" in teorth/erdosproblems, read 30 Nov 2026; arXiv:2609.25050). Not proved or imported here.
 
 **Partial Results**:
 - Rödl (1982): True for hypergraphs
 - Rödl (1982): True if f(n) = εn for any constant ε > 0
-- Open even for f(n) = √n
+- Was open even for f(n) = √n before the 2026 report
 - FALSE if chromatic number is ℵ₁ (uncountable)
 
 **Prize**: $500 for proof, $250 for counterexample
@@ -164,7 +164,7 @@ def hasInfiniteChromaticNumber (V : Type*) (G : SimpleGraph V) : Prop :=
   G.chromaticNumber = ⊤
 
 /--
-**Erdős Problem #74 (OPEN)**
+**Erdős Problem #74 (reported disproved in 2026; see header)**
 
 For any function f: ℕ → ℕ with f(n) → ∞, does there exist a graph G such that:
 1. G has infinite chromatic number (needs infinitely many colors)
@@ -192,9 +192,9 @@ where every n-vertex subgraph can be made bipartite by deleting at most εn edge
 This shows the conjecture is true for linear functions f(n) = εn.
 -/
 /--
-**The √n Question (OPEN)**
+**The √n Question (open when written; see the 2026 status in the header)**
 
-It remains open whether there is a graph with infinite chromatic number
+The question was whether there is a graph with infinite chromatic number
 where every n-vertex subgraph needs at most √n edge deletions to become bipartite.
 
 This is a key special case of the general problem.

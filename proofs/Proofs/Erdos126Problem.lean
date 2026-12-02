@@ -10,7 +10,7 @@ the product ∏_{a ≠ b ∈ A} (a + b) has at least f(n) distinct prime factors
 The upper bound is trivial using A = {1, …, n}. Erdős noted that proving
 f(n) = o(n / log(n)) has "never been seriously attacked."
 
-**Status**: OPEN ($250 prize)
+**Status**: reported PROVED in 2026 (listed "proved (Lean)" in teorth/erdosproblems, read 30 Nov 2026; arXiv:2609.25050). Not proved or imported here.
 
 Reference: https://erdosproblems.com/126
 Source: [ErTu34], [Er95c], [Er97], [Er97e]
@@ -63,8 +63,8 @@ def ErdosConjecture126 (f : ℕ → ℕ) : Prop :=
 
 /-  The main conjecture: if f is the extremal function, then f(n)/log(n) → ∞.
 
-    This remains OPEN. Erdős offered $250 for a resolution.
-    Axiomatized because no proof or disproof is known. -/
+    Open when this file was written; reported proved in 2026 (see header). Erdős offered $250.
+    The proof is not imported here. -/
 /-
 ## Part III: Known Bounds (Erdős–Turán 1934)
 
@@ -138,9 +138,9 @@ since any (n+1)-element set contains an n-element subset.
 - The extremal function f(n) counts minimum distinct prime factors
   of pairwise sums over n-element sets.
 - Erdős–Turán (1934): log(n) ≪ f(n) ≪ n / log(n).
-- Conjecture: f(n) / log(n) → ∞ (OPEN, $250 prize).
+- Conjecture: f(n) / log(n) → ∞ ($250 prize; reported proved in 2026, see header).
 - Whether f(n) = o(n / log(n)) is also unknown.
-- No significant progress since 1934 on narrowing the bounds.
+- The bounds stood unimproved from 1934 until the 2026 report.
 -/
 
 /- The conjecture implies the lower bound is not tight:

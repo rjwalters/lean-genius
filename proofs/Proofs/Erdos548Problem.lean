@@ -2,7 +2,7 @@
   Erdős Problem #548: The Erdős-Sós Conjecture
 
   Source: https://erdosproblems.com/548
-  Status: OPEN (falsifiable)
+  Status: reported PROVED in 2026 (listed "proved (Lean)" in teorth/erdosproblems, read 30 Nov 2026; arXiv:2609.25050). Not proved or imported here.
 
   Statement:
   Let n ≥ k+1. Every graph on n vertices with at least (k-1)/2 · n + 1 edges
@@ -16,7 +16,7 @@
   - Brandt-Dobson (1996): True for graphs with girth ≥ 5
   - Saclé-Wozniak (1997): True for graphs with no C₄
   - Wang-Li-Liu (2000): True if complement has girth ≥ 5
-  - The full conjecture remains open
+  - The full conjecture was open until the 2026 report above
 
   Related:
   - Erdős-Gallai (1959): Maximum edges without k independent edges
@@ -462,10 +462,10 @@ axiom turan_path_formula (n k : ℕ) (hn : n ≥ k - 1) (hk : k ≥ 2) :
 
 /- ## Part X: Open Status -/
 
-/-- The Erdős-Sós conjecture remains open.
+/-- The Erdős-Sós conjecture was open when this file was written.
 
-    The conjecture is marked "falsifiable" - potentially disprovable
-    by a finite counterexample, but none has been found.
+    A proof was reported in 2026 (see the header); it is not imported here,
+    so this file still only records the excluded-middle tautology below.
 -/
 def erdos_548_open : Prop := ErdosSosConjecture ∨ ¬ErdosSosConjecture
 
@@ -767,7 +767,7 @@ This file formalizes Erdős Problem #548, the Erdős-Sós Conjecture.
 **The Conjecture**: Every graph with average degree > k-1 contains
 every tree on k+1 vertices.
 
-**Status**: OPEN (potentially falsifiable by counterexample)
+**Status**: reported PROVED in 2026 (see header; not proved or imported here)
 
 **What We Formalize**:
 1. Trees: definition, path graphs, star graphs
