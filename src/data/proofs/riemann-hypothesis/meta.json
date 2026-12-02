@@ -110,42 +110,42 @@
       "id": "deep-theory",
       "title": "Parts XVI-XXXI: Deep Theory",
       "startLine": 1727,
-      "endLine": 3107,
+      "endLine": 3127,
       "summary": "Functional equation consequences, Weil positivity, completed zeta analysis, Selberg class axioms, universality, computational verification milestones, approaches and barriers (Hilbert-Polya, Connes), zero-free regions (Vinogradov-Korobov), density estimates, Selberg class (Grand RH, Kaczorowski-Perelli)."
     },
     {
       "id": "arithmetic-consequences",
       "title": "Parts XXXII-XXXVIII: Arithmetic Consequences",
-      "startLine": 3107,
-      "endLine": 3856,
+      "startLine": 3127,
+      "endLine": 3876,
       "summary": "Explicit estimates (Rosser-Schoenfeld, Dusart, Littlewood oscillation, Skewes number), cryptography (Miller primality under GRH), Dirichlet consequences (Linnik constant; Artin primitive root, which is conditional on GRH for Dedekind zeta functions of Kummer fields rather than Dirichlet GRH), Bombieri-Vinogradov, Elliott-Halberstam (open; not implied by GRH), Schoenfeld explicit bounds, Platt-Trudgian verification."
     },
     {
       "id": "structure-theorems",
       "title": "Parts XXXIX-XLVI: Structure Theorems (All Proved)",
-      "startLine": 3856,
-      "endLine": 5211,
+      "startLine": 3876,
+      "endLine": 5231,
       "summary": "Siegel zeros, critical line proportion (Conrey 2/5), completed zeta structure, analytic properties, equivalence network K₉ (36 pairwise equivalences including Connes' positivity), Euler product algebra, counterexample structure (¬RH→4 off-line zeros), failure consequences, GRH comprehensive (GRH implies all 9+Lindelof)."
     },
     {
       "id": "li-criterion-k10",
       "title": "Part XLVIII: Li's Criterion and K₁₀",
-      "startLine": 5433,
-      "endLine": 5830,
+      "startLine": 5453,
+      "endLine": 5850,
       "summary": "Li's criterion (1997): RH ↔ all Li coefficients λₙ ≥ 0. Extends the equivalence network from K₉ to K₁₀ with 45 pairwise equivalences. Keiper's conjecture (strict positivity and monotonicity), Bombieri-Lagarias generalization to L-functions, GRH implies all 10 formulations, single negative Li coefficient disproves everything.",
       "mathContext": "Li's criterion: RH $\\iff \\lambda_n \\geq 0$ for all $n \\geq 1$, where $\\lambda_n = \\sum_\\rho [1 - (1-1/\\rho)^n]$. Network: 10 equivalent formulations, $\\binom{10}{2} = 45$ pairwise equivalences."
     },
     {
       "id": "moment-conjectures",
       "title": "Part LIV: Moment Conjectures and Mean Value Theorems",
-      "startLine": 6466,
+      "startLine": 6496,
       "endLine": 6683,
       "summary": "Mean values of |ζ(1/2+it)|^{2k}: Hardy-Littlewood second moment (T log T), Ingham fourth moment (T log⁴T/(2π²)), CFKRS conjecture for all k, Soundararajan/Harper upper bounds, Radziwiłł-Soundararajan lower bounds. Growth rate T·(log T)^{k²} determined under RH. Random matrix connection via Keating-Snaith dictionary."
     },
     {
       "id": "integral-criteria",
       "title": "Part LV: Integral Criteria and Alternative Reformulations",
-      "startLine": 6122,
+      "startLine": 6142,
       "endLine": 6683,
       "summary": "Four additional equivalent formulations of RH beyond K₁₀: Balazard-Saias-Yor vanishing integral, Riesz criterion (growth of entire function from ζ(2k)), Báez-Duarte criterion (coefficients from ζ values at even integers), Volchkov's integral criterion (single integral equals explicit constant). All proved pairwise equivalent via RH transitivity."
     }

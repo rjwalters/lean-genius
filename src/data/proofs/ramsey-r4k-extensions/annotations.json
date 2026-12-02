@@ -4,11 +4,11 @@
     "proofId": "ramsey-r4k-extensions",
     "range": {
       "startLine": 40,
-      "endLine": 90
+      "endLine": 151
     },
     "type": "concept",
     "title": "Erdős 1947: First Moment Method Gives R(k,k) > 2^{k/2}",
-    "content": "erdos_probabilistic_lower_bound axiomatizes Erdős's revolutionary 1947 argument. Color K_n edges uniformly at random (each edge red/blue with probability 1/2). For a fixed k-subset S, P[S monochromatic] = 2^{1-C(k,2)}. Expected number of monochromatic k-cliques: E[X] = C(n,k) · 2^{1-C(k,2)}. For n = ⌊2^{k/2}⌋, this expectation is < 1, so there exists a coloring with no monochromatic k-clique. This shows R(k,k) > n = 2^{k/2}. In Lean, the axiom exhibits a coloring function satisfying symmetry, irreflexivity, and the no-mono-clique conditions. Formalizing this requires a probability space over colorings and expectation, not yet in Mathlib.",
+    "content": "erdos_probabilistic_lower_bound states Erdős's revolutionary 1947 argument (formerly an axiom here; now a theorem discharged by ErdosRamsey.erdos_probabilistic_lower_bound). Color K_n edges uniformly at random (each edge red/blue with probability 1/2). For a fixed k-subset S, P[S monochromatic] = 2^{1-C(k,2)}. Expected number of monochromatic k-cliques: E[X] = C(n,k) · 2^{1-C(k,2)}. For n = ⌊2^{k/2}⌋, this expectation is < 1, so there exists a coloring with no monochromatic k-clique. This shows R(k,k) > n = 2^{k/2}. In Lean, the statement exhibits a coloring function satisfying symmetry, irreflexivity, and the no-mono-clique conditions. The proof lives in Proofs/ErdosRamseyLowerBound.lean.",
     "mathContext": "$\\mathbb{E}[X] = \\binom{n}{k} \\cdot 2^{1-\\binom{k}{2}} < 1$ for $n \\leq 2^{k/2}$ $\\Rightarrow$ $R(k,k) > 2^{k/2}$; Erdős 1947 founding result of probabilistic combinatorics",
     "significance": "key",
     "relatedConcepts": [
@@ -28,8 +28,8 @@
     "id": "ann-r4k-pascal",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 207,
-      "endLine": 260
+      "startLine": 268,
+      "endLine": 321
     },
     "type": "concept",
     "title": "Pascal Triangle Bound: R(r,s) ≤ C(r+s-2,r-1) via Binomial Recursion",
@@ -52,8 +52,8 @@
     "id": "ann-r4k-paley",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 427,
-      "endLine": 590
+      "startLine": 499,
+      "endLine": 662
     },
     "type": "insight",
     "title": "Paley Graph Constructions: Verified Lower Bounds via native_decide",
@@ -78,8 +78,8 @@
     "id": "ann-r4k-c5",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 369,
-      "endLine": 430
+      "startLine": 441,
+      "endLine": 502
     },
     "type": "concept",
     "title": "C_5 Construction: R(3,3) ≥ 6 via Pentagon 2-Coloring",
@@ -102,8 +102,8 @@
     "id": "ann-r4k-cgms",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 1005,
-      "endLine": 1060
+      "startLine": 1078,
+      "endLine": 1127
     },
     "type": "concept",
     "title": "CGMS 2023: Exponential Improvement of the Diagonal Upper Bound",
@@ -125,12 +125,12 @@
     "id": "ann-r4k-mattheus",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 1075,
-      "endLine": 1142
+      "startLine": 1142,
+      "endLine": 1251
     },
     "type": "concept",
     "title": "Mattheus-Verstraete 2024: R(4,t) = Ω(t³/log⁴ t)",
-    "content": "mattheus_verstraete_r4t is named after the breakthrough of Mattheus and Verstraete (Annals of Mathematics, 2024) nearly closing the R(4,t) gap: r(4,t) = Ω(t^3/log^4 t). The Lean axiom has this t^3/log^4 t shape but is stated for the binomial upper-bound function ramseyUpperBound 4 t = C(t+2,3), not for the Ramsey number, so it records the form of the bound rather than assuming the theorem itself. Previously, the best lower bound was Ω(t^{5/2}/log^2 t) (random K₄-free process, Bohman 2009; Bohman-Keevash 2010) against the upper bound O(t^3/log^2 t) (Ajtai-Komlós-Szemerédi 1980). Mattheus-Verstraete obtained their lower bound via an algebraic construction over finite fields combined with random sampling, determining r(4,t) up to a factor of order log^2 t and settling a conjecture of Erdős. As of November 2026 this is the best published lower bound and the exact order is open; a preprint of Lin and Zhang (arXiv:2610.17891, October 2026; not yet peer reviewed) claims r(4,t) ≥ t^3/(log t)^{2+o(1)}. The Burr-Erdős conjecture (burr_erdos_conjecture) and Ramsey multiplicity (ramsey_multiplicity) appear alongside as documentation-only placeholders: their Lean propositions are the trivial `True`, so they are proved theorems (not axioms) and their docstrings state explicitly that the underlying deep theorems are not formalized here. This is one of the most significant recent advances in extremal combinatorics.",
+    "content": "mattheus_verstraete_r4t is named after the breakthrough of Mattheus and Verstraete (Annals of Mathematics, 2024) nearly closing the R(4,t) gap: r(4,t) = Ω(t^3/log^4 t). The Lean statement has this t^3/log^4 t shape but is stated for the binomial upper-bound function ramseyUpperBound 4 t = C(t+2,3), not for the Ramsey number. It is therefore an elementary fact about binomial coefficients, proved in the file since 1 December 2026 (it was an axiom before), and the Mattheus-Verstraete theorem itself is not formalized. Previously, the best lower bound was Ω(t^{5/2}/log^2 t) (random K₄-free process, Bohman 2009; Bohman-Keevash 2010) against the upper bound O(t^3/log^2 t) (Ajtai-Komlós-Szemerédi 1980). Mattheus-Verstraete obtained their lower bound via an algebraic construction over finite fields combined with random sampling, determining r(4,t) up to a factor of order log^2 t and settling a conjecture of Erdős. As of November 2026 this is the best published lower bound and the exact order is open; a preprint of Lin and Zhang (arXiv:2610.17891, October 2026; not yet peer reviewed) claims r(4,t) ≥ t^3/(log t)^{2+o(1)}. The Burr-Erdős conjecture (burr_erdos_conjecture) and Ramsey multiplicity (ramsey_multiplicity) appear alongside as documentation-only placeholders: their Lean propositions are the trivial `True`, so they are proved theorems (not axioms) and their docstrings state explicitly that the underlying deep theorems are not formalized here. This is one of the most significant recent advances in extremal combinatorics.",
     "mathContext": "Mattheus-Verstraete (arXiv:2306.04007, 2023; published 2024): $r(4,t) = \\Omega(t^3/\\log^4 t)$; with the Ajtai-Komlós-Szemerédi upper bound $O(t^3/\\log^2 t)$ this determines $r(4,t)$ up to a $\\log^2 t$ factor; algebraic lower bound via finite-field geometry",
     "significance": "key",
     "relatedConcepts": [
@@ -149,8 +149,8 @@
     "id": "ann-r4k-upper-table",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 124,
-      "endLine": 293
+      "startLine": 185,
+      "endLine": 365
     },
     "type": "theorem",
     "title": "ramseyUpperBound Properties: Symmetry, Base Cases, and Monotonicity",
@@ -175,12 +175,12 @@
     "id": "ann-r4k-r4k-bounds-extended",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 261,
-      "endLine": 590
+      "startLine": 322,
+      "endLine": 662
     },
     "type": "concept",
     "title": "R(4,k) Bounds, Extended Upper Table, and Structural Properties",
-    "content": "This section axiomatizes the known asymptotic bounds on R(4,k) and establishes extended structural properties.\n\n**R(4,k) axiomatic bounds** (262-288):\n- `r4k_upper_bound`: O(k³) for k ≥ 4, stated for the binomial function ramseyUpperBound 4 k (the Ajtai-Komlós-Szemerédi bound O(k³/log² k) for the Ramsey number is stronger and is not formalized)\n- `r4k_lower_bound`: R(4,k) = Ω(k²) — a weak form of the literature lower bounds (Bohman 2009 and Bohman-Keevash 2010: Ω(k^{5/2}/log² k); Mattheus-Verstraete 2024: Ω(k³/log⁴ k)); asserts a Fin(n) coloring with no red K_4 and no blue K_k for n ≥ C·k²\n\n**Structural lower bounds** (294-319): `ramseyUpperBound_ge_right`: C(r+s-2,r-1) ≥ s for r ≥ 2 (uses `Nat.choose_le_choose` after binomial symmetry + choose(s,s-1)=s). `ramseyUpperBound_ge_left`: symmetric.\n\n**Extended upper bound table** (321-343): Native_decide verifies R(3,6)≤21, R(3,7)≤28, R(3,8)≤36, R(3,9)≤45, R(4,6)≤56, R(4,7)≤84, R(5,6)≤126, R(6,6)≤252. These are the binomial upper bounds; many are not tight (e.g., the exact value R(3,9)=36 is well below the bound 45).\n\n**Diagonal and strict monotonicity** (345-360): `ramseyUpperBound_diag_mono`: R(k,k) ≤ R(k+1,k+1) via two applications of mono lemmas. `ramseyUpperBound_strict_mono_right`: R(r,s+1) ≥ R(r,s) + 1 — proved using Pascal recursion and positivity of R(r-1,s+1).\n\n**Small graph trivial case** (587-604): `small_graph_no_red_K4` — for n < 4, there can't be a K_4 subgraph (not enough vertices). Proof: any 4-element subset would need card ≤ n < 4, contradiction.",
+    "content": "This section states asymptotic bounds on R(4,k) and establishes extended structural properties.\n\n**R(4,k) bounds**:\n- `r4k_upper_bound` (proved): O(k³) for k ≥ 4, stated for the binomial function ramseyUpperBound 4 k (the Ajtai-Komlós-Szemerédi bound O(k³/log² k) for the Ramsey number is stronger and is not formalized)\n- `r4k_lower_bound`: R(4,k) = Ω(k²) — a weak form of the literature lower bounds (Bohman 2009 and Bohman-Keevash 2010: Ω(k^{5/2}/log² k); Mattheus-Verstraete 2024: Ω(k³/log⁴ k)); an axiom asserting a Fin(n) coloring with no red K_4 and no blue K_k for some n ≥ c·k², with a real constant c > 0\n\n**Structural lower bounds** (294-319): `ramseyUpperBound_ge_right`: C(r+s-2,r-1) ≥ s for r ≥ 2 (uses `Nat.choose_le_choose` after binomial symmetry + choose(s,s-1)=s). `ramseyUpperBound_ge_left`: symmetric.\n\n**Extended upper bound table** (321-343): Native_decide verifies R(3,6)≤21, R(3,7)≤28, R(3,8)≤36, R(3,9)≤45, R(4,6)≤56, R(4,7)≤84, R(5,6)≤126, R(6,6)≤252. These are the binomial upper bounds; many are not tight (e.g., the exact value R(3,9)=36 is well below the bound 45).\n\n**Diagonal and strict monotonicity** (345-360): `ramseyUpperBound_diag_mono`: R(k,k) ≤ R(k+1,k+1) via two applications of mono lemmas. `ramseyUpperBound_strict_mono_right`: R(r,s+1) ≥ R(r,s) + 1 — proved using Pascal recursion and positivity of R(r-1,s+1).\n\n**Small graph trivial case** (587-604): `small_graph_no_red_K4` — for n < 4, there can't be a K_4 subgraph (not enough vertices). Proof: any 4-element subset would need card ≤ n < 4, contradiction.",
     "mathContext": "Axiomatized forms: $\\Omega(k^2) \\leq R(4,k) \\leq O(k^3)$. Literature: Bohman 2009 and Bohman-Keevash 2010 gave $\\Omega(k^{5/2}/\\log^2 k)$; Mattheus-Verstraëte (2023 preprint, published 2024) improved the lower bound to $\\Omega(k^3/\\log^4 k)$, against the Ajtai-Komlós-Szemerédi upper bound $O(k^3/\\log^2 k)$. Extended table: $R(3,9) \\leq 45$ but exact value 36; $R(6,6) \\leq 252$ but exact bounds unknown (published: $102 \\leq R(6,6) \\leq 165$; Radziszowski's survey DS1.18, April 2026, also lists an unpublished upper bound of 160 due to Angeltveit and McKay in its Table Ib). Strict monotone: Pascal gives $R(r,s+1) \\geq R(r,s) + R(r-1,s+1) \\geq R(r,s) + 1$.",
     "significance": "supporting",
     "relatedConcepts": [
@@ -201,8 +201,8 @@
     "id": "ann-r4k-constructions",
     "proofId": "ramsey-r4k-extensions",
     "range": {
-      "startLine": 590,
-      "endLine": 1004
+      "startLine": 662,
+      "endLine": 1077
     },
     "type": "insight",
     "title": "Explicit Constructions: R(3,4)≥9 via K_8 and R(4,4)/R(4,5) from Paley Graphs",
