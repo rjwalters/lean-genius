@@ -146,6 +146,7 @@ export function useDebouncedUrlState<T>(
 
   // Sync local value when URL changes externally (e.g., back button)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- mirrors external URL changes (back/forward) into the debounced local copy
     setLocalValue(urlValue)
   }, [urlValue])
 

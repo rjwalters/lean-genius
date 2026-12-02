@@ -52,7 +52,9 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
   // Fetch username status and comments when modal opens
   useEffect(() => {
     if (open && user) {
+      // eslint-disable-next-line react-hooks/immutability -- fetchUsernameStatus is a plain per-render closure declared below; the effect runs after render, so it is initialized. Hoisting it would need a logged-in session to verify.
       fetchUsernameStatus()
+      // eslint-disable-next-line react-hooks/immutability -- same as above for fetchComments
       fetchComments()
     }
   }, [open, user])
@@ -95,7 +97,7 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
         setUsernameStatus(data)
         setNewUsername(data.username || '')
       }
-    } catch (err) {
+    } catch {
       setError('Failed to load profile')
     } finally {
       setIsLoading(false)
@@ -125,6 +127,7 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
   }
 
   const formatRelativeTime = (timestamp: number): string => {
+    // eslint-disable-next-line react-hooks/purity -- relative timestamps ("5m ago") are intentionally computed against the wall clock at render time
     const now = Date.now()
     const diff = now - timestamp
     const minutes = Math.floor(diff / 60000)
@@ -190,7 +193,7 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
 
       // Refresh user in auth context
       await refreshUser()
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setIsSaving(false)

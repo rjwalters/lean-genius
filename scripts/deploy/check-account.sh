@@ -73,8 +73,21 @@ else
     }
 fi
 
-CURRENT_ACCOUNT_ID=$(echo "$WHOAMI_OUTPUT" | grep -oE '[a-f0-9]{32}' | head -1)
-CURRENT_EMAIL=$(echo "$WHOAMI_OUTPUT" | grep -oE 'associated with the email [^ ]+' | sed 's/associated with the email //; s/[[:punct:]]$//')
+# `|| true`: under `set -euo pipefail` a grep with no match would otherwise
+# kill the script here with no output at all (#43699).
+CURRENT_ACCOUNT_ID=$(echo "$WHOAMI_OUTPUT" | grep -oE '[a-f0-9]{32}' | head -1 || true)
+
+if [[ -z "$CURRENT_ACCOUNT_ID" ]]; then
+    echo "============================================================" >&2
+    echo "  DEPLOY BLOCKED: no Cloudflare account ID in wrangler whoami output" >&2
+    echo "============================================================" >&2
+    echo "" >&2
+    echo "  Could not find a 32-hex account ID, so the account cannot be verified." >&2
+    echo "  Run 'wrangler whoami' to see what it reports (logged out, or a token" >&2
+    echo "  without account read access, are the usual causes)." >&2
+    echo "============================================================" >&2
+    exit 1
+fi
 
 CURRENT_ACCOUNT_SHA256=$(sha256_of "$CURRENT_ACCOUNT_ID")
 

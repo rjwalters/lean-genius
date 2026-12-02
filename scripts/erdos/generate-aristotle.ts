@@ -18,9 +18,9 @@ const ARISTOTLE_JOBS_FILE = 'research/aristotle-jobs.json'
 interface AristotleJobsFile {
   version: string
   description: string
-  jobs: any[]
-  completed: any[]
-  failed: any[]
+  jobs: unknown[]
+  completed: unknown[]
+  failed: unknown[]
   lessons_learned: string[]
   pending_candidates?: AristotleCandidate[]
 }

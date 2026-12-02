@@ -18,7 +18,7 @@ import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'url';
 import { resolveAnnotations, resolveSections, validateLineAnnotations } from './resolver.js';
-import type { SourceAnnotation, SourceSection, ResolvedAnnotation, ResolvedSection } from './types.js';
+import type { SourceAnnotation, ResolvedAnnotation } from './types.js';
 import { cacheDisabled, inputHashOf, recordRun, shouldSkip } from '../lib/build-cache.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -227,7 +227,11 @@ function processAnchorBased(config: ProofConfig): { success: boolean; errors: st
   }
 
   // Write resolved annotations (without _anchor field for production)
-  const cleanResolved = resolved.map(({ _anchor, ...rest }) => rest);
+  const cleanResolved = resolved.map((annotation) => {
+    const rest = { ...annotation };
+    delete rest._anchor;
+    return rest;
+  });
   fs.writeFileSync(outputPath, JSON.stringify(cleanResolved, null, 2) + '\n');
 
   return { success: errors.length === 0, errors };

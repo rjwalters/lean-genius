@@ -335,7 +335,6 @@ function tryParseDeclaration(
 function findDeclarationEnd(lines: string[], startIndex: number): number {
   let braceDepth = 0;
   let parenDepth = 0;
-  let inProofBlock = false;
 
   for (let i = startIndex; i < lines.length; i++) {
     const line = lines[i];
@@ -378,11 +377,6 @@ function findDeclarationEnd(lines: string[], startIndex: number): number {
       if (char === '}') braceDepth--;
       if (char === '(') parenDepth++;
       if (char === ')') parenDepth--;
-    }
-
-    // Check for "by" starting a tactic proof
-    if (line.includes(':= by') || line.trim() === 'by' || line.trim().startsWith('by ')) {
-      inProofBlock = true;
     }
   }
 
@@ -529,7 +523,7 @@ export function generateAnchor(construct: LeanConstruct): {
     const lines = construct.content.split('\n');
     for (const line of lines) {
       // Remove comment markers and whitespace
-      const cleaned = line.replace(/^[\s\-\/\*!]+/, '').replace(/\-\/\s*$/, '').trim();
+      const cleaned = line.replace(/^[\s\-/*!]+/, '').replace(/-\/\s*$/, '').trim();
       if (cleaned.length > 10) {
         // Escape special regex chars for pattern safety
         const safeContent = cleaned.slice(0, 50);
@@ -541,7 +535,7 @@ export function generateAnchor(construct: LeanConstruct): {
     }
 
     // Last resort: use the first 30 chars of the whole content
-    const fallback = construct.content.replace(/[\/\-\*!\s]+/g, ' ').trim().slice(0, 30);
+    const fallback = construct.content.replace(/[/\-*!\s]+/g, ' ').trim().slice(0, 30);
     if (fallback.length > 5) {
       return {
         type: construct.type,

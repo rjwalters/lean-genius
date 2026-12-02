@@ -37,6 +37,7 @@ export function LineageBreadcrumb({
   const [titles, setTitles] = useState<Record<string, string>>({})
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets to the slug-parsed chain when the slug changes, before the async listings lookup refines it
     setAncestors(slugAncestors)
     if (slugAncestors.length === 0) return
     let cancelled = false

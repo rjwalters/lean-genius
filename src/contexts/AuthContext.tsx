@@ -231,6 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook co-located with its provider and imported across the app; only affects dev fast-refresh granularity
 export function useAuth() {
   const context = useContext(AuthContext)
   if (context === undefined) {
@@ -240,6 +241,7 @@ export function useAuth() {
 }
 
 // Helper to get session token for API calls
+// eslint-disable-next-line react-refresh/only-export-components -- helper co-located with the provider and imported across the app; only affects dev fast-refresh granularity
 export function getSessionToken(): string | null {
   return readSessionToken()
 }

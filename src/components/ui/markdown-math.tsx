@@ -9,22 +9,28 @@ interface MarkdownMathProps {
   className?: string
 }
 
+/** Minimal structural view of the hast nodes this plugin touches. */
+interface HastLikeNode {
+  type?: string
+  tagName?: string
+  children?: HastLikeNode[]
+}
+
 /**
  * Rehype plugin: unwrap <p> inside <li> (caused by "loose" markdown lists
  * with blank lines between items). Prevents list markers from detaching
  * from paragraph content when using list-inside positioning.
  */
 function rehypeUnwrapListParagraphs() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return (tree: any) => {
-    function walk(node: any) {
+  return (tree: HastLikeNode) => {
+    function walk(node: HastLikeNode) {
       if (!node.children) return
       for (const child of node.children) walk(child)
       if (node.tagName === 'li') {
-        const flat: any[] = []
+        const flat: HastLikeNode[] = []
         for (const child of node.children) {
           if (child.type === 'element' && child.tagName === 'p') {
-            flat.push(...child.children)
+            flat.push(...(child.children ?? []))
           } else {
             flat.push(child)
           }

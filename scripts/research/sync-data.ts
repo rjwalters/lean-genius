@@ -75,14 +75,6 @@ const POOL_TO_REGISTRY_STATUS: Record<string, 'active' | 'graduated' | 'abandone
   'surveyed': 'active'  // surveyed = ongoing research
 }
 
-// Status mapping: registry status -> pool status
-const REGISTRY_TO_POOL_STATUS: Record<string, 'available' | 'in-progress' | 'completed' | 'skipped' | 'surveyed'> = {
-  'active': 'in-progress',
-  'graduated': 'completed',
-  'abandoned': 'skipped',
-  'blocked': 'skipped'
-}
-
 // Phase to pool status mapping (more nuanced)
 function registryToPoolStatus(entry: RegistryEntry): PoolCandidate['status'] {
   if (entry.status === 'graduated') return 'completed'
@@ -445,7 +437,7 @@ function sync(): void {
           console.log(`   🔄 ${DRY_RUN ? 'Would update' : 'Updated'} registry from meta.json: ${entry.slug} → abandoned`)
         }
       }
-    } catch (e) {
+    } catch {
       console.warn(`   ⚠️  Could not read meta.json for ${entry.slug}`)
     }
   }

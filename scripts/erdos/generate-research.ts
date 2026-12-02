@@ -177,10 +177,22 @@ ${refsSection}
 `
 }
 
+/** Minimal shape of a research/registry.json entry (other fields pass through untouched). */
+interface RegistryEntry {
+  slug: string
+  [key: string]: unknown
+}
+
+interface Registry {
+  version: string
+  problems: RegistryEntry[]
+  config: unknown
+}
+
 /**
  * Load the registry
  */
-function loadRegistry(): { version: string; problems: any[]; config: any } {
+function loadRegistry(): Registry {
   const registryPath = path.resolve(process.cwd(), REGISTRY_FILE)
 
   if (fs.existsSync(registryPath)) {
@@ -205,7 +217,7 @@ function loadRegistry(): { version: string; problems: any[]; config: any } {
 /**
  * Save the registry
  */
-function saveRegistry(registry: { version: string; problems: any[]; config: any }): void {
+function saveRegistry(registry: Registry): void {
   const registryPath = path.resolve(process.cwd(), REGISTRY_FILE)
   fs.writeFileSync(registryPath, JSON.stringify(registry, null, 2))
 }
@@ -285,7 +297,7 @@ export function generateResearchEntries(
   console.log(`Generating research entries for ${openProblems.length} open problems...`)
 
   const results: ResearchGenerationResult[] = []
-  const newRegistryEntries: any[] = []
+  const newRegistryEntries: RegistryEntry[] = []
 
   for (const problem of openProblems) {
     const result = generateResearchEntry(problem, dryRun)
@@ -310,7 +322,7 @@ export function generateResearchEntries(
     const registry = loadRegistry()
 
     // Check for existing slugs to avoid duplicates
-    const existingSlugs = new Set(registry.problems.map((p: any) => p.slug))
+    const existingSlugs = new Set(registry.problems.map((p) => p.slug))
     const entriesToAdd = newRegistryEntries.filter(entry => !existingSlugs.has(entry.slug))
 
     if (dryRun) {

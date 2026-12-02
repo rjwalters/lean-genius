@@ -23,7 +23,7 @@
  *   --help            Show help
  */
 
-import type { CliOptions, PipelineStats, TransformedProblem } from './types'
+import type { CliOptions, PipelineStats } from './types'
 import { MAX_PROBLEM_NUMBER } from './types'
 import { getCacheStats, ensureCacheDir, getProgressSummary, getNextUncachedBatch, getSlowConfig, getVerySlowConfig } from './cache'
 import { transformProblems, getTransformStats } from './transform'
@@ -97,6 +97,7 @@ function parseArgs(): CliOptions {
       case '-h':
         printHelp()
         process.exit(0)
+        break
       default:
         console.error(`Unknown option: ${arg}`)
         printHelp()

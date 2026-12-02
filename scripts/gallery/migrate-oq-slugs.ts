@@ -166,7 +166,7 @@ function escapeRegExp(s: string): string {
  * UTF-8, so for an originally-escaped file we re-apply the escaping to match.
  */
 function serializeMeta(obj: unknown, originalText: string): string {
-  const wasAsciiEscaped = !/[^\x00-\x7f]/.test(originalText)
+  const wasAsciiEscaped = !/[\u0080-￿]/.test(originalText)
   let out = JSON.stringify(obj, null, 2)
   if (wasAsciiEscaped) {
     out = out.replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'))

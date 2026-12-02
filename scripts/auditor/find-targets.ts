@@ -30,7 +30,6 @@ import * as path from 'path'
 
 const GALLERY_DIR = 'src/data/proofs'
 const TRACKER_FILE = 'src/data/proofs/audit-tracker.json'
-const PROOFS_DIR = 'proofs/Proofs'
 
 function printUsage() {
   console.log(`Usage: npx tsx scripts/auditor/find-targets.ts [options]
@@ -57,6 +56,24 @@ interface TrackerEntry {
 interface Tracker {
   version: number
   entries: Record<string, TrackerEntry>
+}
+
+/** Loose shape of the `meta` block of a gallery meta.json (parsed JSON, unvalidated). */
+interface RawProofMeta {
+  proofRepoPath?: string
+  leanFile?: unknown
+  additionalFiles?: unknown[]
+  status?: string
+  badge?: string
+  sorries?: number
+  sorryCount?: number
+  axiomCount?: number
+}
+
+/** Loose shape of a gallery meta.json file (parsed JSON, unvalidated). */
+interface RawMetaFile {
+  meta?: RawProofMeta
+  leanFile?: { axiomCount?: number } | null
 }
 
 interface AuditTarget {
@@ -139,13 +156,6 @@ function stripLeanComments(content: string): string {
 // as the main result." The hasMajorMathlibDep field is retained in AuditTarget
 // for manual auditor review but is always false for automated scanning.
 
-function countInFile(filePath: string, pattern: RegExp): number {
-  if (!fs.existsSync(filePath)) return 0
-  const content = fs.readFileSync(filePath, 'utf-8')
-  const matches = content.match(pattern)
-  return matches ? matches.length : 0
-}
-
 /**
  * Resolve all Lean source files for a proof, including:
  * - The main proofRepoPath file
@@ -157,7 +167,7 @@ function countInFile(filePath: string, pattern: RegExp): number {
  * Other sibling imports (independent gallery entries) are excluded to prevent
  * false-positive axiom/sorry counts. Use meta.additionalFiles for explicit dependencies.
  */
-function resolveAllLeanFiles(mainLeanPath: string, proofMeta: any): string[] {
+function resolveAllLeanFiles(mainLeanPath: string, proofMeta: RawProofMeta): string[] {
   const files: string[] = []
   if (mainLeanPath && fs.existsSync(mainLeanPath)) {
     files.push(mainLeanPath)
@@ -290,7 +300,7 @@ function analyzeProof(id: string, galleryPath: string, tracker: Tracker): AuditT
   const metaPath = path.join(galleryPath, 'meta.json')
   if (!fs.existsSync(metaPath)) return null
 
-  let meta: any
+  let meta: RawMetaFile
   try {
     meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
   } catch {
@@ -308,7 +318,7 @@ function analyzeProof(id: string, galleryPath: string, tracker: Tracker): AuditT
   let mainSorryCount = 0
   let axiomCount = 0
   let trueStubCount = 0
-  let hasMajorMathlibDep = false
+  const hasMajorMathlibDep = false
 
   const allLeanFiles = leanPath ? resolveAllLeanFiles(leanPath, proofMeta) : []
   for (let i = 0; i < allLeanFiles.length; i++) {

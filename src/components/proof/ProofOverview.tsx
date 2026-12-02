@@ -338,6 +338,7 @@ export function ProofOverview({ proof, versionInfo }: ProofOverviewProps) {
                 Interactive Visualization
               </h3>
               <div className="bg-muted/20 rounded-lg p-4 border border-border/50">
+                {/* eslint-disable-next-line react-hooks/static-components -- getVisualization() looks up a module-level component in a static registry; the reference is stable across renders */}
                 <VisualizationComponent />
               </div>
             </section>

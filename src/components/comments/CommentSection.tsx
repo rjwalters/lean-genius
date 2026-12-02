@@ -59,6 +59,7 @@ export function CommentSection({ proofId, lineNumber, annotationId }: CommentSec
   }, [proofId, lineNumber])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch-on-mount/param-change; loadComments sets the loading flag before awaiting the request
     loadComments()
   }, [loadComments])
 
@@ -120,7 +121,7 @@ export function CommentSection({ proofId, lineNumber, annotationId }: CommentSec
             : c
         )
       )
-    } catch (err) {
+    } catch {
       // Revert on error
       loadComments()
     }

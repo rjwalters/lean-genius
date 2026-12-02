@@ -43,6 +43,23 @@ Options:
   -h         Show this help message`)
 }
 
+/** Loose shape of the gallery meta.json fields read here (parsed JSON, unvalidated). */
+interface RawMetaFile {
+  title?: string
+  meta?: {
+    proofRepoPath?: string
+    tags?: string[]
+    originalContributions?: unknown[]
+    mathlibDependencies?: unknown[]
+    leanFile?: { theoremCount?: number; lemmaCount?: number; lineCount?: number }
+    lineCount?: number
+    status?: string
+    badge?: string
+    sorries?: number
+    axiomCount?: number
+  }
+}
+
 interface ReviewTrackerEntry {
   reviewCount: number
   lastReviewed: string | null
@@ -131,7 +148,7 @@ function analyzeProof(
   const metaPath = path.join(galleryPath, 'meta.json')
   if (!fs.existsSync(metaPath)) return null
 
-  let meta: any
+  let meta: RawMetaFile
   try {
     meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
   } catch {

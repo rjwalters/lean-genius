@@ -17,7 +17,7 @@ invoked directly. `make help` lists the Makefile targets that wrap the common on
 | `lint/`, `repro/` | Namespace-rename lint (with `lint/test/`) and a Tailwind scan-hang repro fixture |
 | `remote-build/` | `submit-job.sh` for the (unapplied) remote build pool in `infra/` |
 | `lib/` | Shared shell/TS helpers: `worktree-root.sh`, `worktree-cleanup.sh`, `oq-policy.sh`, `completions-dir.sh`, `build-cache.ts` |
-| `tests/` | Shell/TS tests for these scripts (`*.test.sh`, `pnpm test:oq-slug`, `pnpm test:oq-group`) |
+| `tests/` | Shell/TS tests for these scripts. Runner: `make test` = `make test-unit` (the `pnpm test:*` tsx tests) + `make test-scripts` (every `*.test.sh`, plus `proofs/scripts/test_build_safe_subset.py`). `gallery-scroll-restoration.cjs` is manual: it needs a dev server and Playwright's Chromium |
 
 Top-level files: `clean-branches.sh` (branch/worktree cleanup, `make clean-branches`),
 `sync-research.sh` (copies `research/problems/*/meta.json` into `src/data/research/problems/`),

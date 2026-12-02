@@ -416,7 +416,7 @@ function parseKnowledge(content: string): ResearchProblem['knowledge'] {
       const checkboxMatch = line.match(/^-\s+\[[ x]\]\s+(.+)$/)
       const itemMatch = line.match(/^-\s+(.+)$/)
       // Match table rows with ❌ or ⚠️: "| Component | ❌ | Notes |" or "| Component | ❌ Not available |"
-      const tableMatch = line.match(/\|\s*([^|]+)\s*\|\s*[❌⚠️]/)
+      const tableMatch = line.match(/\|\s*([^|]+)\s*\|\s*(?:❌|\u26A0|\uFE0F)/)
       // Match numbered requirements: "1. **Name**: description"
       const numberedMatch = line.match(/^\d+\.\s+\*\*([^*]+)\*\*/)
 
@@ -496,9 +496,9 @@ function readArchivedSessions(sessionsDir: string): ArchivedSession[] {
 }
 
 /**
- * Infer value tier from tractability and significance
+ * Infer value tier from significance
  */
-function inferTier(significance?: number, tractability?: number): ValueTier {
+function inferTier(significance?: number): ValueTier {
   if (significance === undefined) return 'C'
   if (significance >= 9) return 'S'
   if (significance >= 7) return 'A'
@@ -538,7 +538,7 @@ function processProblem(slug: string, entry: RegistryEntry): ResearchProblem | n
   const title = extractTitle(problemMd)
   const significance = extractSignificance(problemMd)
   const tractability = extractTractability(problemMd)
-  const tier = inferTier(significance, tractability)
+  const tier = inferTier(significance)
   const tags = extractTags(problemMd)
   const relatedProofs = extractRelatedProofs(problemMd)
 

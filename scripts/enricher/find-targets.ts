@@ -46,6 +46,20 @@ Options:
   -h         Show this help message`)
 }
 
+/** Loose shape of the gallery meta.json fields scored here (parsed JSON, unvalidated). */
+interface RawMetaFile {
+  overview?: { historicalContext?: string; keyInsights?: unknown[] }
+  conclusion?: { summary?: string; implications?: string; openQuestions?: unknown[] }
+  sections?: unknown[]
+}
+
+/** Loose shape of an annotations.json entry (parsed JSON, unvalidated). */
+interface RawAnnotation {
+  mathContext?: string
+  significance?: string
+  relatedConcepts?: unknown[]
+}
+
 interface TrackerEntry {
   passes: number
   lastEnriched: string | null
@@ -101,7 +115,7 @@ function computeQuality(galleryPath: string): { score: number; breakdown: Target
 
   // Read meta.json
   const metaPath = path.join(galleryPath, 'meta.json')
-  let meta: any = null
+  let meta: RawMetaFile | null = null
   if (fs.existsSync(metaPath)) {
     try {
       meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'))
@@ -110,7 +124,7 @@ function computeQuality(galleryPath: string): { score: number; breakdown: Target
 
   // Read annotations.json
   const annotationsPath = path.join(galleryPath, 'annotations.json')
-  let annotations: any[] = []
+  let annotations: RawAnnotation[] = []
   if (fs.existsSync(annotationsPath)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(annotationsPath, 'utf-8'))
@@ -122,11 +136,11 @@ function computeQuality(galleryPath: string): { score: number; breakdown: Target
   breakdown.annotations = Math.min(25, annotations.length * 5)
 
   // mathContext presence in annotations (0-10 points)
-  const withMathContext = annotations.filter((a: any) => a.mathContext && a.mathContext.length > 0)
+  const withMathContext = annotations.filter((a) => a.mathContext && a.mathContext.length > 0)
   breakdown.mathContext = Math.min(10, withMathContext.length * 3)
 
   // significance presence in annotations (0-10 points)
-  const withSignificance = annotations.filter((a: any) => a.significance && a.significance.length > 0)
+  const withSignificance = annotations.filter((a) => a.significance && a.significance.length > 0)
   breakdown.significance = Math.min(10, withSignificance.length * 3)
 
   if (meta) {
@@ -155,7 +169,7 @@ function computeQuality(galleryPath: string): { score: number; breakdown: Target
   }
 
   // Cross-references / relatedConcepts (0-10 points)
-  const withRelated = annotations.filter((a: any) => a.relatedConcepts && a.relatedConcepts.length > 0)
+  const withRelated = annotations.filter((a) => a.relatedConcepts && a.relatedConcepts.length > 0)
   breakdown.crossRefs = Math.min(10, withRelated.length * 3)
 
   const score = Object.values(breakdown).reduce((sum, v) => sum + v, 0)
