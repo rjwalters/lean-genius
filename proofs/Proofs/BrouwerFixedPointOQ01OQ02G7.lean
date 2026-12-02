@@ -47,7 +47,7 @@
 import Mathlib.Algebra.Category.Grp.Basic
 import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
-import Mathlib.Logic.Nontrivial.Basic
+import Mathlib.Basic.Nontrivial.Basic
 
 open CategoryTheory
 

@@ -13,7 +13,7 @@
 -/
 import Mathlib.Computability.Reduce
 import Mathlib.Computability.Partrec
-import Mathlib.Computability.Primrec
+import Mathlib.Computability.Primrec.List
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic
 

@@ -27,7 +27,7 @@ Reference: https://erdosproblems.com/761
 -/
 
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Logic.Relation
 import Mathlib.Tactic
@@ -281,7 +281,7 @@ theorem dichrom_mono [Fintype V] [DecidableEq V]
     -- c is also acyclic for O_H: any H-cycle is a G-cycle via TransGen.mono
     exact ⟨c, fun i v hcycle => hc i v (Relation.TransGen.mono
       (fun a b hab => ⟨hab.1, hab.2.1, Or.inl ⟨O_H.consistent a b hab.2.2, hab.2.2⟩⟩)
-      hcycle)⟩
+      _ _ hcycle)⟩
 
 /-- **Embedding monotonicity of the dichromatic number.** If `f : W → V` is an
     injective vertex map carrying every `H`-edge to a `G`-edge (a subgraph
@@ -347,7 +347,7 @@ theorem dichrom_mono_of_embedding {W : Type*} [Fintype W] [DecidableEq W]
     exact Relation.TransGen.lift f
       (fun a b hab => ⟨hab.1, hab.2.1,
         Or.inl ⟨a, b, rfl, rfl, O_H.consistent a b hab.2.2, hab.2.2⟩⟩)
-      hcycle
+      _ _ hcycle
 
 /-- **Induced-subgraph monotonicity** — the structural fact underlying
     Erdős #761 Question 2: passing to an induced subgraph can only decrease the
@@ -382,7 +382,7 @@ theorem hasAcyclicColoring_of_injection {G : SimpleGraph V} {O : Orientation G}
     | tail _ h => exact h.2.1
   -- Push the cycle down to color `c v` for `c` itself, then invoke acyclicity of `c`.
   exact hc (c v) v (Relation.TransGen.mono
-    (fun a b hab => ⟨hf (hab.1.trans hi.symm), hf (hab.2.1.trans hi.symm), hab.2.2⟩) hcycle)
+    (fun a b hab => ⟨hf (hab.1.trans hi.symm), hf (hab.2.1.trans hi.symm), hab.2.2⟩) _ _ hcycle)
 
 /-- Acyclic colorability only improves with more colors: an acyclic `k`-coloring
     lifts to an acyclic `k'`-coloring whenever `k ≤ k'`. -/
@@ -479,12 +479,12 @@ theorem dichromNumber_le_one_iff [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     intro h O v hcyc
     obtain ⟨c, hc⟩ := h O
     exact hc 0 v (Relation.TransGen.mono
-      (fun _ _ hab => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _, hab⟩) hcyc)
+      (fun _ _ hab => ⟨Subsingleton.elim _ _, Subsingleton.elim _ _, hab⟩) _ _ hcyc)
   · -- All orientations acyclic ⟹ the constant 1-coloring works everywhere:
     -- a monochromatic cycle would be a directed cycle in `O.dir`.
     intro h O
     exact ⟨fun _ => 0, fun _ v hcyc =>
-      h O v (Relation.TransGen.mono (fun _ _ hab => hab.2.2) hcyc)⟩
+      h O v (Relation.TransGen.mono (fun _ _ hab => hab.2.2) _ _ hcyc)⟩
 
 /-- **δ of the edgeless graph is `1`** (on a nonempty vertex set). Every
     orientation of `⊥` is vacuously acyclic (it has no directed edges at all,

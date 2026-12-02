@@ -1,6 +1,6 @@
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Ordinal
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 
 /-!
@@ -92,7 +92,7 @@ theorem ch_implies_no_intermediate (h : CH) (κ : Cardinal.{0})
   have haleph1 : aleph_one = Order.succ ℵ₀ := by
     show Cardinal.aleph 1 = Order.succ ℵ₀
     rw [show (1 : Ordinal) = Order.succ 0 from by rw [Order.succ_eq_add_one, zero_add],
-        Cardinal.aleph_succ, Cardinal.aleph_zero]
+        Order.succ_eq_add_one, ← Cardinal.succ_aleph, Cardinal.aleph_zero]
   rw [haleph1] at hκc  -- κ < Order.succ ℵ₀
   -- But ℵ₀ < κ gives Order.succ ℵ₀ ≤ κ, contradiction
   exact absurd hκc (not_lt.mpr (Order.succ_le_of_lt hκ₀))
@@ -112,7 +112,7 @@ theorem no_intermediate_implies_ch
   have haleph1 : aleph_one = Order.succ ℵ₀ := by
     show Cardinal.aleph 1 = Order.succ ℵ₀
     rw [show (1 : Ordinal) = Order.succ 0 from by rw [Order.succ_eq_add_one, zero_add],
-        Cardinal.aleph_succ, Cardinal.aleph_zero]
+        Order.succ_eq_add_one, ← Cardinal.succ_aleph, Cardinal.aleph_zero]
   -- ℵ₀ < continuum (Cantor's theorem)
   have hcantor : ℵ₀ < continuum := by unfold continuum; exact Cardinal.cantor ℵ₀
   -- aleph_one ≤ continuum (succ of ℵ₀ ≤ anything > ℵ₀)

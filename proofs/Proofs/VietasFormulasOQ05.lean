@@ -42,7 +42,7 @@ roots unified as its two boundary cases and cross-checked against Mathlib's
 -/
 
 import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.Algebra.Polynomial.Factors
+import Mathlib.Tactic
 
 open Polynomial Multiset
 

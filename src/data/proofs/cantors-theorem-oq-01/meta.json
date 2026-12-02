@@ -4,6 +4,7 @@
   "slug": "cantors-theorem-oq-01",
   "description": "The power set of the reals has cardinality 2^𝔠 = 2^(2^ℵ₀) = ℶ₂, the second beth number. This is definitively provable in ZFC via Cantor's theorem and the beth hierarchy. The residual open question — what is the aleph-index of ℶ₂? — is independent of ZFC (Easton's theorem). Under GCH + CH, |𝒫(ℝ)| = ℵ₂; without GCH, König's constraint rules out many values but the exact index remains undetermined.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Cantor (1891); Easton (1970); formalized here",
     "sourceUrl": "https://en.wikipedia.org/wiki/Beth_number",
     "date": "1891",
@@ -229,7 +230,7 @@
       "Mathlib.SetTheory.Cardinal.Continuum",
       "Mathlib.SetTheory.Cardinal.Cofinality",
       "Mathlib.Order.SuccPred.Basic",
-      "Mathlib.Logic.Basic",
+      "Mathlib.Basic.Logic.Basic",
       "Mathlib.Tactic"
     ],
     "opens": [

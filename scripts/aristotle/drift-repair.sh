@@ -1,18 +1,8 @@
 #!/bin/bash
 #
-# drift-repair.sh - Translate v4.28-era Aristotle output to the v4.31 pin
-#
-# The Aristotle proof-search backend vendors Mathlib v4.28 and normalizes every
-# submission (and therefore every returned proof) to v4.28-era Lean. Our `main`
-# pin is v4.31. Before an Aristotle solution can go GREEN in the gallery it must
-# be drift-repaired to v4.31. This script applies the confident, pure-rename
-# subset of research/toolchain-v4.31-rename-map.md (§1) to a Lean file and
-# WARNS about names that need human/Doctor attention (v428-to-v431-flags.tsv).
-#
-# It does NOT verify the build — that is verify-v431-build.sh's job (the
-# in-container v4.31 exit-0 gate). Renaming makes the proof *elaborate-able*;
-# only the build gate proves it actually GOES GREEN. See issue #38622 and
-# research/ARISTOTLE-WORKFLOW.md ("Boundary translation").
+# Apply the known v4.28 → v4.31 renames to a returned Aristotle solution.
+# The tables come from research/toolchain-v4.31-rename-map.md. Run
+# verify-v431-build.sh to check the result against the current toolchain.
 #
 # Usage:
 #   ./drift-repair.sh <file.lean>            # repair in place (writes <file>.bak)

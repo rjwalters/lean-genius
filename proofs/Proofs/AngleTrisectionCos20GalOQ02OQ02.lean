@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic
 import Proofs.AngleTrisectionCos20GalOQ02

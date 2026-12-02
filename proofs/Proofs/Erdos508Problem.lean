@@ -19,7 +19,7 @@ Reference: https://erdosproblems.com/508
 
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic
 

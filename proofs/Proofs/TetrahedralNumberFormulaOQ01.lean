@@ -3,7 +3,7 @@ import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Sym.Card
 import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Combinatorics.Enumerative.Catalan
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
 import Mathlib.Tactic
 
 /-

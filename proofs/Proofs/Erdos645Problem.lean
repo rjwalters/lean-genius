@@ -17,7 +17,7 @@ Reference: https://erdosproblems.com/645
 
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.Bool.Basic
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic.Common
 
 open Nat

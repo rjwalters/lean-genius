@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.RuleOfSigns
@@ -264,7 +264,7 @@ theorem countSignChanges_three_mid_zero_pos {f : Fin 3 → ℝ}
   refine ⟨(0, 2), ?_⟩
   ext ⟨i, j⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
-    decide_eq_true_eq, SignChangeBetween, oppositeSign, Prod.mk.injEq]
+    ↓decide_eq_true_eq, SignChangeBetween, oppositeSign, Prod.mk.injEq]
   constructor
   · rintro ⟨hij, hi0, hj0, -, -⟩
     have hi1 : i ≠ 1 := by rintro rfl; exact hi0 hmid
@@ -293,7 +293,7 @@ theorem countSignChanges_three_mid_zero_zero {f : Fin 3 → ℝ}
   rw [Finset.card_eq_zero]
   apply Finset.filter_eq_empty_iff.mpr
   rintro ⟨i, j⟩ -
-  simp only [decide_eq_true_eq, SignChangeBetween, oppositeSign]
+  simp only [↓decide_eq_true_eq, SignChangeBetween, oppositeSign]
   rintro ⟨hij, hi0, hj0, -, hopp⟩
   have hi1 : i ≠ 1 := by rintro rfl; exact hi0 hmid
   have hj1 : j ≠ 1 := by rintro rfl; exact hj0 hmid

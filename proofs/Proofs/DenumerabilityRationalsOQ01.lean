@@ -2,7 +2,7 @@ import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.Data.Rat.Denumerable
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 import Mathlib.Order.SuccPred.Basic
 import Mathlib.Tactic
 import Mathlib.Analysis.Real.Cardinality
@@ -159,7 +159,7 @@ theorem ch_equiv_no_intermediate : ContinuumHypothesis ↔ CH_gap := by
     have h_aleph1_succ : Cardinal.aleph 1 = Order.succ ℵ₀ := by
       rw [show (1 : Ordinal) = Order.succ (0 : Ordinal) from by
         rw [Order.succ_eq_add_one]; norm_num]
-      rw [Cardinal.aleph_succ, Cardinal.aleph_zero]
+      rw [Order.succ_eq_add_one, ← Cardinal.succ_aleph, Cardinal.aleph_zero]
     rw [h_aleph1_succ] at h2
     -- h2 : κ < Order.succ ℵ₀, so κ ≤ ℵ₀
     have h_le : κ ≤ ℵ₀ := Order.lt_succ_iff.mp h2

@@ -202,7 +202,7 @@ export function SubmitPage() {
                 'bg-background text-foreground resize-y',
                 'focus:outline-none focus:ring-2 focus:ring-annotation'
               )}
-              placeholder={`import Mathlib.Data.Real.Irrational
+              placeholder={`import Mathlib.NumberTheory.Real.Irrational
 
 theorem sqrt3_irrational : Irrational (Real.sqrt 3) := by
   ...`}
@@ -230,7 +230,7 @@ theorem sqrt3_irrational : Irrational (Real.sqrt 3) := by
                 'bg-background text-foreground',
                 'focus:outline-none focus:ring-2 focus:ring-annotation'
               )}
-              placeholder="e.g., v4.14.0 or leanprover-community/mathlib4@abc1234"
+              placeholder="Release tag or Git commit"
               maxLength={50}
             />
             <p className="text-xs text-muted-foreground mt-1">

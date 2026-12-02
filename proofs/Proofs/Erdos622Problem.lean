@@ -19,7 +19,7 @@
 
 import Mathlib
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
+import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic
 
@@ -48,7 +48,7 @@ def IsErdosFaudreeGraph (G : SimpleGraph V) [DecidableRel G.Adj] (n : ℕ) : Pro
 
 /-- A cycle in a graph (simplified: a closed walk with no repeated vertices). -/
 def IsCycle (G : SimpleGraph V) (c : List V) : Prop :=
-  c.length ≥ 3 ∧ c.Nodup ∧ c.Chain' G.Adj ∧
+  c.length ≥ 3 ∧ c.Nodup ∧ c.IsChain G.Adj ∧
   (match c.head?, c.getLast? with
     | some h, some l => G.Adj l h
     | _, _ => False)

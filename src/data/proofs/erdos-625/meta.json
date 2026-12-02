@@ -24,7 +24,7 @@
     "erdosProblemStatus": "solved",
     "erdosPrizeValue": "$1000/$100",
     "dateAdded": "2026-01-22",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.Basic",
@@ -34,7 +34,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Graph coloring definitions",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "ProbabilityMassFunction",

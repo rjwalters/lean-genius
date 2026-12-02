@@ -26,12 +26,12 @@
       {
         "theorem": "Polynomial.Chebyshev.T_real_cos",
         "description": "T_n(cos θ) = cos(nθ): Chebyshev T polynomials encode the cosine multiple-angle formula",
-        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic"
       },
       {
         "theorem": "Polynomial.Chebyshev.U_real_cos",
         "description": "U_n(cos θ)·sin θ = sin((n+1)θ): Chebyshev U polynomials encode the sine multiple-angle formula",
-        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic"
       },
       {
         "theorem": "Polynomial.Chebyshev.T_add_two",
@@ -62,7 +62,7 @@
       "Formalized the cosine recurrence cos((n+2)θ) = 2cos(θ)cos((n+1)θ) - cos(nθ) for all integer n"
     ],
     "dateAdded": "2026-02-23",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "axiomCount": 0,
     "lineCount": 231,
     "assumptions": "0 axioms, 0 sorries. Core Chebyshev connection (cos(nθ) = T_n(cos θ)) derived from Mathlib's T_real_cos and U_real_cos. Extensive original derivations of explicit angle formulas.",
@@ -92,10 +92,10 @@
     {
       "id": "imports",
       "title": "Imports",
-      "summary": "Imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev` (providing `T_real_cos`, `U_real_cos`) and `Mathlib.RingTheory.Polynomial.Chebyshev` (providing `T_add_two`, `U_add_two`, `T_two`, `U_two`, etc.).",
+      "summary": "Imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` (providing `T_real_cos`, `U_real_cos`) and `Mathlib.RingTheory.Polynomial.Chebyshev` (providing `T_add_two`, `U_add_two`, `T_two`, `U_two`, etc.).",
       "startLine": 1,
       "endLine": 2,
-      "mathContext": "Imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev` providing Chebyshev polynomials $T_n$ and $U_n$ satisfying $\\cos(n\\theta) = T_n(\\cos\\theta)$ and $\\sin(n\\theta) = \\sin\\theta \\cdot U_{n-1}(\\cos\\theta)$."
+      "mathContext": "Imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` providing Chebyshev polynomials $T_n$ and $U_n$ satisfying $\\cos(n\\theta) = T_n(\\cos\\theta)$ and $\\sin(n\\theta) = \\sin\\theta \\cdot U_{n-1}(\\cos\\theta)$."
     },
     {
       "id": "extraction-theorems",
@@ -160,7 +160,7 @@
   ],
   "leanFile": {
     "imports": [
-      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
       "Mathlib.RingTheory.Polynomial.Chebyshev"
     ],
     "opens": [

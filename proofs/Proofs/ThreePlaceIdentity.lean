@@ -1,6 +1,6 @@
 import Mathlib.Tactic.Tauto
 import Mathlib.Tactic.Push
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Order.Defs.Unbundled
 
 /-!
@@ -73,7 +73,7 @@ structure RelativeIdentity (U : Type) where
 
 /-- For any fixed viewpoint, the induced binary relation is reflexive -/
 theorem RelativeIdentity.refl' (RI : RelativeIdentity U) (x : U) :
-    Reflexive (RI.Id x) :=
+    ∀ y, RI.Id x y y :=
   fun y => RI.refl x y
 
 /-- For any fixed viewpoint, the induced binary relation is symmetric -/
@@ -83,7 +83,7 @@ theorem RelativeIdentity.symm' (RI : RelativeIdentity U) (x : U) :
 
 /-- For any fixed viewpoint, the induced binary relation is transitive -/
 theorem RelativeIdentity.trans' (RI : RelativeIdentity U) (x : U) :
-    Transitive (RI.Id x) :=
+    ∀ ⦃y z w⦄, RI.Id x y z → RI.Id x z w → RI.Id x y w :=
   fun y z w hyz hzw => RI.trans x y z w hyz hzw
 
 -- ============================================================

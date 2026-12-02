@@ -5,6 +5,7 @@
   "description": "Answers the second open question of combinations-formula-oq-02: prove the closed form C_n = C(2n,n)/(n+1) directly, without going through the parent's multiplicative identity catalan_mul_succ. We take a genuinely different route via factorials. From Nat.choose_mul_factorial_mul_factorial applied to C(2n,n) and C(2n,n+1) — both expand to (2n)! — we cancel the common factor (n+1)!*n! to obtain the cross identity C(2n,n)*n = C(2n,n+1)*(n+1). Everything then follows: the multiplicative identity C_n*(n+1) = C(2n,n) (re-derived, not assumed), the requested division form C_n = C(2n,n)/(n+1), the divisibility (n+1) | C(2n,n), and the fully-factorial closed form C_n = (2n)!/((n+1)!*n!). A final check reconciles the local definition with Mathlib's catalan.",
   "sorries": 0,
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius",
     "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_number#Properties",
     "date": "2026-07-01",

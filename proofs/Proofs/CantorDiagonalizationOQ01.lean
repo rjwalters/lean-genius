@@ -2,7 +2,7 @@ import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Cofinality
 import Mathlib.Order.SuccPred.Basic
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 import Proofs.CantorDiagonalization
 import Proofs.ContinuumHypothesis
@@ -104,7 +104,7 @@ theorem aleph_one_eq_succ_aleph_zero : aleph_one = Order.succ ℵ₀ := by
   unfold aleph_one
   have : (1 : Ordinal.{0}) = Order.succ (0 : Ordinal.{0}) := by
     rw [Order.succ_eq_add_one, zero_add]
-  rw [this, Cardinal.aleph_succ, Cardinal.aleph_zero]
+  rw [this, Order.succ_eq_add_one, ← Cardinal.succ_aleph, Cardinal.aleph_zero]
 
 /-- **ℵ₁ ≤ 2^ℵ₀**: The continuum is at least ℵ₁.
 
@@ -244,7 +244,7 @@ theorem not_ch_gives_aleph_two_bound (hnch : ¬CH) :
   have haleph2 : Cardinal.aleph 2 = Order.succ (Cardinal.aleph 1) := by
     have : (2 : Ordinal) = Order.succ (1 : Ordinal) := by
       rw [Order.succ_eq_add_one]; norm_num
-    rw [this, Cardinal.aleph_succ]
+    rw [this, Order.succ_eq_add_one, ← Cardinal.succ_aleph]
   rw [haleph2]
   exact Order.succ_le_of_lt hlt
 

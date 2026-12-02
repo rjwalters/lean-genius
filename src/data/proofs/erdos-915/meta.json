@@ -23,7 +23,7 @@
     "erdosUrl": "https://erdosproblems.com/915",
     "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-18",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph",
@@ -33,7 +33,7 @@
       {
         "theorem": "Walk",
         "description": "Graph walks, paths, and connectivity",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Counting"
       },
       {
         "theorem": "Finset",
@@ -142,7 +142,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting",
+      "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
       "Mathlib.Data.Finset.Basic",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Data.Nat.Choose.Basic"

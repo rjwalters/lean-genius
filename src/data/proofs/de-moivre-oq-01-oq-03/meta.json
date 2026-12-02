@@ -32,7 +32,7 @@
       {
         "theorem": "Polynomial.Chebyshev.C_two_mul_complex_cos",
         "description": "C_n(2cos θ) = 2cos(nθ) over ℂ: Mathlib's analytic De Moivre–Chebyshev theorem, here re-derived as a corollary of the algebraic identity",
-        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic"
       },
       {
         "theorem": "Complex.exp_nat_mul",
@@ -54,7 +54,7 @@
       "Concrete worked finite-field examples over ZMod 7 and ZMod 11, with both sides reduced to explicit field elements by kernel decide"
     ],
     "dateAdded": "2026-06-23",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "axiomCount": 0,
     "lineCount": 196,
     "assumptions": "0 axioms, 0 sorries, no native_decide. All theorems depend only on the standard foundational axioms propext / Classical.choice / Quot.sound (verified via #print axioms). The two concrete examples use kernel `decide` (axiom-free), not `native_decide`.",
@@ -143,7 +143,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.RingTheory.Polynomial.Chebyshev",
-      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
       "Mathlib.NumberTheory.Padics.PadicNumbers",
       "Mathlib.Tactic"
     ],

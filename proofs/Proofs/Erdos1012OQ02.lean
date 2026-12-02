@@ -28,7 +28,7 @@
 
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkDecomp
+import Mathlib.Combinatorics.SimpleGraph.Walk.Decomp
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic

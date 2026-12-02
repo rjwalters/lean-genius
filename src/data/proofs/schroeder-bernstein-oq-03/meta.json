@@ -4,6 +4,7 @@
   "slug": "schroeder-bernstein-oq-03",
   "description": "Myhill's Isomorphism Theorem (1955): two subsets of ℕ are one-one equivalent (there exist computable injective reductions both ways) if and only if there is a computable bijection (permutation of ℕ) mapping one to the other. This is the computable analogue of Schröder-Bernstein: classical CBS gives any bijection from two injections; Myhill's theorem gives a computable bijection from two computable injections.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius Research",
     "sourceUrl": "",
     "date": "2026-04-21",
@@ -346,7 +347,7 @@
       "Mathlib.Computability.Reduce",
       "Mathlib.Computability.Partrec",
       "Mathlib.Computability.Halting",
-      "Mathlib.Computability.Primrec",
+      "Mathlib.Computability.Primrec.List",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Tactic"
     ],

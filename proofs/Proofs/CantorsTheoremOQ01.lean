@@ -3,7 +3,7 @@ import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.SetTheory.Cardinal.Cofinality
 import Mathlib.Order.SuccPred.Basic
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic
 import Mathlib.Analysis.Real.Cardinality
 
@@ -155,7 +155,7 @@ theorem aleph_two_le_card_powerSet_real_of_not_CH (hnch : ¬CH) :
   have h2 : (Cardinal.aleph 2 : Cardinal.{0}) = Order.succ (Cardinal.aleph 1) := by
     have h12 : (2 : Ordinal) = Order.succ (1 : Ordinal) := by
       rw [Order.succ_eq_add_one]; norm_num
-    rw [h12, Cardinal.aleph_succ]
+    rw [h12, Order.succ_eq_add_one, ← Cardinal.succ_aleph]
   rw [h2]
   exact le_trans (Order.succ_le_of_lt h1)
     (le_of_lt continuum_lt_card_powerSet_real)
@@ -186,7 +186,7 @@ theorem gch_and_ch_implies_powerSet_real_eq_aleph_two
   -- ℵ₂ = Order.succ ℵ₁
   have haleph2 : (Cardinal.aleph 2 : Cardinal.{0}) = Order.succ (Cardinal.aleph 1) := by
     have h12 : (2 : Ordinal) = Order.succ 1 := by rw [Order.succ_eq_add_one]; norm_num
-    rw [h12, Cardinal.aleph_succ]
+    rw [h12, Order.succ_eq_add_one, ← Cardinal.succ_aleph]
   -- ℵ₂ = Order.succ ℵ₁ = Order.succ 𝔠 (by CH), and 2^𝔠 = Order.succ 𝔠 (by GCH)
   rw [haleph2, ← hch]
   exact hgch
@@ -208,7 +208,7 @@ theorem not_gch_at_continuum_implies_gt_aleph_two
   -- ℵ₂ = Order.succ ℵ₁ = Order.succ 𝔠 (using CH: 𝔠 = ℵ₁)
   have haleph2 : (Cardinal.aleph 2 : Cardinal.{0}) = Order.succ (Cardinal.aleph 1) := by
     have h12 : (2 : Ordinal) = Order.succ 1 := by rw [Order.succ_eq_add_one]; norm_num
-    rw [h12, Cardinal.aleph_succ]
+    rw [h12, Order.succ_eq_add_one, ← Cardinal.succ_aleph]
   rw [haleph2, ← hch]
   exact hlt
 

@@ -14,7 +14,7 @@ Galois group, and that S₅ (and A₅) are not solvable.
 
 ## Approach
 - **Foundation (from Mathlib):** Mathlib provides the complete Galois theory
-  infrastructure including `IsSolvableByRad`, `solvableByRad.isSolvable'`,
+  infrastructure including `solvableByRad`, `isSolvable_gal_of_irreducible`,
   and the non-solvability of alternating groups.
 - **Original Contributions:** Pedagogical wrappers composing Mathlib's solvability
   theory into an accessible walkthrough: the Galois-theoretic bridge, contrapositive
@@ -22,10 +22,10 @@ Galois group, and that S₅ (and A₅) are not solvable.
   groups (all mathematical weight carried by Mathlib).
 
 ## Mathlib Dependencies
-- `IsSolvableByRad` : Definition of solvable by radicals
-- `solvableByRad.isSolvable'` : Solvable by radicals ⟹ solvable Galois group
-- `Equiv.Perm.not_solvable` : Sₙ is not solvable for n ≥ 5
-- `alternatingGroup.isSimpleGroup_five` : A₅ is simple
+- `solvableByRad` : Definition of solvable by radicals
+- `isSolvable_gal_of_irreducible` : Solvable by radicals ⟹ solvable Galois group
+- `Equiv.Perm.not_isSolvable` : Sₙ is not solvable for n ≥ 5
+- `alternatingGroup.isSimpleGroup` : A₅ is simple
 - `FieldTheory.Galois` : Galois theory foundations
 
 Historical Note: Proven by Niels Henrik Abel in 1824, later illuminated by
@@ -43,7 +43,7 @@ expressed using only:
 2. Field operations: +, -, ×, ÷
 3. nth roots of elements already constructed
 
-Mathlib defines this inductively via `IsSolvableByRad`.
+Mathlib writes this as membership in the intermediate field `solvableByRad F E`.
 -/
 
 variable {F : Type*} [Field F]
@@ -64,7 +64,7 @@ over F with q(α) = 0, then the Galois group of q is a solvable group.
 -/
 theorem galois_bridge (α : E) (q : Polynomial F) (hq : Irreducible q)
     (hroot : Polynomial.aeval α q = 0) (hrad : α ∈ solvableByRad F E) :
-    IsSolvable q.Gal :=
+    Group.IsSolvable q.Gal :=
   isSolvable_gal_of_irreducible hrad hq hroot
 
 /-!
@@ -78,32 +78,32 @@ of Sₙ gets stuck at Aₙ.
 /-- The symmetric group on 5 or more elements is not solvable.
     This is the group-theoretic heart of Abel-Ruffini. -/
 theorem symmetric_group_not_solvable (n : ℕ) (hn : 5 ≤ n) :
-    ¬ IsSolvable (Equiv.Perm (Fin n)) := by
+    ¬ Group.IsSolvable (Equiv.Perm (Fin n)) := by
   have h : 5 ≤ Cardinal.mk (Fin n) := by
     simp only [Cardinal.mk_fintype, Fintype.card_fin]
     exact_mod_cast hn
-  exact Equiv.Perm.not_solvable (Fin n) h
+  exact Equiv.Perm.not_isSolvable (Fin n) h
 
 /-- S₅ is not solvable. The specific case n = 5. -/
-theorem s5_not_solvable : ¬ IsSolvable (Equiv.Perm (Fin 5)) :=
+theorem s5_not_solvable : ¬ Group.IsSolvable (Equiv.Perm (Fin 5)) :=
   symmetric_group_not_solvable 5 le_rfl
 
 /-- S₆ is not solvable. The case n = 6. -/
-theorem s6_not_solvable : ¬ IsSolvable (Equiv.Perm (Fin 6)) :=
+theorem s6_not_solvable : ¬ Group.IsSolvable (Equiv.Perm (Fin 6)) :=
   symmetric_group_not_solvable 6 (by omega)
 
 /-- A₅ is simple: it has no non-trivial normal subgroups.
     This is the fundamental reason S₅ is not solvable - the derived series
     S₅ ▷ A₅ ▷ ... gets stuck at A₅ since A₅ has no proper normal subgroups. -/
 theorem a5_is_simple : IsSimpleGroup (alternatingGroup (Fin 5)) :=
-  alternatingGroup.isSimpleGroup_five
+  alternatingGroup.isSimpleGroup (by simp)
 
 /-!
 ## Part IV: Solvability of Small Symmetric Groups
 
 The trivial permutation group S₀ is solvable (it's the trivial group).
 S₁ is also solvable (also trivial). For S₂, S₃, S₄, Mathlib does not
-currently provide IsSolvable instances, though these groups are mathematically
+currently provide Group.IsSolvable instances, though these groups are mathematically
 solvable. The derived series are:
 - S₂: {e} ◁ S₂ (abelian, done)
 - S₃: {e} ◁ A₃ ◁ S₃ (A₃ is cyclic of order 3)
@@ -113,10 +113,10 @@ For n ≥ 5, Sₙ is NOT solvable because Aₙ is simple and non-abelian.
 -/
 
 /-- S₀ (trivial group on empty type) is solvable. -/
-theorem s0_solvable : IsSolvable (Equiv.Perm (Fin 0)) := inferInstance
+theorem s0_solvable : Group.IsSolvable (Equiv.Perm (Fin 0)) := inferInstance
 
 /-- S₁ (trivial group on single element) is solvable. -/
-theorem s1_solvable : IsSolvable (Equiv.Perm (Fin 1)) := inferInstance
+theorem s1_solvable : Group.IsSolvable (Equiv.Perm (Fin 1)) := inferInstance
 
 /-!
 ## Part V: The Abel-Ruffini Theorem
@@ -145,7 +145,7 @@ solvable Galois group, so unsolvable Galois group implies not solvable by radica
 -/
 theorem not_solvable_by_rad_of_not_solvable_gal (α : E) (q : Polynomial F)
     (hq : Irreducible q) (hroot : Polynomial.aeval α q = 0)
-    (hns : ¬ IsSolvable q.Gal) : α ∉ solvableByRad F E := by
+    (hns : ¬ Group.IsSolvable q.Gal) : α ∉ solvableByRad F E := by
   intro hrad
   exact hns (galois_bridge α q hq hroot hrad)
 

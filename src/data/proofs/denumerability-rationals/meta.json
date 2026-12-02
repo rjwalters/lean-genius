@@ -27,7 +27,7 @@
       "Cantor pairing function",
       "Nat and Rat types from Mathlib"
     ],
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Denumerable ℚ",
@@ -37,7 +37,7 @@
       {
         "theorem": "Denumerable.eqv",
         "description": "The explicit equivalence α ≃ ℕ for any Denumerable type",
-        "module": "Mathlib.Logic.Denumerable"
+        "module": "Mathlib.Basic.Denumerable"
       },
       {
         "theorem": "Equiv.bijective",
@@ -93,7 +93,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Data.Rat.Denumerable",
-      "Mathlib.Logic.Denumerable",
+      "Mathlib.Basic.Denumerable",
       "Mathlib.Logic.Equiv.Basic",
       "Mathlib.SetTheory.Cardinal.Basic",
       "Mathlib.Tactic"
@@ -155,7 +155,7 @@
       "title": "Header and Documentation",
       "startLine": 1,
       "endLine": 45,
-      "summary": "Module docstring explaining the theorem, approach, Mathlib dependencies, and historical context. Imports `Mathlib.Data.Rat.Denumerable`, `Mathlib.Logic.Denumerable`, `Mathlib.Logic.Equiv.Basic`, `Mathlib.SetTheory.Cardinal.Basic`, `Mathlib.Tactic`.",
+      "summary": "Module docstring explaining the theorem, approach, Mathlib dependencies, and historical context. Imports `Mathlib.Data.Rat.Denumerable`, `Mathlib.Basic.Denumerable`, `Mathlib.Logic.Equiv.Basic`, `Mathlib.SetTheory.Cardinal.Basic`, `Mathlib.Tactic`.",
       "mathContext": "Imports provide $\\text{Denumerable}\\;\\mathbb{Q}$, $\\text{Equiv}$ infrastructure, and $\\text{Cardinal}$ arithmetic for $\\aleph_0$."
     },
     {

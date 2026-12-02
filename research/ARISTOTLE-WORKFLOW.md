@@ -167,11 +167,11 @@ Aristotle caches project results ~30 days server-side, so re-submitting the
 exact same file within that window returns the prior result quickly without
 burning fresh solver budget.
 
-## Boundary translation (Mathlib v4.28 ↔ our v4.31 pin)
+## Boundary translation (Mathlib v4.28 and the project toolchain)
 
 Aristotle's backend vendors **Mathlib v4.28.0** and **rewrites every submitted
-project's `lean-toolchain` to v4.28.0** (issue #38098). Our `main` pins
-`proofs/lean-toolchain` at **`leanprover/lean4:v4.31.0`** (flip #38066). The
+project's `lean-toolchain` to v4.28.0** (issue #38098). Our toolchain is pinned in
+`proofs/lean-toolchain`. The
 operator decision (2026-07-13) was NOT to wait for the backend to move off its
 pin, but to **translate at the boundary** — submit-side and integration-side —
 because "they will eventually update too" (issue #38622).
@@ -180,13 +180,13 @@ Concretely, three rules govern the boundary:
 
 **1. Submission side — the v4.28 rewrite is EXPECTED, not an error.**
 `submit-batch.sh` / `preprocess-for-aristotle.sh` ship our pin's
-`lean-toolchain` (v4.31.0) inside the temp project. The backend normalizes it
+`lean-toolchain` inside the temp project. The backend normalizes it
 to v4.28 before elaborating. That is correct and requires no action. Do **not**
 commit a `lean-toolchain` that came back inside an Aristotle result bundle.
 
 **2. Integration side — drift-repair v4.28 → v4.31, automatically.**
 Every returned proof is **v4.28-era Lean** and will not necessarily elaborate
-on our v4.31 pin. `retrieve-integrate.sh` runs each retrieved solution through
+on the project pin. `retrieve-integrate.sh` runs each retrieved solution through
 `scripts/aristotle/drift-repair.sh` **before** integrating it:
 
 - Applies the confident pure-rename subset of
@@ -209,10 +209,10 @@ scripts/aristotle/drift-repair.sh --check proofs/Proofs/Foo.lean   # report only
 scripts/aristotle/drift-repair.sh proofs/Proofs/Foo.lean           # repair in place (+.drift.bak)
 ```
 
-**3. Verification side — gate on an in-container v4.31 build.**
+**3. Verification side — gate on an in-container Lean build.**
 Renaming makes a proof *elaborate-able*; it does not prove it GOES GREEN. Do
 **not** trust the backend's own v4.28 success signal across the version gap. A
-returned proof is only **verified** once it passes the same in-container v4.31
+returned proof is only **verified** once it passes the same in-container Lean
 build gate as migration increments:
 
 ```bash
@@ -223,7 +223,7 @@ scripts/aristotle/verify-v431-build.sh proofs/Proofs/Foo.lean
 This delegates to `./proofs/scripts/docker-build.sh` (NEVER bare `lake build`)
 and targets whatever pin `main` carries, so it is automatically "the current
 pin". `retrieve-integrate.sh` records the result on each job as
-`v431_verified` (true only on exit-0) and `v431_verification`
+`verification_toolchain` (the exact Lean pin) and `verification`
 (`verified` / `failed` / `pending`).
 
 By default the heavy build gate is **not** run inline (a 60-min build per proof

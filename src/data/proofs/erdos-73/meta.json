@@ -21,7 +21,7 @@
     "erdosNumber": 73,
     "erdosUrl": "https://erdosproblems.com/73",
     "erdosProblemStatus": "solved",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.Basic",
@@ -36,7 +36,7 @@
       {
         "theorem": "Walk.IsCycle",
         "description": "Cycle detection for the odd cycle characterization",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Counting"
       },
       {
         "theorem": "Finset.card",
@@ -209,7 +209,7 @@
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Subgraph",
-      "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting",
+      "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
       "Mathlib.Data.Finset.Card",
       "Mathlib.Data.Fintype.Basic",
       "Mathlib.Tactic"

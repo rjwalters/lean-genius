@@ -28,12 +28,11 @@ JOBS_FILE="$PROJECT_ROOT/research/aristotle-jobs.json"
 RESULTS_DIR="$PROJECT_ROOT/aristotle-results/new"
 PROCESSED_DIR="$PROJECT_ROOT/aristotle-results/processed"
 PROOFS_DIR="$PROJECT_ROOT/proofs/Proofs"
+TOOLCHAIN="$(cat "$PROJECT_ROOT/proofs/lean-toolchain")"
 
 # Boundary translation (issue #38622): the Aristotle backend vendors Mathlib
-# v4.28 and returns v4.28-era Lean. Every retrieved proof is drift-repaired to
-# the v4.31 pin before integration, and (optionally) gated on an in-container
-# v4.31 build before it is treated as verified — we do NOT trust the backend's
-# own v4.28 success signal across the version gap.
+# v4.28 and returns v4.28-era Lean. Known renames are applied before integration.
+# Only a successful container build on the current pin verifies a result.
 DRIFT_REPAIR="$SCRIPT_DIR/drift-repair.sh"
 VERIFY_BUILD="$SCRIPT_DIR/verify-v431-build.sh"
 # Run the heavy in-container build gate inline? Default 0: integrate the
@@ -248,11 +247,11 @@ drift_repair_file() {
     "$DRIFT_REPAIR" --no-backup "$f" || true
 }
 
-# Run the v4.31 build gate on an integrated proof and echo a verification token:
+# Run the pinned build gate on an integrated proof and echo a verification token:
 #   verified | failed | pending
 # Always returns 0; the caller records the token. "pending" means the heavy
 # build was not run inline (default) — the proof is integrated but NOT verified.
-run_v431_gate() {
+run_build_gate() {
     local module_arg="$1"
     if [[ "$VERIFY_BUILD_INLINE" != "1" ]]; then
         echo "pending"; return 0
@@ -267,18 +266,17 @@ run_v431_gate() {
     esac
 }
 
-# Record the v4.31 verification result on a job. `v431_verified` is true ONLY
-# when the in-container build passed; "pending"/"failed" leave it false so no
-# downstream step treats an unbuilt v4.28 proof as verified (#38622).
+# Record the result and the exact Lean toolchain on the job.
+# Only an in-container build can produce the "verified" result (#38622).
 update_job_verification() {
     local project_id="$1"
     local verification="$2"
 
     local tmp_file
     tmp_file=$(mktemp)
-    jq --arg pid "$project_id" --arg v "$verification" '
+    jq --arg pid "$project_id" --arg v "$verification" --arg toolchain "$TOOLCHAIN" '
         .jobs |= map(if .project_id == $pid then
-            .v431_verified = ($v == "verified") | .v431_verification = $v
+            .verification_toolchain = $toolchain | .verification = $v
         else . end)
     ' "$JOBS_FILE" > "$tmp_file" && mv "$tmp_file" "$JOBS_FILE"
 }
@@ -361,8 +359,8 @@ integrate_solution() {
 
         echo -e "  ${GREEN}Retrieved${NC}"
 
-        # Boundary translation (#38622): rewrite v4.28-era output to the v4.31
-        # pin before comparing/integrating.
+        # Boundary translation (#38622): apply the known v4.28 renames
+        # before comparing/integrating.
         drift_repair_file "$solution_file"
     fi
 
@@ -413,21 +411,21 @@ integrate_solution() {
                 # Move to processed
                 mv "$solution_file" "$PROCESSED_DIR/"
 
-                # Boundary verification (#38622): gate on an in-container v4.31
+                # Boundary verification (#38622): gate on an in-container Lean
                 # build before treating the proof as verified. "pending" (the
                 # default) integrates the improvement but leaves it unverified.
                 local verification
-                verification=$(run_v431_gate "$original_path")
+                verification=$(run_build_gate "$original_path")
                 if [[ "$verification" == "failed" ]]; then
-                    echo -e "  ${RED}v4.31 build gate FAILED${NC} — integrated as UNVERIFIED (residual v4.28->v4.31 drift needs manual repair)"
+                    echo -e "  ${RED}${TOOLCHAIN##*:} build gate FAILED${NC} — integrated as UNVERIFIED (remaining toolchain drift needs manual repair)"
                 elif [[ "$verification" == "verified" ]]; then
-                    echo -e "  ${GREEN}v4.31 build gate PASSED${NC} — verified on our pin"
+                    echo -e "  ${GREEN}${TOOLCHAIN##*:} build gate PASSED${NC} — verified on our pin"
                 fi
 
                 # Update job status with theorems_proved
                 local outcome_note="$new_sorries sorries remaining"
                 [[ "$is_companion" == "true" ]] && outcome_note="$new_sorries sorries remaining (companion file — merge into ${basename/Aristotle/Problem}.lean)"
-                [[ "$verification" != "verified" ]] && outcome_note="$outcome_note [v4.31: $verification]"
+                [[ "$verification" != "verified" ]] && outcome_note="$outcome_note [${TOOLCHAIN##*:}: $verification]"
                 update_job_status_with_theorems "$project_id" "integrated" "$outcome_note" "$theorems_proved"
                 update_job_verification "$project_id" "$verification"
 
@@ -733,8 +731,8 @@ recover_server_completed() {
 
         echo -e "  ${GREEN}Mapped to:${NC} $target_file"
 
-        # Boundary translation (#38622): rewrite v4.28-era output to the v4.31
-        # pin before comparing/integrating.
+        # Boundary translation (#38622): apply the known v4.28 renames
+        # before comparing/integrating.
         drift_repair_file "$tmp_solution"
 
         # Compare sorry counts
@@ -764,12 +762,12 @@ recover_server_completed() {
             cp "$tmp_solution" "$target_file"
             mv "$tmp_solution" "$PROCESSED_DIR/recovered-${pid}.lean"
 
-            # Boundary verification (#38622): gate on an in-container v4.31 build
+            # Boundary verification (#38622): gate on an in-container Lean build
             # before treating the recovered proof as verified.
             local rec_verification
-            rec_verification=$(run_v431_gate "$target_file")
+            rec_verification=$(run_build_gate "$target_file")
             if [[ "$rec_verification" == "failed" ]]; then
-                echo -e "  ${RED}v4.31 build gate FAILED${NC} — recovered as UNVERIFIED"
+                echo -e "  ${RED}${TOOLCHAIN##*:} build gate FAILED${NC} — recovered as UNVERIFIED"
             fi
 
             # Track in jobs.json
@@ -778,17 +776,17 @@ recover_server_completed() {
             jq --arg pid "$pid" --arg file "proofs/Proofs/${target_basename}.lean" \
                --arg prob "$problem_id" --arg now "$now" \
                --argjson proved "$theorems_proved" \
-               --arg verification "$rec_verification" '
+               --arg verification "$rec_verification" --arg toolchain "$TOOLCHAIN" '
                 .jobs += [{
                     project_id: $pid,
                     file: $file,
                     problem_id: $prob,
                     submitted: "unknown",
                     status: "integrated",
-                    outcome: ("\($proved) theorems proved via server recovery [v4.31: " + $verification + "]"),
+                    outcome: ("\($proved) theorems proved via server recovery [\($toolchain): " + $verification + "]"),
                     theorems_proved: $proved,
-                    v431_verified: ($verification == "verified"),
-                    v431_verification: $verification,
+                    verification_toolchain: $toolchain,
+                    verification: $verification,
                     notes: ("Recovered and integrated from server at " + $now)
                 }]
             ' "$JOBS_FILE" > "$tmp_jq" && mv "$tmp_jq" "$JOBS_FILE"

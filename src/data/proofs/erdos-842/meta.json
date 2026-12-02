@@ -21,7 +21,7 @@
     "erdosNumber": 842,
     "erdosUrl": "https://erdosproblems.com/842",
     "erdosProblemStatus": "solved",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph",
@@ -31,7 +31,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Graph colorings",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "Fin",
@@ -139,7 +139,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Data.Fin.Basic"
     ],

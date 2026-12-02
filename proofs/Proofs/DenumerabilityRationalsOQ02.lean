@@ -1,6 +1,6 @@
 import Mathlib.Order.CountableDenseLinearOrder
 import Mathlib.Data.Rat.Denumerable
-import Mathlib.Logic.Denumerable
+import Mathlib.Basic.Denumerable
 import Mathlib.Logic.Equiv.Basic
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.Order.Hom.Basic

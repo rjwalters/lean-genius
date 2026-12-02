@@ -24,8 +24,8 @@ across every concurrent build container:
 
 | Volume | Mount | Contents |
 |--------|-------|----------|
-| `lean-mathlib-cache` | `/workspace/proofs/.lake/build` | compiled `.olean`/`.trace` |
-| `lean-mathlib-packages` | `/workspace/proofs/.lake/packages` | Mathlib source checkout |
+| `lean-mathlib-cache-v4.36.0` | `/workspace/proofs/.lake/build` | compiled `.olean`/`.trace` |
+| `lean-mathlib-packages-v4.36.0` | `/workspace/proofs/.lake/packages` | Mathlib source checkout |
 
 When a build container is **OOM-killed** (hits the `--memory` cgroup limit)
 mid-write to an `.olean`/`.trace` file, the volume can retain a **truncated**
@@ -72,7 +72,7 @@ oleans — fall back to Option A.
 
 `docker volume rm` both volumes for a guaranteed clean slate. The next build
 recreates both volumes and does a full `lake exe cache get && lake build` from
-empty — a large one-time cost (full ~7700-module Mathlib re-download + rebuild
+empty — a large one-time cost (full Mathlib cache download + rebuild
 of anything not covered by the upstream cache).
 
 ```bash

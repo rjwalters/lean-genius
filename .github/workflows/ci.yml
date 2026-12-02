@@ -5,23 +5,26 @@ name: CI
 #
 # Lean is deliberately NOT built here: `lake build` can take 100 GB+ of memory
 # and must only run through proofs/scripts/docker-build.sh (see CLAUDE.md).
-# Changes confined to proofs/**, research/** or Markdown therefore skip this
-# workflow. Note that `pnpm build` does read proofs/Proofs/*.lean and
-# research/problems/** as inputs, so a change there that breaks the site build
-# is first caught by the next run that touches anything else.
+# The site footer reads proofs/lean-toolchain. Other proof-only changes,
+# research-only changes and Markdown edits skip this workflow. The next site
+# build also reads proofs/Proofs/*.lean and research/problems/**.
 
 on:
   pull_request:
-    paths-ignore:
-      - "proofs/**"
-      - "research/**"
-      - "**.md"
+    paths:
+      - "**"
+      - "!proofs/**"
+      - "proofs/lean-toolchain"
+      - "!research/**"
+      - "!**.md"
   push:
     branches: [main]
-    paths-ignore:
-      - "proofs/**"
-      - "research/**"
-      - "**.md"
+    paths:
+      - "**"
+      - "!proofs/**"
+      - "proofs/lean-toolchain"
+      - "!research/**"
+      - "!**.md"
 
 # One run per ref; a newer push supersedes the run in progress.
 concurrency:

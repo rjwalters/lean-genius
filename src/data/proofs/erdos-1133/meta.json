@@ -23,7 +23,7 @@
     "erdosUrl": "https://erdosproblems.com/1133",
     "erdosProblemStatus": "open",
     "dateAdded": "2026-01-19",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Polynomial",
@@ -38,7 +38,7 @@
       {
         "theorem": "Polynomial.natDegree",
         "description": "Natural-number degree of a polynomial",
-        "module": "Mathlib.Algebra.Polynomial.Degree.Definitions"
+        "module": "Mathlib.Algebra.Polynomial.Degree.Defs"
       },
       {
         "theorem": "Real.cos",
@@ -274,7 +274,7 @@
     "imports": [
       "Mathlib.Algebra.Polynomial.Basic",
       "Mathlib.Algebra.Polynomial.Eval.Defs",
-      "Mathlib.Algebra.Polynomial.Degree.Definitions",
+      "Mathlib.Algebra.Polynomial.Degree.Defs",
       "Mathlib.Data.Real.Basic",
       "Mathlib.Data.Finset.Basic",
       "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",

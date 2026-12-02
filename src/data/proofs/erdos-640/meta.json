@@ -26,7 +26,7 @@
     "axiomCount": 2,
     "lineCount": 299,
     "assumptions": "2 axioms: steiner_equivalence, trivial_case_k3. See Lean source for complete statements.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 11,
     "definitionCount": 5
   },
@@ -161,7 +161,7 @@
     "imports": [
       "Mathlib.Combinatorics.SimpleGraph.Basic",
       "Mathlib.Combinatorics.SimpleGraph.Subgraph",
-      "Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting",
+      "Mathlib.Combinatorics.SimpleGraph.Walk.Counting",
       "Mathlib.Data.Nat.Basic",
       "Mathlib.Data.Finset.Basic",
       "Mathlib.Tactic"

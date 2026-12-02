@@ -20,9 +20,9 @@
     "sorries": 0,
     "mathlibDependencies": [
       {
-        "theorem": "Mathlib.Logic.Basic",
+        "theorem": "Mathlib.Basic.Logic.Basic",
         "description": "Basic logical connectives and predicates",
-        "module": "Mathlib.Logic.Basic"
+        "module": "Mathlib.Basic.Logic.Basic"
       }
     ],
     "originalContributions": [
@@ -45,7 +45,7 @@
     ],
     "lineCount": 437,
     "proofRepoPath": "Proofs/GodelIncompleteness.lean",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 10,
     "definitionCount": 13
   },
@@ -74,7 +74,7 @@
       "title": "Introduction",
       "startLine": 1,
       "endLine": 20,
-      "summary": "Module docstring: formalizes both incompleteness theorems, Hilbert-Bernays-Löb derivability conditions, and Löb's theorem. Placeholder `Provable := fun _ => False` predicate makes all formal theorems vacuously true; 0 axioms, 0 sorries. Imports `Mathlib.Logic.Basic` and `Mathlib.Tactic`.",
+      "summary": "Module docstring: formalizes both incompleteness theorems, Hilbert-Bernays-Löb derivability conditions, and Löb's theorem. Placeholder `Provable := fun _ => False` predicate makes all formal theorems vacuously true; 0 axioms, 0 sorries. Imports `Mathlib.Basic.Logic.Basic` and `Mathlib.Tactic`.",
       "mathContext": "Two incompleteness theorems: (1) consistent $F \\Rightarrow F$ is incomplete (has true unprovable sentences), (2) consistent $F \\Rightarrow F$ cannot prove its own consistency. The file declares 0 axioms and 0 sorries: with the placeholder `Provable : Formula → Prop := fun _ => False`, every incompleteness statement is vacuously true, so no axioms (such as the derivability conditions) are needed or asserted. The value is the argument structure and commentary, not formal content."
     },
     {
@@ -275,7 +275,7 @@
     "theoremCount": 10,
     "lemmaCount": 0,
     "imports": [
-      "Mathlib.Logic.Basic",
+      "Mathlib.Basic.Logic.Basic",
       "Mathlib.Tactic"
     ],
     "opens": [],

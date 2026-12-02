@@ -4,6 +4,7 @@
   "slug": "pythagorean-theorem-oq-05",
   "description": "Both non-Euclidean Pythagorean theorems collapse to the Euclidean identity c² = a² + b² as curvature → 0. For a right-angled triangle the spherical law reads cos(c) = cos(a)·cos(b) and the hyperbolic law reads cosh(c) = cosh(a)·cosh(b); rescaling the sides by a parameter t (t = 1/R, the reciprocal curvature radius) and letting t → 0⁺ recovers Pythagoras exactly. The mechanism is a single second-order limit: (1 − cos(tx))/t² → x²/2 on the sphere and (cosh(tx) − 1)/t² → x²/2 in hyperbolic space, so the multiplicative curved laws linearize to the additive flat one. The spherical route reduces the limit to continuity of Real.sinc at 0; the hyperbolic route to a two-level monotonicity bound 2(cosh u − 1) ≤ u²·cosh u. 24 theorems, 0 axioms, 0 sorries, no range restriction on a, b, c.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius",
     "date": "2026-07-08",
     "status": "verified",

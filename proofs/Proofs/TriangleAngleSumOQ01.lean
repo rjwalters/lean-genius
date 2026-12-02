@@ -49,7 +49,7 @@ The three axioms encode key theorems of neutral geometry whose proofs require
 - Hartshorne, R. (2000): "Geometry: Euclid and Beyond", §33-34
 -/
 
-import Mathlib.Logic.Basic
+import Mathlib.Basic.Logic.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 import Proofs.ParallelPostulateIndependence

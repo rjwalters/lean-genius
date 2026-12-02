@@ -15,7 +15,7 @@ find `u_n` such that min degree `> 2^n - u_n` on `2^n` vertices forces `Q_n`.
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Subgraph
 import Mathlib.Combinatorics.SimpleGraph.DegreeSum
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Combinatorics.SimpleGraph.Bipartite
 import Mathlib.Data.Fin.Basic
 import Mathlib.Order.Filter.Basic

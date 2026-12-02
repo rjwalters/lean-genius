@@ -27,9 +27,9 @@
     "assumptions": "372 axiom(s) (chain across PNPBarriersUnified 121 + ComplexityCore 5 + PNPBarriersLegacy 88 + PNPBarriersOQ01 28 + PNPBarriersSound 123 + PvsNP 7). No sorries.",
     "mathlibDependencies": [
       {
-        "theorem": "Mathlib.Logic.Basic",
+        "theorem": "Mathlib.Basic.Logic.Basic",
         "description": "Basic logical connectives and propositions",
-        "module": "Mathlib.Logic.Basic"
+        "module": "Mathlib.Basic.Logic.Basic"
       },
       {
         "theorem": "Mathlib.Tactic",
@@ -47,7 +47,7 @@
     "dateAdded": "2025-12-29",
     "millenniumProblem": "p-vs-np",
     "lineCount": 6370,
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 302,
     "definitionCount": 154
   },
@@ -55,7 +55,7 @@
     "path": "Proofs/PNPBarriersUnified.lean",
     "lineCount": 6370,
     "imports": [
-      "Mathlib.Logic.Basic",
+      "Mathlib.Basic.Logic.Basic",
       "Mathlib.Tactic",
       "Mathlib.Data.Set.Basic",
       "Proofs.ComplexityCore"

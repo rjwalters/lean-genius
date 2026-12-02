@@ -39,9 +39,9 @@
     ],
     "dateAdded": "2025-12-29",
     "axiomCount": 1,
-    "lineCount": 372,
+    "lineCount": 353,
     "assumptions": "1 axiom: hermite_lindemann (deep analytic number theory, not in Mathlib). All corollaries (e transcendence, π transcendence) are now proved from this single axiom via Euler's identity and algebraic closure properties.",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "theoremCount": 5,
     "definitionCount": 1
   },
@@ -100,31 +100,31 @@
       "id": "fundamental-corollaries",
       "title": "Part IV: Fundamental Corollaries",
       "startLine": 187,
-      "endLine": 271,
+      "endLine": 252,
       "summary": "Derives transcendence of $e$ (Wiedijk #67), $\\pi$ (Wiedijk #53), $e^n$ for nonzero $n \\in \\mathbb{Z}$ (proved via `hermite_lindemann` + `isAlgebraic_int`), and $e^{n\\alpha}$ for algebraic $\\alpha$.",
       "mathContext": "Derives transcendence of $e$ (Wiedijk #67), $\\$\\pi$$ (Wiedijk #53), $e^n$ for nonzero $n \\in \\mathbb{Z}$ (proved via `hermite_lindemann` + `isAlgebraic_int`), and $e^{n\\$\\alpha$}$ for algebraic $\\$\\alpha$$."
     },
     {
       "id": "applications",
       "title": "Part V: Applications",
-      "startLine": 272,
-      "endLine": 295,
+      "startLine": 253,
+      "endLine": 276,
       "summary": "Axiomatizes $\\sqrt{\\pi}$ transcendental (impossibility of squaring the circle) and $e$ irrational (non-periodic decimal expansion). Both follow from transcendence via algebraic closure properties.",
       "mathContext": "Axiomatizes $\\sqrt{\\$\\pi$}$ transcendental (impossibility of squaring the circle) and $e$ irrational (non-periodic decimal expansion). Both follow from transcendence via algebraic closure properties."
     },
     {
       "id": "connections",
       "title": "Part VI: Connections to Other Results",
-      "startLine": 296,
-      "endLine": 330,
+      "startLine": 277,
+      "endLine": 311,
       "summary": "Documents generalizations: Gelfond-Schneider (1934, $\\alpha^\\beta$ transcendental, Hilbert #7), Baker's theorem (1966, linear forms in logarithms). Lists open problems: is $e + \\pi$ transcendental? Describes Schanuel's conjecture.",
       "mathContext": "Documents generalizations: Gelfond-Schneider (1934, $\\alpha^\\beta$ transcendental, Hilbert #7), Baker's theorem (1966, linear forms in logarithms). Lists open problems: is $e + \\pi$ transcendental?"
     },
     {
       "id": "proof-techniques",
       "title": "Part VII: Proof Techniques (Pedagogical)",
-      "startLine": 331,
-      "endLine": 373,
+      "startLine": 312,
+      "endLine": 353,
       "summary": "Detailed pedagogical exposition of Hermite's auxiliary polynomial method: construction of $f(x) = x^{p-1}\\prod(x-k)^p / (p-1)!$, the sum $F(x) = \\sum f^{(k)}(x)$, integration by parts yielding $I_k = e^k F(0) - F(k)$, and the integer-vs-small contradiction.",
       "mathContext": "Detailed pedagogical exposition of Hermite's auxiliary polynomial method: construction of $f(x) = x^{p-1}\\prod(x-k)^p / (p-1)!$, the sum $F(x) = \\sum f^{(k)}(x)$, integration by parts yielding $I_k = e^k F(0) - F(k)$, and the integer-vs-small contradiction."
     }
@@ -202,7 +202,7 @@
       "ComplexConjugate"
     ],
     "namespace": "HermiteLindemann",
-    "lineCount": 372,
+    "lineCount": 353,
     "axiomCount": 1,
     "theoremCount": 5,
     "definitionCount": 1,

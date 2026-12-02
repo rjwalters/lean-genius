@@ -6,7 +6,7 @@
 # WHY THIS EXISTS (issue #43620)
 # -------------------------------
 # On a freshly cloned host the FIRST docker-build.sh invocation has to
-# (1) build the lean4-arm64 image (installs elan + the Lean 4.31.0 toolchain,
+# (1) build the lean4-arm64 image (installs elan + the pinned Lean toolchain,
 # ~4.5 GB) and (2) run `lake exe cache get` (downloads the pinned Mathlib
 # checkout and prebuilt oleans, ~8 GB in the shared volume). Both are one-time,
 # multi-GB, multi-minute steps. An autonomous/headless agent session that starts
@@ -33,13 +33,8 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROOFS_DIR="$(dirname "$SCRIPT_DIR")"
+source "$SCRIPT_DIR/docker-config.sh"
 REPO_ROOT="$(dirname "$PROOFS_DIR")"
-
-# Must match docker-build.sh
-IMAGE="lean4-arm64:v4.31.0"
-CACHE_VOLUME="lean-mathlib-cache"
-PACKAGES_VOLUME="lean-mathlib-packages"
 
 IMAGE_TIMEOUT="${LEAN_IMAGE_TIMEOUT:-30m}"
 CACHE_TIMEOUT="${LEAN_CACHE_TIMEOUT:-60m}"

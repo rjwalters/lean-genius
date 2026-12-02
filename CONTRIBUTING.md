@@ -79,9 +79,9 @@ worktrees:
 
 | Artifact | What it is | Approx. size on this host |
 |----------|------------|---------------------------|
-| `lean4-arm64:v4.31.0` image | elan + the pinned Lean 4.31.0 toolchain | ~4.5 GB |
-| `lean-mathlib-packages` volume | pinned Mathlib source checkout + oleans (`proofs/.lake/packages`) | ~8 GB |
-| `lean-mathlib-cache` volume | this project's build output (`proofs/.lake/build`) | ~2.5 GB, grows with use |
+| `lean4-arm64:v4.36.0` image | elan + the pinned Lean 4.36.0 toolchain | ~4.5 GB |
+| `lean-mathlib-packages-v4.36.0` volume | pinned Mathlib source checkout + oleans (`proofs/.lake/packages`) | ~8 GB |
+| `lean-mathlib-cache-v4.36.0` volume | this project's build output (`proofs/.lake/build`) | ~2.5 GB, grows with use |
 
 Prime them with a single command, **in the foreground**:
 

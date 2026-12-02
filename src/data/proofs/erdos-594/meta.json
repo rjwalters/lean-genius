@@ -24,7 +24,7 @@
     "erdosUrl": "https://erdosproblems.com/594",
     "erdosProblemStatus": "solved",
     "dateAdded": "2026-01-23",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Cardinal.aleph",
@@ -39,7 +39,7 @@
       {
         "theorem": "SimpleGraph.Coloring",
         "description": "Graph colorings",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       }
     ],
     "originalContributions": [
@@ -158,7 +158,7 @@
       "Mathlib.SetTheory.Cardinal.Basic",
       "Mathlib.SetTheory.Cardinal.Ordinal",
       "Mathlib.Combinatorics.SimpleGraph.Basic",
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Data.Nat.Parity"
     ],
     "opens": [

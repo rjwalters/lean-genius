@@ -1,7 +1,7 @@
 import Mathlib.Computability.Reduce
 import Mathlib.Computability.Partrec
 import Mathlib.Computability.Halting
-import Mathlib.Computability.Primrec
+import Mathlib.Computability.Primrec.List
 import Mathlib.Data.Nat.Basic
 import Mathlib.Tactic
 
@@ -151,7 +151,7 @@ theorem partialInverse_spec {g : ℕ → ℕ} (_hg_inj : Injective g)
 theorem partialInverse_dom {g : ℕ → ℕ} {m : ℕ} (hm : ∃ k, g k = m) :
     (partialInverse g m).Dom := by
   obtain ⟨k, hk⟩ := hm
-  rw [partialInverse, Nat.rfind_dom']
+  apply Nat.rfind_dom'.mpr
   exact ⟨k, by simp [hk], fun _ => trivial⟩
 
 /-- The partial inverse is **single-valued** under an injective `g`: any two
@@ -653,7 +653,7 @@ theorem exists_not_mem_list (L : List ℕ) : ∃ n : ℕ, n ∉ L := by
     everywhere defined. -/
 theorem firstMissingPart_dom (L : List ℕ) : (firstMissingPart L).Dom := by
   obtain ⟨n, hn⟩ := exists_not_mem_list L
-  rw [firstMissingPart, Nat.rfind_dom']
+  apply Nat.rfind_dom'.mpr
   exact ⟨n, by simp [hn], fun _ => trivial⟩
 
 /-- **Least fresh element**: the least natural number not occurring in `L`. -/

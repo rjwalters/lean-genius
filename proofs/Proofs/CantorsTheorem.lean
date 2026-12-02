@@ -27,7 +27,7 @@ For any set A, there is no surjection from A to its power set P(A).
 - [ ] Incomplete (has sorries)
 
 ## Mathlib Dependencies
-- `Function.cantor_surjective` : Cantor's theorem (no surjection A → (A → Prop))
+- `Function.cantor_surjective` : Cantor's theorem (no surjection A → Set A)
 - `Function.Surjective` : Definition of surjectivity
 
 ## Historical Note
@@ -49,15 +49,15 @@ namespace CantorsTheorem
 
 /-! ## Main Theorem Using Mathlib -/
 
-/-- **Cantor's Theorem (Wiedijk #63)**: For any type A, there is no surjection
-    from A to its power set (A → Prop).
-
-    This is Mathlib's `Function.cantor_surjective` with a cleaner statement.
-    The proof uses the diagonal construction: if f were surjective, the set
-    D = {x | x ∉ f x} would be in the range, leading to contradiction. -/
+/-- **Cantor's Theorem (Wiedijk #63)**: a surjection onto predicates on A
+    would give a surjection onto sets via `Set.ofPred`. -/
 theorem cantor_no_surjection (A : Type*) :
-    ¬∃ f : A → (A → Prop), Function.Surjective f :=
-  fun ⟨f, hf⟩ => Function.cantor_surjective f hf
+    ¬∃ f : A → (A → Prop), Function.Surjective f := by
+  intro ⟨f, hf⟩
+  apply Function.cantor_surjective (Set.ofPred ∘ f)
+  rintro ⟨p⟩
+  obtain ⟨a, rfl⟩ := hf p
+  exact ⟨a, rfl⟩
 
 /-! ## Alternative: Using Set Instead of (A → Prop) -/
 

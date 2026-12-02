@@ -24,12 +24,12 @@
     "erdosUrl": "https://erdosproblems.com/740",
     "erdosProblemStatus": "open",
     "dateAdded": "2026-06-22",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "SimpleGraph.chromaticNumber",
         "description": "The genuine ℕ∞-valued chromatic number (minimum number of colours for a proper colouring)",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.IsBipartite",
@@ -39,7 +39,7 @@
       {
         "theorem": "SimpleGraph.chromaticNumber_mono_of_hom",
         "description": "Chromatic number is monotone under graph homomorphisms",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       },
       {
         "theorem": "SimpleGraph.Embedding.induce",
@@ -49,7 +49,7 @@
       {
         "theorem": "SimpleGraph.chromaticNumber_top",
         "description": "χ(⊤) = |V| for the complete graph on a finite vertex type",
-        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring"
+        "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex"
       }
     ],
     "originalContributions": [
@@ -149,7 +149,7 @@
   "badge": "original",
   "leanFile": {
     "imports": [
-      "Mathlib.Combinatorics.SimpleGraph.Coloring",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
       "Mathlib.Combinatorics.SimpleGraph.Bipartite",
       "Mathlib.Tactic"
     ],

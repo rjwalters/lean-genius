@@ -21,7 +21,7 @@
     "badge": "original",
     "sorries": 0,
     "dateAdded": "2026-06-22",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Complex.two_cos",
@@ -31,7 +31,7 @@
       {
         "theorem": "Polynomial.Chebyshev.T_real_cos",
         "description": "Tₙ(cos θ) = cos(nθ) — Chebyshev polynomial of the first kind",
-        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic"
       },
       {
         "theorem": "Real.cos_two_pi",
@@ -148,7 +148,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Analysis.Complex.Trigonometric",
-      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
       "Mathlib.Data.Nat.Totient",
       "Mathlib.Tactic"
     ],

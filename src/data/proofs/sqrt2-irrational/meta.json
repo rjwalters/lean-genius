@@ -12,7 +12,7 @@
       "generalization",
       "wiedijk-100"
     ],
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "proofRepoPath": "Proofs/Sqrt2Irrational.lean",
     "badge": "mathlib",
     "sorries": 0,
@@ -20,17 +20,17 @@
       {
         "theorem": "irrational_sqrt_two",
         "description": "Mathlib's proof that √2 is irrational",
-        "module": "Mathlib.Data.Real.Irrational"
+        "module": "Mathlib.NumberTheory.Real.Irrational"
       },
       {
         "theorem": "Nat.Prime.irrational_sqrt",
         "description": "√p is irrational for any prime p",
-        "module": "Mathlib.Data.Real.Irrational"
+        "module": "Mathlib.NumberTheory.Real.Irrational"
       },
       {
         "theorem": "irrational_sqrt_natCast_iff",
         "description": "√n is irrational iff n is not a perfect square (for ℕ)",
-        "module": "Mathlib.Data.Real.Irrational"
+        "module": "Mathlib.NumberTheory.Real.Irrational"
       },
       {
         "theorem": "Nat.Prime",
@@ -81,7 +81,7 @@
       "startLine": 1,
       "endLine": 51,
       "summary": "Module documentation and import statements.",
-      "mathContext": "Imports `Mathlib.Data.Real.Irrational` and `Mathlib.Data.Nat.Prime.Basic`. The central result: $\\sqrt{2} \\notin \\mathbb{Q}$ (Wiedijk #1). The classical proof assumes $\\sqrt{2} = a/b$ in lowest terms and derives that both $a$ and $b$ must be even, contradicting coprimality."
+      "mathContext": "The file imports `Mathlib`. The theorem `irrational_sqrt_two` is defined in `Mathlib.NumberTheory.Real.Irrational`. The central result: $\\sqrt{2} \\notin \\mathbb{Q}$ (Wiedijk #1). The classical proof assumes $\\sqrt{2} = a/b$ in lowest terms and derives that both $a$ and $b$ must be even, contradicting coprimality."
     },
     {
       "id": "lemmas",
@@ -229,7 +229,7 @@
   ],
   "leanFile": {
     "imports": [
-      "Mathlib.Data.Real.Irrational",
+      "Mathlib",
       "Mathlib.Algebra.Ring.Parity",
       "Mathlib.Tactic"
     ],

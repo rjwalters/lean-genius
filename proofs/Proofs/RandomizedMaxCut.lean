@@ -209,7 +209,7 @@ lemma prob_edge_in_cut {V : Type*} [DecidableEq V] [Fintype V] (G : SimpleGraph 
     induction e using Sym2.ind with
     | _ u v =>
       -- Extract u ≠ v from non-diagonal
-      simp only [Sym2.isDiag_iff_proj_eq] at h
+      simp only [Sym2.mk_isDiag_iff] at h
       -- Show indicator = 1 iff assignment separates u and v
       have indicator_eq : ∀ f : V → Bool,
           (edgeIndicator (G := G) (randomizedMaxCut f) s(u, v) : ℝ) =

@@ -4,6 +4,7 @@
   "slug": "angle-trisection-oq-04",
   "description": "Explores natural generalizations of angle trisection to constructions with additional tools — marked ruler (neusis), compass-only, origami, and straightedge with a given circle. The formalization establishes the complete five-level tool hierarchy: straightedge-only is strictly weaker than compass-and-straightedge (= compass-only = straightedge plus one circle), which is strictly weaker than the marked ruler, which is contained in origami. Key results include the Mohr-Mascheroni theorem, the Poncelet-Steiner theorem, Pierpont prime characterizations of neusis-constructible regular polygons, and the 2-3 number theory underlying marked-ruler constructibility.",
   "meta": {
+    "mathlib_version": "4.36.0",
     "author": "Lean Genius",
     "date": "2026-04-04",
     "status": "verified",

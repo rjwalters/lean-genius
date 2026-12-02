@@ -18,7 +18,7 @@
   - colorable_zero: edgeless graph is 1-colorable
 -/
 import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Combinatorics.SimpleGraph.Coloring
+import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic
 

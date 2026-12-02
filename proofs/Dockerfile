@@ -22,12 +22,15 @@ RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init
 # Add elan to PATH
 ENV PATH="/root/.elan/bin:${PATH}"
 
-# Install Lean 4.31.0
-RUN elan toolchain install leanprover/lean4:v4.31.0
-RUN elan default leanprover/lean4:v4.31.0
+# Install the same toolchain used by the proof project.
+COPY lean-toolchain /tmp/lean-toolchain
+RUN elan default "$(cat /tmp/lean-toolchain)"
 
 # Verify installation
 RUN lean --version
+
+# Keep downloaded Mathlib archives on the build volume across container runs.
+ENV MATHLIB_CACHE_DIR=/workspace/proofs/.lake/build/mathlib-cache
 
 WORKDIR /workspace
 

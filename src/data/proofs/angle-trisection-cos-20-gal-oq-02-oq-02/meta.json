@@ -21,7 +21,7 @@
     "badge": "original",
     "sorries": 0,
     "dateAdded": "2026-07-01",
-    "mathlib_version": "4.31.0",
+    "mathlib_version": "4.36.0",
     "mathlibDependencies": [
       {
         "theorem": "Polynomial.Chebyshev.map_T",
@@ -31,7 +31,7 @@
       {
         "theorem": "Polynomial.Chebyshev.T_real_cos",
         "description": "Tₙ(cos θ) = cos(nθ), used at θ = π/n to certify Tₙ − 1 ≠ 0",
-        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev"
+        "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic"
       },
       {
         "theorem": "minpoly.dvd",
@@ -153,7 +153,7 @@
   "leanFile": {
     "imports": [
       "Mathlib.Analysis.Complex.Trigonometric",
-      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic",
       "Mathlib.Data.Nat.Totient",
       "Mathlib.Tactic",
       "Proofs.AngleTrisectionCos20GalOQ02"

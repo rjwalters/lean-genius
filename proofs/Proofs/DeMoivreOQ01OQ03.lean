@@ -38,7 +38,7 @@ to every setting the open question asks about:
 -/
 
 import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic
 
