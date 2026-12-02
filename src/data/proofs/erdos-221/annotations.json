@@ -393,7 +393,7 @@
     },
     "type": "concept",
     "title": "Generalization to Arbitrary Bases",
-    "content": "**GeneralizedComplement** and **generalization_to_any_base:** For any base $g \\geq 2$, sparse complements to $\\{g^k\\}$ exist with density $O(N/\\log N)$.\n\nThe construction adapts by finding a prime $p$ where $g$ is a primitive root mod $p^n$, then using multiples of $p^n$. By Artin's conjecture (proven conditionally under GRH), such primes exist for most $g$.",
+    "content": "**GeneralizedComplement** and **generalization_to_any_base:** For any base $g \\geq 2$, sparse complements to $\\{g^k\\}$ exist with density $O(N/\\log N)$.\n\nThe construction adapts by finding a prime $p$ where $g$ is a primitive root mod $p^n$, then using multiples of $p^n$. By Artin's conjecture (proven by Hooley conditionally on GRH for Kummer fields, which was still open as of 30 November 2026), such primes exist for most $g$.",
     "mathContext": "$\\forall g \\geq 2,\\; \\exists A \\subseteq \\mathbb{N},\\; \\text{GeneralizedComplement}(g, A) \\wedge |A \\cap [N]| = O(N/\\log N)$.",
     "significance": "supporting",
     "relatedConcepts": [

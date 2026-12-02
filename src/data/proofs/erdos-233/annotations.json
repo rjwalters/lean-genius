@@ -9,7 +9,7 @@
     "type": "concept",
     "title": "Problem Overview",
     "content": "**Erdős Problem #233** asks about the sum of squares of prime gaps. The prime gap dₙ = pₙ₊₁ - pₙ measures the distance between consecutive primes.\n\nThe conjecture is that Σ dₙ² grows like N(log N)², meaning gaps are 'typically' not too large. This is currently OPEN.",
-    "mathContext": "The conjecture states Σₙ≤N dₙ² ≪ N(log N)². The prime number theorem gives the matching lower bound, but the upper bound is only known conditionally on RH.",
+    "mathContext": "The conjecture states Σₙ≤N dₙ² ≪ N(log N)². The prime number theorem gives the matching lower bound, but the upper bound is known only from RH (machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026).",
     "significance": "key",
     "relatedConcepts": [
       "Prime gaps",
@@ -192,7 +192,7 @@
     },
     "type": "concept",
     "title": "Current Status",
-    "content": "**The conjecture remains OPEN.** We have:\n\n- Lower bound: N(log N)² (unconditional) ✓\n- Upper bound: N(log N)⁴ (conditional on RH) ✓\n- Conjecture: N(log N)² (open) ✗\n\nThe gap between what we can prove and what we conjecture is (log N)² - two logarithmic factors.",
+    "content": "**The conjecture remains OPEN.** We have:\n\n- Lower bound: N(log N)² (unconditional) ✓\n- Upper bound: N(log N)⁴ (from RH, machine-verified in Lean in November 2026) ✓\n- Conjecture: N(log N)² (open) ✗\n\nThe gap between what we can prove and what we conjecture is (log N)² - two logarithmic factors.",
     "mathContext": "We state: Erdos233Conjecture ∨ ¬Erdos233Conjecture (law of excluded middle - we don't know which).",
     "significance": "key",
     "relatedConcepts": [

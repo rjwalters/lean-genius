@@ -97,7 +97,7 @@
     "openQuestions": [
       "Can the full structural theory of $(\\mathbb{Z}/n\\mathbb{Z})^\\times$ (including the Chinese Remainder Theorem decomposition for composite $n$) be formalized in a self-contained gallery entry?",
       "The product of units formula $\\prod G = -1$ holds in any cyclic group with a unique involution. Is there a formalized version of this abstract group-theoretic lemma in Mathlib that could serve as a more direct proof route?",
-      "Artin's conjecture on primitive roots — that every integer $a \\neq -1$ and not a perfect square is a primitive root for infinitely many primes — remains open. Can the Lean infrastructure built here serve as a starting point for formalizing partial results (e.g., conditional on GRH)?",
+      "Artin's conjecture on primitive roots — that every integer $a \\neq -1$ and not a perfect square is a primitive root for infinitely many primes — remains open. Can the Lean infrastructure built here serve as a starting point for formalizing partial results (e.g., Hooley's theorem, conditional on GRH for Kummer fields — still open, and not covered by the November 2026 Lean proof of RH and Dirichlet GRH)?",
       "The Gauss–Wilson theorem has a $p$-adic analogue: for the $p$-adic integers $\\mathbb{Z}_p$, the product of units in $(\\mathbb{Z}/p^k\\mathbb{Z})^\\times$ converges $p$-adically. Is this formalized in Mathlib?"
     ]
   },

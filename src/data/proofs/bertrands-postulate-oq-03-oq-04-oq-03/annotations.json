@@ -128,8 +128,8 @@
     },
     "type": "insight",
     "title": "The Long/Short Interval Density Gap",
-    "content": "The theorem `pnt_density_gap_summary` is a structural summary packaging both what is proved and what is open. Part (1) uses `pnt_density_long_interval` to confirm the h = cx case is unconditionally proved. Part (2) references the conditional theorem from OQ-04: if `ShortIntervalPNT θ` holds (an open conjecture for θ < 1/2, RH-conditional for θ ∈ (1/2,1)), then primes exist in every interval (x, x + x^θ]. This explicit conjunction of proved and open parts is pedagogically important — it makes the boundary of current knowledge precise.",
-    "mathContext": "Proved: $\\pi((1+c)x) - \\pi(x) \\sim cx/\\log x$ for fixed $c > 0$. Open: for $h = x^\\theta$, $\\theta < 1$, density $\\sim x^\\theta/\\log x$ requires `ShortIntervalPNT θ` (unknown for $\\theta < 1/2$, RH-conditional for $\\theta \\in (1/2, 1)$).",
+    "content": "The theorem `pnt_density_gap_summary` is a structural summary packaging both what is proved and what is open. Part (1) uses `pnt_density_long_interval` to confirm the h = cx case is unconditionally proved. Part (2) references the conditional theorem from OQ-04: if `ShortIntervalPNT θ` holds (an open conjecture for θ < 1/2; for θ ∈ (1/2,1) it follows from RH, machine-verified in Lean in November 2026), then primes exist in every interval (x, x + x^θ]. This explicit conjunction of proved and open parts is pedagogically important — it makes the boundary of current knowledge precise.",
+    "mathContext": "Proved: $\\pi((1+c)x) - \\pi(x) \\sim cx/\\log x$ for fixed $c > 0$. Open: for $h = x^\\theta$, $\\theta < 1$, density $\\sim x^\\theta/\\log x$ requires `ShortIntervalPNT θ` (unknown for $\\theta < 1/2$; a consequence of RH for $\\theta \\in (1/2, 1)$).",
     "significance": "key",
     "relatedConcepts": [
       "ShortIntervalPNT",

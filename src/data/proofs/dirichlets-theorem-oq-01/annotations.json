@@ -56,7 +56,7 @@
     },
     "type": "definition",
     "title": "Formalizing Siegel Zeros: IsSiegelZero, HasSiegelZero, SiegelZeroConjecture",
-    "content": "Three definitions capture the Siegel zero problem. IsSiegelZero χ β c hc hN asserts β ∈ (1 - c/log(N), 1) ∧ LFunction χ β = 0. HasSiegelZero says such β exists. SiegelZeroConjecture says no real primitive character ever has a Siegel zero (expected true under GRH, unproved unconditionally). The key type-theoretic challenge is handling the coercion: β is real but LFunction takes complex inputs. The Lean formalization uses LFunction χ β where β : ℝ coerces to ℂ via ofReal.",
+    "content": "Three definitions capture the Siegel zero problem. IsSiegelZero χ β c hc hN asserts β ∈ (1 - c/log(N), 1) ∧ LFunction χ β = 0. HasSiegelZero says such β exists. SiegelZeroConjecture says no real primitive character ever has a Siegel zero (it follows from GRH for Dirichlet L-functions, machine-verified in Lean in November 2026; no proof that avoids GRH is known). The key type-theoretic challenge is handling the coercion: β is real but LFunction takes complex inputs. The Lean formalization uses LFunction χ β where β : ℝ coerces to ℂ via ofReal.",
     "mathContext": "$\\text{IsSiegelZero}(\\chi, \\beta, c) \\iff \\beta \\in (1-c/\\log N, 1) \\land L(\\beta, \\chi) = 0$. SiegelZeroConjecture: $\\forall N, \\chi, c, \\neg\\text{HasSiegelZero}(\\chi,c)$. Equivalently: $\\liminf_{N\\to\\infty} \\min_{\\chi \\bmod N} L(1,\\chi) \\cdot \\log N > 0$.",
     "significance": "key",
     "relatedConcepts": [
@@ -154,8 +154,8 @@
     },
     "type": "insight",
     "title": "The Open Question: SiegelZeroOpenQuestion := ¬SiegelZeroConjecture",
-    "content": "SiegelZeroOpenQuestion := ¬SiegelZeroConjecture formally captures the open problem: 'do Siegel zeros exist?' The known hierarchy: L(1,χ) ≠ 0 (proved) → L(1,χ) > C(ε)/q^ε (Siegel, ineffective) → L(1,χ) ≫ 1/log^2(q) (conditional GRH). Whether Siegel zeros exist — i.e., whether L(1,χ) can be as small as exp(-c√(log q)) — is OPEN. The open_question_summary (True := trivial) serves as a catalog marker. nonvanishing_implies_no_exact_siegel_zeros: the s=1 case is resolved (L(1,χ) ≠ 0), but the question concerns zeros at β < 1.",
-    "mathContext": "Open question: $\\exists$ sequence $q_k \\to \\infty$ and $\\chi_{q_k}$ with $L(1,\\chi_{q_k}) = o(1/\\log^A q_k)$ for some $A>0$? Equivalently: does some 'exceptional character' produce $\\beta_k \\to 1$? Conjectured false (consistent with GRH), unconditionally open.",
+    "content": "SiegelZeroOpenQuestion := ¬SiegelZeroConjecture formally captures the open problem: 'do Siegel zeros exist?' The known hierarchy: L(1,χ) ≠ 0 (proved) → L(1,χ) > C(ε)/q^ε (Siegel, ineffective) → L(1,χ) ≫ 1/log^2(q) (conditional GRH). Whether Siegel zeros exist — i.e., whether L(1,χ) can be as small as exp(-c√(log q)) — was open when the file was written; GRH for Dirichlet L-functions (machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026; not imported here) rules such zeros out. The open_question_summary (True := trivial) serves as a catalog marker. nonvanishing_implies_no_exact_siegel_zeros: the s=1 case is resolved (L(1,χ) ≠ 0), but the question concerns zeros at β < 1.",
+    "mathContext": "Open question: $\\exists$ sequence $q_k \\to \\infty$ and $\\chi_{q_k}$ with $L(1,\\chi_{q_k}) = o(1/\\log^A q_k)$ for some $A>0$? Equivalently: does some 'exceptional character' produce $\\beta_k \\to 1$? False under GRH for Dirichlet L-functions (machine-verified in Lean in November 2026); no proof that avoids GRH is known.",
     "significance": "key",
     "relatedConcepts": [
       "SiegelZeroOpenQuestion",

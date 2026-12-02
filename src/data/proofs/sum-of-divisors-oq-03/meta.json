@@ -21,7 +21,7 @@
     "badge": "axiom",
     "sorries": 0,
     "axiomCount": 1,
-    "assumptions": "One axiom, robin_iff_riemannHypothesis: (∀ n ≥ 5041, σ(n) < e^γ·n·ln(ln n)) ↔ RiemannHypothesis. This is Robin's deep 1984 theorem, far beyond current Mathlib, and RiemannHypothesis is itself an open Millennium Problem — so the equivalence is stated, not proved, exactly as the open question requested. It is the entry's bridge between the elementary divisor function σ and RH. All other results (the RobinInequality predicate, the e^{1/2} < e^γ < e^{2/3} enclosure, ln(ln n) > 0, and positivity of the Robin bound) are fully verified with 0 axioms and 0 sorries. No native_decide is used.",
+    "assumptions": "One axiom, robin_iff_riemannHypothesis: (∀ n ≥ 5041, σ(n) < e^γ·n·ln(ln n)) ↔ RiemannHypothesis. This is Robin's deep 1984 theorem, far beyond current Mathlib, and RiemannHypothesis was an open Millennium Problem when this entry was written — so the equivalence is stated, not proved, exactly as the open question requested. It is the entry's bridge between the elementary divisor function σ and RH. All other results (the RobinInequality predicate, the e^{1/2} < e^γ < e^{2/3} enclosure, ln(ln n) > 0, and positivity of the Robin bound) are fully verified with 0 axioms and 0 sorries. No native_decide is used. Status note (as of 30 November 2026): a Lean 4 formal proof of the Riemann Hypothesis was released on 20 November 2026 and certified by the Lean FRO and the Mathlib Initiative on 21 November. There is no human-readable proof and no peer-reviewed paper yet, and the Clay Millennium Prize has not been awarded. This page's Lean file does not import that proof, so the equivalence remains an axiom and nothing here is derived from RH.",
     "lineCount": 118,
     "theoremCount": 4,
     "definitionCount": 1
@@ -35,7 +35,7 @@
       "**An elementary inequality equivalent to RH**: Robin's criterion recasts the Riemann Hypothesis — a statement about the nontrivial zeros of ζ — as the single inequality σ(n) < e^γ·n·ln(ln n) for all n ≥ 5041. Formalizing the predicate makes this bridge explicit in the gallery, with the deep equivalence carried by one clearly-labeled axiom.",
       "**The bounded-range 'native_decide' framing is wrong, and the file says so**: Robin's inequality is FALSE on n ≤ 5040 (it has 27 exceptions, the largest 5040 = 7!), so there is no true '∀ n ≤ 5040' statement to decide; and e^γ, ln(ln n) are transcendental, so the comparison is not even Decidable. Documenting these two failure modes is part of the entry's value.",
       "**Mathlib's γ bounds pin the enclosure — and its limits**: The sharpest e^γ enclosure derivable today is (e^{1/2}, e^{2/3}) ≈ (1.6487, 1.9477), from Mathlib's 1/2 < γ < 2/3. That is too loose to settle the boundary cases near 5040 (where σ(n)/n ≈ 3.838 vs e^γ·ln(ln 5040) ≈ 3.82), which is exactly why the computational half of the question is blocked pending tighter Euler–Mascheroni bounds.",
-      "**Honest status = axiomatized**: With RiemannHypothesis itself open and Robin's theorem far beyond Mathlib, the only faithful status is axiomatized with the equivalence exposed as an axiom. The surrounding structural facts are genuinely verified (0 axioms), so the axiom count is exactly 1 and its content is fully disclosed."
+      "**Honest status = axiomatized**: With Robin's theorem far beyond Mathlib (and the November 2026 Lean proof of RiemannHypothesis not imported here), the only faithful status is axiomatized with the equivalence exposed as an axiom. The surrounding structural facts are genuinely verified (0 axioms), so the axiom count is exactly 1 and its content is fully disclosed."
     ],
     "prerequisites": [
       "the sum-of-divisors function σ and ArithmeticFunction.sigma",
@@ -74,7 +74,7 @@
       "title": "The RH Equivalence (Axiom)",
       "startLine": 95,
       "endLine": 108,
-      "summary": "robin_iff_riemannHypothesis: Robin's 1984 theorem (∀ n ≥ 5041, RobinInequality n) ↔ RiemannHypothesis, stated as an axiom — a deep analytic result well beyond Mathlib, with RiemannHypothesis itself open.",
+      "summary": "robin_iff_riemannHypothesis: Robin's 1984 theorem (∀ n ≥ 5041, RobinInequality n) ↔ RiemannHypothesis, stated as an axiom — a deep analytic result well beyond Mathlib. (RiemannHypothesis was open when this entry was written; a Lean 4 formal proof was released in November 2026 and is not imported here.)",
       "mathContext": "$\\big(\\forall n \\ge 5041,\\ \\sigma(n) < e^{\\gamma} n \\ln\\ln n\\big) \\iff \\mathrm{RH}$."
     },
     {

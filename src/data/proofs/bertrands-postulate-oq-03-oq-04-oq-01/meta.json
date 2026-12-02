@@ -38,7 +38,7 @@
     "proofStrategy": "The central asymptotic log²(x) = o(x^ε) is established via isLittleO_log_rpow_atTop: log(x) = o(x^(ε/4)), squaring gives log²(x) = o(x^(ε/2)), then for large x the factor x^(ε/2) dominates C. A single bridge axiom converts Cramér's nth-prime gap bound to an interval bound on nextPrime(x). Combining: nextPrime(x) ≤ x + C·log²(x) < x + x^ε for large x. For small x (below the eventual threshold), BHP guarantees a prime in [x, x+x^0.525] ⊆ [x, x+x^ε] for ε ≥ 0.525; for ε < 0.525, BHP covers small x and Cramér covers large x.",
     "openQuestions": [
       "Can Cramér's conjecture itself be proved in Lean, or is it accessible via probabilistic models of prime gaps?",
-      "Can ShortIntervalPNT(ε) for ε < 1 be proved, even conditionally on RH? (Currently only ε > 1/2 is known under RH.)",
+      "Can ShortIntervalPNT(ε) for ε < 1 be proved, even conditionally on RH? (Currently only ε > 1/2 is known, and that rests on RH, machine-verified in Lean in November 2026.)",
       "Does the converse hold: does PrimeGapConjecture(ε) for all ε > 0 imply Cramér's conjecture?"
     ],
     "sections": [
@@ -190,7 +190,7 @@
     "implications": "This result illuminates the mathematical landscape between Bertrand's postulate (ε = 1, trivial) and the twin prime conjecture (ε → 0). It shows that Cramér's probabilistic heuristic, if correct, would simultaneously resolve all questions of the form 'is there always a prime in [x, x^ε]?' — a sweeping conditional theorem. The density gap analysis reveals the next frontier: even with Cramér, we cannot prove the count of primes in short intervals without additional input about zeta-function zero distribution.",
     "openQuestions": [
       "Can Cramér's conjecture itself be proved in Lean, or is it accessible via probabilistic models of prime gaps?",
-      "Can ShortIntervalPNT(ε) for ε < 1 be proved, even conditionally on RH? (Currently only ε > 1/2 is known under RH.)",
+      "Can ShortIntervalPNT(ε) for ε < 1 be proved, even conditionally on RH? (Currently only ε > 1/2 is known, and that rests on RH, machine-verified in Lean in November 2026.)",
       "Does the converse hold: does PrimeGapConjecture(ε) for all ε > 0 imply Cramér's conjecture?"
     ]
   },

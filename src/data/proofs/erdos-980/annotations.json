@@ -158,7 +158,7 @@
     },
     "type": "concept",
     "title": "GRH Bound",
-    "content": "Under the Generalized Riemann Hypothesis, the least quadratic nonresidue satisfies $n(p) = O((\\log p)^2)$. This conditional bound is dramatically better than the unconditional Vinogradov/Burgess bounds, showing the least nonresidue is very small relative to $p$. The proof uses explicit formulas connecting character sums to zeros of $L$-functions.",
+    "content": "Under the Generalized Riemann Hypothesis for Dirichlet L-functions (machine-verified in Lean in November 2026), the least quadratic nonresidue satisfies $n(p) = O((\\log p)^2)$. This conditional bound is dramatically better than the unconditional Vinogradov/Burgess bounds, showing the least nonresidue is very small relative to $p$. The proof uses explicit formulas connecting character sums to zeros of $L$-functions.",
     "mathContext": "$\\text{GRH} \\implies \\exists C > 0,\\; \\forall p \\text{ prime},\\; n_2(p) \\leq C (\\log p)^2$. Compared to the unconditional $n(p) \\leq p^{0.1516+\\varepsilon}$, this is exponentially better.",
     "significance": "key",
     "relatedConcepts": [

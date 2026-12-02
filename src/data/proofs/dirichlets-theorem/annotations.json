@@ -256,7 +256,7 @@
     "title": "Connection to Prime Number Theorem",
     "content": "**Prime Number Theorem for Arithmetic Progressions:**\n$$\\pi(x; q, a) \\sim \\frac{x}{\\phi(q) \\ln x}$$\n\nwhere pi(x; q, a) counts primes p <= x with p = a (mod q).\n\nThis quantitative version says not just that there are infinitely many such primes, but gives their asymptotic count. The proof requires the full power of L-function analysis.",
     "summary": "PNT for arithmetic progressions: pi(x; q, a) ~ x / (phi(q) ln x), giving asymptotic prime counts per residue class.",
-    "mathContext": "The error term depends on zeros of L-functions. Under GRH, $\\pi(x; q, a) = \\text{Li}(x)/\\phi(q) + O(\\sqrt{x} \\log x)$.",
+    "mathContext": "The error term depends on zeros of L-functions. Under GRH, $\\pi(x; q, a) = \\text{Li}(x)/\\phi(q) + O(\\sqrt{x} \\log x)$. GRH for Dirichlet L-functions was machine-verified in Lean in November 2026 (no human-readable proof or peer-reviewed paper as of 30 November 2026).",
     "significance": "key",
     "relatedConcepts": [
       "Prime Number Theorem",
@@ -279,7 +279,7 @@
     },
     "type": "concept",
     "title": "Linnik's Theorem",
-    "content": "**Linnik's Theorem (1944):** There exists an absolute constant L such that the smallest prime p = a (mod q) satisfies p <= q^L.\n\nThe current best unconditional result is L = 5. Under the Generalized Riemann Hypothesis, L = 2 + epsilon suffices.\n\nThis theorem answers: how long do we have to wait for the first prime in a given progression?",
+    "content": "**Linnik's Theorem (1944):** There exists an absolute constant L such that the smallest prime p = a (mod q) satisfies p <= q^L.\n\nThe current best unconditional result is L = 5. Under the Generalized Riemann Hypothesis for Dirichlet L-functions (machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026), L = 2 + epsilon suffices.\n\nThis theorem answers: how long do we have to wait for the first prime in a given progression?",
     "summary": "Linnik's theorem bounds the smallest prime in a progression: p <= q^L with current best L = 5.",
     "mathContext": "The 'Linnik constant' $L$ is a major topic in analytic number theory. The record is $L = 5$ (Xylouris, 2011).",
     "significance": "supporting",
