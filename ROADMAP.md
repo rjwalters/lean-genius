@@ -28,9 +28,10 @@ produce them are listed so they can be re-run.
 - Lean toolchain: 4.31.0 (`proofs/lean-toolchain`), with Mathlib.
 - Lean builds go through `./proofs/scripts/docker-build.sh`; direct
   `lake build` is not safe on this project (see CLAUDE.md).
-- Checks on gallery data run as part of `pnpm build`. There is no CI workflow
-  that builds proofs or validates data on pull requests (`.github/workflows/`
-  holds only branch cleanup and issue labelling).
+- Checks on gallery data run as part of `pnpm build`. A CI workflow
+  (`.github/workflows/ci.yml`, added 2026-12-01) runs lint, the unit and script
+  tests and `pnpm build` on pull requests. It does not build Lean proofs;
+  those are built locally through the Docker wrapper.
 - No releases are cut: `package.json` stays at version 0.0.0 and the project
   keeps no changelog. Issue #43688, about recording that choice, is open.
 

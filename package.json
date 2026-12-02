@@ -16,6 +16,7 @@
     "test:oq-group": "tsx scripts/tests/oq-group.test.ts",
     "test:research-state": "tsx scripts/tests/research-state-headings.test.ts",
     "test:learn-data": "tsx scripts/tests/learn-data.test.ts",
+    "test:research-normalize": "tsx scripts/tests/research-normalize.test.ts",
     "gallery:check-bundle-budget": "tsx scripts/gallery/check-bundle-budget.ts",
     "gallery:check-search-index": "tsx scripts/gallery/check-search-index.ts",
     "gallery:check-verified-companions": "tsx scripts/gallery/check-verified-companions.ts",
