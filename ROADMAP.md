@@ -31,8 +31,8 @@ produce them are listed so they can be re-run.
 - Checks on gallery data run as part of `pnpm build`. There is no CI workflow
   that builds proofs or validates data on pull requests (`.github/workflows/`
   holds only branch cleanup and issue labelling).
-- No releases are cut: `package.json` is at version 0.0.0 and there is no
-  project changelog.
+- No releases are cut: `package.json` stays at version 0.0.0 and the project
+  keeps no changelog. Issue #43688, about recording that choice, is open.
 
 ## In scope: depth and correctness
 
@@ -99,8 +99,6 @@ The owner has not decided these, and this file does not decide them.
   is a target for how many reach the "done" bar above.
 - Which of the remaining agents (Enricher, Auditor, Mechanic, Deployer, Tester)
   are run, and how often.
-- Release hygiene: whether to adopt a changelog and real version numbers or to
-  record that the deploy cadence replaces releases (issue #43688).
 - What happens to [PROOFS_ROADMAP.md](PROOFS_ROADMAP.md), a December 2025 list
   of proofs to add that is no longer maintained.
 

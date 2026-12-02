@@ -1,5 +1,7 @@
 # Proof Roadmap
 
+> **Historical snapshot — not maintained (banner added 2026-12-01).** This list was written on 2025-12-21; its "Current Proofs" table lists 12 proofs. The table and the statuses below describe that date, not the gallery today: entries it marks "Pending" (for example the irrationality of √2, Euler's identity and the halting problem) now have gallery entries. The project is now a learning and teaching resource and is not adding coverage from this list; see [ROADMAP.md](ROADMAP.md). The text below is kept as history.
+
 A curated list of proofs to add to Lean Genius, selected for educational value, historical significance, and variety across mathematical domains.
 
 ## Current Proofs
