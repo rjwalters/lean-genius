@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to the Lean Genius proof gallery! This guide covers the research contribution workflow.
 
+> **Direction (2026-11-30).** Lean Genius is now a learning and teaching resource, and the automated research program is paused. The most useful contributions are to existing entries: clearer annotations, corrected statements, and status fields that say exactly what is machine-checked and what is assumed. The research workflow below is kept as a record; see [ROADMAP.md](ROADMAP.md) and "Project Direction" in `CLAUDE.md`.
+
 ## Overview
 
 Lean Genius maintains a gallery of formalized mathematical proofs in Lean 4, along with research documentation tracking progress on open problems. Contributors can help by:
@@ -15,8 +17,8 @@ Lean Genius maintains a gallery of formalized mathematical proofs in Lean 4, alo
 
 ### Prerequisites
 
-- [Lean 4](https://leanprover.github.io/lean4/doc/setup.html) and Lake
-- [Node.js](https://nodejs.org/) (v20+) and pnpm
+- [Lean 4](https://lean-lang.org/install/) and Lake
+- [Node.js](https://nodejs.org/) (20.19+, per `engines` in `package.json`) and pnpm
 - Git and GitHub CLI (`gh`)
 - [Docker](https://docs.docker.com/get-docker/) — required to build Lean proofs
   (the Docker wrapper is the only sanctioned build path)
@@ -40,11 +42,16 @@ Lean Genius maintains a gallery of formalized mathematical proofs in Lean 4, alo
    pnpm install
    ```
 
-4. **Rebuild the local database:**
+4. **Rebuild the local research database** (optional, and not possible on a
+   fresh clone as of 2026-12-01):
    ```bash
    pnpm db:rebuild
    ```
-   This creates `research/db/knowledge.db` from the SQL dump files.
+   This creates `research/db/knowledge.db` from `research/db/schema.sql` and the
+   SQL dump files. Those inputs are gitignored and `schema.sql` is absent from the
+   repository, so the script exits with "Schema file not found" unless you
+   already have them. The website build (`pnpm build`) does not need this
+   database.
 
 5. **Prime the Lean build cache** (once per host, only if you will build Lean
    files — see [the next section](#one-time-host-cache-prime-required-before-any-lean-build)
@@ -115,6 +122,10 @@ behaviour for an attended interactive first build, set
 
 ## Research Contribution Workflow
 
+> **Paused (2026-11-30).** The research program is paused; do not start new
+> research or problem-coverage work unless the owner asks. The branch, commit and
+> pull-request steps below apply to any change; pull requests target `main`.
+
 ### 1. Create a Branch
 
 ```bash
@@ -182,7 +193,7 @@ The SQLite database is a **local working copy** rebuilt from SQL dump files:
 SQL files (research/db/, gitignored) ──db:rebuild──> Local DB (gitignored) ──db:export──> SQL files
 ```
 
-- `pnpm db:rebuild` - Create local DB from SQL files (run after clone/pull)
+- `pnpm db:rebuild` - Create local DB from SQL files (needs `research/db/schema.sql`, which is not in the repository; see the table above)
 - `pnpm db:export` - Export DB changes to SQL files (run before commit)
 
 ### Contributor Attribution
@@ -260,7 +271,7 @@ Before starting significant work on a problem:
    - Documentation quality
    - Merge conflict risk
 
-2. CI will build proofs and validate data files
+2. There is no CI job that builds proofs or validates data files (as of 2026-12-01). Before opening a PR, build any changed Lean file with `./proofs/scripts/docker-build.sh` and run `pnpm build` if you changed gallery data
 
 3. Maintainers may request changes or ask questions
 
@@ -270,7 +281,7 @@ Before starting significant work on a problem:
 
 ```bash
 # Initial setup
-pnpm install && pnpm db:rebuild
+pnpm install
 
 # Initial setup, once per host, only if building Lean proofs (~15GB, tens of minutes)
 ./proofs/scripts/prime-cache.sh
@@ -284,7 +295,7 @@ git add -A && git commit -m "Research: topic"
 git push -u origin research/topic
 gh pr create
 
-# After pulling changes
+# After pulling changes (only if you have the research DB inputs; see Data Architecture)
 pnpm db:rebuild
 ```
 
