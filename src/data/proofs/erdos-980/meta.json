@@ -38,7 +38,7 @@
       "The constant c₂ = Σ_{j≥1} p_j/2^j where p_j is the j-th prime, converging to approximately 3.67",
       "The average value of n_k(p) over primes p < x is roughly c_k · log x",
       "Vinogradov's bound shows n(p) = O(p^{1/(4√e)+ε}) unconditionally",
-      "Under GRH, the least quadratic nonresidue satisfies n(p) = O((log p)²)"
+      "Under GRH for Dirichlet L-functions (machine-verified in Lean in November 2026; no human-readable proof or peer-reviewed paper as of 30 November 2026), the least quadratic nonresidue satisfies n(p) = O((log p)²)"
     ],
     "prerequisites": [
       "Analytic number theory: the prime number theorem, prime counting function, and summation over primes",

@@ -79,7 +79,7 @@
     },
     "type": "concept",
     "title": "The RH Equivalence (Axiom)",
-    "content": "robin_iff_riemannHypothesis is the single axiom: (∀ n ≥ 5041, RobinInequality n) ↔ RiemannHypothesis. This is Robin's 1984 theorem — a deep analytic result far beyond current Mathlib, and RiemannHypothesis is itself an open Millennium Problem — so it is stated, not proved, exactly as the open question requested. It is the entry's bridge between the elementary divisor function σ and the Riemann Hypothesis. Its presence is why the entry's honest status is 'axiomatized' with axiomCount = 1; every other result is verified with 0 axioms.",
+    "content": "robin_iff_riemannHypothesis is the single axiom: (∀ n ≥ 5041, RobinInequality n) ↔ RiemannHypothesis. This is Robin's 1984 theorem — a deep analytic result far beyond current Mathlib, and RiemannHypothesis was an open Millennium Problem when this entry was written (a Lean 4 formal proof was released in November 2026; not imported here) — so it is stated, not proved, exactly as the open question requested. It is the entry's bridge between the elementary divisor function σ and the Riemann Hypothesis. Its presence is why the entry's honest status is 'axiomatized' with axiomCount = 1; every other result is verified with 0 axioms.",
     "mathContext": "$\\big(\\forall n \\ge 5041,\\ \\sigma(n) < e^{\\gamma} n \\ln\\ln n\\big) \\iff \\mathrm{RiemannHypothesis}$.",
     "significance": "key",
     "relatedConcepts": [
